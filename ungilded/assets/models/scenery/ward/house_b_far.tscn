@@ -8,6 +8,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_b_floor_2.res" id="6_4ad28"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_b_floor_3.res" id="7_mimy6"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_b_roof.res" id="8_8lo4k"]
+[ext_resource type="Material" path="res://assets/models/scenery/ward/windows_glow_far.tres" id="9_iklce"]
 
 [node name="HouseBFar" type="Node3D" unique_id=913474998]
 
@@ -26,7 +27,6 @@ surface_material_override/1 = ExtResource("4_cp42x")
 unique_name_in_owner = true
 mesh = ExtResource("5_vhjjt")
 surface_material_override/0 = ExtResource("2_iklce")
-surface_material_override/1 = ExtResource("4_cp42x")
 
 [node name="floor_2" type="MeshInstance3D" parent="." unique_id=1076815499]
 unique_name_in_owner = true
@@ -42,4 +42,4 @@ surface_material_override/0 = ExtResource("2_iklce")
 unique_name_in_owner = true
 mesh = ExtResource("8_8lo4k")
 surface_material_override/0 = ExtResource("2_iklce")
-surface_material_override/1 = ExtResource("4_cp42x")
+surface_material_override/1 = ExtResource("9_iklce")

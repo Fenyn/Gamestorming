@@ -95,6 +95,44 @@ public partial class HandLantern : Sprite3D
     /// <summary>Share of the room light left once its carrier is down, so the board still reads.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float RoomLightDownShare { get; set; } = 0.6f;
 
+    /// <summary>How the room light burns where the figures throw shadows from it: its energy, its falloff, its height over the flame and how dark
+    /// the shadows are, 0 to 1.</summary>
+    public readonly record struct FigureLight(float Energy, float Falloff, float Lift, float Shade = 1f);
+
+    private FigureLight? _figures;
+    private GeometryInstance3D.ShadowCastingSetting? _bearerShadow;
+
+    /// <summary>Let the people and creatures throw shadows from the room light. Its bearer throws none: the flame hangs right before the body,
+    /// whose shadow would fill the wall behind.</summary>
+    public void ThrowFigures(FigureLight light)
+    {
+        _figures = light;
+        RoomLight.ShadowCasterMask = uint.MaxValue;
+        RoomLight.ShadowBlur = 1.2f;
+        RoomLight.ShadowOpacity = light.Shade;
+        RoomLight.AuthoredEnergy = light.Energy;
+        RoomLight.OmniAttenuation = light.Falloff;
+        RoomLightLift = light.Lift;
+    }
+
+    /// <summary>The bearer's share of the lamps while the lantern lights the room and throws figures. The flame hangs right before the body and
+    /// would wash out its face and shirt.</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float BearerShare { get; set; } = 0.35f;
+
+    private void SpareBearer(bool spared)
+    {
+        if (_body is BillboardSpriteAnimator bearer) bearer.LampShare = spared ? BearerShare : 1f;
+        if (spared == _bearerShadow.HasValue || _body == null) return;
+        if (spared)
+        {
+            _bearerShadow = _body.CastShadow;
+            _body.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
+            return;
+        }
+        _body.CastShadow = _bearerShadow!.Value;
+        _bearerShadow = null;
+    }
+
     /// <summary>True where no other fire burns: the lantern lights the room.</summary>
     public bool LightsRoom { get; set; }
 
@@ -118,6 +156,7 @@ public partial class HandLantern : Sprite3D
         RoomLight.LightColor = other.RoomLight.LightColor;
         RoomLight.ShadowEnabled = other.RoomLight.ShadowEnabled;
         if (other.HeroFill.Visible) SpareHeroes();
+        if (other._figures is { } figures) ThrowFigures(figures);
         _level = other._level;
         _hung = null;
         // One that has fallen lies where it is, whoever dropped it.
@@ -271,6 +310,7 @@ public partial class HandLantern : Sprite3D
         {
             if (_body != null && IsInstanceValid(_body))
             {
+                SpareBearer(false);
                 _body.TextureChanged -= KeepUpSoon;
                 _body.FrameChanged -= KeepUpSoon;
             }
@@ -301,6 +341,7 @@ public partial class HandLantern : Sprite3D
             RoomLight.Visible = room;
             _roomPlaced = false;
         }
+        SpareBearer(room && _figures != null && _dropped == null);
         if (_shown == Held.None)
         {
             if (_body is BillboardSpriteAnimator bare) bare.HoldsLitTorch = false;

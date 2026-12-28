@@ -56,14 +56,14 @@ SCENERY = {
     # build_scenery.gd, build_room_nature.gd, build_room_trees.gd, save_rooms.gd in tools/art/scenery, and tools/art/outer
     "": """
 atlas boulder_[ab] bush bush_low conifer_[ab] den_crag den_mouth fireweed flowers_mixed flowers_red grass_low_[ab]
-grass_tall_[ab] life_apple_[abc] life_atlas_low life_beams life_bench life_birch_[ab] life_bough_shelter
-life_bramble_[ab] life_bridge_foot life_cart life_deer_bones life_den_apron life_den_bed life_den_bramble
+grass_tall_[ab] life_apple_[abc] life_atlas_low life_beams life_bee_tree life_bench life_birch_[ab] life_bough_shelter
+life_bramble_[ab] life_bridge_foot life_cairn life_cart life_deer_bones life_den_apron life_den_bed life_den_bramble
 life_den_drag life_den_roots life_den_snag life_driftwood life_eel_trap life_farm_low_[123] life_farm_north_[ab]
 life_farm_west life_fence_[ab] life_fern_[abc] life_field_wall_[abc] life_foam life_foam_ring life_gate_leaf
 life_gate_pier_[ab] life_hearth life_iris_[ab] life_ivy_[ab] life_leaf_drift life_lily_[abc] life_log_old
-life_log_pile life_nettle_[ab] life_oak_dead life_oak_fallen life_puddle_[ab] life_reed_[abc] life_ring_post
+life_log_pile life_meadow_[abcd] life_nettle_[ab] life_oak_dead life_oak_fallen life_puddle_[ab] life_reed_[abc] life_ring_post
 life_road_grass_[ab] life_rush_[abc] life_ruts_[ab] life_ruts_stone life_sapling_[ab] life_shells life_shrine
-life_slabs_lifted life_slabs_loose life_stage life_stone_fallen life_thicket life_thorn_[ab] life_tile_heap life_tiles
+life_slabs_lifted life_slabs_loose life_stage life_stone_fallen life_thicket life_thorn_[ab] life_tile_heap life_tiles life_tower_blocks life_tower_foot life_tower_stair
 life_trough life_turf_dug_[ab] life_wallow life_well life_willow life_windfalls life_yew mushroom outer_banner_cloth
 outer_banner_pole outer_bridge_east outer_bridge_fallen outer_bridge_west outer_cart outer_column outer_column_broken
 outer_crypt outer_grave_[abc] outer_grave_cross outer_grave_slab outer_road_arrow outer_road_marker outer_rubble
@@ -77,6 +77,7 @@ rooms_snow_barrels rooms_snow_bush_[ab] rooms_snow_crate rooms_snow_crate_low ro
 rooms_snow_pine_far_[abc] rooms_snow_rock_[abc] rooms_snow_rock_low rooms_snow_round_[ab] rooms_snow_wagon
 rooms_snow_woodpile rooms_swamp_dead_[abc] rooms_swamp_rock rooms_urns standing_stone tree_great tree_round_[ab]
 tree_swing tree_swing_limb
+life_bee_hole life_crypt_door life_hearth_mouth
 """,
     # tools/art/room_life
     "rooms/": """
@@ -106,6 +107,11 @@ court_chair court_clerk_desk court_door court_hearth court_map court_pew court_q
 dagger jug player_pack store_room store_shelf story_glow story_set tankard tavern_bar tavern_barrel_table tavern_bench
 tavern_door tavern_door_arch tavern_door_frame tavern_hearth tavern_lamp tavern_lamp_short tavern_lantern
 tavern_lantern_short tavern_room tavern_shelf tavern_stool tavern_table tavern_window
+tavern_helmet tavern_notice
+""",
+    # tools/art/title: chapel_ceiling.gd, chapel_ends.gd, and build_title_statue.py with save_title_statue.gd
+    "title_chapel/": """
+aveline aveline_stone ceiling ceiling_cracks ends_east ends_north ends_west house_e_wall lamp_shaft room_above
 """,
     # tools/art/lower_ward. forge_hammer, forge_things*, log_seat and low_stool come from a script beside the reference work, outside the repo
     "ward/": """
@@ -147,6 +153,7 @@ tavern_in_floor tavern_in_north tavern_in_west tavern_roof tavern_sign tavern_wi
 timber_glow_far timber_solid timber_solid_far tip tool_rack tool_roll trades trestle_[ab] vat_[abc] wall_lamp
 wall_lantern wall_peg wall_pegs wall_shelf wall_stub wall_vent ward_oven wash_trough washbasin washing_line_4a
 washing_line_4b washing_line_4c washing_line_5a washing_line_5b washing_line_5c wide_stair wood_stack
+bedroll candle_wax height_notches mushroom_tray nail_board chapel_door hang_sheet hidden_key house_t_door loose_brick muck_heap pump_lever sewer_mouth sick_blanket strongbox_box strongbox_lid
 """,
 }
 
@@ -158,11 +165,12 @@ OURS = (
     r"audio/((sfx|music)/[^/]+\.ogg|SOURCES\.md|[^/]+\.tres)",  # CC0, listed in audio/SOURCES.md by tools/audio/build_sounds.py
     r"shaders/.+",                                  # our shaders, and VFX Essential (MIT, licenses/vfx-essential.txt)
     r"fx/(acid_splash|death_dust|flask_throw|spider_net|thrown|treat_wounds)/.+",
+    r"fx/living/[^/]+\.(res|tres)",                 # tools/vfx/living_room: art.gd draws the moth and cobwebs, build.py writes the rest
     r"story/[^/]+\.tres",
     r"portraits/[^/]+\.tres",                       # frame tables, the pictures they name stay in assets
     r"ui/[^/]+\.tres",
     r"ui/(hud_icons|map_icons)/.+",                 # Kenney, CC0
-    r"ui/conditions/((tiles/)?brokenarmor\.png|[^/]+\.tres)",  # tools/art/draw_broken_armor.py, and the icon table
+    r"ui/conditions/((tiles/|pixel/own/)?[a-z]+\.png|[^/]+\.tres|SOURCES\.md)",  # tools/art/draw_condition_badges.py, draw_broken_armor.py, draw_pixel_badges.py, and the icon table
     r"ui/advance_mark\.png",
     r"ui/roll_die\.png",                            # tools/art/draw_roll_die.py, drawn from code
     r"ui/roll_icons\.png",                          # tools/art/draw_roll_icons.py, drawn from code
@@ -177,7 +185,7 @@ OURS = (
     r"sprites/npcs/ward_(pass_man|pass_gran|pass_elder|mate|storeman|foodseller|washer_2|customer|porter_2|dough_girl|neighbour|home_child|tip_girl|bride|tooth_child|rope_beggar|blind_man|rope_cowl|rope_founder|rope_smith|rope_maid|rope_wife|rope_child|rope_widow|rope_woman|rope_aunt|rope_trader|rope_girl|tanner_2|mop_woman|tavern_gran|patron_[123])/.+",  # design/story-characters/ward/looks
     r"sprites/npcs/ward_(laundress|oven_woman|porter|raker|sick|stallholder|tanner|washer)/.+",
     r"sprites/npcs/folk_[a-z0-9_]+/.+",
-    r"sprites/wildlife/(crow|doe|duck|duck_hen|frog|heron|rabbit)/.+",  # shy animals, drawn by our scripts
+    r"sprites/wildlife/(crow|doe|duck|duck_hen|frog|heron|insects|rabbit)/.+",  # shy animals, drawn by our scripts
     r"portraits/stranger\.png",                     # design/story-characters/portraits/hood_portrait.py, drawn from code
     r"sprites/decor/lantern(_mended|_out)?(_n)?\.png",  # tools/art/draw_lantern.py and draw_mended_lantern.py
     r"sprites/decor/sewer/seeker_\w+\.png",
@@ -185,11 +193,14 @@ OURS = (
     r"models/scenery/(palette_\w+\.res|scenery_\w+\.tres|NOTES\.md)",  # colours and materials of the same scripts
     r"models/scenery/ward/(house_[a-z]|outer_wall_[abc])(_far|_foot|_high|_low|_roof|_floor_\d)?\.(res|tscn)",
     r"rooms/[a-z_]+\.tres",                         # tools/world/room_life, text only
+    r"story/outside/[^/]+\.tres",                   # the talks on the outside maps, text only
+    r"audio/sfx/bees_hum\.res",                     # tools/art/outer/build_insects.gd, made by code
     r"story/ward/(steps/)?[^/]+\.tres",             # the ward's talks, text only
     # tools/art/lower_ward/ground/paint_ground.py, painted by code from the map
     r"textures/terrain/ward/(SOURCES\.md|(cobble_field|cut_planks|drain_scum|fill_stone|mud_field|smoke_puff|w1_dirt|w1_reach)\.png)",
     # design/ui/party-menu: pixel grids in status/icons.py and key_items/icons.py. key_dagger, key_key and key_letter are cut from the seeker's props
-    r"ui/party/(ac_shield|fortitude|reflex|will|perception|key_(book|dagger|key|lantern|letter|map|piece))\.png",
+    # key_bread and ward_map: tools/art/lower_ward/key_bread.py and map/draw_ward_map.py, drawn from code
+    r"ui/party/(ac_shield|fortitude|reflex|will|perception|key_(book|bread|dagger|key|lantern|letter|map|piece)|ward_map(_lit)?)\.png",
 )
 
 # Ours but replaced by later art, and notes about the folder. Stays in assets.
@@ -207,7 +218,7 @@ BOUGHT = (
     ("Golden Skull 3D Starter Pack", r"textures/terrain/sewer/.+"),
     ("Heroes99 portraits (AU Pixel)", r"portraits/.+\.png"),
     ("2D Medieval Backgrounds Pack", r"story/crawl/.+"),
-    ("Condition marker pack, source not recorded", r"ui/conditions/.+"),
+    ("Raven Premium, shipped in the game but not shared", r"ui/conditions/pixel/raven/.+"),
     ("Alagard font, licence not confirmed", r"fonts/alagard/.+"),
     ("Other fonts, sharing not allowed or not confirmed", r"fonts/(compass_9|knightwood|pixel_bastarda)/.+"),
     ("Source not recorded", r"title/.+|sprites/enemies/placeholder_\w+/.+|textures/terrain/[^/]+|"

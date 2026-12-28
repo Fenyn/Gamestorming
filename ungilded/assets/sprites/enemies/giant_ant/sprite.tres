@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=116 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=115 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -7,16 +7,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/idle_3.png" id="idle_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/idle_4.png" id="idle_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/idle_5.png" id="idle_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hurt_4.png" id="hurt_4"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hold_1.png" id="hold_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hold_2.png" id="hold_2"]
@@ -32,22 +22,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/squeeze_3.png" id="squeeze_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/release_2.png" id="release_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_1.png" id="stinger_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_2.png" id="stinger_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3.png" id="stinger_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_4.png" id="stinger_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_5.png" id="stinger_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_6.png" id="stinger_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_7.png" id="stinger_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_8.png" id="stinger_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_9.png" id="stinger_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_10.png" id="stinger_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_11.png" id="stinger_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_12.png" id="stinger_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_13.png" id="stinger_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_14.png" id="stinger_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_15.png" id="stinger_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_16.png" id="stinger_16"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/run_1.png" id="run_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/run_2.png" id="run_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/run_3.png" id="run_3"]
@@ -55,11 +29,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/idle_6.png" id="idle_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/idle_7.png" id="idle_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/idle_8.png" id="idle_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_7.png" id="attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_8.png" id="attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_9.png" id="attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hurt_5.png" id="hurt_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/walk_3.png" id="walk_3"]
@@ -110,6 +79,36 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/run_14.png" id="run_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/run_15.png" id="run_15"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/run_16.png" id="run_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/attack_3m_11.png" id="attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_1.png" id="stinger_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_2.png" id="stinger_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_3.png" id="stinger_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_4.png" id="stinger_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_5.png" id="stinger_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_6.png" id="stinger_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_7.png" id="stinger_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_8.png" id="stinger_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_9.png" id="stinger_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_10.png" id="stinger_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_11.png" id="stinger_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_12.png" id="stinger_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_13.png" id="stinger_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/stinger_3m_14.png" id="stinger_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_ant/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -152,27 +151,28 @@ animations = [{
 "speed": 25.0000
 }, {
 "frames": [
-{"duration": 0.15, "texture": ExtResource("hurt_1")},
-{"duration": 0.55, "texture": ExtResource("hurt_2")},
-{"duration": 1.1, "texture": ExtResource("hurt_3")},
-{"duration": 0.9, "texture": ExtResource("hurt_4")},
-{"duration": 0.5, "texture": ExtResource("hurt_5")},
-{"duration": 0.3, "texture": ExtResource("hurt_6")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.2, "texture": ExtResource("attack_1")},
-{"duration": 0.6, "texture": ExtResource("attack_2")},
-{"duration": 0.7, "texture": ExtResource("attack_3")},
-{"duration": 0.6, "texture": ExtResource("attack_4")},
-{"duration": 1, "texture": ExtResource("attack_5")},
-{"duration": 1.2, "texture": ExtResource("attack_6")},
-{"duration": 0.6, "texture": ExtResource("attack_7")},
-{"duration": 0.6, "texture": ExtResource("attack_8")},
-{"duration": 0.4, "texture": ExtResource("attack_9")}
+{"duration": 0.5, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_2")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_3")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_5")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_6")},
+{"duration": 1, "texture": ExtResource("attack_3m_7")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_8")},
+{"duration": 1.7, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -237,22 +237,20 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.5, "texture": ExtResource("stinger_1")},
-{"duration": 0.6, "texture": ExtResource("stinger_2")},
-{"duration": 0.6, "texture": ExtResource("stinger_3")},
-{"duration": 0.5, "texture": ExtResource("stinger_4")},
-{"duration": 0.5, "texture": ExtResource("stinger_5")},
-{"duration": 0.5, "texture": ExtResource("stinger_6")},
-{"duration": 0.7, "texture": ExtResource("stinger_7")},
-{"duration": 0.4, "texture": ExtResource("stinger_8")},
-{"duration": 1.2, "texture": ExtResource("stinger_9")},
-{"duration": 0.8, "texture": ExtResource("stinger_10")},
-{"duration": 0.6, "texture": ExtResource("stinger_11")},
-{"duration": 0.6, "texture": ExtResource("stinger_12")},
-{"duration": 0.6, "texture": ExtResource("stinger_13")},
-{"duration": 0.6, "texture": ExtResource("stinger_14")},
-{"duration": 0.6, "texture": ExtResource("stinger_15")},
-{"duration": 0.5, "texture": ExtResource("stinger_16")}
+{"duration": 0.5, "texture": ExtResource("stinger_3m_1")},
+{"duration": 0.5, "texture": ExtResource("stinger_3m_2")},
+{"duration": 0.5, "texture": ExtResource("stinger_3m_3")},
+{"duration": 0.5, "texture": ExtResource("stinger_3m_4")},
+{"duration": 1.5, "texture": ExtResource("stinger_3m_5")},
+{"duration": 0.6, "texture": ExtResource("stinger_3m_6")},
+{"duration": 0.4, "texture": ExtResource("stinger_3m_7")},
+{"duration": 1.1, "texture": ExtResource("stinger_3m_8")},
+{"duration": 0.5, "texture": ExtResource("stinger_3m_9")},
+{"duration": 1.6, "texture": ExtResource("stinger_3m_10")},
+{"duration": 0.6, "texture": ExtResource("stinger_3m_11")},
+{"duration": 0.6, "texture": ExtResource("stinger_3m_12")},
+{"duration": 0.6, "texture": ExtResource("stinger_3m_13")},
+{"duration": 0.5, "texture": ExtResource("stinger_3m_14")}
 ],
 "loop": false,
 "name": &"stinger",
@@ -297,7 +295,7 @@ ImpactFrame = 1
 script = ExtResource("clip_script")
 Keys = Array[String](["stinger"])
 Animation = &"stinger"
-ImpactFrame = 8
+ImpactFrame = 7
 
 [sub_resource type="Resource" id="Clip_run"]
 script = ExtResource("clip_script")
@@ -316,7 +314,7 @@ MoveStepSeconds = 1.0547
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"
 AttackAnimation = &"attack"
-AttackImpactFrame = 4
+AttackImpactFrame = 6
 AttackEffect = ExtResource("attack_effect")
 HurtAnimation = &"hurt"
 PixelSize = 0.0179

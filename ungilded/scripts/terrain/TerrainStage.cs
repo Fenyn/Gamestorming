@@ -31,6 +31,10 @@ public partial class TerrainStage : Node3D
 {
     [Export] public Shader? OutskirtsMistShader { get; set; }
 
+    /// <summary>The ground throws shadows. Off where it hides nothing from a lamp: its shader moves, so the engine draws it into every
+    /// lamp's shadow map each frame.</summary>
+    [Export] public bool GroundCasts { get; set; } = true;
+
     /// <summary>Lighting setup per biome id. A biome with no entry gets <see cref="DefaultLook"/>.</summary>
     [Export] public Godot.Collections.Dictionary<string, PackedScene> Looks { get; set; } = new();
 
@@ -285,7 +289,7 @@ public partial class TerrainStage : Node3D
             var cutaway = cutting.GetAwaiter().GetResult();
             var collision = picking.GetAwaiter().GetResult() ?? shape.Collision.ToTriangles();
             yield return null;
-            _mapView = new MapView3D { Name = MapViewName };
+            _mapView = new MapView3D { Name = MapViewName, GroundCasts = GroundCasts };
             AddChild(_mapView);
             foreach (var step in _mapView.BuildSteps(shape, ground, options, collision)) yield return step;
             yield return null;

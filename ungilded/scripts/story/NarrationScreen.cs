@@ -139,7 +139,7 @@ public partial class NarrationScreen : CanvasLayer
         {
             foreach (var line in sequence.Lines)
             {
-                var paragraphs = line.Text.Split(BalancedWrap.ParagraphBreak);
+                var paragraphs = DialogueBox.WithoutTags(line.Text).Split(BalancedWrap.ParagraphBreak);
                 var lineDone = new TaskCompletionSource();
                 Task? held = null;
                 for (int i = 0; i < paragraphs.Length; i++)

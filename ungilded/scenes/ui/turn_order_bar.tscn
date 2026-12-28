@@ -10,8 +10,8 @@ alignment = 2
 script = ExtResource("1_turn")
 ChipScene = ExtResource("2_chip")
 Icons = ExtResource("3_icons")
-MaxMarks = 2
-MarkIconSize = 22
+MaxMarks = 3
+MarkIconSize = 32
 MaxHeight = 700.0
 DividerHeight = 24.0
 

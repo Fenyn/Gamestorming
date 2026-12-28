@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="ThreeMarkLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/ThreeMarkLook.cs" id="1"]
+
+[sub_resource type="Gradient" id="colour"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(0.8, 0.94, 1, 1, 0.45, 0.75, 1, 1, 0.25, 0.5, 1, 1)
+
+[sub_resource type="Curve" id="energy"]
+_data = [Vector2(0, 0.5), 0.0, 5.0, 1, 1, Vector2(0.1, 1), 5.0, -0.5714, 1, 1, Vector2(0.45, 0.8), -0.5714, -1.4545, 1, 1, Vector2(1, 0), -1.4545, 0.0, 1, 1]
+point_count = 4
+
+[resource]
+script = ExtResource("1")
+LightColour = SubResource("colour")
+LightEnergy = SubResource("energy")
+Families = PackedStringArray("feat-white-dragon-young-breath-weapon")
+Replaces = PackedStringArray("Rime0", "Rime1", "Rime2", "Glow")
+Shape = 1
+Reach = 6.0
+SourceBehind = 3.0
+SourceIsCreature = true
+SweepSeconds = 0.42
+Body = 2
+BodyDark = Color(0.2, 0.4, 0.6, 1)
+BodyPale = Color(0.72, 0.88, 1, 1)
+BodyGlow = Color(0.75, 0.93, 1, 1)
+BodyCover = 0.7
+BodySeconds = Vector3(0.35, 2.2, 1.4)
+BodyHeatSeconds = 1.2
+LightPeak = 4.5
+LightSeconds = 1.5
+LightRange = 8.0
+LightHeight = 1.2
+LightTravel = 0.75
+Ground = 2
+GroundDark = Color(0.2, 0.42, 0.62, 1)
+GroundPale = Color(0.6, 0.84, 1, 1)
+GroundGlow = Color(0.7, 0.9, 1, 1)
+GroundOpacity = 0.58
+GroundHeatSeconds = 1.4
+GroundSeconds = Vector3(6.0, 5.0, 15.0)
+FaintShare = 0.3
+OnWater = true

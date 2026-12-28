@@ -4,7 +4,7 @@ using Godot;
 
 namespace Ungilded.UI;
 
-/// <summary>The first few conditions as 1x icons with their values, the rest as "+N". The party chips
+/// <summary>The first few conditions as badges with their values, the rest as "+N". The party chips
 /// and the initiative rows share it, so one unit shows the same marks and count on both.</summary>
 public static class ConditionMarkRow
 {
@@ -20,16 +20,7 @@ public static class ConditionMarkRow
         int shown = System.Math.Min(conditions.Count, System.Math.Max(1, maxMarks));
         for (int i = 0; i < shown; i++)
         {
-            box.AddChild(new TextureRect
-            {
-                Texture = icons?.Tile(conditions[i].IconKey),
-                CustomMinimumSize = new Vector2(iconSize, iconSize),
-                ExpandMode = TextureRect.ExpandModeEnum.IgnoreSize,
-                StretchMode = TextureRect.StretchModeEnum.KeepAspectCentered,
-                TextureFilter = CanvasItem.TextureFilterEnum.Nearest,
-                SizeFlagsVertical = Control.SizeFlags.ShrinkCenter,
-                MouseFilter = Control.MouseFilterEnum.Ignore,
-            });
+            box.AddChild(new PixelBadge { Side = iconSize, Texture = icons?.Tile(conditions[i].IconKey) });
             if (conditions[i].Value > 0) box.AddChild(Text(conditions[i].Value.ToString(), textVariation));
         }
         if (conditions.Count > shown) box.AddChild(Text($"+{conditions.Count - shown}", textVariation));

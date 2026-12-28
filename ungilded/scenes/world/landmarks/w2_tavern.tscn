@@ -4,12 +4,14 @@
 
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/tavern_room.tscn" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/ward_person.tscn" id="person"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="thing"]
 [ext_resource type="Script" path="res://scripts/world/TalkMark.cs" id="talk_mark"]
 [ext_resource type="Script" path="res://scripts/world/DoorHours.cs" id="hours"]
 [ext_resource type="Script" path="res://scripts/world/StepSwap.cs" id="swap"]
 [ext_resource type="Resource" path="res://assets/sprites/npcs/mother/sprite.tres" id="who_mother"]
 [ext_resource type="Resource" path="res://assets/sprites/npcs/ward_mop_woman/sprite.tres" id="who_ward_mop_woman"]
 [ext_resource type="Resource" path="res://assets/sprites/npcs/ward_tavern_gran/sprite.tres" id="who_ward_tavern_gran"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/ward_patron_3/sprite.tres" id="who_ward_patron_3"]
 
 [node name="Landmarks" type="Node3D"]
 
@@ -26,18 +28,30 @@ IdleClip = &"wipe"
 Facing = Vector2(-1, 0)
 
 [node name="regular1" parent="People" instance=ExtResource("person")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.0, 0, 3.2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.85, 0, 3.02)
 PersonId = &"regular1"
 Definition = ExtResource("who_ward_mop_woman")
 IdleClip = &"stand"
 Facing = Vector2(1, 0)
 
 [node name="regular2" parent="People" instance=ExtResource("person")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9, 0, 3.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.6, 0, 3.05)
 PersonId = &"regular2"
 Definition = ExtResource("who_ward_tavern_gran")
 IdleClip = &"stand"
 Facing = Vector2(-1, 0)
+
+; The old caravan guard, always on the stool by the fire (TavernStool8). He is something to look at: the words are the Player's own.
+[node name="tavern_hearth" parent="People" instance=ExtResource("person")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.7, 0, 5.78)
+PersonId = &"tavern_hearth"
+Lift = 0.08
+Definition = ExtResource("who_ward_patron_3")
+IdleClip = &"sit_drink"
+Facing = Vector2(-1, 0)
+TurnsToTalk = false
+Verb = "Look"
+ReachSize = Vector3(1.7, 1, 1.6)
 
 [node name="Things" type="Node3D" parent="."]
 
@@ -59,6 +73,56 @@ Facing = Vector2(0, -1)
 script = ExtResource("swap")
 Step = "ward_1_mother"
 Before = [NodePath("../../Room/Things/Bread")]
+
+; Things to look at. Their words are in assets/story/ward, by the name of the node.
+[node name="tavern_bar" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 2.8)
+PersonId = &"tavern_bar"
+ReachSize = Vector3(0.9, 1, 1.5)
+LitThings = [NodePath("../../Room/Things/TavernBar")]
+
+[node name="tavern_kegs" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, 1.6)
+PersonId = &"tavern_kegs"
+ReachSize = Vector3(1.8, 1, 1.6)
+LitThings = [NodePath("../../Room/Things/RoomCutsRoomsRoomsBarrelStack")]
+
+[node name="tavern_shelf" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0, 0.4)
+PersonId = &"tavern_shelf"
+ReachSize = Vector3(1.8, 1, 1.6)
+LitThings = [NodePath("../../Room/wall_n/TavernShelf2")]
+
+[node name="tavern_song" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.15, 0, 5.5)
+PersonId = &"tavern_song"
+ReachSize = Vector3(2.4, 1, 2.6)
+LitThings = [NodePath("../../Room/Things/TavernTable3")]
+
+[node name="tavern_window" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 0.3)
+PersonId = &"tavern_window"
+ReachSize = Vector3(1.6, 1, 1.4)
+LitThings = [NodePath("../../Room/wall_n/TavernWindow")]
+
+[node name="tavern_barrel" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.95, 0, 7.2)
+PersonId = &"tavern_barrel"
+ReachSize = Vector3(1.8, 1, 1.8)
+LitThings = [NodePath("../../Room/Things/TavernBarrelTable")]
+
+[node name="tavern_notice" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.46, 0, 0.35)
+PersonId = &"tavern_notice"
+ReachSize = Vector3(0.9, 1, 1.1)
+Verb = "Read"
+LitThings = [NodePath("../../Room/wall_n/TavernNotice")]
+
+[node name="tavern_helmet" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 3.35)
+PersonId = &"tavern_helmet"
+ReachSize = Vector3(1.3, 1, 0.9)
+LitThings = [NodePath("../../Room/wall_w/TavernHelmet")]
 
 ; Every way out is shut until the Mother has spoken. Trying one starts her talk.
 [node name="doorA" type="Node" parent="."]

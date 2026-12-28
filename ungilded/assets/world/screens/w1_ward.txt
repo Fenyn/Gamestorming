@@ -6,9 +6,9 @@ floor: 0
 exit: A -> w2_tavern:A door w
 exit: B -> w3_forge:A door n
 exit: C -> title hatch s
-exit: D -> w5_neighbour:A door n
-exit: E -> w6_washhouse:A door w
-exit: F -> w7_chapel:A door n
+exit: D -> w5_neighbour:A door n open
+exit: E -> w6_washhouse:A door w open
+exit: F -> w7_chapel:A door n open
 
 #####################::::######################
 #####################::::######################

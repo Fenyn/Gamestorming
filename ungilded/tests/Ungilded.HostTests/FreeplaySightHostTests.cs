@@ -30,10 +30,10 @@ public class FreeplaySightHostTests
     }
 
     [TestCase("arkus", VisionType.Darkvision)] [TestCase("grub", VisionType.Darkvision)] [TestCase("flick", VisionType.Darkvision)]
-    [TestCase("oskar", VisionType.Darkvision)] [TestCase("hilde", VisionType.Darkvision)] [TestCase("tharr", VisionType.Darkvision)]
+    [TestCase("oskar", VisionType.Darkvision)] [TestCase("tharr", VisionType.Darkvision)]
     [TestCase("spore", VisionType.Darkvision)] [TestCase("josen", VisionType.LowLight)] [TestCase("elara", VisionType.LowLight)]
     [TestCase("thistle", VisionType.LowLight)] [TestCase("vasska", VisionType.LowLight)] [TestCase("player", VisionType.Normal)]
-    [TestCase("fenwick", VisionType.Normal)] [TestCase("aldric", VisionType.Normal)] [TestCase("sera", VisionType.Normal)]
+    [TestCase("fenwick", VisionType.Normal)] [TestCase("aldric", VisionType.Normal)]
     [TestCase("wynn", VisionType.Normal)] [TestCase("raven", VisionType.Normal)] [TestCase("hazel", VisionType.Normal)]
     public void AHeroHasTheirAncestrysSightAndNothingElseOfIt(string id, VisionType sight)
     {

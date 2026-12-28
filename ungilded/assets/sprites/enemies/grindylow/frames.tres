@@ -1,19 +1,99 @@
-[gd_resource type="SpriteFrames" load_steps=7 format=3]
+[gd_resource type="SpriteFrames" load_steps=38 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/base_spear.png" id="1_spear"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/base_unarmed.png" id="2_unarmed"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/spear_thrust_3m_1.png" id="spear_thrust_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/spear_thrust_3m_2.png" id="spear_thrust_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/spear_thrust_3m_3.png" id="spear_thrust_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/spear_thrust_3m_4.png" id="spear_thrust_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/spear_thrust_3m_5.png" id="spear_thrust_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/spear_thrust_3m_6.png" id="spear_thrust_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/spear_thrust_3m_7.png" id="spear_thrust_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/spear_thrust_3m_8.png" id="spear_thrust_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/spear_thrust_3m_9.png" id="spear_thrust_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/spear_thrust_3m_10.png" id="spear_thrust_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/whip_3m_1.png" id="whip_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/whip_3m_2.png" id="whip_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/whip_3m_3.png" id="whip_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/whip_3m_4.png" id="whip_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/whip_3m_5.png" id="whip_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/whip_3m_6.png" id="whip_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/whip_3m_7.png" id="whip_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/whip_3m_8.png" id="whip_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/whip_3m_9.png" id="whip_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/whip_3m_10.png" id="whip_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/bite_3m_1.png" id="bite_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/bite_3m_2.png" id="bite_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/bite_3m_3.png" id="bite_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/bite_3m_4.png" id="bite_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/bite_3m_5.png" id="bite_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/bite_3m_6.png" id="bite_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/bite_3m_7.png" id="bite_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/bite_3m_8.png" id="bite_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/bite_3m_9.png" id="bite_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/bite_3m_10.png" id="bite_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/grindylow/hurt_3m_5.png" id="hurt_3m_5"]
 
 [resource]
 animations = [{
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.7, "texture": ExtResource("bite_3m_1")},
+{"duration": 0.6, "texture": ExtResource("bite_3m_2")},
+{"duration": 1.6, "texture": ExtResource("bite_3m_3")},
+{"duration": 0.8, "texture": ExtResource("bite_3m_4")},
+{"duration": 0.4, "texture": ExtResource("bite_3m_5")},
+{"duration": 1, "texture": ExtResource("bite_3m_6")},
+{"duration": 0.6, "texture": ExtResource("bite_3m_7")},
+{"duration": 1.7, "texture": ExtResource("bite_3m_8")},
+{"duration": 0.8, "texture": ExtResource("bite_3m_9")},
+{"duration": 0.7, "texture": ExtResource("bite_3m_10")}
+],
+"loop": false,
+"name": &"bite",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.6, "texture": ExtResource("whip_3m_1")},
+{"duration": 0.7, "texture": ExtResource("whip_3m_2")},
+{"duration": 1.6, "texture": ExtResource("whip_3m_3")},
+{"duration": 0.8, "texture": ExtResource("whip_3m_4")},
+{"duration": 0.4, "texture": ExtResource("whip_3m_5")},
+{"duration": 1, "texture": ExtResource("whip_3m_6")},
+{"duration": 0.6, "texture": ExtResource("whip_3m_7")},
+{"duration": 1.6, "texture": ExtResource("whip_3m_8")},
+{"duration": 0.7, "texture": ExtResource("whip_3m_9")},
+{"duration": 0.7, "texture": ExtResource("whip_3m_10")}
+],
+"loop": false,
+"name": &"whip",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.7, "texture": ExtResource("spear_thrust_3m_1")},
+{"duration": 0.6, "texture": ExtResource("spear_thrust_3m_2")},
+{"duration": 1.6, "texture": ExtResource("spear_thrust_3m_3")},
+{"duration": 0.8, "texture": ExtResource("spear_thrust_3m_4")},
+{"duration": 0.4, "texture": ExtResource("spear_thrust_3m_5")},
+{"duration": 1, "texture": ExtResource("spear_thrust_3m_6")},
+{"duration": 0.7, "texture": ExtResource("spear_thrust_3m_7")},
+{"duration": 1.6, "texture": ExtResource("spear_thrust_3m_8")},
+{"duration": 0.8, "texture": ExtResource("spear_thrust_3m_9")},
+{"duration": 0.5, "texture": ExtResource("spear_thrust_3m_10")}
+],
+"loop": false,
+"name": &"spear_thrust",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",

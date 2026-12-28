@@ -69,4 +69,7 @@ public partial class ActionBar
             return _flyout.IsVisibleInTree() ? rect.Merge(_flyout.GetGlobalRect()) : rect;
         }
     }
+
+    /// <summary>The global rect of the action row above the hero card. Empty while the menu shows instead.</summary>
+    public Rect2 AimRect => _aimPanel.IsVisibleInTree() ? _aimPanel.GetGlobalRect() : new Rect2();
 }

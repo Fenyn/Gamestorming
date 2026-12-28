@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Ungilded.Terrain;
 
@@ -21,7 +22,7 @@ public partial class BillboardSpriteAnimator
             // A taller page has its extra rows on top.
             if (Texture != null && definition.Frames is { } frames && frames.HasAnimation(definition.IdleAnimation)
                 && frames.GetFrameTexture(definition.IdleAnimation, 0) is { } rest) pixel.Y += Texture.GetHeight() - rest.GetHeight();
-            if (_enemyActing && _actionClip is { SaddleShift: { Count: > 0 } shifts } acting && acting.Animation == _enemyAnimation.Animation)
+            if (_enemyActing && definition.ActionClips.FirstOrDefault(c => c.SaddleShift.Count > 0 && c.Animation == _enemyAnimation.Animation) is { SaddleShift: var shifts })
                 pixel += shifts[Mathf.Min(_enemyAnimation.FrameIndex, shifts.Count - 1)];
             return PixelPoint(pixel);
         }

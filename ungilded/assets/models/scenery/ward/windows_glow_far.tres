@@ -1,0 +1,22 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/ward_far_haze.gdshader" id="1_1xrih"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/ward/atlas_windows.res" id="2_2ide0"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_1xrih")
+shader_parameter/atlas = ExtResource("2_2ide0")
+shader_parameter/fog_colour = null
+shader_parameter/smog = null
+shader_parameter/clears = null
+shader_parameter/day_round = null
+shader_parameter/day_key = null
+shader_parameter/day_sky = null
+shader_parameter/from = null
+shader_parameter/reach = 23.0
+shader_parameter/haze = 0.25
+shader_parameter/shine = 0.35
+shader_parameter/tone = 0.6
+shader_parameter/soot = null
+shader_parameter/middle = null

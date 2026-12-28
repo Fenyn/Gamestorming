@@ -27,8 +27,8 @@ public partial class TurnOrderBar : VBoxContainer
 
     [Export] public PackedScene? ChipScene { get; set; }
     [Export] public ConditionIconSet? Icons { get; set; }
-    [Export] public int MaxMarks { get; set; } = 2;
-    [Export] public int MarkIconSize { get; set; } = 22;
+    [Export] public int MaxMarks { get; set; } = 3;
+    [Export] public int MarkIconSize { get; set; } = 32;
     [Export] public float MaxHeight { get; set; } = 560;
     [Export] public float DividerHeight { get; set; } = 24;
 
@@ -278,7 +278,7 @@ public partial class TurnOrderBar : VBoxContainer
         return chip;
     }
 
-    /// <summary>The first <see cref="MaxMarks"/> conditions as 1x icons, the rest as "+N". The row's hover lists them all.</summary>
+    /// <summary>The first <see cref="MaxMarks"/> conditions as badges, the rest as "+N". The row's hover lists them all.</summary>
     private void AddMarks(HBoxContainer marks, IReadOnlyList<ConditionMarkView> conditions, StringName textVariation)
         => ConditionMarkRow.Fill(marks, conditions, Icons, MaxMarks, MarkIconSize, textVariation);
 

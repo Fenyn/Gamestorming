@@ -1,0 +1,23 @@
+[gd_resource type="ShaderMaterial" format=4]
+
+[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_ahfie"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/atlas.res" id="2_p1b0r"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_life_meadow_blue.res" id="3_saiwe"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ahfie")
+shader_parameter/indexed = true
+shader_parameter/atlas = ExtResource("2_p1b0r")
+shader_parameter/palette = ExtResource("3_saiwe")
+shader_parameter/shade_steps = 4.0
+shader_parameter/tree_cuts = false
+shader_parameter/tree_cut_origin = Vector2(0, 0)
+shader_parameter/tree_cut_rect = Vector4(0, 0, 0, 0)
+shader_parameter/tree_cut_span = Vector2(0, 0)
+shader_parameter/tree_cut_round = Vector3(0, 0, 0)
+shader_parameter/tree_cut_stump = 0.3
+shader_parameter/tree_cut_rear = 0.3
+shader_parameter/tree_cut_wood = 0.0
+shader_parameter/tree_cut_holes = PackedVector4Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/tree_cut_hole_count = 0

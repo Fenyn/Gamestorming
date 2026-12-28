@@ -153,12 +153,16 @@ public partial class BillboardSpriteAnimator : Sprite3D
     private const string SpriteTextureParameter = "sprite_tex";
     private const string FeetParameter = "feet_y";
     private const string KeyRimParameter = "rim_key";
+    private const string AmbientParameter = "ambient_share";
+    private const string LampParameter = "lamp_share";
     private const string NormalTextureParameter = "normal_tex";
     private const string HasNormalParameter = "has_normal_tex";
     private ShaderMaterial? _lit;
     private Texture2D? _litTexture;
     private float _litFeet = float.NaN;
     private float _litRim;
+    private float _litAmbient = 1f;
+    private float _litLamps = 1f;
 
     /// <summary>The authored material override draws the sprite lit (lit_sprite.gdshader). A
     /// material override gets no texture from Sprite3D, so each sprite owns a copy and binds the
@@ -190,6 +194,9 @@ public partial class BillboardSpriteAnimator : Sprite3D
         _keyRimShare = rimShare;
     }
 
+    /// <summary>This body's own share of what the look lets a sprite take from the lamps.</summary>
+    public float LampShare { get; set; } = 1f;
+
     /// <summary>For a page of several bodies: each casts its shadow from its own feet.</summary>
     public void CastInPlane() => SetLit("shadow_in_plane", true);
 
@@ -214,6 +221,16 @@ public partial class BillboardSpriteAnimator : Sprite3D
         {
             _litRim = Ungilded.Look.LookScene.ActiveKeyRim * _keyRimShare;
             _lit.SetShaderParameter(KeyRimParameter, _litRim);
+        }
+        if (_litAmbient != Ungilded.Look.LookScene.ActiveSpriteAmbient)
+        {
+            _litAmbient = Ungilded.Look.LookScene.ActiveSpriteAmbient;
+            _lit.SetShaderParameter(AmbientParameter, _litAmbient);
+        }
+        if (_litLamps != Ungilded.Look.LookScene.ActiveSpriteLamps * LampShare)
+        {
+            _litLamps = Ungilded.Look.LookScene.ActiveSpriteLamps * LampShare;
+            _lit.SetShaderParameter(LampParameter, _litLamps);
         }
     }
 

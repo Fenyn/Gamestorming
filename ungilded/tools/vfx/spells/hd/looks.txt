@@ -215,6 +215,19 @@ undeaths-blessing void shell icon:skull - - heptagram
 unexpected-windfall metal rain icon:coin - -
 wings-of-the-valkyrie divine wings feathers - - circles
 word-of-truth divine script icon:book - - circles
+# The first domain spells of the lesser gods.
+agile-feet wind waves feathers - - spiral
+athletic-rush primal stack waves - - rays
+unimpeded-stride divine shatter light - - rays
+overstuff mucus bubbles icon:drop - - stain
+pushing-gust wind tide feathers - - rays
+vibrant-thorns wood spikes leaves - - petals
+tidal-surge water tide waves - - ripples
+appearance-of-wealth metal rain icon:coin - burst1 circles
+deaths-call void drain icon:skull - - heptagram
+whispering-quiet occult curtains icon:ear - burst3 circles
+creative-splash illusion blast burst - burst1 zigzag
+soothing-words divine bloom icon:heart - - circles
 # The spells cast most often.
 ignition fire kindle embers - -
 electric-arc storm arcjolt - - - zigzag

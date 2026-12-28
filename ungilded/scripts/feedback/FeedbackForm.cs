@@ -4,7 +4,7 @@ using Ungilded.UI;
 
 namespace Ungilded.Feedback;
 
-/// <summary>The tester's feedback form, autoloaded: F1 in a release build, F2 in a debug build, where F1 is the bug reporter's.
+/// <summary>The tester's feedback form, autoloaded: a note and marks drawn on the frozen picture of the game. F1 in a release build, F2 in a debug build, where F1 is the bug reporter's.
 /// It is an exclusive window, so no key or click reaches the game while it is open. The tree pauses and goes back to
 /// what it was.</summary>
 public partial class FeedbackForm : Node
@@ -16,32 +16,40 @@ public partial class FeedbackForm : Node
 
     private Window _window = null!;
     private TextEdit _note = null!;
-    private TextureRect _preview = null!;
+    private TextureRect _shot = null!;
+    /// <summary>The bug reporter's drawing layer (addons/bug_reporter/bug_sketch.gd).</summary>
+    private Control _marks = null!;
     private Button _send = null!;
     private Label _problem = null!, _notice = null!;
+    private FeedbackHint _hint = null!;
     private Control _noticeBox = null!;
     private Timer _noticeTimer = null!;
     private Image? _picture;
     /// <summary>Counts the times the form opened, so a slow answer does not close a later form.</summary>
     private int _opened;
+    private bool _opening;
     private bool _pausedBefore;
     private Input.MouseModeEnum _mouseBefore;
 
+    private Key FormKey => OS.IsDebugBuild() ? DebugKey : ReleaseKey;
     private bool ReporterOpen => GetNodeOrNull(ReporterPath)?.Call("is_open").AsBool() == true;
 
     public override void _Ready()
     {
         _window = GetNode<Window>("%Window");
         _note = GetNode<TextEdit>("%Note");
-        _preview = GetNode<TextureRect>("%Preview");
+        _shot = GetNode<TextureRect>("%Shot");
+        _marks = GetNode<Control>("%Marks");
         _send = GetNode<Button>("%Send");
         _problem = GetNode<Label>("%Problem");
         _notice = GetNode<Label>("%Notice");
         _noticeBox = GetNode<Control>("%NoticeBox");
         _noticeTimer = GetNode<Timer>("%NoticeTimer");
+        _hint = GetNode<FeedbackHint>("%Hint");
+        if (TesterBuild.ForTester) _hint.ShowKey(FormKey);
         _send.Pressed += Send;
         GetNode<Button>("%Cancel").Pressed += Close;
-        _note.TextChanged += () => _send.Disabled = string.IsNullOrWhiteSpace(_note.Text);
+        GetNode<Button>("%Clear").Pressed += () => _marks.Call("clear");
         _window.WindowInput += OnFormInput;
         _noticeTimer.Timeout += _noticeBox.Hide;
         // Raised before any node of the game sees the key.
@@ -55,8 +63,7 @@ public partial class FeedbackForm : Node
 
     private void OnGameInput(InputEvent e)
     {
-        var key = OS.IsDebugBuild() ? DebugKey : ReleaseKey;
-        if (e is InputEventKey { Pressed: true, Echo: false } pressed && pressed.Keycode == key && !_window.Visible && !ReporterOpen) Open();
+        if (e is InputEventKey { Pressed: true, Echo: false } pressed && pressed.Keycode == FormKey && !_window.Visible && !ReporterOpen) Open();
     }
 
     private void OnFormInput(InputEvent e)
@@ -66,21 +73,26 @@ public partial class FeedbackForm : Node
         Callable.From(Close).CallDeferred();
     }
 
-    public void Open()
+    public async void Open()
     {
-        if (_window.Visible) return;
-        _picture = ScreenPicture.Take(GetViewport());
-        _preview.Texture = ImageTexture.CreateFromImage(_picture);
+        if (_window.Visible || _opening) return;
+        _opening = true;
         _pausedBefore = GetTree().Paused;
         GetTree().Paused = true;
+        // The picture is taken from a frame drawn without the line and the notice.
+        _hint.Hide();
+        _noticeBox.Hide();
+        await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+        _opening = false;
+        _picture = ScreenPicture.Take(GetViewport());
+        _shot.Texture = ImageTexture.CreateFromImage(_picture);
+        _marks.Call("begin", _picture.GetSize());
         _mouseBefore = Input.MouseMode;
         Input.MouseMode = Input.MouseModeEnum.Visible;
         _opened++;
-        _noticeBox.Hide();
-        _problem.Text = "";
-        _note.Editable = true;
+        _problem.Hide();
         _note.Clear();
-        _send.Disabled = true;
+        Lock(false);
         _window.Position = Vector2I.Zero;
         _window.Size = (Vector2I)GetTree().Root.GetVisibleRect().Size;
         _window.Show();
@@ -91,7 +103,8 @@ public partial class FeedbackForm : Node
     {
         if (!_window.Visible) return;
         _window.Hide();
-        _preview.Texture = null;
+        _hint.Visible = TesterBuild.ForTester;
+        _shot.Texture = null;
         GetTree().Paused = _pausedBefore;
         Input.MouseMode = _mouseBefore;
     }
@@ -101,22 +114,31 @@ public partial class FeedbackForm : Node
     {
         if (_picture == null) return;
         int form = _opened;
-        _send.Disabled = true;
-        _note.Editable = false;
-        _problem.Text = "Sending";
-        bool sent = await FeedbackDelivery.Send(FeedbackReport.Of(_note.Text.Trim(), _picture, GetTree()));
+        Lock(true);
+        _problem.Hide();
+        var marked = _marks.Call("render_marked", _picture).As<Image?>();
+        bool sent = await FeedbackDelivery.Send(FeedbackReport.Of(_note.Text.Trim(), _picture, marked, GetTree()));
         if (!IsInsideTree() || form != _opened) return;
-        bool waiting = _window.Visible;
-        if (sent) Close();
-        if (sent || !waiting) Notice(sent ? "Feedback sent" : NotSent);
-        if (sent || !waiting) return;
+        if (sent || !_window.Visible)
+        {
+            Close();
+            Notice(sent ? "Sent" : NotSent);
+            return;
+        }
         _problem.Text = NotSent;
-        _send.Disabled = false;
-        _note.Editable = true;
+        _problem.Show();
+        Lock(false);
         UiFocus.Grab(_note);
     }
 
-    private const string NotSent = "The report could not be sent.";
+    private void Lock(bool sending)
+    {
+        _send.Disabled = sending;
+        _note.Editable = !sending;
+        _marks.MouseFilter = sending ? Control.MouseFilterEnum.Ignore : Control.MouseFilterEnum.Stop;
+    }
+
+    private const string NotSent = "Couldn't send";
 
     /// <summary>A line at the foot of the screen.</summary>
     private void Notice(string text)

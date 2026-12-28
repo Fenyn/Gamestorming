@@ -21,7 +21,7 @@ var crest := []
 func _initialize() -> void:
 	open_atlas()
 	for name in ["chapel_floor", "chapel_step", "chapel_dais", "chapel_runner", "chapel_north", "chapel_west", "chapel_east", "chapel_south", "chapel_post",
-			"chapel_pew_a", "chapel_pew_b", "chapel_pew_c", "chapel_pew_d", "chapel_pew_e", "chapel_pew_f", "chapel_fall", "chapel_ivy", "chapel_weeds", "chapel_rubble", "chapel_altar", "chapel_gifts", "chapel_lamp", "chapel_candles", "chapel_stand", "chapel_stand_b"]:
+			"chapel_pew_a", "chapel_pew_b", "chapel_pew_c", "chapel_pew_d", "chapel_pew_e", "chapel_pew_f", "chapel_fall", "chapel_ivy", "chapel_ivy_line", "chapel_weeds", "chapel_rubble", "chapel_altar", "chapel_gifts", "chapel_lamp", "chapel_candles", "chapel_stand", "chapel_stand_b"]:
 		save(name, Callable(self, name))
 	quit()
 
@@ -594,6 +594,58 @@ func chapel_ivy() -> void:
 				xf = held
 			p = q
 	tint = 1.0
+
+
+## The outer shape of the ivy without the gaps between its leaves, for the line of light round it. The game draws only that line, never this shape.
+## It is the upper part of the ivy alone: the fallen beam, the post and the pews would cut a line round the rest.
+## Both caps lie on the same corners, so that the corners' normals point outward along the wall (ShellMesh.cs).
+func chapel_ivy_line() -> void:
+	west(CD)
+	const CELL := 0.02
+	const JOIN := 11
+	const EDGE := 16
+	const PART := Rect2(3.64, 1.55, 1.01, 0.85)
+	var faces := (ResourceLoader.load(OUT + "chapel_ivy.res", "", ResourceLoader.CACHE_MODE_REPLACE) as Mesh).get_faces()
+	var back := xf.affine_inverse()
+	var bits := BitMap.new()
+	bits.create(Vector2i(int(CD / CELL), int(TALL / CELL)) + Vector2i.ONE * EDGE * 2)
+	for i in range(0, faces.size(), 3):
+		var a := back * faces[i]
+		var b := back * faces[i + 1]
+		var c := back * faces[i + 2]
+		for u in 7:
+			for v in 7 - u:
+				var p := a + (b - a) * u / 6.0 + (c - a) * v / 6.0
+				if not PART.has_point(Vector2(p.x, p.y)): continue
+				bits.set_bitv(Vector2i(int(p.x / CELL) + EDGE, int(p.y / CELL) + EDGE), true)
+	var all := Rect2i(Vector2i.ZERO, bits.get_size())
+	bits.grow_mask(JOIN, all)
+	bits.grow_mask(2 - JOIN, all)
+	# The top runs under the fallen beam and along it.
+	for x in all.size.x:
+		for y in all.size.y:
+			if (y - EDGE) * CELL > 2.4 - maxf(0.0, (x - EDGE) * CELL - 3.7) * 0.6: bits.set_bit(x, y, false)
+	var shape := PackedVector2Array()
+	for found in bits.opaque_to_polygons(all, 1.6):
+		if found.size() > 2 and area(found) > area(shape): shape = found
+	var points := PackedVector3Array()
+	for q in shape: points.append(Vector3((q.x - EDGE) * CELL, (q.y - EDGE) * CELL, 0.1))
+	st.set_normal(xf.basis * Vector3.BACK)
+	var cut := Geometry2D.triangulate_polygon(shape)
+	for i in range(0, cut.size(), 3):
+		for k in [0, 1, 2, 0, 2, 1]: st.add_vertex(xf * points[cut[i + k]])
+	var outward := Vector3(0, 0, 0.004) if Geometry2D.is_polygon_clockwise(shape) else Vector3(0, 0, -0.004)
+	for i in points.size():
+		var a := points[i]
+		var b := points[(i + 1) % points.size()]
+		for p in [a, b, b + outward, a, b + outward, a + outward]: st.add_vertex(xf * p)
+	print("ivy line: %d corners" % points.size())
+
+
+func area(shape: PackedVector2Array) -> float:
+	var sum := 0.0
+	for i in shape.size(): sum += shape[i].cross(shape[(i + 1) % shape.size()])
+	return absf(sum) * 0.5
 
 
 ## Weeds in the earth and along the walls.

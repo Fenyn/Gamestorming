@@ -175,6 +175,7 @@ public partial class UnitVisual3D
     public void PlayDeath()
     {
         RefreshLying();
+        _sprite.FinishDrop();
         Retire();
         TintCorpse();
     }

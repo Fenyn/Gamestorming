@@ -1327,16 +1327,16 @@ func fur(at: Vector3, size: float) -> void:
 		stalk(from, ring(a + rnd.randf_range(-0.6, 0.6)) * size * rnd.randf_range(0.6, 1.0) + Vector3.UP * size * rnd.randf_range(-0.1, 0.45), size * 0.17, "petal_a", 0.14 * (k % 5))
 
 
-## A dead trunk broken off at 1.8 m, with the wolf's claws in it: two sets of four long tears down to the pale wood.
+## A dead trunk broken off at 2.5 m, with the wolf's claws in it, higher than a boy reaches: two sets of four long tears down to the pale wood.
 func den_snag(seed: int) -> void:
 	rnd.seed = seed
 	var sides := 11
 	var rings := []
-	for part in [[-0.2, 0.42], [0.1, 0.33], [0.55, 0.28], [1.1, 0.27], [1.55, 0.25]]:
+	for part in [[-0.1, 0.4], [0.1, 0.33], [0.55, 0.28], [1.3, 0.27], [2.02, 0.25]]:
 		var line := []
 		for s in sides:
 			var a := TAU * s / sides
-			var tall: float = part[0] + ([0.0, 0.32, 0.1, -0.14, 0.2, 0.44, 0.05, -0.1, 0.16, 0.3, -0.05][s] if part[0] > 1.5 else 0.0)
+			var tall: float = part[0] + ([0.0, 0.2, 0.12, 0.02, 0.1, 0.22, 0.02, -0.1, 0.1, 0.18, -0.05][s] if part[0] > 2.0 else 0.0)
 			line.append(ring(a) * part[1] * (1.0 + 0.09 * sin(a * 3.0)) + Vector3(0.05 * part[0], tall, 0))
 		rings.append(line)
 	for k in 4:
@@ -1346,12 +1346,12 @@ func den_snag(seed: int) -> void:
 			var dim := 0.2 + 0.14 * (s % 2)
 			facet(rings[k][s], rings[k][t], rings[k + 1][t], region, Vector3(0, 0.5, 0), dim)
 			facet(rings[k][s], rings[k + 1][t], rings[k + 1][s], region, Vector3(0, 0.5, 0), dim)
-	for s in sides: facet(rings[4][s], rings[4][(s + 1) % sides], Vector3(0.07, 1.4, 0), "petal_b", Vector3(0.07, 0.2, 0), 0.35)
+	for s in sides: facet(rings[4][s], rings[4][(s + 1) % sides], Vector3(0.1, 1.85, 0), "petal_b", Vector3(0.1, 0.2, 0), 0.35)
 	for a in [0.5, 2.0, 3.4, 5.1]:
-		limb([ring(a) * 0.22 + Vector3.UP * 0.14, ring(a) * 0.5 + Vector3.UP * 0.02, ring(a + 0.2) * 0.8 + Vector3.DOWN * 0.16], 0.1, 0.04, 5, 0.35)
+		limb([ring(a) * 0.22 + Vector3.UP * 0.14, ring(a) * 0.5 + Vector3.UP * 0.02, ring(a + 0.2) * 0.8 + Vector3.DOWN * 0.07], 0.1, 0.04, 5, 0.35)
 	limb([Vector3(-0.2, 1.15, 0), Vector3(-0.5, 1.3, 0.06), Vector3(-0.66, 1.52, 0.02)], 0.055, 0.03, 5, 0.3)
 	# The tears, on the side that the road and the camera see. They start thin, open and run out, with bark left between them.
-	for set in [[1.0, 1.36, 0.62], [1.9, 0.92, 0.5]]:
+	for set in [[1.0, 2.0, 0.72], [1.9, 1.5, 0.55]]:
 		for k in 4:
 			var last := []
 			for i in 7:

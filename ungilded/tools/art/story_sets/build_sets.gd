@@ -54,6 +54,8 @@ func _initialize() -> void:
 	save("tavern_stool", stool)
 	save("tavern_bench", bench)
 	save("tavern_hearth", tavern_hearth)
+	save("tavern_notice", tavern_notice)
+	save("tavern_helmet", tavern_helmet)
 	save("tavern_lamp", lamp.bind(0.5))
 	save("tavern_lamp_short", lamp.bind(0.4))
 	save("store_room", store_room)
@@ -68,7 +70,36 @@ func _initialize() -> void:
 	save("bottle", bottle.bind("green"))
 	save("jug", jug)
 	save("dagger", dagger)
+	picture("court_lattice", [Rect2(1.65, 1.5, 1.5, 2.5), Rect2(5.75, 1.5, 1.5, 2.5), Rect2(9.85, 1.5, 1.5, 2.5)], -0.2, true)
+	picture("court_skyline", [Rect2(-8, -4, 29, 10)], -3.0, false)
 	quit()
+
+
+## Upright sheets at one depth, each showing the whole of <name>.png from draw_skyline.py. They shine as painted. The picture and
+## the material are kept inside the mesh.
+func picture(name: String, places: Array, z: float, cutout: bool) -> void:
+	var wanted := OS.get_cmdline_user_args()
+	if not wanted.is_empty() and not Array(wanted).any(func(start: String) -> bool: return name.begins_with(start)): return
+	var image := Image.load_from_file(ProjectSettings.globalize_path(HERE + name + ".png"))
+	var m := StandardMaterial3D.new()
+	m.albedo_texture = ImageTexture.create_from_image(image)
+	m.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	# Late at night: the smog over the city gives off less than the paint holds.
+	m.albedo_color = Color(0.5, 0.5, 0.5).linear_to_srgb()
+	if cutout: m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for r: Rect2 in places:
+		for c: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 0), Vector2(1, 1), Vector2(0, 1)]:
+			tool.set_normal(Vector3.BACK)
+			tool.set_uv(c)
+			tool.add_vertex(Vector3(r.position.x + r.size.x * c.x, r.end.y - r.size.y * c.y, z))
+	var mesh := tool.commit()
+	mesh.surface_set_material(0, m)
+	mesh.resource_name = name
+	ResourceSaver.save(mesh, OUT + name + ".res", ResourceSaver.FLAG_COMPRESS)
+	print("%-20s %s" % [name, mesh.get_aabb()])
 
 
 func materials() -> void:
@@ -275,6 +306,46 @@ func floor_of(w: float, d: float, region: String) -> void:
 	tint = 1.0
 
 
+## Boards of 25 cm along x, 1.5 to 3.5 m long. Every board has one shade, and no two ends meet side by side.
+## stone: a part, x and z on the 25 cm grid, laid with flagstones instead.
+func plank_floor(w: float, d: float, stone := Rect2()) -> void:
+	var own := RandomNumberGenerator.new()
+	own.seed = 72018
+	var last: Array = []
+	for row in ceili(d / 0.25):
+		var z := row * 0.25
+		var cuts: Array = []
+		var x: float = own.randi_range(4, 12) * 0.25
+		while x < w - 0.7:
+			if last.all(func(c: float) -> bool: return absf(c - x) >= 0.74):
+				cuts.append(x)
+				x += own.randi_range(6, 14) * 0.25
+			else:
+				x += 0.25
+		last = cuts
+		var ends: Array = [0.0] + cuts + [w]
+		for i in ends.size() - 1:
+			tint = own.randf_range(0.84, 0.97)
+			var from: float = ends[i]
+			var to: float = ends[i + 1]
+			var at := Vector2(own.randi_range(0, 127), own.randi_range(0, 3) * 16)
+			if stone.has_area() and z >= stone.position.y - 0.01 and z < stone.end.y - 0.01: to = minf(to, stone.position.x)
+			if to - from < 0.01: continue
+			var nailed := to - from > 0.3
+			if nailed:
+				if from > 0.0:
+					face(Vector3(from, 0, z), Vector3(0.125, 0, 0), Vector3(0, 0, 0.25), Vector3.UP, "tavstart", false, Vector2(0, at.y))
+					from += 0.125
+				if to < w:
+					to -= 0.125
+					face(Vector3(to, 0, z), Vector3(0.125, 0, 0), Vector3(0, 0, 0.25), Vector3.UP, "tavstop", false, Vector2(0, at.y))
+			face(Vector3(from, 0, z), Vector3(to - from, 0, 0), Vector3(0, 0, 0.25), Vector3.UP, "tavfloor", false, at)
+	tint = 0.9
+	if stone.has_area():
+		face(Vector3(stone.position.x, 0, stone.position.y), Vector3(stone.size.x, 0, 0), Vector3(0, 0, stone.size.y), Vector3.UP, "flag")
+	tint = 1.0
+
+
 # ---------------------------------------------------------------- the court
 
 const COURT_W := 13.0
@@ -329,10 +400,7 @@ func court_room() -> void:
 
 
 func court_window(x: float) -> void:
-	# Late at night: the smog over the city gives off less than the paint holds.
-	tint = 0.6
-	sheet(Vector3(x - 0.75, 4.0, -0.2), Vector3(1.5, 0, 0), Vector3(0, -2.5, 0), "window", true)
-	tint = 1.0
+	# The opening is empty: court_lattice stands in it and court_skyline behind the wall.
 	# The head is cut to a pointed arch by stepped stones.
 	for i in 5:
 		var rise := i * 0.13
@@ -501,7 +569,9 @@ const TAV_H := 2.75
 
 
 func tavern_room() -> void:
-	floor_of(TAV_W, TAV_D, "poorfloor")
+	plank_floor(TAV_W, TAV_D, Rect2(8.75, 3.25, 1.25, 2.75))
+	# The walls draw from here, as they did after the old floor.
+	rnd.state = -272810604212157973
 	grime = 1.5
 	# The street door is in the north wall, x 1.0 to 2.4, under a round arch. The window beside it is a mesh of its own.
 	wall(0, TAV_W, TAV_H, "plaster", [[1.0, 2.4, 0, 1.96875], [3.5 - WINDOW.x / 2, 3.5 + WINDOW.x / 2, 0.84375, 0.84375 + WINDOW.y]])
@@ -527,7 +597,8 @@ func tavern_room() -> void:
 	door_frame(2.7, 3.4, 1.75, "beam", 0.12)
 	# The passage behind it.
 	tint = 0.35
-	face(Vector3(2.5, 0, -1.2), Vector3(1.1, 0, 0), Vector3(0, 0, 1.2), Vector3.UP, "poorfloor")
+	face(Vector3(2.5, 0, -1.2), Vector3(1.1, 0, 0), Vector3(0, 0, 1.2), Vector3.UP, "tavfloor")
+	for i in 4: rnd.randf()
 	face(Vector3(2.5, 2.0, -1.2), Vector3(1.1, 0, 0), Vector3(0, -2.0, 0), Vector3.BACK, "boards")
 	tint = 1.0
 	east(TAV_W)
@@ -775,6 +846,38 @@ func tavern_hearth() -> void:
 	embers(0.45)
 
 
+## A sheet of paper on one nail, 31 x 41 cm, its foot curled off the wall. The origin is its middle; it faces z.
+func tavern_notice() -> void:
+	sheet(Vector3(-0.156, 0.203, 0.012), Vector3(0.3125, 0, 0), Vector3(0, -0.28, 0.004), "notice_top")
+	sheet(Vector3(-0.156, -0.077, 0.016), Vector3(0.3125, 0, 0), Vector3(0, -0.12, 0.035), "notice_foot")
+	box(Vector3(-0.012, 0.168, 0.01), Vector3(0.012, 0.192, 0.035), "iron")
+
+
+## An open iron helmet on a peg, 29 cm across, with a dent over one brow. The origin is the peg's root in the wall; it faces z.
+func tavern_helmet() -> void:
+	box(Vector3(-0.02, -0.02, 0), Vector3(0.02, 0.02, 0.17), "beam")
+	xf = Transform3D(Basis(Vector3.RIGHT, 0.28), Vector3(0, -0.115, 0.17))
+	var rings := [[-0.02, 0.146], [0.03, 0.144], [0.09, 0.134], [0.15, 0.102], [0.19, 0.055], [0.205, 0.0]]
+	var at := func(ring: Array, a: float) -> Vector3:
+		var r: float = ring[1]
+		var h: float = ring[0]
+		var off := Vector2(wrapf(a - 1.0, -PI, PI) / 0.45, (h - 0.1) / 0.05)
+		r *= 1.0 - 0.45 * exp(-off.length_squared())
+		return Vector3(cos(a) * r * 0.9, h, sin(a) * r)
+	for i in rings.size() - 1:
+		for s in 14:
+			var a0 := TAU * s / 14
+			var a1 := TAU * (s + 1) / 14
+			var p := [at.call(rings[i + 1], a1), at.call(rings[i + 1], a0), at.call(rings[i], a0), at.call(rings[i], a1)]
+			var n: Vector3 = ((p[1] as Vector3) - p[3]).cross((p[0] as Vector3) - p[2]).normalized()
+			if n.dot((p[2] as Vector3) + p[3]) < 0.0: n = -n
+			var u := absi(s - 7) * 4
+			quad(p, n, "oldiron", Vector2(u, i * 5), Vector2(u + 4, i * 5 + 4), 1.0, false)
+	turned(0, 0, [[-0.02, 0.149], [0.004, 0.148]], "iron", "dark", 14)
+	box(Vector3(-0.018, -0.115, 0.138), Vector3(0.018, 0.06, 0.157), "oldiron")
+	north()
+
+
 ## Hangs from the origin.
 ## The lamp hangs from its own origin, on a rod this long.
 func lamp(rod: float) -> void:
@@ -794,14 +897,15 @@ const STORE_D := 7.0
 
 
 func store_room() -> void:
-	floor_of(STORE_W, STORE_D, "poorfloor")
+	plank_floor(STORE_W, STORE_D)
+	rnd.state = -3527456118359554401
 	grime = 1.3
 	# The door to the tavern is in the north wall, x 0.9 to 1.8.
 	wall(0, STORE_W, 2.4, "boards", [[0.9, 1.8, 0, 1.7]])
 	door_frame(0.9, 1.8, 1.7, "beam", 0.12)
 	for x in [2.6, 4.6, 6.38]: box(Vector3(x - 0.1, 0, 0), Vector3(x + 0.1, 2.4, 0.1), "beam")
 	# A warm strip of the tavern through it.
-	face(Vector3(0.2, 0, -1.6), Vector3(2.4, 0, 0), Vector3(0, 0, 1.6), Vector3.UP, "poorfloor_a")
+	face(Vector3(0.2, 0, -1.6), Vector3(2.4, 0, 0), Vector3(0, 0, 1.6), Vector3.UP, "tavfloor")
 	face(Vector3(0.2, 2.2, -1.6), Vector3(2.4, 0, 0), Vector3(0, -2.2, 0), Vector3.BACK, "plaster_a")
 	west(STORE_D)
 	wall(0, STORE_D, 2.4, "brick")
@@ -953,8 +1057,8 @@ func jug() -> void:
 ## Lies on its side along x: point to the west, 0.42 m long, a plain smith's blade with a leather grip.
 func dagger() -> void:
 	# The Father's blade from the sewer, after seeker_dagger.png: 28 pixels long, gold guard and pommel, leather grip.
-	box(Vector3(-0.17, 0, -0.03), Vector3(0.05, 0.012, 0.03), "pewter")
-	box(Vector3(-0.21, 0.001, -0.015), Vector3(-0.17, 0.011, 0.015), "pewter")
+	box(Vector3(-0.17, 0, -0.03), Vector3(0.05, 0.012, 0.03), "blade")
+	box(Vector3(-0.21, 0.001, -0.015), Vector3(-0.17, 0.011, 0.015), "blade")
 	box(Vector3(0.05, -0.002, -0.062), Vector3(0.076, 0.02, 0.062), "gold")
 	box(Vector3(0.076, 0, -0.018), Vector3(0.144, 0.022, 0.018), "leather")
 	box(Vector3(0.144, -0.002, -0.034), Vector3(0.17, 0.024, 0.034), "gold")

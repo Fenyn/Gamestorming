@@ -252,11 +252,11 @@ public partial class DialogueBox : CanvasLayer
 
     private Task ShowPage(string text)
     {
-        _text.Text = text;
+        _text.Text = WithLooks(text);
         _length = _text.GetParsedText().Length;
         var done = new TaskCompletionSource();
         _lineDone = done;
-        if (_box == _cinema) _cinema.Fit();
+        if (_box == _cinema) _cinema.Fit(SizeFor(text, _text.GetThemeFontSize("normal_font_size")));
         SetRevealed(0);
         return done.Task;
     }

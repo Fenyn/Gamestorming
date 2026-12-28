@@ -51,11 +51,13 @@ public partial class BillboardSpriteAnimator
 
     private bool WaitForBlow(double delta)
     {
-        if (_blowWait <= 0 || !_enemyActing || _actionClip is not { WaitsForBlow: true } clip || _enemyAnimation.Animation != clip.Animation
-            || _enemyAnimation.FrameIndex < clip.ImpactFrame) return false;
+        if (!StopsForBlow) return false;
         _blowWait -= delta;
         return true;
     }
+
+    private bool StopsForBlow => _blowWait > 0 && _enemyActing && _actionClip is { WaitsForBlow: true } clip
+        && _enemyAnimation.Animation == clip.Animation && _enemyAnimation.FrameIndex >= clip.ImpactFrame;
 
     /// <summary>The ability whose single swing is done. Its Strikes at further targets show no new one until it is used again.</summary>
     private string _swung = "";

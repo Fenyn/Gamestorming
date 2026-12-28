@@ -31,16 +31,16 @@ material_override = SubResource("cool_glow")
 [node name="Light" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0.5)
 light_cull_mask = 4294443007
-light_color = Color(0.66, 0.8, 1, 1)
-light_energy = 0.55
+light_color = Color(0.58, 0.76, 1, 1)
+light_energy = 0.7
 light_specular = 0.0
 omni_range = 2.2
 
 [node name="BeamOnHer" type="SpotLight3D" parent="." groups=["chapel_beam"]]
 light_cull_mask = 524288
 transform = Transform3D(0.87472, 0.29203, -0.38675, 0.00000, 0.79805, 0.60259, 0.48462, -0.52710, 0.69807, -1.59715, 3.4785, 2.8828)
-light_color = Color(1, 0.86, 0.7, 1)
-light_energy = 3.2
+light_color = Color(1, 0.9, 0.8, 1)
+light_energy = 0.3
 light_specular = 0.0
 shadow_enabled = true
 spot_range = 8.0
@@ -48,15 +48,15 @@ spot_angle = 12.0
 
 [node name="HandsOnHer" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0.40)
-light_color = Color(0.7, 0.82, 1, 1)
-light_energy = 0.42
+light_color = Color(0.6, 0.78, 1, 1)
+light_energy = 0.5
 light_specular = 0.0
 light_cull_mask = 524288
 omni_range = 0.62
 
 [node name="WarmLeft" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 1.7, 0.35)
-light_color = Color(1, 0.74, 0.48, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.85, 0.6)
+light_color = Color(1, 0.83, 0.63, 1)
 light_energy = 0.5
 light_specular = 0.0
 light_cull_mask = 524288

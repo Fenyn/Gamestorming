@@ -16,9 +16,10 @@ public partial class PrologueDirector
     /// <summary>Await the field's <paramref name="contact"/> (the party and the creatures hold still,
     /// the camera pushes toward the contact point under the flash and the battle cut), bring the
     /// black up over <see cref="LeadInBlackSeconds"/> and give the camera back behind it. The park,
-    /// the fight and its restarts follow as before.</summary>
-    private async Task LeadIn(IFieldStage stage, Task contact)
+    /// the fight and its restarts follow as before. The fight's <paramref name="music"/> starts at once.</summary>
+    private async Task LeadIn(IFieldStage stage, Task contact, string music)
     {
+        Audio.SoundBoard.Instance?.MeetFight(music);
         await contact;
         await Fade.FadeIn(LeadInBlackSeconds);
         stage.ReleaseDialogue();

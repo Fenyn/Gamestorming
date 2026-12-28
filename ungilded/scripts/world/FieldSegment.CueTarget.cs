@@ -45,6 +45,7 @@ public partial class FieldSegment
         {
             if (person.Actor is { } actor) return new[] { actor.Sprite };
             if (person.LitThings.Length > 0) return person.LitThings;
+            if (Stage.Look?.Dressing?.DetailAt(CueTile(spot)) is { } detail) return Models(detail);
             string name = person.Name.ToString().ToLowerInvariant(), word = name[(name.LastIndexOf('_') + 1)..].TrimEnd('s');
             return CueUnlit.Contains(name) || word.Length < ShortestName ? Array.Empty<GeometryInstance3D>() : Named(spot.ScreenId, spot.GlobalPosition, word);
         }

@@ -44,6 +44,16 @@ MIXES = {
         beds=[("wind:windy_ambiance_0", -27, 700, 0.0), ("crickets:crickets_1", -34, 6500, 0.4), ("crickets:crickets_1", -39, 5000, -0.6)],
         hits=[("quail:quail", -27, 0.95, 5000, 0.7, [(9, -0.7), (11.6, -0.7), (47, 0.8), (50.1, 0.8)]),
               ("rustle:rustle04", -36, 0.8, 2500, 0.2, [(22, 0.3), (59, -0.4)])]),
+    # A fight starts: a drum, a blade drawn, then a deeper drum as the screen goes black.
+    "fight_start": dict(seconds=1.8, hits=[
+        ("kimpact:impactSoft_heavy_003", -17, 1.045, 400, 0.35, [(0.0, 0)]),
+        ("crea2:stomp_01", -11, 1.045, 700, 0.35, [(0.0, 0)]),
+        ("kimpact:impactPunch_heavy_004", -12, 1.595, 1800, 0.35, [(0.0, 0)]),
+        ("artisan:sword-unsheathe", -17, 0.6, 5000, 0.3, [(0.14, 0)]),
+        ("kimpact:impactSoft_heavy_003", -13, 0.855, 400, 0.45, [(0.55, 0)]),
+        ("crea2:stomp_01", -7, 0.855, 700, 0.45, [(0.55, 0)]),
+        ("kimpact:impactPunch_heavy_004", -8, 1.305, 1800, 0.45, [(0.55, 0)]),
+    ]),
     "crow_twice": dict(seconds=1.6, hits=[("caw:crow_caw", -8, 1.0, 9000, 0.05, [(0.0, 0), (0.75, 0)])]),
     # Birds that take off: wings in a hurry, and a cry from those that have one.
     "crow_leave": dict(seconds=2.0, hits=[

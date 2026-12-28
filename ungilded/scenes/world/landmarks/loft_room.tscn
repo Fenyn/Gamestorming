@@ -2,6 +2,7 @@
 
 ; The Player's loft over the tavern. Written by tools/art/lower_ward/rooms/make_scenes.py: change the table there.
 
+[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_floor.res" id="loft_floor"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_ladder.res" id="loft_ladder"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/loft_north.res" id="loft_north"]
@@ -41,6 +42,8 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/blanket_folded.res" id="blanket_folded"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/carved_toy.res" id="carved_toy"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sewing_box.res" id="sewing_box"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bedroll.res" id="bedroll"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/height_notches.res" id="height_notches"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/rope_coil.res" id="rope_coil"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/broom.res" id="broom"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_a.res" id="sack_a"]
@@ -131,36 +134,39 @@ points = PackedVector3Array(3.285, 0, 4.508, 3.29, 0, 4.503, 3.907, 0, 4.449, 3.
 points = PackedVector3Array(4.951, 0, 4.563, 4.955, 0, 4.558, 5.391, 0, 4.496, 5.396, 0, 4.501, 5.449, 0, 4.877, 5.445, 0, 4.882, 5.009, 0, 4.944, 5.004, 0, 4.939, 4.951, 1.2, 4.563, 4.955, 1.2, 4.558, 5.391, 1.2, 4.496, 5.396, 1.2, 4.501, 5.449, 1.2, 4.877, 5.445, 1.2, 4.882, 5.009, 1.2, 4.944, 5.004, 1.2, 4.939)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids19"]
-points = PackedVector3Array(5.509, 0, 4.522, 5.597, 0, 4.434, 5.74, 0, 4.44, 5.851, 0, 4.536, 5.89, 0, 4.668, 5.82, 0, 4.773, 5.692, 0, 4.803, 5.566, 0, 4.778, 5.468, 0, 4.696, 5.475, 0, 4.64, 5.509, 1.2, 4.522, 5.597, 1.2, 4.434, 5.74, 1.2, 4.44, 5.851, 1.2, 4.536, 5.89, 1.2, 4.668, 5.82, 1.2, 4.773, 5.692, 1.2, 4.803, 5.566, 1.2, 4.778, 5.468, 1.2, 4.696, 5.475, 1.2, 4.64)
+points = PackedVector3Array(1.85, 0, 0.755, 1.89, 0, 0.717, 2.015, 0, 0.709, 2.41, 0, 0.709, 2.55, 0, 0.717, 2.59, 0, 0.746, 2.59, 0, 0.965, 2.55, 0, 1.003, 2.015, 0, 1.011, 1.85, 0, 0.974, 1.85, 1.2, 0.755, 1.89, 1.2, 0.717, 2.015, 1.2, 0.709, 2.41, 1.2, 0.709, 2.55, 1.2, 0.717, 2.59, 1.2, 0.746, 2.59, 1.2, 0.965, 2.55, 1.2, 1.003, 2.015, 1.2, 1.011, 1.85, 1.2, 0.974)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids20"]
-points = PackedVector3Array(1.43, 0, 4.711, 1.43, 0, 4.588, 1.535, 0, 4.49, 1.681, 0, 4.48, 1.802, 0, 4.545, 1.827, 0, 4.669, 1.758, 0, 4.78, 1.651, 0, 4.853, 1.524, 0, 4.864, 1.49, 0, 4.819, 1.43, 1.2, 4.711, 1.43, 1.2, 4.588, 1.535, 1.2, 4.49, 1.681, 1.2, 4.48, 1.802, 1.2, 4.545, 1.827, 1.2, 4.669, 1.758, 1.2, 4.78, 1.651, 1.2, 4.853, 1.524, 1.2, 4.864, 1.49, 1.2, 4.819)
+points = PackedVector3Array(5.509, 0, 4.522, 5.597, 0, 4.434, 5.74, 0, 4.44, 5.851, 0, 4.536, 5.89, 0, 4.668, 5.82, 0, 4.773, 5.692, 0, 4.803, 5.566, 0, 4.778, 5.468, 0, 4.696, 5.475, 0, 4.64, 5.509, 1.2, 4.522, 5.597, 1.2, 4.434, 5.74, 1.2, 4.44, 5.851, 1.2, 4.536, 5.89, 1.2, 4.668, 5.82, 1.2, 4.773, 5.692, 1.2, 4.803, 5.566, 1.2, 4.778, 5.468, 1.2, 4.696, 5.475, 1.2, 4.64)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids21"]
-points = PackedVector3Array(4.865, 0, 0.3526, 4.876, 0, 0.4754, 4.779, 0, 0.5818, 4.634, 0, 0.6047, 4.508, 0, 0.5506, 4.473, 0, 0.4295, 4.532, 0, 0.3121, 4.632, 0, 0.2309, 4.757, 0, 0.2088, 4.796, 0, 0.2501, 4.865, 1.2, 0.3526, 4.876, 1.2, 0.4754, 4.779, 1.2, 0.5818, 4.634, 1.2, 0.6047, 4.508, 1.2, 0.5506, 4.473, 1.2, 0.4295, 4.532, 1.2, 0.3121, 4.632, 1.2, 0.2309, 4.757, 1.2, 0.2088, 4.796, 1.2, 0.2501)
+points = PackedVector3Array(1.43, 0, 4.711, 1.43, 0, 4.588, 1.535, 0, 4.49, 1.681, 0, 4.48, 1.802, 0, 4.545, 1.827, 0, 4.669, 1.758, 0, 4.78, 1.651, 0, 4.853, 1.524, 0, 4.864, 1.49, 0, 4.819, 1.43, 1.2, 4.711, 1.43, 1.2, 4.588, 1.535, 1.2, 4.49, 1.681, 1.2, 4.48, 1.802, 1.2, 4.545, 1.827, 1.2, 4.669, 1.758, 1.2, 4.78, 1.651, 1.2, 4.853, 1.524, 1.2, 4.864, 1.49, 1.2, 4.819)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids22"]
-points = PackedVector3Array(2.741, 0, 4.599, 3.126, 0, 4.572, 3.136, 0, 4.604, 3.142, 0, 4.639, 3.153, 0, 4.795, 3.152, 0, 4.83, 3.144, 0, 4.834, 2.759, 0, 4.85, 2.741, 1.2, 4.599, 3.126, 1.2, 4.572, 3.136, 1.2, 4.604, 3.142, 1.2, 4.639, 3.153, 1.2, 4.795, 3.152, 1.2, 4.83, 3.144, 1.2, 4.834, 2.759, 1.2, 4.85)
+points = PackedVector3Array(4.865, 0, 0.3526, 4.876, 0, 0.4754, 4.779, 0, 0.5818, 4.634, 0, 0.6047, 4.508, 0, 0.5506, 4.473, 0, 0.4295, 4.532, 0, 0.3121, 4.632, 0, 0.2309, 4.757, 0, 0.2088, 4.796, 0, 0.2501, 4.865, 1.2, 0.3526, 4.876, 1.2, 0.4754, 4.779, 1.2, 0.5818, 4.634, 1.2, 0.6047, 4.508, 1.2, 0.5506, 4.473, 1.2, 0.4295, 4.532, 1.2, 0.3121, 4.632, 1.2, 0.2309, 4.757, 1.2, 0.2088, 4.796, 1.2, 0.2501)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids23"]
-points = PackedVector3Array(1.76, 0, 0, 2.74, 0, 0, 2.74, 0, 0.7, 1.76, 0, 0.7, 1.76, 1.2, 0, 2.74, 1.2, 0, 2.74, 1.2, 0.7, 1.76, 1.2, 0.7)
+points = PackedVector3Array(2.741, 0, 4.599, 3.126, 0, 4.572, 3.136, 0, 4.604, 3.142, 0, 4.639, 3.153, 0, 4.795, 3.152, 0, 4.83, 3.144, 0, 4.834, 2.759, 0, 4.85, 2.741, 1.2, 4.599, 3.126, 1.2, 4.572, 3.136, 1.2, 4.604, 3.142, 1.2, 4.639, 3.153, 1.2, 4.795, 3.152, 1.2, 4.83, 3.144, 1.2, 4.834, 2.759, 1.2, 4.85)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids24"]
-points = PackedVector3Array(2.66, 0, 0.83, 2.82, 0, 0.83, 2.82, 0, 0.99, 2.66, 0, 0.99, 2.66, 1.2, 0.83, 2.82, 1.2, 0.83, 2.82, 1.2, 0.99, 2.66, 1.2, 0.99)
+points = PackedVector3Array(1.76, 0, 0, 2.74, 0, 0, 2.74, 0, 0.7, 1.76, 0, 0.7, 1.76, 1.2, 0, 2.74, 1.2, 0, 2.74, 1.2, 0.7, 1.76, 1.2, 0.7)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids25"]
-points = PackedVector3Array(4.82, 0, 0.83, 4.98, 0, 0.83, 4.98, 0, 0.99, 4.82, 0, 0.99, 4.82, 1.2, 0.83, 4.98, 1.2, 0.83, 4.98, 1.2, 0.99, 4.82, 1.2, 0.99)
+points = PackedVector3Array(2.66, 0, 0.83, 2.82, 0, 0.83, 2.82, 0, 0.99, 2.66, 0, 0.99, 2.66, 1.2, 0.83, 2.82, 1.2, 0.83, 2.82, 1.2, 0.99, 2.66, 1.2, 0.99)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids26"]
-points = PackedVector3Array(-1, 0, -1, 7, 0, -1, 7, 0, 0, -1, 0, 0, -1, 1.2, -1, 7, 1.2, -1, 7, 1.2, 0, -1, 1.2, 0)
+points = PackedVector3Array(4.82, 0, 0.83, 4.98, 0, 0.83, 4.98, 0, 0.99, 4.82, 0, 0.99, 4.82, 1.2, 0.83, 4.98, 1.2, 0.83, 4.98, 1.2, 0.99, 4.82, 1.2, 0.99)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids27"]
-points = PackedVector3Array(-1, 0, 5, 7, 0, 5, 7, 0, 6, -1, 0, 6, -1, 1.2, 5, 7, 1.2, 5, 7, 1.2, 6, -1, 1.2, 6)
+points = PackedVector3Array(-1, 0, -1, 7, 0, -1, 7, 0, 0, -1, 0, 0, -1, 1.2, -1, 7, 1.2, -1, 7, 1.2, 0, -1, 1.2, 0)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids28"]
-points = PackedVector3Array(-1, 0, 0, 0, 0, 0, 0, 0, 5, -1, 0, 5, -1, 1.2, 0, 0, 1.2, 0, 0, 1.2, 5, -1, 1.2, 5)
+points = PackedVector3Array(-1, 0, 5, 7, 0, 5, 7, 0, 6, -1, 0, 6, -1, 1.2, 5, 7, 1.2, 5, 7, 1.2, 6, -1, 1.2, 6)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids29"]
+points = PackedVector3Array(-1, 0, 0, 0, 0, 0, 0, 0, 5, -1, 0, 5, -1, 1.2, 0, 0, 1.2, 0, 0, 1.2, 5, -1, 1.2, 5)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids30"]
 points = PackedVector3Array(6, 0, 0, 7, 0, 0, 7, 0, 5, 6, 0, 5, 6, 1.2, 0, 7, 1.2, 0, 7, 1.2, 5, 6, 1.2, 5)
 
 [node name="Loft" type="Node3D"]
@@ -435,6 +441,14 @@ mesh = ExtResource("carved_toy")
 transform = Transform3D(0.342, 0, -0.9397, 0, 1, 0, 0.9397, 0, 0.342, 5.62, 0.74, 2.58)
 mesh = ExtResource("sewing_box")
 
+[node name="Bedroll" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.22, 0, 0.86)
+mesh = ExtResource("bedroll")
+
+[node name="Notches" type="MeshInstance3D" parent="wall_n"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.74, 0, 0.976)
+mesh = ExtResource("height_notches")
+
 [node name="Rope" type="MeshInstance3D" parent="wall_e"]
 transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 6, 1.45, 4.5)
 mesh = ExtResource("rope_coil")
@@ -499,8 +513,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 3.4)
 
 [node name="SkylightBeam" type="SpotLight3D" parent="Lights"]
 transform = Transform3D(-0.983, -0.1058, 0.1501, 0, 0.8173, 0.5762, -0.1837, 0.5664, -0.8034, 3.27, 1.42, 0.62)
-light_color = Color(0.8, 0.84, 0.9, 1)
-light_energy = 11
+light_color = Color(0.66, 0.75, 0.92, 1)
+light_energy = 14
 light_specular = 0.0
 shadow_enabled = true
 shadow_bias = 0.03
@@ -513,16 +527,16 @@ spot_angle_attenuation = 0.8
 
 [node name="SkylightGlow" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.27, 1.4, 1.2)
-light_color = Color(0.8, 0.84, 0.9, 1)
-light_energy = 2
+light_color = Color(0.66, 0.75, 0.92, 1)
+light_energy = 1.1
 light_specular = 0.0
 omni_range = 5.5
 omni_attenuation = 1.2
 
 [node name="WindowBeam" type="SpotLight3D" parent="Lights"]
 transform = Transform3D(0.1644, 0.5313, -0.8311, 0, 0.8425, 0.5387, 0.9864, -0.08855, 0.1385, -0.7, 1.75, 3.45)
-light_color = Color(0.8, 0.84, 0.9, 1)
-light_energy = 14
+light_color = Color(0.66, 0.75, 0.92, 1)
+light_energy = 18
 light_specular = 0.0
 shadow_enabled = true
 shadow_bias = 0.03
@@ -535,8 +549,8 @@ spot_angle_attenuation = 0.8
 
 [node name="WindowGlow" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 1.35, 2.9)
-light_color = Color(0.8, 0.84, 0.9, 1)
-light_energy = 1.7
+light_color = Color(0.66, 0.75, 0.92, 1)
+light_energy = 1
 light_specular = 0.0
 omni_range = 3.8
 omni_attenuation = 1.2
@@ -544,14 +558,30 @@ omni_attenuation = 1.2
 [node name="HatchLamp" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, -0.3, 3.6)
 light_color = Color(1, 0.7, 0.42, 1)
-light_energy = 3.6
+light_energy = 5
 light_specular = 0.0
 shadow_enabled = true
 shadow_bias = 0.03
 shadow_normal_bias = 0.4
 shadow_blur = 1.5
-omni_range = 3.6
+light_cull_mask = 4294967285
+omni_range = 4.2
 omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.07
+Rate = 1.3
+
+[node name="HatchLampPeople" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.45, -0.3, 3.6)
+light_color = Color(1, 0.7, 0.42, 1)
+light_energy = 1.6
+light_specular = 0.0
+light_cull_mask = 2
+omni_range = 4.2
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.07
+Rate = 1.3
 
 [node name="Surround" type="Node3D" parent="."]
 
@@ -583,8 +613,8 @@ size = Vector3(6.5, 5, 5.5)
 interior = true
 cull_mask = 0
 ambient_mode = 2
-ambient_color = Color(0.56, 0.57, 0.6, 1)
-ambient_color_energy = 1
+ambient_color = Color(0.46, 0.51, 0.66, 1)
+ambient_color_energy = 0.6
 
 [node name="Solids" type="StaticBody3D" parent="." groups=["furniture"]]
 collision_mask = 0
@@ -678,3 +708,6 @@ shape = SubResource("solids28")
 
 [node name="Shape29" type="CollisionShape3D" parent="Solids"]
 shape = SubResource("solids29")
+
+[node name="Shape30" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids30")

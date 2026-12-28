@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=49 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=58 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/idle_1.png" id="idle_1"]
@@ -6,24 +6,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/idle_3.png" id="idle_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/idle_4.png" id="idle_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/idle_5.png" id="idle_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_7.png" id="attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_8.png" id="attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/hurt_4.png" id="hurt_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_1.png" id="dagger_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_2.png" id="dagger_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3.png" id="dagger_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_4.png" id="dagger_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_5.png" id="dagger_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_6.png" id="dagger_6"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/run_1.png" id="run_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/run_2.png" id="run_2"]
@@ -45,6 +27,33 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/stow_2.png" id="stow_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/stow_3.png" id="stow_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/stowed_1.png" id="stowed_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/attack_3m_11.png" id="attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3m_1.png" id="dagger_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3m_2.png" id="dagger_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3m_3.png" id="dagger_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3m_4.png" id="dagger_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3m_5.png" id="dagger_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3m_6.png" id="dagger_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3m_7.png" id="dagger_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3m_8.png" id="dagger_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3m_9.png" id="dagger_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3m_10.png" id="dagger_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/dagger_3m_11.png" id="dagger_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/elf_ranger/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -83,24 +92,28 @@ animations = [{
 "speed": 1.0000
 }, {
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.9, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("attack_1")},
-{"duration": 0.7, "texture": ExtResource("attack_2")},
-{"duration": 1.3, "texture": ExtResource("attack_3")},
-{"duration": 0.5, "texture": ExtResource("attack_4")},
-{"duration": 0.9, "texture": ExtResource("attack_5")},
-{"duration": 1.2, "texture": ExtResource("attack_6")},
-{"duration": 0.8, "texture": ExtResource("attack_7")},
-{"duration": 0.5, "texture": ExtResource("attack_8")}
+{"duration": 0.6, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_2")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_3")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_5")},
+{"duration": 0.3, "texture": ExtResource("attack_3m_6")},
+{"duration": 1, "texture": ExtResource("attack_3m_7")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_8")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -118,12 +131,17 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1, "texture": ExtResource("dagger_1")},
-{"duration": 1.2, "texture": ExtResource("dagger_2")},
-{"duration": 1.3, "texture": ExtResource("dagger_3")},
-{"duration": 0.9, "texture": ExtResource("dagger_4")},
-{"duration": 0.8, "texture": ExtResource("dagger_5")},
-{"duration": 0.6, "texture": ExtResource("dagger_6")}
+{"duration": 0.7, "texture": ExtResource("dagger_3m_1")},
+{"duration": 0.6, "texture": ExtResource("dagger_3m_2")},
+{"duration": 1.6, "texture": ExtResource("dagger_3m_3")},
+{"duration": 0.7, "texture": ExtResource("dagger_3m_4")},
+{"duration": 0.4, "texture": ExtResource("dagger_3m_5")},
+{"duration": 1, "texture": ExtResource("dagger_3m_6")},
+{"duration": 0.5, "texture": ExtResource("dagger_3m_7")},
+{"duration": 0.6, "texture": ExtResource("dagger_3m_8")},
+{"duration": 1.6, "texture": ExtResource("dagger_3m_9")},
+{"duration": 0.7, "texture": ExtResource("dagger_3m_10")},
+{"duration": 0.5, "texture": ExtResource("dagger_3m_11")}
 ],
 "loop": false,
 "name": &"dagger",
@@ -144,7 +162,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["dagger"])
 Animation = &"dagger"
-ImpactFrame = 2
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_run"]
 script = ExtResource("clip_script")
@@ -164,7 +182,7 @@ StowAnimation = &"stow"
 StowTo = 6
 StowedAnimation = &"stowed"
 AttackAnimation = &"attack"
-AttackImpactFrame = 3
+AttackImpactFrame = 6
 
 HurtAnimation = &"hurt"
 PixelSize = 0.02

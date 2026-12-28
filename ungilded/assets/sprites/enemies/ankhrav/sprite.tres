@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=57 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=70 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -7,28 +7,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/idle_3.png" id="idle_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/idle_4.png" id="idle_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/idle_5.png" id="idle_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/hurt_4.png" id="hurt_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_1.png" id="spit_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_2.png" id="spit_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_3.png" id="spit_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_4.png" id="spit_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_5.png" id="spit_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_6.png" id="spit_6"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_1.png" id="pry_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_2.png" id="pry_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_3.png" id="pry_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_4.png" id="pry_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_5.png" id="pry_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pump_1.png" id="pump_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pump_2.png" id="pump_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pump_3.png" id="pump_3"]
@@ -52,6 +31,39 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/walk_16.png" id="walk_16"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/walk_17.png" id="walk_17"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/walk_18.png" id="walk_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_3m_1.png" id="spit_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_3m_2.png" id="spit_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_3m_3.png" id="spit_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_3m_4.png" id="spit_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_3m_5.png" id="spit_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_3m_6.png" id="spit_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_3m_7.png" id="spit_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_3m_8.png" id="spit_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_3m_9.png" id="spit_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/spit_3m_10.png" id="spit_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_3m_1.png" id="pry_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_3m_2.png" id="pry_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_3m_3.png" id="pry_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_3m_4.png" id="pry_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_3m_5.png" id="pry_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_3m_6.png" id="pry_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_3m_7.png" id="pry_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/pry_3m_8.png" id="pry_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ankhrav/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -80,22 +92,27 @@ animations = [{
 "speed": 22.7273
 }, {
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.8, "texture": ExtResource("attack_1")},
-{"duration": 1.3, "texture": ExtResource("attack_2")},
-{"duration": 1, "texture": ExtResource("attack_3")},
-{"duration": 1.2, "texture": ExtResource("attack_4")},
-{"duration": 1, "texture": ExtResource("attack_5")},
-{"duration": 0.6, "texture": ExtResource("attack_6")}
+{"duration": 0.7, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_3")},
+{"duration": 1, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 1, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_7")},
+{"duration": 1.7, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_10")}
 ],
 "loop": false,
 "name": &"attack",
@@ -113,23 +130,30 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 0.8, "texture": ExtResource("spit_1")},
-{"duration": 1.3, "texture": ExtResource("spit_2")},
-{"duration": 1, "texture": ExtResource("spit_3")},
-{"duration": 1.2, "texture": ExtResource("spit_4")},
-{"duration": 1, "texture": ExtResource("spit_5")},
-{"duration": 0.6, "texture": ExtResource("spit_6")}
+{"duration": 0.7, "texture": ExtResource("spit_3m_1")},
+{"duration": 0.6, "texture": ExtResource("spit_3m_2")},
+{"duration": 1.6, "texture": ExtResource("spit_3m_3")},
+{"duration": 0.8, "texture": ExtResource("spit_3m_4")},
+{"duration": 0.4, "texture": ExtResource("spit_3m_5")},
+{"duration": 1, "texture": ExtResource("spit_3m_6")},
+{"duration": 0.7, "texture": ExtResource("spit_3m_7")},
+{"duration": 1.6, "texture": ExtResource("spit_3m_8")},
+{"duration": 0.8, "texture": ExtResource("spit_3m_9")},
+{"duration": 0.6, "texture": ExtResource("spit_3m_10")}
 ],
 "loop": false,
 "name": &"spit",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("pry_1")},
-{"duration": 1.8, "texture": ExtResource("pry_2")},
-{"duration": 2.8, "texture": ExtResource("pry_3")},
-{"duration": 1.6, "texture": ExtResource("pry_4")},
-{"duration": 0.4, "texture": ExtResource("pry_5")}
+{"duration": 0.7, "texture": ExtResource("pry_3m_1")},
+{"duration": 1.7, "texture": ExtResource("pry_3m_2")},
+{"duration": 0.4, "texture": ExtResource("pry_3m_3")},
+{"duration": 1.1, "texture": ExtResource("pry_3m_4")},
+{"duration": 0.7, "texture": ExtResource("pry_3m_5")},
+{"duration": 2.1, "texture": ExtResource("pry_3m_6")},
+{"duration": 1.5, "texture": ExtResource("pry_3m_7")},
+{"duration": 0.5, "texture": ExtResource("pry_3m_8")}
 ],
 "loop": false,
 "name": &"pry",
@@ -151,13 +175,13 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["acid-spit"])
 Animation = &"spit"
-ImpactFrame = 2
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_pry"]
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/armor-rending-bite"])
 Animation = &"pry"
-ImpactFrame = 1
+ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_pump"]
 script = ExtResource("clip_script")
@@ -179,7 +203,7 @@ IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveStepSeconds = 1.3544
 AttackAnimation = &"attack"
-AttackImpactFrame = 2
+AttackImpactFrame = 5
 AttackEffect = ExtResource("attack_effect")
 HurtAnimation = &"hurt"
 PixelSize = 0.02

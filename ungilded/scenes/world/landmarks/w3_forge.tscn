@@ -44,6 +44,33 @@ Facing = Vector2(-1, 0)
 
 [node name="Things" type="Node3D" parent="."]
 
+; Things to look at. The words are in assets/story/ward/<name>_1.tres, and those with the Friend in <name>_friend.tres.
+[node name="forge_pot" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, 1.3)
+ReachSize = Vector3(1, 1, 1)
+LitThings = [NodePath("../../Room/Things/CratePot")]
+
+[node name="forge_grindstone" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.6, 0, 2.5)
+ReachSize = Vector3(1.7, 1, 1.4)
+LitThings = [NodePath("../../Room/Things/Grindstone")]
+
+[node name="forge_coal" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.9, 0, 3.9)
+ReachSize = Vector3(1.1, 1, 1.2)
+LitThings = [NodePath("../../Room/Things/Coal5")]
+
+[node name="forge_bellows" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0, 0.4)
+ReachSize = Vector3(1.4, 1, 1.2)
+LitThings = [NodePath("../../Room/Things/Bellows")]
+
+[node name="forge_nails" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 4.5)
+ReachSize = Vector3(1.6, 1, 1.1)
+LitThings = [NodePath("../../Room/wall_w/Nails")]
+; End of the things to look at.
+
 [node name="strongbox" parent="Things" instance=ExtResource("thing")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 0.2)
 ReachSize = Vector3(1.8, 1, 1.8)

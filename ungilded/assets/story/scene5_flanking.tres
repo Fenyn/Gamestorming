@@ -226,7 +226,7 @@ StageCues = Array[ExtResource("4_cue")]([SubResource("face_friend_back"), SubRes
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "Then we go through them. Do you recall the afternoons we spent perched in the rafters above the Adventurers' Guild?"
+Text = "Then we go through them. Do you recall the afternoons we spent perched in the rafters above the [guild]Adventurers' Guild[/guild]?"
 Emotion = 3
 StageCues = Array[ExtResource("4_cue")]([SubResource("face_player_friend"), SubResource("face_friend_player"), SubResource("shot_two")])
 

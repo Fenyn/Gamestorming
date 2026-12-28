@@ -183,19 +183,19 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["spear"])
 Animation = &"spear_thrust"
-ImpactFrame = 2
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_bite"]
 script = ExtResource("clip_script")
 Keys = Array[String](["bite", "jaws"])
 Animation = &"bite"
-ImpactFrame = 1
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_whip"]
 script = ExtResource("clip_script")
 Keys = Array[String](["tentacle"])
 Animation = &"whip"
-ImpactFrame = 1
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_puff"]
 script = ExtResource("clip_script")
@@ -217,7 +217,7 @@ IdleAnimation = &"spear"
 MoveAnimation = &"walk"
 MoveStepSeconds = 1.2909
 AttackAnimation = &"spear_thrust"
-AttackImpactFrame = 2
+AttackImpactFrame = 5
 HurtAnimation = &"hurt"
 PixelSize = 0.016875
 FootMarginPixels = 4.0

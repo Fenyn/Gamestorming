@@ -128,6 +128,7 @@ func _build(data: Dictionary) -> Node3D:
 		_set_export(area, "Keyed", e.get("keyed", false))
 		_set_export(area, "Door", e.get("door", ""))
 		_set_export(area, "DoorSide", e.get("door_side", -1))
+		_set_export(area, "StandsOpen", e.get("stands_open", false))
 	var spot_shapes := {}
 	for s in data.spots:
 		var size: Vector2i = s.size

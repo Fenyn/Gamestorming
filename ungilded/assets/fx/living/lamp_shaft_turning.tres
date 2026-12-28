@@ -4,5 +4,5 @@
 
 [resource]
 shader = ExtResource("shader")
-shader_parameter/colour = Color(0.43, 0.285, 0.155, 1)
+shader_parameter/colour = Color(0.25, 0.26, 0.31, 1)
 shader_parameter/turns = true

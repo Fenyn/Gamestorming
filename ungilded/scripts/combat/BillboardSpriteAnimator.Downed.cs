@@ -16,12 +16,13 @@ public partial class BillboardSpriteAnimator
 
     private bool _rising;
 
-    /// <summary>Lie down, open the eyes, or stand up. An awake body at ease gets to its feet over its rise clip;
-    /// everything else changes at once. Art without the picture keeps standing.</summary>
+    /// <summary>Lie down, open the eyes, or stand up. An awake body at ease gets to its feet over its rise clip, and
+    /// one struck down in a fight falls over its drop clip; everything else changes at once. Art without the picture keeps standing.</summary>
     public void SetLying(LyingPose pose)
     {
         if (Lying == pose || Frozen || !DownedArt) return;
         bool rises = _atEase && pose == LyingPose.None && Lying == LyingPose.Awake;
+        bool drops = !_atEase && pose == LyingPose.Unconscious && Lying == LyingPose.None;
         Lying = pose;
         _rising = false;
         _enemyActing = false;
@@ -32,7 +33,21 @@ public partial class BillboardSpriteAnimator
             _enemyActing = _rising = true;
             return;
         }
+        if (drops && _enemyDefinition!.DropAnimation is { IsEmpty: false } drop && PlayEnemyAnimation(drop) && _enemyAnimation.Animation == drop)
+        {
+            _hurtSpeed = 1;
+            _enemyActing = true;
+            return;
+        }
         PlayEnemyAnimation(StanceClip(_enemyDefinition!));
+    }
+
+    /// <summary>End a fall at once, for a body whose picture is about to freeze.</summary>
+    public void FinishDrop()
+    {
+        if (Lying == LyingPose.None || !_enemyActing || _enemyDefinition is not { } art || _enemyAnimation.Animation != art.DropAnimation) return;
+        _enemyActing = false;
+        PlayEnemyAnimation(LyingClip(art));
     }
 
     /// <summary>A body that walks off stops getting up.</summary>

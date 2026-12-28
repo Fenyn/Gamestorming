@@ -1,13 +1,7 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=135 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=139 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/glow_on.png" id="2_on"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/glow_off.png" id="3_off"]
 [ext_resource type="PackedScene" path="res://scenes/combat/flash_beetle_glow.tscn" id="4_glow"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_4.png" id="hurt_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_1.png" id="idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_2.png" id="idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/idle_3.png" id="idle_3"]
@@ -57,11 +51,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_23.png" id="dark_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_24.png" id="dark_24"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_1.png" id="bite_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_2.png" id="bite_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3.png" id="bite_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_4.png" id="bite_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_5.png" id="bite_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/flash_1.png" id="flash_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/flash_2.png" id="flash_2"]
@@ -131,6 +120,21 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_30.png" id="dark_walk_30"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_31.png" id="dark_walk_31"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/dark_walk_32.png" id="dark_walk_32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3m_1.png" id="bite_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3m_2.png" id="bite_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3m_3.png" id="bite_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3m_4.png" id="bite_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3m_5.png" id="bite_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3m_6.png" id="bite_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3m_7.png" id="bite_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3m_8.png" id="bite_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3m_9.png" id="bite_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/bite_3m_10.png" id="bite_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/flash_beetle/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -211,10 +215,11 @@ animations = [{
 "speed": 28.5714
 }, {
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
@@ -281,11 +286,16 @@ animations = [{
 "speed": 12.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("bite_1")},
-{"duration": 1.0, "texture": ExtResource("bite_2")},
-{"duration": 1.3, "texture": ExtResource("bite_3")},
-{"duration": 1.2, "texture": ExtResource("bite_4")},
-{"duration": 0.4, "texture": ExtResource("bite_5")}
+{"duration": 0.7, "texture": ExtResource("bite_3m_1")},
+{"duration": 0.6, "texture": ExtResource("bite_3m_2")},
+{"duration": 1.6, "texture": ExtResource("bite_3m_3")},
+{"duration": 1, "texture": ExtResource("bite_3m_4")},
+{"duration": 0.4, "texture": ExtResource("bite_3m_5")},
+{"duration": 1, "texture": ExtResource("bite_3m_6")},
+{"duration": 0.6, "texture": ExtResource("bite_3m_7")},
+{"duration": 1.6, "texture": ExtResource("bite_3m_8")},
+{"duration": 0.8, "texture": ExtResource("bite_3m_9")},
+{"duration": 0.7, "texture": ExtResource("bite_3m_10")}
 ],
 "loop": false,
 "name": &"bite",
@@ -306,7 +316,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["mandibles"])
 Animation = &"bite"
-ImpactFrame = 2
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_flash"]
 script = ExtResource("clip_script")
@@ -326,7 +336,7 @@ UnlitAnimation = &"unlit"
 UnlitMoveAnimation = &"unlit_walk"
 GlowScene = ExtResource("4_glow")
 AttackAnimation = &"bite"
-AttackImpactFrame = 2
+AttackImpactFrame = 5
 AttackEffect = ExtResource("attack_effect")
 HurtAnimation = &"hurt"
 PixelSize = 0.02

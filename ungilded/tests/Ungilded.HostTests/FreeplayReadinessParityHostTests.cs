@@ -79,7 +79,7 @@ public class FreeplayReadinessParityHostTests
     [TestCase("warpriest")] [TestCase("cloistered-cleric")]
     public void DoctrineGrantedOptionsAreNotAddedAsChoices(string doctrine)
     {
-        var build = new FreeplayBuild { HeroId = "tharr", Doctrine = doctrine, Deity = "nethys", DoctrineDomain = "magic" };
+        var build = new FreeplayBuild { HeroId = "tharr", Doctrine = doctrine, Deity = "thessora", DoctrineDomain = "magic" };
         var unlocked = Unlocks("all");
         var expected = build.Copy(); LegacyPrepare(expected, 5, unlocked);
         AssertReadiness(build, 5, unlocked);

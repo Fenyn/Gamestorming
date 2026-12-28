@@ -180,6 +180,9 @@ public abstract partial class LookDressing : Node3D
     /// <summary>The chest on board tile <paramref name="tile"/>, or the lever, sigil or body by it, or null.</summary>
     public virtual Node3D? ThingAt(Vector2I tile) => null;
 
+    /// <summary>The room detail a screen names on board tile <paramref name="tile"/>, or null.</summary>
+    public virtual Node3D? DetailAt(Vector2I tile) => null;
+
     /// <summary>The ladder, steps or hatch on board tile <paramref name="tile"/>, or null.</summary>
     public virtual Node3D? ClimbAt(Vector2I tile) => null;
 

@@ -159,8 +159,12 @@ public partial class FreeplayDirector : Node3D
         Session.ReleasePartyForCombat();
         var setup = Session.Run.Dungeon is { } dungeon ? DungeonFight(dungeon)
             : FreeplayEncounters.Build(DataManager.Instance, Session.Run, Session.Heroes, Session.FieldMounts());
-        return Session.Run.Current?.Kind == FreeplayNodeKind.Boss ? setup with { Music = "boss" } : setup;
+        return setup with { Music = FightMusic };
     }
+
+    /// <summary>The score of the fight the party is in.</summary>
+    private string FightMusic => Session.Run.Current?.Kind == FreeplayNodeKind.Boss ? "boss" : "battle";
+
     private async System.Threading.Tasks.Task OpenOverFrames()
     {
         var run = Session.Run;

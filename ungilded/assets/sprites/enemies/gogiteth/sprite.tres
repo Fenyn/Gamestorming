@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=108 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=114 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/idle_1.png" id="idle_1"]
@@ -63,16 +63,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/release_3.png" id="release_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_1.png" id="stab_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_2.png" id="stab_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_3.png" id="stab_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_4.png" id="stab_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_5.png" id="stab_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_1.png" id="stab2_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_2.png" id="stab2_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_3.png" id="stab2_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_4.png" id="stab2_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_5.png" id="stab2_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/run_1.png" id="run_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/run_2.png" id="run_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/run_3.png" id="run_3"]
@@ -101,6 +91,22 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/walk_18.png" id="walk_18"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/walk_19.png" id="walk_19"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/walk_20.png" id="walk_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_3m_1.png" id="stab_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_3m_2.png" id="stab_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_3m_3.png" id="stab_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_3m_4.png" id="stab_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_3m_5.png" id="stab_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_3m_6.png" id="stab_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_3m_7.png" id="stab_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab_3m_8.png" id="stab_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_3m_1.png" id="stab2_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_3m_2.png" id="stab2_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_3m_3.png" id="stab2_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_3m_4.png" id="stab2_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_3m_5.png" id="stab2_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_3m_6.png" id="stab2_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_3m_7.png" id="stab2_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gogiteth/stab2_3m_8.png" id="stab2_3m_8"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -234,22 +240,28 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.8, "texture": ExtResource("stab_1")},
-{"duration": 0.4, "texture": ExtResource("stab_2")},
-{"duration": 1.3, "texture": ExtResource("stab_3")},
-{"duration": 0.8, "texture": ExtResource("stab_4")},
-{"duration": 0.3, "texture": ExtResource("stab_5")}
+{"duration": 0.5, "texture": ExtResource("stab_3m_1")},
+{"duration": 0.6, "texture": ExtResource("stab_3m_2")},
+{"duration": 1.6, "texture": ExtResource("stab_3m_3")},
+{"duration": 0.8, "texture": ExtResource("stab_3m_4")},
+{"duration": 0.4, "texture": ExtResource("stab_3m_5")},
+{"duration": 1, "texture": ExtResource("stab_3m_6")},
+{"duration": 0.7, "texture": ExtResource("stab_3m_7")},
+{"duration": 0.5, "texture": ExtResource("stab_3m_8")}
 ],
 "loop": false,
 "name": &"stab",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.8, "texture": ExtResource("stab2_1")},
-{"duration": 0.4, "texture": ExtResource("stab2_2")},
-{"duration": 1.3, "texture": ExtResource("stab2_3")},
-{"duration": 0.8, "texture": ExtResource("stab2_4")},
-{"duration": 0.3, "texture": ExtResource("stab2_5")}
+{"duration": 0.5, "texture": ExtResource("stab2_3m_1")},
+{"duration": 1.3, "texture": ExtResource("stab2_3m_2")},
+{"duration": 0.4, "texture": ExtResource("stab2_3m_3")},
+{"duration": 1, "texture": ExtResource("stab2_3m_4")},
+{"duration": 0.6, "texture": ExtResource("stab2_3m_5")},
+{"duration": 1.7, "texture": ExtResource("stab2_3m_6")},
+{"duration": 0.7, "texture": ExtResource("stab2_3m_7")},
+{"duration": 0.6, "texture": ExtResource("stab2_3m_8")}
 ],
 "loop": false,
 "name": &"stab2",
@@ -286,13 +298,14 @@ ImpactFrame = 1
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/skittering-assault"])
 Animation = &"stab"
-ImpactFrame = 2
+ImpactFrame = 5
+LeftPixels = 5
 
 [sub_resource type="Resource" id="Clip_stab2"]
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/skittering-assault/2"])
 Animation = &"stab2"
-ImpactFrame = 2
+ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_run"]
 script = ExtResource("clip_script")

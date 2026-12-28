@@ -129,6 +129,7 @@ public partial class SoundBoard : Node
     public void EnterScene(string name, string ambienceOf = "", float seconds = 0f)
     {
         if (!Bank.Scores.TryGetValue(name, out var score)) return;
+        LeaveContact();
         if (seconds <= 0f) seconds = SceneFadeSeconds;
         GD.Print($"[Sound] scene {name}{(_carriesInto == name ? ", under the fight's music" : "")}");
         Scene.Play(score.Music, score.MusicDb, seconds, score.MusicFrom);
@@ -168,21 +169,48 @@ public partial class SoundBoard : Node
         Ambience.Play("", 0f, cut);
     }
 
-    /// <summary>Start a fight's music. The place's own waits under it.</summary>
+    /// <summary>The score that started at a contact whose fight has not opened yet, or empty.</summary>
+    private string _contact = "";
+
+    /// <summary>The party touched its foes: the fight's music starts here and goes on when <see cref="EnterFight"/> names it.</summary>
+    public void MeetFight(string name)
+    {
+        if (!Bank.Scores.ContainsKey(name)) return;
+        EnterFight(name);
+        _contact = name;
+    }
+
+    /// <summary>The place's music comes back if a contact's fight never opened.</summary>
+    public void LeaveContact()
+    {
+        if (_contact.Length == 0) return;
+        _contact = "";
+        LeaveFight();
+    }
+
+    /// <summary>Start a fight's music at full volume. The place's own waits under it. Music that began at the contact goes on.</summary>
     public void EnterFight(string name)
     {
         if (!Bank.Scores.TryGetValue(name, out var score)) return;
+        bool begun = _contact == name;
+        _contact = "";
+        if (begun)
+        {
+            GD.Print($"[Sound] fight {name} goes on from the contact");
+            return;
+        }
         _fighting = true;
         _carriesInto = "";
         GD.Print($"[Sound] fight {name}");
         Jingle.Stop();
         Scene.Hold(FightFadeSeconds);
-        Fight.Play(score.Music, score.MusicDb, FightFadeSeconds, score.MusicFrom);
+        Fight.Play(score.Music, score.MusicDb, 0f, score.MusicFrom);
     }
 
     /// <summary>The fight is decided: its short piece plays, then the place's music comes back.</summary>
     public void EndFight(bool won)
     {
+        _contact = "";
         if (!_fighting) return;
         _fighting = false;
         Fight.Play("", 0f, FightFadeSeconds);
@@ -196,10 +224,10 @@ public partial class SoundBoard : Node
         Jingle.Play();
     }
 
-    /// <summary>The fight went away undecided.</summary>
+    /// <summary>The fight went away undecided. Between a contact and its fight only an older board goes away.</summary>
     public void LeaveFight()
     {
-        if (!_fighting || _carriesInto.Length > 0) return;
+        if (!_fighting || _carriesInto.Length > 0 || _contact.Length > 0) return;
         _fighting = false;
         Fight.Play("", 0f, FightFadeSeconds);
         ReturnToScene();

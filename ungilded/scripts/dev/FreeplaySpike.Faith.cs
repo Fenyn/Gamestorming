@@ -15,12 +15,12 @@ public partial class FreeplaySpike
         var old = JsonSerializer.Deserialize<FreeplayBuild>("{\"HeroId\":\"tharr\"}")!;
         Check("Old Cleric saves keep Aveline and the healing font", old.Deity == "aveline"
             && PresetCharacters.BuildFreeplay(old, 2).Spellcasting.DivineFont.HasFont(DivineSpellCatalog.HealIdentity));
-        var build = new FreeplayBuild { HeroId = "tharr", Deity = "nethys", Font = DivineFontType.Harm,
+        var build = new FreeplayBuild { HeroId = "tharr", Deity = "thessora", Font = DivineFontType.Harm,
             LegacyEvilAligned = true, HealingFontSlots = 2, Picks = [new(1, FreeplayOptions.Class, "harming-hands"),
                 new(2, FreeplayOptions.Class, "versatile-font"), new(4, FreeplayOptions.Class, "command-undead")] };
         var copied = JsonSerializer.Deserialize<FreeplayBuild>(JsonSerializer.Serialize(build.Copy()))!;
         var hero = PresetCharacters.BuildFreeplay(copied, 6); var font = hero.Spellcasting.DivineFont;
-        Check("Nethys builds restore their font split and legacy access", hero.BuildChoices.Deity.DefinitionId == "nethys"
+        Check("Thessora builds restore their font split and legacy access", hero.BuildChoices.Deity.DefinitionId == "thessora"
             && hero.Features.ActiveFeatures.OfType<VersatileFontFeature>().Any() && hero.Features.ActiveFeatures.OfType<CommandUndeadFeature>().Any()
             && font.GetPreparedFontSlots(DivineSpellCatalog.HealIdentity) == 2 && font.GetPreparedFontSlots(DivineSpellCatalog.HarmIdentity) == 3);
         Check("Prepared fonts cannot be switched after construction", !font.TryPrepareFontSlots(5, 0));
@@ -29,15 +29,15 @@ public partial class FreeplaySpike
         var conviction = build.Copy(); conviction.Picks.Add(new(6, FreeplayOptions.Class, "undying-conviction"));
         Check("Command Undead unlocks Undying Conviction's control prerequisite in later feat slots",
             PresetCharacters.BuildFreeplay(conviction, 6).Features.ActiveFeatures.OfType<UndyingConvictionFeature>().Any());
-        Check("Nethys grants Arcana and its outside-tradition spells to the spellbook", hero.Skills.GetProficiency(Skill.Arcana) >= ProficiencyLevel.Trained
+        Check("Thessora grants Arcana and its outside-tradition spells to the spellbook", hero.Skills.GetProficiency(Skill.Arcana) >= ProficiencyLevel.Trained
             && FreeplaySpellbook.Eligible(hero, 1, 0).Any(spell => spell.SpellId == "force-barrage")
             && FreeplaySpellbook.Eligible(hero, 2, 0).Any(spell => spell.SpellId == "embed-message"));
         var granted = build.Copy();
         Check("Outside-tradition deity spells can be assigned and heightened in saved builds",
             FreeplaySpellbook.Assign(granted, hero, 3, 0, "force-barrage")
             && FreeplaySpellbook.BaseId(FreeplaySpellbook.Assigned(PresetCharacters.BuildFreeplay(granted, 6), 3)[0]) == "force-barrage");
-        Check("Each Nethys domain grants its executable focus spell", FreeplayFaith.Domains(build).All(domain =>
-            PresetCharacters.BuildFreeplay(new() { HeroId = "tharr", Deity = "nethys", Doctrine = "cloistered-cleric", DoctrineDomain = domain }, 3)
+        Check("Each Thessora domain grants its executable focus spell", FreeplayFaith.Domains(build).All(domain =>
+            PresetCharacters.BuildFreeplay(new() { HeroId = "tharr", Deity = "thessora", Doctrine = "cloistered-cleric", DoctrineDomain = domain }, 3)
                 .Spellcasting.LeveledSpells.Any(spell => spell.SpellId == ClericDomainCatalog.Create(domain).InitialSpell.SpellId)));
         var changed = FreeplayFaith.Change(build, "aveline", DivineFontType.Harm, SanctificationType.Unholy, true, 2, 6);
         Check("Changing deity removes incompatible faith feats and alignment", changed.Font == DivineFontType.Heal && !changed.LegacyEvilAligned

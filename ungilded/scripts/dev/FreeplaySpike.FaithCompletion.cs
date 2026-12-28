@@ -16,12 +16,12 @@ public partial class FreeplaySpike
         Check("All three remaining Cleric feats have native and Freeplay entries", new[] { "false-faith", "splinter-faith", "syncretism" }
             .All(id => ClericFeatCatalog.Ids.Contains(id) && FreeplayOptions.Find(id).Factory().FeatureId == id));
         var syncretic = new FreeplayBuild { HeroId = "tharr", Deity = "aveline", Alignment = LegacyAlignment.NeutralGood,
-            SyncreticDeity = "nethys", SyncreticDomain = "protection", Picks = [new(1, FreeplayOptions.Class, "syncretism")] };
+            SyncreticDeity = "thessora", SyncreticDomain = "protection", Picks = [new(1, FreeplayOptions.Class, "syncretism")] };
         var priest = PresetCharacters.BuildFreeplay(syncretic, 6);
         Check("Warpriest Syncretism retains the primary faith and gains the second favored weapon", priest.BuildChoices.Deity.DefinitionId == "aveline"
             && FavoredWeaponRules.GetFavoredWeapons(priest).Count == 2
             && FavoredWeaponRules.IsFavored(priest, Ungilded.Data.PresetDeities.Aveline.FavoredWeapon)
-            && FavoredWeaponRules.IsFavored(priest, Ungilded.Data.PresetDeities.Nethys.FavoredWeapon));
+            && FavoredWeaponRules.IsFavored(priest, FreeplayFaith.Deity("thessora").FavoredWeapon));
         var cloistered = syncretic.Copy(); cloistered.Doctrine = "cloistered-cleric";
         var scholar = PresetCharacters.BuildFreeplay(cloistered, 6);
         Check("Cloistered Syncretism grants the secondary domain's executable focus reaction", scholar.Spellcasting.LeveledSpells
@@ -52,8 +52,8 @@ public partial class FreeplaySpike
         var devotee = PresetCharacters.BuildFreeplay(droskar, 6);
         Check("Droskar's basic favored weapon is available without a blueprint", FreeplayEquipmentChoices.For(FreeplayRoster.Find("tharr"),
             FreeplayEquipmentSlot.Weapon, devotee, new()).Any(choice => choice.Id == "light-hammer" && choice.Starter && choice.CanEquip));
-        var nethysScholar = PresetCharacters.BuildFreeplay(new() { HeroId = "tharr", Deity = "nethys", Doctrine = "cloistered-cleric" }, 1);
-        var weapons = FreeplayEquipmentChoices.For(FreeplayRoster.Find("tharr"), FreeplayEquipmentSlot.Weapon, nethysScholar, new());
+        var magicScholar = PresetCharacters.BuildFreeplay(new() { HeroId = "tharr", Deity = "thessora", Doctrine = "cloistered-cleric" }, 1);
+        var weapons = FreeplayEquipmentChoices.For(FreeplayRoster.Find("tharr"), FreeplayEquipmentSlot.Weapon, magicScholar, new());
         Check("Changing faith grants its basic weapon while enforcing the previous weapon's proficiency", weapons.Any(choice => choice.Id == "staff" && choice.CanEquip)
             && weapons.Any(choice => choice.Id == "scimitar" && !choice.CanEquip));
         Check("Droskar exposes False Faith with its harmful font and unholy sanctification", devotee.Features.ActiveFeatures.OfType<FalseFaithFeature>().Any()
@@ -69,7 +69,7 @@ public partial class FreeplaySpike
             && session.Heroes.Single().Features.ActiveFeatures.OfType<SplinterFaithFeature>().Any());
         session.Run.Drafts.Add(new() { HeroId = "tharr", Level = 4, Slot = FreeplayOptions.Class });
         Check("Saved retraining permission does not offer Splinter in ordinary later drafts", session.PrepareDraft()?.Options.Contains("splinter-faith") != true);
-        var originalFaith = new FreeplayBuild { HeroId = "tharr", Deity = "nethys", Alignment = LegacyAlignment.NeutralEvil };
+        var originalFaith = new FreeplayBuild { HeroId = "tharr", Deity = "thessora", Alignment = LegacyAlignment.NeutralEvil };
         using var draftSession = new FreeplaySession(new() { Run = new() { Level = 2, Party = [originalFaith],
             Drafts = [new() { HeroId = "tharr", Level = 2, Slot = FreeplayOptions.Class, Options = ["syncretism"] }] } }, Rules);
         var changedAlignment = originalFaith.Copy(); changedAlignment.Alignment = LegacyAlignment.NeutralGood; changedAlignment.SyncreticDeity = "aveline";
@@ -78,6 +78,6 @@ public partial class FreeplaySpike
         var compatible = originalFaith.Copy(); compatible.SyncreticDeity = "droskar";
         Check("A locked Syncretism draft can select a compatible secondary faith without changing the primary",
             draftSession.Choose("syncretism", null, null, compatible) && draftSession.Heroes.Single().Features.ActiveFeatures.OfType<SyncretismFeature>().Any()
-            && draftSession.Heroes.Single().BuildChoices.Deity.DefinitionId == "nethys");
+            && draftSession.Heroes.Single().BuildChoices.Deity.DefinitionId == "thessora");
     }
 }

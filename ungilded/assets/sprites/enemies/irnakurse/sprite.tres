@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=89 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=91 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/idle_1.png" id="idle_1"]
@@ -59,14 +59,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/shout_10.png" id="shout_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/shout_11.png" id="shout_11"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_1.png" id="sustain_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_2.png" id="sustain_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_3.png" id="sustain_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_4.png" id="sustain_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_5.png" id="sustain_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_6.png" id="sustain_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_7.png" id="sustain_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_8.png" id="sustain_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/ribbon_1.png" id="ribbon_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/ribbon_2.png" id="ribbon_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/ribbon_3.png" id="ribbon_3"]
@@ -84,6 +76,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/walk_10.png" id="walk_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/walk_11.png" id="walk_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_3m_1.png" id="sustain_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_3m_2.png" id="sustain_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_3m_3.png" id="sustain_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_3m_4.png" id="sustain_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_3m_5.png" id="sustain_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_3m_6.png" id="sustain_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_3m_7.png" id="sustain_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_3m_8.png" id="sustain_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_3m_9.png" id="sustain_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/irnakurse/sustain_3m_10.png" id="sustain_3m_10"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -187,14 +189,16 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.3, "texture": ExtResource("sustain_1")},
-{"duration": 0.5, "texture": ExtResource("sustain_2")},
-{"duration": 1.1, "texture": ExtResource("sustain_3")},
-{"duration": 1, "texture": ExtResource("sustain_4")},
-{"duration": 1, "texture": ExtResource("sustain_5")},
-{"duration": 1.1, "texture": ExtResource("sustain_6")},
-{"duration": 0.8, "texture": ExtResource("sustain_7")},
-{"duration": 0.4, "texture": ExtResource("sustain_8")}
+{"duration": 0.7, "texture": ExtResource("sustain_3m_1")},
+{"duration": 1.7, "texture": ExtResource("sustain_3m_2")},
+{"duration": 0.5, "texture": ExtResource("sustain_3m_3")},
+{"duration": 1.1, "texture": ExtResource("sustain_3m_4")},
+{"duration": 1, "texture": ExtResource("sustain_3m_5")},
+{"duration": 1, "texture": ExtResource("sustain_3m_6")},
+{"duration": 0.6, "texture": ExtResource("sustain_3m_7")},
+{"duration": 1.7, "texture": ExtResource("sustain_3m_8")},
+{"duration": 0.8, "texture": ExtResource("sustain_3m_9")},
+{"duration": 0.4, "texture": ExtResource("sustain_3m_10")}
 ],
 "loop": false,
 "name": &"sustain",
@@ -224,7 +228,7 @@ script = ExtResource("clip_script")
 Keys = Array[String](["sustain-soul-scream"])
 Animation = &"sustain"
 ReleasePixel = Vector2i(109, 72)
-ImpactFrame = 2
+ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_ribbon"]
 script = ExtResource("clip_script")

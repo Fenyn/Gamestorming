@@ -44,6 +44,8 @@ public partial class TargetGlow : Node
     /// <summary>Light <paramref name="things"/>, which stand for <paramref name="over"/>, and let any other target go dark.</summary>
     public void Light(Node3D over, IReadOnlyList<GeometryInstance3D> things)
     {
+        // A map that is being taken down reports its spots as left, and there is no viewport to ask by then.
+        if (!IsInsideTree()) return;
         _over = over;
         if (_targets.Any(target => target.Over == over) || things.Count == 0) return;
         var lit = things.Select(Lit).OfType<LitThing>().ToList();

@@ -286,7 +286,7 @@ public partial class PrologueDirector
             case BeatKind.Dialogue:
                 break;
             case BeatKind.Encounter:
-                await LeadIn(stage, stage.ContactAsync(beat.Trigger));
+                await LeadIn(stage, stage.ContactAsync(beat.Trigger), Runner.MusicOf(beat.Encounter));
                 string next = !beat.EndsField && Runner.GoesOnInPlace(beat.Encounter) ? SceneAfter(index) : "";
                 Runner.StartFrom(stage.FightPlaces(beat.Trigger));
                 await stage.SuspendAsync(keep: next.Length > 0);
@@ -331,7 +331,7 @@ public partial class PrologueDirector
     /// the field and build the field again where the party stood.</summary>
     private async Task PlayFieldFight(IFieldStage stage, FieldEncounter fight)
     {
-        await LeadIn(stage, stage.ContactAsync(fight));
+        await LeadIn(stage, stage.ContactAsync(fight), "battle");
         await stage.SuspendAsync();
         if (_prepared != 0) Runner.Release(_prepared);
         _prepared = 0;

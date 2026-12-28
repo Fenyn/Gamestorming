@@ -22,7 +22,7 @@ public partial class DialogueBox
     /// <summary>The text panel's size, and the sides on which the talk shows portraits.</summary>
     private readonly record struct BoxFit(Vector2 Panel, bool Left, bool Right);
 
-    private readonly record struct Page(string Text, StringName Variation, bool Named);
+    private readonly record struct Page(string Text, StringName Variation, bool Named, int Size);
 
     /// <summary>The top edge of the box for <paramref name="sequence"/>, in viewport heights from the top. Null when no line shows in the normal box.</summary>
     public float? TopFor(DialogueSequence sequence)
@@ -63,13 +63,14 @@ public partial class DialogueBox
                 right |= speaker.Side == PortraitSide.Right;
             }
             if (ShowsName(line)) named = Mathf.Max(named, TextFit.Width(nameFont, line.Speaker, nameSize));
-            foreach (string page in PagesOf(line)) pages.Add(new Page(Plain(page), VariationOf(line), ShowsName(line)));
+            foreach (string page in PagesOf(line)) pages.Add(new Page(Plain(page), VariationOf(line), ShowsName(line),
+                SizeFor(page, _normal.Text.GetThemeFontSize("normal_font_size", VariationOf(line)))));
         }
         if (pages.Count == 0) return null;
 
         var margins = _panel.GetThemeStylebox("panel").GetMinimumSize();
         float nameHeight = nameFont.GetHeight(nameSize) + _column.GetThemeConstant("separation");
-        foreach (var page in pages) widest = Mathf.Max(widest, TextFit.Width(FontOf(page), page.Text, SizeOf(page)));
+        foreach (var page in pages) widest = Mathf.Max(widest, TextFit.Width(FontOf(page), page.Text, page.Size));
         float width = Mathf.Min(Mathf.Max(widest, named), MaxPanelWidth - margins.X - WidthSlack);
         width = Mathf.Max(named, TextFit.Narrowest(width, HeightAt));
 
@@ -83,21 +84,19 @@ public partial class DialogueBox
             foreach (var page in pages)
             {
                 var font = FontOf(page);
-                int fontSize = SizeOf(page);
-                float row = font.GetHeight(fontSize) + _normal.Text.GetThemeConstant("line_separation", page.Variation);
-                most = Mathf.Max(most, TextFit.Rows(font, page.Text, at + 1f, fontSize) * row + (page.Named ? nameHeight : 0f));
+                float row = font.GetHeight(page.Size) + _normal.Text.GetThemeConstant("line_separation", page.Variation);
+                most = Mathf.Max(most, TextFit.Rows(font, page.Text, at + 1f, page.Size) * row + (page.Named ? nameHeight : 0f));
             }
             return most;
         }
 
         Font FontOf(Page page) => _normal.Text.GetThemeFont("normal_font", page.Variation);
-        int SizeOf(Page page) => _normal.Text.GetThemeFontSize("normal_font_size", page.Variation);
     }
 
     /// <summary>The words of <paramref name="page"/> without markup.</summary>
     private string Plain(string page)
     {
-        _normal.Text.Text = page;
+        _normal.Text.Text = WithLooks(page);
         return _normal.Text.GetParsedText();
     }
 

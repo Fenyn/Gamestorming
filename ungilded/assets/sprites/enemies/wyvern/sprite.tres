@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=102 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=110 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/idle_1.png" id="idle_1"]
@@ -39,20 +39,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/attack_12.png" id="attack_12"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/attack_13.png" id="attack_13"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/attack_14.png" id="attack_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_4.png" id="hurt_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_5.png" id="hurt_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_6.png" id="hurt_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_7.png" id="hurt_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_1.png" id="stinger_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_2.png" id="stinger_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_3.png" id="stinger_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_4.png" id="stinger_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_5.png" id="stinger_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_6.png" id="stinger_6"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hold_1.png" id="hold_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hold_2.png" id="hold_2"]
@@ -68,9 +54,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/squeeze_3.png" id="squeeze_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/release_2.png" id="release_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/sting_1.png" id="sting_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/sting_2.png" id="sting_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/sting_3.png" id="sting_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/run_1.png" id="run_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/run_2.png" id="run_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/run_3.png" id="run_3"]
@@ -79,32 +62,54 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/run_6.png" id="run_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/run_7.png" id="run_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/run_8.png" id="run_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_1.png" id="dive_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_2.png" id="dive_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3.png" id="dive_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_4.png" id="dive_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_5.png" id="dive_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_6.png" id="dive_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_7.png" id="dive_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_8.png" id="dive_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_9.png" id="dive_9"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/nail_1.png" id="nail_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/nail_2.png" id="nail_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/nail_3.png" id="nail_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/nail_4.png" id="nail_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/nail_5.png" id="nail_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3m_1.png" id="dive_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3m_2.png" id="dive_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3m_3.png" id="dive_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3m_4.png" id="dive_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3m_5.png" id="dive_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3m_6.png" id="dive_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3m_7.png" id="dive_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3m_8.png" id="dive_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3m_9.png" id="dive_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3m_10.png" id="dive_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/dive_3m_11.png" id="dive_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/sting_3m_1.png" id="sting_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/sting_3m_2.png" id="sting_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/sting_3m_3.png" id="sting_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/sting_3m_4.png" id="sting_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/sting_3m_5.png" id="sting_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/sting_3m_6.png" id="sting_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/sting_3m_7.png" id="sting_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/sting_3m_8.png" id="sting_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_3m_1.png" id="stinger_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_3m_2.png" id="stinger_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_3m_3.png" id="stinger_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_3m_4.png" id="stinger_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_3m_5.png" id="stinger_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_3m_6.png" id="stinger_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_3m_7.png" id="stinger_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_3m_8.png" id="stinger_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_3m_9.png" id="stinger_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/stinger_3m_10.png" id="stinger_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/wyvern/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
 "frames": [
-{"duration": 0.55, "texture": ExtResource("hurt_1")},
-{"duration": 0.5, "texture": ExtResource("hurt_2")},
-{"duration": 0.5, "texture": ExtResource("hurt_3")},
-{"duration": 0.5, "texture": ExtResource("hurt_4")},
-{"duration": 0.5, "texture": ExtResource("hurt_5")},
-{"duration": 0.5, "texture": ExtResource("hurt_6")},
-{"duration": 0.5, "texture": ExtResource("hurt_7")},
-{"duration": 0.5, "texture": ExtResource("hurt_8")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.3, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.8, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1.1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
@@ -161,12 +166,16 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.3, "texture": ExtResource("stinger_1")},
-{"duration": 0.6, "texture": ExtResource("stinger_2")},
-{"duration": 1.5, "texture": ExtResource("stinger_3")},
-{"duration": 1.1, "texture": ExtResource("stinger_4")},
-{"duration": 0.8, "texture": ExtResource("stinger_5")},
-{"duration": 0.4, "texture": ExtResource("stinger_6")}
+{"duration": 0.7, "texture": ExtResource("stinger_3m_1")},
+{"duration": 0.6, "texture": ExtResource("stinger_3m_2")},
+{"duration": 1.6, "texture": ExtResource("stinger_3m_3")},
+{"duration": 0.8, "texture": ExtResource("stinger_3m_4")},
+{"duration": 0.5, "texture": ExtResource("stinger_3m_5")},
+{"duration": 1, "texture": ExtResource("stinger_3m_6")},
+{"duration": 0.6, "texture": ExtResource("stinger_3m_7")},
+{"duration": 1.6, "texture": ExtResource("stinger_3m_8")},
+{"duration": 0.8, "texture": ExtResource("stinger_3m_9")},
+{"duration": 0.6, "texture": ExtResource("stinger_3m_10")}
 ],
 "loop": false,
 "name": &"stinger",
@@ -211,9 +220,14 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.8, "texture": ExtResource("sting_1")},
-{"duration": 1.4, "texture": ExtResource("sting_2")},
-{"duration": 0.9, "texture": ExtResource("sting_3")}
+{"duration": 0.5, "texture": ExtResource("sting_3m_1")},
+{"duration": 0.5, "texture": ExtResource("sting_3m_2")},
+{"duration": 1.5, "texture": ExtResource("sting_3m_3")},
+{"duration": 0.4, "texture": ExtResource("sting_3m_4")},
+{"duration": 1, "texture": ExtResource("sting_3m_5")},
+{"duration": 0.5, "texture": ExtResource("sting_3m_6")},
+{"duration": 1.4, "texture": ExtResource("sting_3m_7")},
+{"duration": 0.7, "texture": ExtResource("sting_3m_8")}
 ],
 "loop": false,
 "name": &"sting",
@@ -234,15 +248,17 @@ animations = [{
 "speed": 24.0
 }, {
 "frames": [
-{"duration": 0.8, "texture": ExtResource("dive_1")},
-{"duration": 0.7, "texture": ExtResource("dive_2")},
-{"duration": 1.2, "texture": ExtResource("dive_3")},
-{"duration": 1.2, "texture": ExtResource("dive_4")},
-{"duration": 0.9, "texture": ExtResource("dive_5")},
-{"duration": 0.8, "texture": ExtResource("dive_6")},
-{"duration": 0.8, "texture": ExtResource("dive_7")},
-{"duration": 0.6, "texture": ExtResource("dive_8")},
-{"duration": 0.3, "texture": ExtResource("dive_9")}
+{"duration": 0.6, "texture": ExtResource("dive_3m_1")},
+{"duration": 0.6, "texture": ExtResource("dive_3m_2")},
+{"duration": 1.5, "texture": ExtResource("dive_3m_3")},
+{"duration": 0.6, "texture": ExtResource("dive_3m_4")},
+{"duration": 1, "texture": ExtResource("dive_3m_5")},
+{"duration": 0.6, "texture": ExtResource("dive_3m_6")},
+{"duration": 1.6, "texture": ExtResource("dive_3m_7")},
+{"duration": 0.9, "texture": ExtResource("dive_3m_8")},
+{"duration": 0.7, "texture": ExtResource("dive_3m_9")},
+{"duration": 0.6, "texture": ExtResource("dive_3m_10")},
+{"duration": 0.5, "texture": ExtResource("dive_3m_11")}
 ],
 "loop": false,
 "name": &"dive",
@@ -264,7 +280,8 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["stinger"])
 Animation = &"stinger"
-ImpactFrame = 2
+ImpactFrame = 5
+LeftPixels = 17
 
 [sub_resource type="Resource" id="Clip_hold"]
 script = ExtResource("clip_script")
@@ -282,7 +299,8 @@ ImpactFrame = 1
 script = ExtResource("clip_script")
 Keys = Array[String](["held/stinger"])
 Animation = &"sting"
-ImpactFrame = 1
+ImpactFrame = 4
+LeftPixels = 13
 
 [sub_resource type="Resource" id="Clip_run"]
 script = ExtResource("clip_script")
@@ -294,7 +312,7 @@ ImpactFrame = 0
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/powerful-dive"])
 Animation = &"dive"
-ImpactFrame = 2
+ImpactFrame = 4
 
 [sub_resource type="Resource" id="Clip_nail"]
 script = ExtResource("clip_script")

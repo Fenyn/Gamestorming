@@ -21,24 +21,6 @@
     ]
    },
    {
-    "id": "armored-cloak",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.ArmorBlueprints"
-    ]
-   },
-   {
-    "id": "atlatl",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
     "id": "bastard-sword",
     "modes": [
      "freeplay"
@@ -123,24 +105,6 @@
     ]
    },
    {
-    "id": "broadspear",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
-    "id": "buckle-armor",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.ArmorBlueprints"
-    ]
-   },
-   {
     "id": "ceramic-plate",
     "modes": [
      "freeplay"
@@ -169,15 +133,6 @@
     ],
     "sources": [
      "query:FreeplayEquipment.ArmorBlueprints"
-    ]
-   },
-   {
-    "id": "chakram",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
     ]
    },
    {
@@ -270,15 +225,6 @@
     ]
    },
    {
-    "id": "exquisite-sword-cane-sheath",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
     "id": "falcata",
     "modes": [
      "freeplay"
@@ -357,15 +303,6 @@
     ],
     "sources": [
      "query:FreeplayEquipment.ArmorBlueprints"
-    ]
-   },
-   {
-    "id": "gada",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
     ]
    },
    {
@@ -458,15 +395,6 @@
     ],
     "sources": [
      "freeplay/FreeplayEquipment.cs",
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
-    "id": "griffon-cane",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
      "query:FreeplayEquipment.Blueprints"
     ]
    },
@@ -575,15 +503,6 @@
    },
    {
     "id": "knuckle-duster",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
-    "id": "kris",
     "modes": [
      "freeplay"
     ],
@@ -777,15 +696,6 @@
     ]
    },
    {
-    "id": "monkeys-fist",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
     "id": "morningstar",
     "modes": [
      "freeplay"
@@ -849,15 +759,6 @@
     ]
    },
    {
-    "id": "probing-cane",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
     "id": "quilted-armor",
     "modes": [
      "freeplay"
@@ -899,15 +800,6 @@
    },
    {
     "id": "reinforced-stock",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
-    "id": "reinforced-wheels",
     "modes": [
      "freeplay"
     ],
@@ -1171,24 +1063,6 @@
     ]
    },
    {
-    "id": "talwar",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
-    "id": "throwing-knife",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
     "id": "trident",
     "modes": [
      "freeplay"
@@ -1228,24 +1102,6 @@
     ]
    },
    {
-    "id": "wheel-blades",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
-    "id": "wheel-spikes",
-    "modes": [
-     "freeplay"
-    ],
-    "sources": [
-     "query:FreeplayEquipment.Blueprints"
-    ]
-   },
-   {
     "id": "whip",
     "modes": [
      "freeplay"
@@ -1278,294 +1134,6 @@
    }
   ],
   "creatures": [
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "alchemical-golem",
-    "name": "Alchemical Golem",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "black-dragon-young",
-    "name": "Black Dragon (Young)",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "bloodseeker",
-    "name": "Bloodseeker",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "bunyip",
-    "name": "Bunyip",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "centaur",
-    "name": "Centaur",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "chuul",
-    "name": "Chuul",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "clay-golem",
-    "name": "Clay Golem",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "cloaker",
-    "name": "Cloaker",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "ettin",
-    "name": "Ettin",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "flesh-golem",
-    "name": "Flesh Golem",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "gelatinous-cube",
-    "name": "Gelatinous Cube",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "ghast",
-    "name": "Ghast",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "ghoul",
-    "name": "Ghoul",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "giant-mantis",
-    "name": "Giant Mantis",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "gibbering-mouther",
-    "name": "Gibbering Mouther",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "hill-giant",
-    "name": "Hill Giant",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "iron-golem",
-    "name": "Iron Golem",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "kapoacinth",
-    "name": "Kapoacinth",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "ochre-jelly",
-    "name": "Ochre Jelly",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "otyugh",
-    "name": "Otyugh",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "owlbear",
-    "name": "Owlbear",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "roper",
-    "name": "Roper",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "rust-monster",
-    "name": "Rust Monster",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "salamander",
-    "name": "Salamander",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "sea-devil-baron",
-    "name": "Sea Devil Baron",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "sea-devil-brute",
-    "name": "Sea Devil Brute",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "sea-devil-scout",
-    "name": "Sea Devil Scout",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "shambler",
-    "name": "Shambler",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "skum",
-    "name": "Skum",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "stone-golem",
-    "name": "Stone Golem",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "tidal-master",
-    "name": "Tidal Master",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "troll",
-    "name": "Troll",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "troll-king",
-    "name": "Troll King",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "web-lurker",
-    "name": "Web Lurker",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "white-dragon-young",
-    "name": "White Dragon (Young)",
-    "modes": [
-     "freeplay"
-    ]
-   },
-   {
-    "pack": "pathfinder-bestiary",
-    "slug": "xorn",
-    "name": "Xorn",
-    "modes": [
-     "freeplay"
-    ]
-   },
    {
     "pack": "pathfinder-monster-core",
     "slug": "aapoph-granitescale",
@@ -3610,28 +3178,7 @@
     ]
    },
    {
-    "id": "advanced-weaponry",
-    "modes": [
-     "shared"
-    ],
-    "sources": [
-     "data/ActionDetails.HostRules.cs",
-     "presets/RosterFeats.cs",
-     "rules/RosterFeatAction.cs"
-    ]
-   },
-   {
     "id": "advantageous-assault",
-    "modes": [
-     "shared"
-    ],
-    "sources": [
-     "combat/actions/SkillActionCatalog.Granted.cs",
-     "data/ActionDetails.HostRules.cs"
-    ]
-   },
-   {
-    "id": "agile-shield-grip",
     "modes": [
      "shared"
     ],
@@ -3887,15 +3434,6 @@
     ]
    },
    {
-    "id": "devoted-guardian",
-    "modes": [
-     "shared"
-    ],
-    "sources": [
-     "combat/actions/SkillActionCatalog.Granted.cs"
-    ]
-   },
-   {
     "id": "diehard",
     "modes": [
      "freeplay"
@@ -4003,15 +3541,6 @@
     ]
    },
    {
-    "id": "dragging-strike",
-    "modes": [
-     "shared"
-    ],
-    "sources": [
-     "combat/actions/SkillActionCatalog.Granted.cs"
-    ]
-   },
-   {
     "id": "dread-striker",
     "modes": [
      "shared"
@@ -4068,18 +3597,6 @@
     ]
    },
    {
-    "id": "eidolons-opportunity",
-    "modes": [
-     "shared"
-    ],
-    "sources": [
-     "data/ActionDetails.Modifiers.cs",
-     "data/ActionDetails.Options.cs",
-     "presets/PresetEidolon.cs",
-     "presets/RosterFeats.cs"
-    ]
-   },
-   {
     "id": "esoteric-warden",
     "modes": [
      "shared"
@@ -4089,25 +3606,6 @@
      "presets/RosterFeats.cs",
      "rules/FeatEncounter.cs",
      "rules/RosterFeatRules.cs"
-    ]
-   },
-   {
-    "id": "everstand-stance",
-    "modes": [
-     "shared"
-    ],
-    "sources": [
-     "combat/actions/SkillActionCatalog.Granted.cs",
-     "data/ActionDetails.HostRules.cs"
-    ]
-   },
-   {
-    "id": "everstand-strike",
-    "modes": [
-     "shared"
-    ],
-    "sources": [
-     "combat/actions/SkillActionCatalog.Granted.cs"
     ]
    },
    {
@@ -4140,17 +3638,6 @@
      "data/ActionDetails.Options.cs",
      "rules/ClassAction.cs",
      "rules/ClassActions.cs"
-    ]
-   },
-   {
-    "id": "fanes-fourberie",
-    "modes": [
-     "freeplay",
-     "shared"
-    ],
-    "sources": [
-     "freeplay/FreeplayDirector.Shop.cs",
-     "presets/PresetFreeplay.cs"
     ]
    },
    {
@@ -4363,15 +3850,6 @@
     ]
    },
    {
-    "id": "knock-sense",
-    "modes": [
-     "shared"
-    ],
-    "sources": [
-     "combat/actions/SkillActionCatalog.Granted.cs"
-    ]
-   },
-   {
     "id": "lightning-swap",
     "modes": [
      "shared"
@@ -4449,21 +3927,6 @@
      "data/ActionDetails.Options.cs",
      "presets/RosterFeats.cs",
      "rules/RosterFeatRules.cs"
-    ]
-   },
-   {
-    "id": "minor-magic",
-    "modes": [
-     "freeplay",
-     "shared"
-    ],
-    "sources": [
-     "freeplay/FreeplayDirector.Choices.cs",
-     "freeplay/FreeplayDirector.MinorMagic.cs",
-     "freeplay/FreeplayDirector.Retraining.cs",
-     "freeplay/FreeplayDirector.Run.cs",
-     "freeplay/FreeplaySession.cs",
-     "presets/PresetFreeplay.cs"
     ]
    },
    {
@@ -4711,19 +4174,6 @@
     ]
    },
    {
-    "id": "reinforce-eidolon",
-    "modes": [
-     "shared"
-    ],
-    "sources": [
-     "combat/AbilityBadges.cs",
-     "combat/FeatAi.cs",
-     "data/ActionDetails.HostRules.cs",
-     "presets/RosterFeats.cs",
-     "rules/RosterFeatAction.cs"
-    ]
-   },
-   {
     "id": "renewed-vigor",
     "modes": [
      "shared"
@@ -4940,20 +4390,6 @@
     ]
    },
    {
-    "id": "spell-parry",
-    "modes": [
-     "shared"
-    ],
-    "sources": [
-     "combat/AbilityBadges.cs",
-     "combat/FeatAi.cs",
-     "data/ActionDetails.HostRules.cs",
-     "presets/RosterFeats.cs",
-     "rules/RosterFeatAction.cs",
-     "rules/RosterFeatRules.cs"
-    ]
-   },
-   {
     "id": "spellstrike",
     "modes": [
      "shared"
@@ -5112,15 +4548,6 @@
     ]
    },
    {
-    "id": "united-assault",
-    "modes": [
-     "shared"
-    ],
-    "sources": [
-     "combat/actions/SkillActionCatalog.Granted.cs"
-    ]
-   },
-   {
     "id": "unleash-psyche",
     "modes": [
      "shared"
@@ -5214,15 +4641,15 @@
   },
   "equipment": {
    "loaded": 1268,
-   "referenced": 133
+   "referenced": 117
   },
   "creatures": {
    "loaded": 659,
-   "referenced": 243
+   "referenced": 207
   },
   "feats": {
    "indexed": 6810,
-   "referenced": 146
+   "referenced": 133
   }
  }
 }

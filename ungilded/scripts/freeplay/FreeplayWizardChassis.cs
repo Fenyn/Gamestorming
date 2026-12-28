@@ -38,7 +38,9 @@ public sealed class FreeplayWizardChoice
 /// <summary>Freeplay wiring for the Core wizard chassis (<see cref="WizardChassis"/>).</summary>
 public static class FreeplayWizardChassis
 {
-    public static readonly string[] Schools = WizardSchoolCatalog.Ids.ToArray();
+    /// <summary>The School of Magical Technologies teaches spells the game may not use.</summary>
+    private const string ClosedSchool = "magical-technologies";
+    public static readonly string[] Schools = WizardSchoolCatalog.Ids.Where(id => id != ClosedSchool).ToArray();
     public static readonly string[] Theses = ArcaneThesisCatalog.All.Select(ArcaneThesisCatalog.IdOf).ToArray();
     private const string Hero = "fenwick";
 
@@ -46,7 +48,7 @@ public static class FreeplayWizardChassis
     public static FreeplayWizardChoice Choice(FreeplayBuild build)
     {
         var choice = build.Wizard?.Copy() ?? new FreeplayWizardChoice();
-        if (!WizardSchoolCatalog.Has(choice.School)) choice.School = WizardSchoolCatalog.BattleMagic;
+        if (!Schools.Contains(choice.School)) choice.School = WizardSchoolCatalog.BattleMagic;
         var entry = WizardSchoolCatalog.Get(choice.School);
         if (entry.FindBranch(choice.Branch) == null) choice.Branch = entry.RequiresBranch ? entry.Branches[0].Id : null;
         if (!ArcaneThesisCatalog.TryParse(choice.Thesis, out _)) choice.Thesis = "spell-blending";

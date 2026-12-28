@@ -43,6 +43,7 @@ public partial class TitleScreen : Control
         _load.Pressed += () => _saves.OpenToLoad(StorySaves.Newest()?.Number ?? 1);
         _saves.Chosen += Load;
         _saves.Cancelled += () => UiFocus.Grab(_load);
+        GetNode<Label>("%Version").Text = $"v{ProjectSettings.GetSetting("application/config/version").AsString()}";
         _story.Pressed += OpenChapters;
         _prologue.Pressed += StartPrologue;
         _optionsButton.Pressed += OpenOptions;

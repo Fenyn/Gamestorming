@@ -149,6 +149,18 @@ public partial class LookScene : Node3D
     /// <summary>The <see cref="KeyRim"/> of the look switched on last.</summary>
     public static float ActiveKeyRim => _tintOwner?.KeyRim ?? 0f;
 
+    /// <summary>Share of the ambient light the sprites take, 0..1. Below 1 a body away from the lamps sinks into the dusk.</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float SpriteAmbient { get; set; } = 1f;
+
+    /// <summary>The <see cref="SpriteAmbient"/> of the look switched on last.</summary>
+    public static float ActiveSpriteAmbient => _tintOwner?.SpriteAmbient ?? 1f;
+
+    /// <summary>Share of the lamps' light the sprites take, 0..1.</summary>
+    [Export(PropertyHint.Range, "0,1,0.05")] public float SpriteLamps { get; set; } = 1f;
+
+    /// <summary>The <see cref="SpriteLamps"/> of the look switched on last.</summary>
+    public static float ActiveSpriteLamps => _tintOwner?.SpriteLamps ?? 1f;
+
     private static LookScene? _tintOwner;
 
     /// <summary>Shader global names, declared in project.godot and read by look_halo.gdshaderinc.</summary>

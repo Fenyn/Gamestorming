@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=79 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=87 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_1.png" id="walk_1"]
@@ -13,18 +13,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_10.png" id="walk_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_11.png" id="walk_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/walk_12.png" id="walk_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_4.png" id="hurt_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_7.png" id="attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_8.png" id="attack_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_1.png" id="idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_2.png" id="idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/idle_3.png" id="idle_3"]
@@ -75,28 +63,56 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/release_3.png" id="release_3"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_11.png" id="attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_12.png" id="attack_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_13.png" id="attack_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_14.png" id="attack_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/attack_3m_15.png" id="attack_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/plague_zombie/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.6, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.9, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("attack_1")},
-{"duration": 0.7, "texture": ExtResource("attack_2")},
-{"duration": 1.3, "texture": ExtResource("attack_3")},
-{"duration": 0.5, "texture": ExtResource("attack_4")},
-{"duration": 0.9, "texture": ExtResource("attack_5")},
-{"duration": 1.2, "texture": ExtResource("attack_6")},
-{"duration": 0.8, "texture": ExtResource("attack_7")},
-{"duration": 0.5, "texture": ExtResource("attack_8")}
+{"duration": 0.6, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_2")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_4")},
+{"duration": 1, "texture": ExtResource("attack_3m_5")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.3, "texture": ExtResource("attack_3m_7")},
+{"duration": 1, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_10")},
+{"duration": 0.9, "texture": ExtResource("attack_3m_11")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_12")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_13")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_14")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_15")}
 ],
 "loop": false,
 "name": &"attack",
@@ -207,7 +223,7 @@ IdleAnimation = &"rest"
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"
 AttackAnimation = &"attack"
-AttackImpactFrame = 3
+AttackImpactFrame = 7
 
 HurtAnimation = &"hurt"
 MoveAnimation = &"walk"

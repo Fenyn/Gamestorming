@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=57 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=64 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_bite.tscn" id="attack_effect"]
@@ -7,16 +7,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/idle_3.png" id="idle_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/idle_4.png" id="idle_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/idle_5.png" id="idle_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hurt_4.png" id="hurt_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hold_1.png" id="hold_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hold_2.png" id="hold_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hold_3.png" id="hold_3"]
@@ -52,6 +42,22 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_13.png" id="walk_13"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_14.png" id="walk_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/walk_15.png" id="walk_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/attack_3m_11.png" id="attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/python/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -77,22 +83,28 @@ animations = [{
 "speed": 25.0000
 }, {
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.8, "texture": ExtResource("attack_1")},
-{"duration": 1.3, "texture": ExtResource("attack_2")},
-{"duration": 1, "texture": ExtResource("attack_3")},
-{"duration": 1.2, "texture": ExtResource("attack_4")},
-{"duration": 1, "texture": ExtResource("attack_5")},
-{"duration": 0.6, "texture": ExtResource("attack_6")}
+{"duration": 0.8, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 1, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_7")},
+{"duration": 1.7, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_10")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -192,7 +204,7 @@ MoveStepSeconds = 0.4720
 HeldAnimation = &"held"
 ReleaseAnimation = &"release"
 AttackAnimation = &"attack"
-AttackImpactFrame = 2
+AttackImpactFrame = 5
 AttackEffect = ExtResource("attack_effect")
 HurtAnimation = &"hurt"
 PixelSize = 0.02

@@ -11,7 +11,9 @@ public sealed record FreeplayHero(string Id, string Name, string Class, bool Sta
 
 public static class FreeplayRoster
 {
-    public static readonly IReadOnlyList<FreeplayHero> All = Create();
+    /// <summary>The Magus and the Summoner are not under the ORC licence, so their heroes wait for another class.</summary>
+    private static readonly string[] HiddenClasses = ["Magus", "Summoner"];
+    public static readonly IReadOnlyList<FreeplayHero> All = Create().Where(h => !HiddenClasses.Contains(h.Class)).ToList();
     public static FreeplayHero Find(string id) => All.First(h => h.Id == id);
     private static List<FreeplayHero> Create()
     {

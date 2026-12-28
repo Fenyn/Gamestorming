@@ -1,0 +1,37 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/GroundMark.cs" id="1"]
+[ext_resource type="Shader" path="res://scenes/fx/marks/mark_ground.gdshader" id="2"]
+
+[sub_resource type="ShaderMaterial" id="skin"]
+shader = ExtResource("2")
+
+[sub_resource type="StandardMaterial3D" id="stone"]
+albedo_color = Color(0.36, 0.33, 0.3, 1)
+roughness = 1.0
+metallic_specular = 0.1
+
+[sub_resource type="SphereMesh" id="chip"]
+material = SubResource("stone")
+radius = 0.6
+height = 1.0
+radial_segments = 5
+rings = 1
+
+[sub_resource type="MultiMesh" id="stones"]
+transform_format = 1
+mesh = SubResource("chip")
+
+[node name="GroundMark" type="Node3D" node_paths=PackedStringArray("Skin", "Stones")]
+script = ExtResource("1")
+Skin = NodePath("Skin")
+Stones = NodePath("Stones")
+
+[node name="Skin" type="MeshInstance3D" parent="."]
+layers = 1
+material_override = SubResource("skin")
+cast_shadow = 0
+
+[node name="Stones" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("stones")
+cast_shadow = 0

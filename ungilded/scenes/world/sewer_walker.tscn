@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+; The party leader in the story sewer. The Friend's lantern lights the rooms there, so the leader's own glow, which has no shadow, is weak.
+
+[ext_resource type="PackedScene" path="res://scenes/world/party_walker.tscn" id="1_walker"]
+
+[node name="PartyWalker" instance=ExtResource("1_walker")]
+
+[node name="Lantern" parent="." index="1"]
+light_energy = 0.25

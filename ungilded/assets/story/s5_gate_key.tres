@@ -52,7 +52,7 @@ StageCues = Array[ExtResource("4_cue")]([SubResource("player_friend")])
 [sub_resource type="Resource" id="l05"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "... Aveline guide us."
+Text = "[whisper]... Aveline guide us.[/whisper]"
 Emotion = 4
 
 [resource]

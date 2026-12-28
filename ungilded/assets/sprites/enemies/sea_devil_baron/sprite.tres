@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=65 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=68 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/idle_1.png" id="idle_1"]
@@ -47,20 +47,23 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_1.png" id="claws_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_2.png" id="claws_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3.png" id="claws_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_4.png" id="claws_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_5.png" id="claws_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_6.png" id="claws_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_7.png" id="claws_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_8.png" id="claws_8"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/manners_1.png" id="manners_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/manners_2.png" id="manners_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/manners_3.png" id="manners_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/manners_4.png" id="manners_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/manners_5.png" id="manners_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3m_1.png" id="claws_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3m_2.png" id="claws_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3m_3.png" id="claws_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3m_4.png" id="claws_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3m_5.png" id="claws_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3m_6.png" id="claws_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3m_7.png" id="claws_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3m_8.png" id="claws_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3m_9.png" id="claws_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3m_10.png" id="claws_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/sea_devil_baron/claws_3m_11.png" id="claws_3m_11"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -129,14 +132,17 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.3, "texture": ExtResource("claws_1")},
-{"duration": 0.9, "texture": ExtResource("claws_2")},
-{"duration": 0.9, "texture": ExtResource("claws_3")},
-{"duration": 1.1, "texture": ExtResource("claws_4")},
-{"duration": 1.0, "texture": ExtResource("claws_5")},
-{"duration": 0.9, "texture": ExtResource("claws_6")},
-{"duration": 0.8, "texture": ExtResource("claws_7")},
-{"duration": 0.3, "texture": ExtResource("claws_8")}
+{"duration": 0.7, "texture": ExtResource("claws_3m_1")},
+{"duration": 0.6, "texture": ExtResource("claws_3m_2")},
+{"duration": 1.6, "texture": ExtResource("claws_3m_3")},
+{"duration": 0.7, "texture": ExtResource("claws_3m_4")},
+{"duration": 0.4, "texture": ExtResource("claws_3m_5")},
+{"duration": 1, "texture": ExtResource("claws_3m_6")},
+{"duration": 0.7, "texture": ExtResource("claws_3m_7")},
+{"duration": 1.6, "texture": ExtResource("claws_3m_8")},
+{"duration": 0.7, "texture": ExtResource("claws_3m_9")},
+{"duration": 0.6, "texture": ExtResource("claws_3m_10")},
+{"duration": 0.4, "texture": ExtResource("claws_3m_11")}
 ],
 "loop": false,
 "name": &"claws",
@@ -158,7 +164,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/hateful-tide", "claw"])
 Animation = &"claws"
-ImpactFrame = 2
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_manners"]
 script = ExtResource("clip_script")

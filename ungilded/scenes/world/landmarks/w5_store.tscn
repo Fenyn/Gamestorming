@@ -3,8 +3,30 @@
 ; The tavern's back room. The origin is the map's north-west tile, which is the room's own corner. Things and talks go here, beside the room.
 
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/store_room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="thing"]
 
 [node name="Landmarks" type="Node3D"]
 
 [node name="Room" parent="." instance=ExtResource("room")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+
+[node name="Things" type="Node3D" parent="."]
+
+; Things to look at. Their words are in assets/story/ward, by the name of the node.
+[node name="store_sacks" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 0, 3.3)
+PersonId = &"store_sacks"
+ReachSize = Vector3(1.6, 1, 1.6)
+LitThings = [NodePath("../../Room/Things/RoomCutsRoomsRoomsSacks")]
+
+[node name="store_barrels" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.35, 0, 6.2)
+PersonId = &"store_barrels"
+ReachSize = Vector3(1.9, 1, 1.8)
+LitThings = [NodePath("../../Room/Things/Barrel"), NodePath("../../Room/Things/Barrel2")]
+
+[node name="store_jar" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, 1.6)
+PersonId = &"store_jar"
+ReachSize = Vector3(1.7, 1, 1.7)
+LitThings = [NodePath("../../Room/Things/Jar")]

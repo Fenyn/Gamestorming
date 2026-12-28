@@ -20,7 +20,7 @@ MaxWidth = 0.4
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "Aurenthal... we're outside the walls..."
+Text = "[crown]Aurenthal[/crown]... we're outside the walls..."
 Emotion = 5
 TextPlace = SubResource("place_player")
 
@@ -34,7 +34,7 @@ TextPlace = SubResource("place_friend")
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "The High Council, the guilds... At last we have a path beyond their reach."
+Text = "The [crown]High Council[/crown], the guilds... At last we have a path beyond their reach."
 Emotion = 14
 TextPlace = SubResource("place_friend")
 

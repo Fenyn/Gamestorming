@@ -99,7 +99,8 @@ public partial class SpellVfxRange
         try
         {
             string? only = CaptureFilter(OS.GetCmdlineUserArgs());
-            if (Option("light") is { } light) await RunLight(only!, light);
+            if (Option("reel") is { } reel) await RunReel(reel);
+            else if (Option("light") is { } light) await RunLight(only!, light);
             else if (Option("aura") is { } aura) await RunAura(only!, aura);
             else if (Option("monster") is { } monster) await RunMonster(monster, only!);
             else foreach (var test in only == null ? HdCases : only.Split(',').Select(HdCase)) await RunHd(test);

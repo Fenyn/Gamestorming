@@ -11,8 +11,8 @@ namespace Ungilded.Combat;
 /// (<see cref="EncounterWeapons"/>), and what a creature let go of as it fell unconscious, on the
 /// square it fell on (<see cref="PF2e.Conditions.EncounterDroppedItems.Lying"/>). Each shows its
 /// equipment icon on its square. A lodged weapon rides its creature and is not drawn. On a square a
-/// creature stands on, the items sit <see cref="FrontMetres"/> toward the camera, side by side
-/// <see cref="SpreadMetres"/> apart, so the creature's sprite does not hide them. It polls the
+/// creature stands on, the items are drawn at <see cref="OccupiedScale"/> and sit beside its feet, the
+/// first <see cref="SideMetres"/> to the right and the next to the left, so neither hides the other. It polls the
 /// watched encounter and redraws only when the items or their squares change. Pooled sprites, no rules.
 /// </summary>
 public partial class GroundItems3D : Node3D
@@ -22,9 +22,13 @@ public partial class GroundItems3D : Node3D
     /// <summary>Height of the icon's centre above the square's surface.</summary>
     [Export] public float Lift { get; set; } = 0.22f;
     /// <summary>Metres toward the camera that items on an occupied square sit from its centre.</summary>
-    [Export] public float FrontMetres { get; set; } = 0.4f;
-    /// <summary>Metres between two items on one occupied square, across the camera's view.</summary>
+    [Export] public float FrontMetres { get; set; } = 0.15f;
+    /// <summary>Metres from the creature's feet to the first item on each side, across the camera's view.</summary>
+    [Export] public float SideMetres { get; set; } = 0.5f;
+    /// <summary>Metres between two items on the same side of one occupied square.</summary>
     [Export] public float SpreadMetres { get; set; } = 0.25f;
+    /// <summary>Share of its size that an icon keeps on an occupied square.</summary>
+    [Export] public float OccupiedScale { get; set; } = 0.5f;
 
     /// <summary>True for a square a creature stands on. Null treats every square as clear.</summary>
     public System.Func<PF2e.Vector2Int, bool>? Occupied { get; set; }
@@ -75,24 +79,24 @@ public partial class GroundItems3D : Node3D
             var square = _drawn[i].Square;
             var centre = GridSpace.GridToWorld(square, _heights) + new Vector3(0f, Lift, 0f);
             var offset = Vector3.Zero;
+            float size = 1f;
             if (camera != null && Occupied?.Invoke(square) == true)
             {
                 var toward = camera.GlobalPosition - (GlobalTransform * centre);
                 toward.Y = 0f;
                 toward = toward.LengthSquared() > 0.0001f ? toward.Normalized() : Vector3.Back;
                 var across = new Vector3(-toward.Z, 0f, toward.X);
-                int count = 0, index = 0;
-                for (int j = 0; j < _drawn.Count; j++)
-                {
-                    if (_drawn[j].Square != square) continue;
-                    if (j < i) index++;
-                    count++;
-                }
-                offset = toward * FrontMetres + across * ((index - (count - 1) / 2f) * SpreadMetres);
+                int index = 0;
+                for (int j = 0; j < i; j++)
+                    if (_drawn[j].Square == square) index++;
+                float side = (index % 2 == 0 ? 1f : -1f) * (SideMetres + index / 2 * SpreadMetres);
+                size = OccupiedScale;
+                offset = toward * FrontMetres + across * side + Vector3.Down * (Lift * (1f - size));
             }
             _offsets.Add(offset);
             if (i >= _pool.Count) continue;
             _pool[i].Position = centre + offset;
+            _pool[i].PixelSize = PixelSize * size;
             _pool[i].Visible = !_pictured.Contains(_drawn[i].Item);
         }
     }

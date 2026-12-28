@@ -74,7 +74,7 @@ Emotion = 8
 script = ExtResource("2_line")
 StageCues = Array[ExtResource("cue")]([SubResource("c_turn"), SubResource("c_night"), SubResource("c_leave")])
 Speaker = "The Glowing Woman"
-Text = "Terrible horrors wander these fields, and one has caught your scent. Go, and keep searching. We will meet again."
+Text = "Terrible horrors wander these fields, and one has caught your scent. Go, and keep searching. [magic]We will meet again.[/magic]"
 
 [resource]
 script = ExtResource("1_seq")

@@ -6,7 +6,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/wall_pegs.res" id="2"]
 [ext_resource type="Material" path="res://assets/models/scenery/sewer/ward_household.tres" id="3"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/pegs_apron.res" id="4"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/boots.res" id="5"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/boot_left.res" id="5"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/candle_stub.res" id="6"]
 
 [node name="RakerPegs" type="Node3D" node_paths=PackedStringArray("OnWall")]
@@ -25,12 +25,27 @@ transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -0.1, 1.25, 0.03)
 mesh = ExtResource("4")
 surface_material_override/0 = ExtResource("3")
 
-[node name="Boots" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0423, 0, 0.48601, 0, 1.15, -0, -0.48601, 0, 1.0423, 0.16, 0, 0.62)
+[node name="BootLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.4772, 0, -0.26047, 0, 1.5, -0, 0.26047, -0, -1.4772, -0.22, 0, 0.67)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("3")
+
+[node name="BootLeft2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.4963, 0, 0.10463, 0, 1.5, -0, -0.10463, 0, -1.4963, -0.01, 0, 0.69)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("3")
+
+[node name="BootLeft3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.4918, 0, -0.15679, 0, 1.5, -0, 0.15679, -0, -1.4918, 0.2, 0, 0.66)
+mesh = ExtResource("5")
+surface_material_override/0 = ExtResource("3")
+
+[node name="BootLeft4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.4991, 0, 0.052349, 0, 1.5, -0, -0.052349, 0, -1.4991, 0.4, 0, 0.69)
 mesh = ExtResource("5")
 surface_material_override/0 = ExtResource("3")
 
 [node name="CandleStub" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, -0, 0, 0, 1.2, -0.28, 0, 0.6)
+transform = Transform3D(1.2, 0, 0, 0, 1.2, -0, 0, 0, 1.2, -0.41, 0, 0.42)
 mesh = ExtResource("6")
 surface_material_override/0 = ExtResource("3")

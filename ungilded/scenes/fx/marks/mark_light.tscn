@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/MarkLight.cs" id="1"]
+
+[node name="MarkLight" type="OmniLight3D"]
+script = ExtResource("1")
+light_energy = 0.0
+light_specular = 0.3
+omni_shadow_mode = 0
+omni_attenuation = 1.1
+shadow_blur = 0.6

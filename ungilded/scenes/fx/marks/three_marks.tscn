@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/ThreeMarks.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/fx/marks/mark_ground.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/fx/marks/mark_light.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/fx/ThreeMarkLook.cs" id="4"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_fire.tres" id="fire"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_frost.tres" id="frost"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_storm.tres" id="storm"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_quake.tres" id="quake"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_burn.tres" id="burn"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_stone.tres" id="stone"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_water.tres" id="water"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_acid.tres" id="acid"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_poison.tres" id="poison"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_sonic.tres" id="sonic"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_wind.tres" id="wind"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_light.tres" id="light"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_spirit.tres" id="spirit"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_shadow.tres" id="shadow"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_mind.tres" id="mind"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_plant.tres" id="plant"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_healing.tres" id="healing"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_buff.tres" id="buff"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_force.tres" id="force"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_blood.tres" id="blood"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_hit.tres" id="hit"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_pierce.tres" id="pierce"]
+[ext_resource type="Resource" path="res://scenes/fx/marks/look_blunt.tres" id="blunt"]
+
+[node name="ThreeMarks" type="Node3D"]
+script = ExtResource("1")
+Looks = Array[ExtResource("4")]([ExtResource("fire"), ExtResource("frost"), ExtResource("storm"), ExtResource("quake")])
+Kinds = Dictionary[String, ExtResource("4")]({
+"fire": ExtResource("burn"),
+"cold": ExtResource("frost"),
+"lightning": ExtResource("storm"),
+"stone": ExtResource("stone"),
+"water": ExtResource("water"),
+"acid": ExtResource("acid"),
+"poison": ExtResource("poison"),
+"sonic": ExtResource("sonic"),
+"wind": ExtResource("wind"),
+"light": ExtResource("light"),
+"spirit": ExtResource("spirit"),
+"shadow": ExtResource("shadow"),
+"mind": ExtResource("mind"),
+"plant": ExtResource("plant"),
+"healing": ExtResource("healing"),
+"buff": ExtResource("buff"),
+"force": ExtResource("force"),
+"blood": ExtResource("blood"),
+"hit": ExtResource("hit"),
+"pierce": ExtResource("pierce"),
+"blunt": ExtResource("blunt")
+})
+GroundScene = ExtResource("2")
+LightScene = ExtResource("3")

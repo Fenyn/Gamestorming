@@ -10,7 +10,7 @@ namespace Ungilded.Freeplay;
 
 public static class FreeplayInstincts
 {
-    public static readonly string[] Available = ["fury", "animal", "dragon", "elemental", "giant", "spirit", "superstition"];
+    public static readonly string[] Available = ["fury", "animal", "dragon", "giant", "spirit", "superstition"];
     public static string[] Choices(string instinct) => BarbarianInstinctCatalog.Choices(instinct).ToArray();
     public static DamageType[] EvolutionChoices(string choice) => ElementalEvolutionFeature.AllowedTypes(
         (ElementalInstinctFeature)BarbarianInstinctCatalog.Create("elemental", Choice("elemental", choice)));

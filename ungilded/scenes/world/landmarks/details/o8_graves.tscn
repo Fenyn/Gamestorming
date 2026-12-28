@@ -30,6 +30,12 @@
 [ext_resource type="PackedScene" path="res://scenes/props/tree_yew.tscn" id="tree_yew"]
 [ext_resource type="PackedScene" path="res://scenes/world/wildlife/crow.tscn" id="crow"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/o8_graves_sounds.tscn" id="sounds"]
+; The files of the things to look at outside.
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="look_thing"]
+[ext_resource type="Script" path="res://scripts/world/TalkEntry.cs" id="look_talk"]
+[ext_resource type="Resource" path="res://assets/story/outside/26_graves.tres" id="look_26_graves"]
+[ext_resource type="Resource" path="res://assets/story/outside/28_bench.tres" id="look_28_bench"]
+; End of those files.
 
 [sub_resource type="BoxShape3D" id="box_07_18_07"]
 size = Vector3(0.7, 1.8, 0.7)
@@ -47,6 +53,22 @@ size = Vector3(1.5, 0.7, 0.5)
 [sub_resource type="CylinderShape3D" id="post_07_20"]
 radius = 0.7
 height = 2.0
+
+; The things to look at outside. Their words are in assets/story/outside.
+[sub_resource type="Resource" id="talk_26_graves"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_26_graves")
+Marks = "own:looks:graves"
+
+[sub_resource type="Resource" id="talk_26_graves_over"]
+script = ExtResource("look_talk")
+After = "own:looks:graves"
+
+[sub_resource type="Resource" id="talk_28_bench"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_28_bench")
+
+; End of the things to look at outside.
 
 [node name="Details" type="Node3D" node_paths=PackedStringArray("Trees")]
 script = ExtResource("landmark")
@@ -615,3 +637,68 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.71, 2.240, 19.36)
 Facing = Vector2(1, 0)
 StartFrame = 5
 Refuges = [NodePath("../CrowRefuge1"), NodePath("../CrowRefuge2")]
+
+; The things to look at outside. Their words are in assets/story/outside.
+
+[node name="look_1_grave" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 6.5)
+ReachSize = Vector3(1.9, 2, 3.4)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_26_graves"), SubResource("talk_26_graves_over")])
+
+[node name="look_2_grave" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 6.5)
+ReachSize = Vector3(1.9, 2, 3.4)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_26_graves"), SubResource("talk_26_graves_over")])
+
+[node name="look_3_grave" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 10.5)
+ReachSize = Vector3(1.9, 2, 3.4)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_26_graves"), SubResource("talk_26_graves_over")])
+
+[node name="look_4_grave" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 10.5)
+ReachSize = Vector3(1.9, 2, 3.4)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_26_graves"), SubResource("talk_26_graves_over")])
+
+[node name="look_5_grave" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0, 15.5)
+ReachSize = Vector3(1.9, 2, 3.4)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_26_graves"), SubResource("talk_26_graves_over")])
+
+[node name="look_6_grave" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, 15.5)
+ReachSize = Vector3(1.9, 2, 3.4)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_26_graves"), SubResource("talk_26_graves_over")])
+
+[node name="look_7_grave" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 0, 15.5)
+ReachSize = Vector3(1.9, 2, 3.4)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_26_graves"), SubResource("talk_26_graves_over")])
+
+[node name="look_8_grave" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, 15.5)
+ReachSize = Vector3(1.9, 2, 3.4)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_26_graves"), SubResource("talk_26_graves_over")])
+
+[node name="look_9_grave" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.5, 0, 19.6)
+ReachSize = Vector3(1.9, 2, 3.4)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_26_graves"), SubResource("talk_26_graves_over")])
+
+[node name="look_10_grave" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, 19.6)
+ReachSize = Vector3(1.9, 2, 3.4)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_26_graves"), SubResource("talk_26_graves_over")])
+
+[node name="look_11_grave" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, 19.6)
+ReachSize = Vector3(1.9, 2, 3.4)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_26_graves"), SubResource("talk_26_graves_over")])
+
+[node name="look_bench" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.9, 0, 9.9)
+ReachSize = Vector3(2.8, 2, 2.6)
+LitThings = [NodePath("../Bench1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_28_bench")])
+
+; End of the things to look at outside.

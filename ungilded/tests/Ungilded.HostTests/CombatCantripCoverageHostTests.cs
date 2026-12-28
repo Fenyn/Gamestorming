@@ -31,26 +31,24 @@ public class CombatCantripCoverageHostTests
             Assert.That(catalog.Count(spell => spell.SpellId == id && spell.Spell.Traditions.Contains(tradition)), Is.EqualTo(1), id);
         Assert.That(catalog.Select(FreeplaySpellbook.BaseId).Distinct().Count(), Is.EqualTo(catalog.Length));
         Assert.That(catalog.All(spell => !spell.Spell.IsFocusSpell && !spell.SpellId.StartsWith("feat-")), Is.True);
-        var minorMagic = FreeplayMinorMagic.Pool(tradition);
-        Assert.That(minorMagic.Select(spell => spell.SpellId), Is.EquivalentTo(expected), "Minor Magic must retain its common-only restriction");
     }
 
-    [TestCase(SpellcastingTradition.Arcane, "live-wire")]
-    [TestCase(SpellcastingTradition.Divine, "vitality-lash")]
-    [TestCase(SpellcastingTradition.Occult, "phase-bolt")]
-    [TestCase(SpellcastingTradition.Primal, "spout")]
-    public void ExpandedCombatChoicesCanBeAssignedAndReloaded(SpellcastingTradition tradition, string id)
+    [TestCase(SpellcastingTradition.Arcane, "live-wire", "imperial")]
+    [TestCase(SpellcastingTradition.Divine, "vitality-lash", "angelic")]
+    [TestCase(SpellcastingTradition.Occult, "telekinetic-projectile", "aberrant")]
+    [TestCase(SpellcastingTradition.Primal, "spout", "fey")]
+    public void ExpandedCombatChoicesCanBeAssignedAndReloaded(SpellcastingTradition tradition, string id, string bloodline)
     {
-        var build = new FreeplayBuild { HeroId = "elara", MinorMagic = FreeplayMinorMagic.Default(tradition),
-            Picks = [new(2, FreeplayOptions.Class, "minor-magic")] };
+        var build = new FreeplayBuild { HeroId = "flick", Bloodline = bloodline, BloodlineChoice = FreeplayBloodlines.Choice(bloodline, null) };
         var actor = PresetCharacters.BuildFreeplay(build, 6);
-        Assert.That(FreeplaySpellbook.Eligible(actor, 0, 0).Any(spell => spell.SpellId == id), Is.True);
-        Assert.That(FreeplaySpellbook.Assign(build, actor, 0, 0, id), Is.True);
+        int slot = Enumerable.Range(0, actor.Spellcasting.Cantrips.Count)
+            .First(index => FreeplaySpellbook.CanAssign(actor, 0, index, id));
+        Assert.That(FreeplaySpellbook.Assign(build, actor, 0, slot, id), Is.True);
         var saved = JsonSerializer.Deserialize<FreeplayBuild>(JsonSerializer.Serialize(build.Copy()))!;
         var restored = PresetCharacters.BuildFreeplay(saved, 6);
-        Assert.That(restored.Spellcasting.Cantrips[0].SpellId, Is.EqualTo(id));
-        Assert.That(restored.Spellcasting.Cantrips.Count, Is.EqualTo(2));
-        Assert.That(restored.Spellcasting.Cantrips.All(spell => spell.Spell.Traditions.Contains(tradition)), Is.True);
+        Assert.That(restored.Spellcasting.Cantrips.Count(spell => spell.SpellId == id), Is.EqualTo(1));
+        Assert.That(restored.Spellcasting.Cantrips.Count, Is.EqualTo(actor.Spellcasting.Cantrips.Count));
+        Assert.That(restored.Spellcasting.Cantrips.All(spell => spell.Spell.Traditions.Contains(tradition) || WayfarerCasting.IsGift(restored, spell)), Is.True);
     }
 
     [Test]
@@ -86,13 +84,7 @@ public class CombatCantripCoverageHostTests
     {
         Assert.That(FreeplayPreparation.Resolve("feat-caustic-blast")?.SpellId, Is.EqualTo("caustic-blast"));
         Assert.That(FreeplayPreparation.Contains(new() { Cantrips = ["feat-caustic-blast"] }, "caustic-blast"), Is.True);
-        var choice = new FreeplayMinorMagicChoice(SpellcastingTradition.Occult, ["feat-void-warp", "feat-haunting-hymn"]);
-        Assert.That(FreeplayMinorMagic.IsValid(choice), Is.True);
-        var actor = PresetCharacters.BuildFreeplay(new() { HeroId = "elara", MinorMagic = choice,
-            Picks = [new(2, FreeplayOptions.Class, "minor-magic")] }, 2);
-        Assert.That(actor.Spellcasting.Cantrips.Select(spell => spell.SpellId), Is.EquivalentTo(choice.Cantrips));
         Assert.That(FreeplaySpellbook.Catalog().Count(spell => FreeplaySpellbook.BaseId(spell) == "haunting-hymn"), Is.EqualTo(1));
-        Assert.That(FreeplayMinorMagic.IsValid(new(SpellcastingTradition.Occult, ["feat-haunting-hymn", "haunting-hymn"])), Is.False);
     }
 
     [Test]
@@ -144,6 +136,7 @@ public class CombatCantripCoverageHostTests
             var tags = traits.GetProperty("value").EnumerateArray().Select(value => value.GetString()).ToArray();
             if (!tags.Contains("cantrip") || tags.Contains("focus") || traits.GetProperty("rarity").GetString() != "common") continue;
             if (!system.GetProperty("publication").GetProperty("remaster").GetBoolean()) continue;
+            if (system.GetProperty("publication").GetProperty("license").GetString() != "ORC") continue;
             if (traits.GetProperty("traditions").EnumerateArray().Any(value => value.GetString() == tradition.ToString().ToLowerInvariant()))
                 yield return Path.GetFileNameWithoutExtension(path);
         }

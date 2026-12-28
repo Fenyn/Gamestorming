@@ -16,6 +16,7 @@ namespace Ungilded.Data;
 /// Runs the conditions and equipment steps of GameDataLoader.LoadAll, then CreatureImporter.ImportAll
 /// for the monster packs. The spell pack is not loaded: the game's spells are authored in
 /// PresetSpells and UtilityCantrips, and nothing reads GameDataLoader.Spells.
+/// Entries that are not under the ORC licence stay out (<see cref="OpenContent"/>), and so do the packs' creature descriptions.
 /// No Godot dependency — diagnostics are surfaced through the optional <c>log</c> callback.
 /// </summary>
 public sealed class PackLoader
@@ -94,7 +95,12 @@ public sealed class PackLoader
 
         string equipmentDir = Path.Combine(DataRoot, EquipmentFolder);
         if (Directory.Exists(equipmentDir))
-            Measure(EquipmentFolder, () => { GameDataLoader.LoadEquipment(equipmentDir); return GameDataLoader.Equipment.Count; }, log);
+            Measure(EquipmentFolder, () =>
+            {
+                GameDataLoader.LoadEquipment(equipmentDir);
+                DropClosedEquipment(equipmentDir);
+                return GameDataLoader.Equipment.Count;
+            }, log);
 
         ConditionCount = ConditionDatabase.Instance?.Conditions.Count ?? 0;
         EquipmentCount = GameDataLoader.Equipment.Count;
@@ -116,10 +122,9 @@ public sealed class PackLoader
                 {
                     try
                     {
-                        var def = CreatureImporter.Import(file);
+                        var def = ImportCreature(file);
                         if (def == null) continue;
                         string slug = Path.GetFileNameWithoutExtension(file);
-                        CreatureDescriptions.MatchArt(def, slug);
                         _creatures.Add(def);
                         _origins[def] = new CreatureOrigin(pack, slug);
                     }
@@ -233,9 +238,31 @@ public sealed class PackLoader
     public EnemyDefinition LoadCreatureFile(string packSubfolder, string slug)
     {
         var path = Path.Combine(DataRoot, packSubfolder, slug + ".json");
-        var creature = GameDataLoader.LoadCreature(path);
-        CreatureDescriptions.MatchArt(creature, slug);
-        return creature;
+        return ImportCreature(path)
+            ?? throw new InvalidDataException($"{packSubfolder}/{slug} is not under the ORC licence.");
+    }
+
+    /// <summary>The creature without its pack description, or null when the ORC licence does not cover it.</summary>
+    private EnemyDefinition? ImportCreature(string file)
+    {
+        string? json = OpenContent.Creature(File.ReadAllText(file), Path.Combine(DataRoot, EquipmentFolder));
+        if (json == null) return null;
+        var def = CreatureImporter.ImportJson(json, file);
+        def.Description = "";
+        return def;
+    }
+
+    private static void DropClosedEquipment(string folder)
+    {
+        var closed = Directory.EnumerateFiles(folder, "*.json").AsParallel()
+            .Where(file => !OpenContent.Allows(File.ReadAllText(file)))
+            .Select(file => Path.GetFileNameWithoutExtension(file)!).ToHashSet();
+        GameDataLoader.Equipment.RemoveAll(item => closed.Contains(item.Slug));
+        var index = GameDataLoader.EquipmentBySlug;
+        foreach (string slug in index.Where(entry => closed.Contains(entry.Value.Slug)).Select(entry => entry.Key).ToList()) index.Remove(slug);
+        // A base item whose alias went with a closed entry takes the next open one, as the importer does.
+        foreach (var item in GameDataLoader.Equipment)
+            if (!string.IsNullOrEmpty(item.BaseItem) && item.Level == 0 && item.PotencyRune == 0) index.TryAdd(item.BaseItem, item);
     }
 }
 

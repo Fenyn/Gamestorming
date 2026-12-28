@@ -18,4 +18,7 @@ public partial class RoomDetail : Node3D
 
     /// <summary>It never moves a drain pipe or a wall grate: the rules place them as if it were not here.</summary>
     [Export] public bool LeavesPipes { get; set; }
+
+    /// <summary>The board tile the room file names it on.</summary>
+    public Vector2I Tile { get; set; }
 }

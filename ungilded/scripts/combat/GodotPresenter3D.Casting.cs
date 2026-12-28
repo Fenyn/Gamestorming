@@ -6,6 +6,7 @@ using PF2e.Actions;
 using PF2e.Core;
 using PF2e.Data;
 using Ungilded.Fx;
+using Ungilded.Terrain;
 using PF2eVec = PF2e.Vector2Int;
 
 namespace Ungilded.Combat;
@@ -30,7 +31,11 @@ public sealed partial class GodotPresenter3D
         var profile = found.For(evt.Source);
         if (_spellLibrary?.For("hd-cast-" + profile.Cast) is not { } gather) return false;
 
-        FaceToward(caster, evt.Source, evt.Target);
+        // A spell set on a square has no target in its event.
+        if (evt.Extra?.GetValueOrDefault(SpellCastKeys.Aim) is PF2eVec aim
+            && HorizontalGap(caster.Position, GridSpace.CreatureToWorld(aim, 1, TerrainHeightMap.Flat)) > evt.Source!.TileWidth * 0.75f)
+            FaceAlong(caster, GridSpace.CreatureToWorld(aim, 1, TerrainHeightMap.Flat) - caster.Position);
+        else FaceToward(caster, evt.Source, evt.Target);
         var hand = SourceOf(caster, SpellVfxCatalog.FromMouth(spell.SpellId)) ?? BodySource(caster);
         PlayStock(gather, caster, caster.Position);
         var ends = BoltEnds(evt, spell, profile).ToArray();
@@ -110,7 +115,9 @@ public sealed partial class GodotPresenter3D
             }
             return;
         }
-        if (evt.Target != null && evt.Target != evt.Source) FaceToward(actor, evt.Source, evt.Target);
+        // The way it breathes, not the way to the first one caught, or it would turn round as the breath starts.
+        if (AreaLook(evt, id) is { Moment: AbilityVfxMoment.Aim or AbilityVfxMoment.Line } area) FaceAlong(actor, AimWay(evt, area, actor));
+        else if (evt.Target != null && evt.Target != evt.Source) FaceToward(actor, evt.Source, evt.Target);
         if (actor.PlayAbility(id, out float impactDelay))
         {
             // The newcomer's own clip shows how it comes.

@@ -50,6 +50,7 @@ public abstract partial class SpikeBase : Node
 
         try
         {
+            AttackWatch.Join(this);
             await RunSpikeAsync(data);
         }
         catch (Exception e)

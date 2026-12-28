@@ -7,6 +7,8 @@ render_mode unshaded, cull_disabled;
 #endif
 uniform sampler2D atlas : source_color, filter_nearest;
 uniform vec3 glass = vec3(0.45, 0.55, 0.8);
+// RoomGloom.cs: the glass goes up and down with the room. The flames do not.
+uniform float day = 1.0;
 // Whether the empty middle of the broken window, one flat pale colour in the atlas, is open.
 uniform bool broken = false;
 // Where the atlas keeps its flame: x, y, width, height in pixels.
@@ -26,5 +28,5 @@ void fragment() {
 #endif
 	vec3 c = texture(atlas, UV).rgb * COLOR.rgb;
 	if (broken && flame < 0.5 && distance(c, vec3(0.27, 0.33, 0.38)) < 0.09) discard;
-	ALBEDO = c * (flame > 0.5 ? vec3(beat) : glass);
+	ALBEDO = c * (flame > 0.5 ? vec3(beat) : glass * day);
 }

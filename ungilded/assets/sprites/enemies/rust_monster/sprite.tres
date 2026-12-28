@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=49 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=58 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/idle_1.png" id="idle_1"]
@@ -6,23 +6,10 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/idle_3.png" id="idle_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/idle_4.png" id="idle_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/idle_5.png" id="idle_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_6.png" id="attack_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/hurt_1.png" id="hurt_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/hurt_4.png" id="hurt_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_1.png" id="tail_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_2.png" id="tail_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3.png" id="tail_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_4.png" id="tail_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_5.png" id="tail_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_6.png" id="tail_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_7.png" id="tail_7"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/disarm_1.png" id="disarm_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/disarm_2.png" id="disarm_2"]
@@ -45,6 +32,27 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/walk_14.png" id="walk_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/walk_15.png" id="walk_15"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/walk_16.png" id="walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3m_1.png" id="tail_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3m_2.png" id="tail_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3m_3.png" id="tail_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3m_4.png" id="tail_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3m_5.png" id="tail_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3m_6.png" id="tail_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3m_7.png" id="tail_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3m_8.png" id="tail_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3m_9.png" id="tail_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3m_10.png" id="tail_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/rust_monster/tail_3m_11.png" id="tail_3m_11"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -81,12 +89,16 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.8, "texture": ExtResource("attack_1")},
-{"duration": 1.3, "texture": ExtResource("attack_2")},
-{"duration": 1, "texture": ExtResource("attack_3")},
-{"duration": 1.2, "texture": ExtResource("attack_4")},
-{"duration": 1, "texture": ExtResource("attack_5")},
-{"duration": 0.6, "texture": ExtResource("attack_6")}
+{"duration": 0.7, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_3")},
+{"duration": 1, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 1, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_10")}
 ],
 "loop": false,
 "name": &"attack",
@@ -104,13 +116,17 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("tail_1")},
-{"duration": 0.7, "texture": ExtResource("tail_2")},
-{"duration": 1.1, "texture": ExtResource("tail_3")},
-{"duration": 1.2, "texture": ExtResource("tail_4")},
-{"duration": 0.8, "texture": ExtResource("tail_5")},
-{"duration": 0.7, "texture": ExtResource("tail_6")},
-{"duration": 0.4, "texture": ExtResource("tail_7")}
+{"duration": 0.7, "texture": ExtResource("tail_3m_1")},
+{"duration": 1.6, "texture": ExtResource("tail_3m_2")},
+{"duration": 0.9, "texture": ExtResource("tail_3m_3")},
+{"duration": 0.5, "texture": ExtResource("tail_3m_4")},
+{"duration": 0.4, "texture": ExtResource("tail_3m_5")},
+{"duration": 1, "texture": ExtResource("tail_3m_6")},
+{"duration": 0.6, "texture": ExtResource("tail_3m_7")},
+{"duration": 1.6, "texture": ExtResource("tail_3m_8")},
+{"duration": 0.7, "texture": ExtResource("tail_3m_9")},
+{"duration": 0.6, "texture": ExtResource("tail_3m_10")},
+{"duration": 0.5, "texture": ExtResource("tail_3m_11")}
 ],
 "loop": false,
 "name": &"tail",
@@ -132,8 +148,8 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["tail"])
 Animation = &"tail"
-ImpactFrame = 2
-LeftPixels = 4
+ImpactFrame = 5
+LeftPixels = 19
 
 [sub_resource type="Resource" id="Clip_disarm"]
 script = ExtResource("clip_script")
@@ -141,15 +157,20 @@ Keys = Array[String](["antenna-disarm"])
 Animation = &"disarm"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_attack_3m"]
+script = ExtResource("clip_script")
+Animation = &"attack"
+LeftPixels = 2
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_tail"), SubResource("Clip_disarm")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_tail"), SubResource("Clip_disarm"), SubResource("Clip_attack_3m")])
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveStepSeconds = 1.1977
 AttackAnimation = &"attack"
-AttackImpactFrame = 2
+AttackImpactFrame = 5
 
 HurtAnimation = &"hurt"
 PixelSize = 0.0153

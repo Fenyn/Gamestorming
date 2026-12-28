@@ -4,8 +4,29 @@
 ; room. The room itself is written by tools/art/lower_ward/rooms/make_scenes.py and stands one tile out on every side.
 
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/home_room.tscn" id="room"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="thing"]
 
 [node name="Landmarks" type="Node3D"]
 
 [node name="Room" parent="." instance=ExtResource("room")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.01, -1)
+
+[node name="Things" type="Node3D" parent="."]
+
+; Things to look at. The words are in assets/story/ward/<name>_1.tres, and those with the Friend in <name>_friend.tres.
+[node name="home_candle" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 0, 1.8)
+ReachSize = Vector3(1.6, 1, 1.2)
+LitThings = [NodePath("../../Room/Things/Candle"), NodePath("../../Room/Things/Wax")]
+
+[node name="home_mending" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 2)
+ReachSize = Vector3(1.5, 1, 1.4)
+LitThings = [NodePath("../../Room/Things/Mending")]
+
+[node name="home_mushrooms" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 0.3)
+ReachSize = Vector3(1.3, 1, 1.1)
+LitThings = [NodePath("../../Room/Things/Mushrooms")]
+; End of the things to look at.
+

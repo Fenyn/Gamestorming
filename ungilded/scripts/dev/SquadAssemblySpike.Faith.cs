@@ -16,7 +16,7 @@ public partial class SquadAssemblySpike
         try
         {
             progress.StartingLevel = 6; progress.Unlocked.Add("versatile-font"); progress.Unlocked.Add("command-undead");
-            progress.Builds["tharr"] = new() { HeroId = "tharr", Deity = "nethys", Font = DivineFontType.Harm,
+            progress.Builds["tharr"] = new() { HeroId = "tharr", Deity = "thessora", Font = DivineFontType.Harm,
                 Picks = [new(2, FreeplayOptions.Class, "versatile-font")] };
             screen.ShowCharacterFeats("tharr");
             Press(assembly.Left.GetChildren().OfType<Button>().Single(button => Caption(button).StartsWith("Faith and font\n")));
@@ -28,20 +28,20 @@ public partial class SquadAssemblySpike
             await Capture("cleric_faith.png");
             Press(assembly.Right.GetChildren().OfType<Button>().Single(button => Caption(button) == "Assign faith"));
             var saved = store.Load().BuildFor("tharr");
-            Check("Faith assignment saves the font split without spending points", saved.Deity == "nethys" && saved.Font == DivineFontType.Harm
+            Check("Faith assignment saves the font split without spending points", saved.Deity == "thessora" && saved.Font == DivineFontType.Harm
                 && saved.HealingFontSlots == 2 && saved.LegacyEvilAligned && progress.Points == points);
             screen.ShowDoctrine("tharr"); SelectChoice(assembly.Left, "Cloistered Cleric");
-            Check("Nethys doctrine choices use its four supported domains", assembly.Right.GetChildren().OfType<AssemblyChoice>()
+            Check("Thessora doctrine choices use its four supported domains", assembly.Right.GetChildren().OfType<AssemblyChoice>()
                 .Select(row => row.Title).Order().SequenceEqual(new[] { "Destruction", "Knowledge", "Magic", "Protection" }));
             SelectChoice(assembly.Right, "Protection");
-            Check("Nethys doctrine preview frames the granted focus reaction", Descendants<GrantedDetailPanel>(assembly.Right)
+            Check("Thessora doctrine preview frames the granted focus reaction", Descendants<GrantedDetailPanel>(assembly.Right)
                 .Single().Card.Detail?.Id == "protectors-sacrifice");
-            await Capture("cleric_nethys_doctrine.png");
+            await Capture("cleric_thessora_doctrine.png");
             await CheckFaithCompletionSelection(screen, assembly, store);
             progress.Run = FreeplayRun.Start(progress, 9772); screen.ShowFaith("tharr"); SelectChoice(assembly.Left, "Aveline");
             var assign = assembly.Right.GetChildren().OfType<Button>().Single(button => Caption(button) == "Assign faith");
             Check("An active run disables faith assignment", assign.Disabled);
-            Press(assign); Check("Forced faith callbacks cannot reconfigure an active run", progress.BuildFor("tharr").Deity == "nethys");
+            Press(assign); Check("Forced faith callbacks cannot reconfigure an active run", progress.BuildFor("tharr").Deity == "thessora");
         }
         finally
         {

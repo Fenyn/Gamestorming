@@ -100,6 +100,8 @@ internal sealed partial class WaveFightScript : EncounterScript
         {
             float pull = _fight.FriendPull + (away < toPlayer ? _fight.NearerPull : 0f) + (Bites(enemy) ? _fight.BiterPull : 0f);
             bool room = Standing().Count(e => e != enemy && _drawn.TryGetValue(e, out var o) && o.Friend) < _fight.RoundFriend;
+            // One that may not bite yet has no Strike for the Friend, so it takes the Player when he is in reach.
+            room &= !(FriendSafe && Bites(enemy) && toPlayer <= 1);
             _drawn[enemy] = drawn = (round, room && (away <= 1 && toPlayer > 1 || _random.NextSingle() < pull));
             Godot.GD.Print($"[WaveFight] round {round}: {enemy.Name} ({ArtOf(enemy)}) goes for {(drawn.Friend ? "the Friend" : "the Player")}, pull {pull:0.00}, {away} and {toPlayer} squares off");
         }

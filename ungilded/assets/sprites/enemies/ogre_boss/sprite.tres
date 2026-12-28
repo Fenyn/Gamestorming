@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=64 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/idle_1.png" id="idle_1"]
@@ -47,17 +47,19 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_1.png" id="hook_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_2.png" id="hook_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_3.png" id="hook_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_4.png" id="hook_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_5.png" id="hook_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/order_1.png" id="order_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/order_2.png" id="order_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/order_3.png" id="order_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/order_4.png" id="order_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/order_5.png" id="order_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_3m_1.png" id="hook_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_3m_2.png" id="hook_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_3m_3.png" id="hook_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_3m_4.png" id="hook_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_3m_5.png" id="hook_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_3m_6.png" id="hook_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/ogre_boss/hook_3m_7.png" id="hook_3m_7"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -126,11 +128,13 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.2, "texture": ExtResource("hook_1")},
-{"duration": 1.0, "texture": ExtResource("hook_2")},
-{"duration": 1.6, "texture": ExtResource("hook_3")},
-{"duration": 1.6, "texture": ExtResource("hook_4")},
-{"duration": 0.4, "texture": ExtResource("hook_5")}
+{"duration": 0.8, "texture": ExtResource("hook_3m_1")},
+{"duration": 1.9, "texture": ExtResource("hook_3m_2")},
+{"duration": 0.5, "texture": ExtResource("hook_3m_3")},
+{"duration": 1.2, "texture": ExtResource("hook_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hook_3m_5")},
+{"duration": 1.7, "texture": ExtResource("hook_3m_6")},
+{"duration": 0.8, "texture": ExtResource("hook_3m_7")}
 ],
 "loop": false,
 "name": &"hook",
@@ -152,7 +156,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["trip"])
 Animation = &"hook"
-ImpactFrame = 2
+ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_order"]
 script = ExtResource("clip_script")

@@ -68,6 +68,34 @@
 [ext_resource type="PackedScene" path="res://scenes/world/wildlife/duck_hen.tscn" id="duck_hen"]
 [ext_resource type="PackedScene" path="res://scenes/world/wildlife/crow.tscn" id="crow"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/o2_meadows_sounds.tscn" id="sounds"]
+; The files of the things to look at outside.
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="look_thing"]
+[ext_resource type="Script" path="res://scripts/world/TalkEntry.cs" id="look_talk"]
+[ext_resource type="Resource" path="res://assets/story/outside/09_windfall_apples.tres" id="look_09_windfall_apples"]
+[ext_resource type="Resource" path="res://assets/story/outside/10_well.tres" id="look_10_well"]
+[ext_resource type="Resource" path="res://assets/story/outside/11_farm_hearth.tres" id="look_11_farm_hearth"]
+[ext_resource type="Resource" path="res://assets/story/outside/12_field_wall.tres" id="look_12_field_wall"]
+[ext_resource type="Resource" path="res://assets/story/outside/13_deer_bones.tres" id="look_13_deer_bones"]
+[ext_resource type="Resource" path="res://assets/story/outside/14_wild_flowers.tres" id="look_14_wild_flowers"]
+[ext_resource type="Resource" path="res://assets/story/outside/15_bee_tree.tres" id="look_15_bee_tree"]
+[ext_resource type="Resource" path="res://assets/story/outside/16_cairn.tres" id="look_16_cairn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_meadow_a.res" id="add_life_meadow_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_meadow_c.res" id="add_life_meadow_c"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_meadow_b.res" id="add_life_meadow_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_meadow_d.res" id="add_life_meadow_d"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/butterflies.tscn" id="add_butterflies"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/bees.tscn" id="add_bees"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_bee_tree.res" id="add_life_bee_tree"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_bee_hole.res" id="add_life_bee_hole"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/bees_at_home.tscn" id="add_bees_at_home"]
+[ext_resource type="Script" path="res://scripts/audio/PlacedSound.cs" id="add_PlacedSound"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/bees_hum.res" id="add_bees_hum"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_cairn.res" id="add_life_cairn"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/dragonflies.tscn" id="add_dragonflies"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/doe.tscn" id="add_doe"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/rabbit.tscn" id="add_rabbit"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_hearth_mouth.res" id="add_life_hearth_mouth"]
+; End of those files.
 
 [sub_resource type="ConvexPolygonShape3D" id="beams_pile"]
 points = PackedVector3Array(-0.951, 0, -0.795, 0.579, 0, -0.0867, 0.228, 0, 0.638, -0.784, 0, 0.749, -1.05, 0, 0.144, -0.951, 0.8, -0.795, 0.579, 0.8, -0.0867, 0.228, 0.8, 0.638, -0.784, 0.8, 0.749, -1.05, 0.8, 0.144)
@@ -119,6 +147,53 @@ size = Vector3(1.3, 0.5, 0.45)
 
 [sub_resource type="BoxShape3D" id="box_095_18_075"]
 size = Vector3(0.95, 1.8, 0.75)
+
+; The things to look at outside. Their words are in assets/story/outside.
+[sub_resource type="Resource" id="talk_09_windfall_apples"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_09_windfall_apples")
+Marks = "own:looks:apples"
+
+[sub_resource type="Resource" id="talk_09_windfall_apples_over"]
+script = ExtResource("look_talk")
+After = "own:looks:apples"
+
+[sub_resource type="Resource" id="talk_10_well"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_10_well")
+
+[sub_resource type="Resource" id="talk_11_farm_hearth"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_11_farm_hearth")
+
+[sub_resource type="Resource" id="talk_12_field_wall"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_12_field_wall")
+
+[sub_resource type="Resource" id="talk_13_deer_bones"]
+script = ExtResource("look_talk")
+After = "own:o2_meadows:R3"
+Sequence = ExtResource("look_13_deer_bones")
+
+[sub_resource type="Resource" id="talk_14_wild_flowers"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_14_wild_flowers")
+
+[sub_resource type="Resource" id="talk_15_bee_tree"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_15_bee_tree")
+
+[sub_resource type="Resource" id="talk_16_cairn"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_16_cairn")
+
+[sub_resource type="BoxShape3D" id="add_box_095_22_095"]
+size = Vector3(0.95, 2.2, 0.95)
+
+[sub_resource type="BoxShape3D" id="add_box_095_09_095"]
+size = Vector3(0.95, 0.9, 0.95)
+
+; End of the things to look at outside.
 
 [node name="Details" type="Node3D" node_paths=PackedStringArray("Trees")]
 script = ExtResource("landmark")
@@ -1846,3 +1921,261 @@ StartFrame = 13
 Refuges = [NodePath("../CrowRefuge3"), NodePath("../CrowRefuge4")]
 Follows = NodePath("../Crow1")
 FollowSeconds = 0.35
+
+; The things to look at outside. Their words are in assets/story/outside.
+
+[node name="WildFlowers1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9801, 0, 0.1987, 0, 1.0000, 0, -0.1987, 0, 0.9801, 66.70, 0.000, 28.90)
+mesh = ExtResource("add_life_meadow_a")
+
+[node name="WildFlowers2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1785, 0, 1.0347, 0, 1.0500, 0, -1.0347, 0, 0.1785, 67.60, 0.000, 28.60)
+mesh = ExtResource("add_life_meadow_c")
+
+[node name="WildFlowers3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.9426, 0, 0.5671, 0, 1.1000, 0, -0.5671, 0, -0.9426, 68.60, 0.000, 28.80)
+mesh = ExtResource("add_life_meadow_b")
+
+[node name="WildFlowers4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6216, 0, 0.7833, 0, 1.0000, 0, -0.7833, 0, 0.6216, 69.40, 0.000, 29.00)
+mesh = ExtResource("add_life_meadow_d")
+
+[node name="WildFlowers5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6179, 0, 0.8489, 0, 1.0500, 0, -0.8489, 0, -0.6179, 66.50, 0.000, 29.90)
+mesh = ExtResource("add_life_meadow_d")
+
+[node name="WildFlowers6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.8701, 0, -0.6730, 0, 1.1000, 0, 0.6730, 0, -0.8701, 67.30, 0.000, 29.70)
+mesh = ExtResource("add_life_meadow_b")
+
+[node name="WildFlowers7" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.3227, 0, -0.9992, 0, 1.0500, 0, 0.9992, 0, -0.3227, 68.20, 0.000, 29.80)
+mesh = ExtResource("add_life_meadow_a")
+
+[node name="WildFlowers8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4685, 0, -0.8835, 0, 1.0000, 0, 0.8835, 0, 0.4685, 69.10, 0.000, 29.90)
+mesh = ExtResource("add_life_meadow_c")
+
+[node name="WildFlowers9" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8337, 0, 0.4555, 0, 0.9500, 0, -0.4555, 0, 0.8337, 67.00, 0.000, 30.60)
+mesh = ExtResource("add_life_meadow_c")
+
+[node name="WildFlowers10" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.2910, 0, 0.8517, 0, 0.9000, 0, -0.8517, 0, -0.2910, 68.90, 0.000, 30.60)
+mesh = ExtResource("add_life_meadow_a")
+
+[node name="WildFlowers11" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.9900, 0, 0.1411, 0, 1.0000, 0, -0.1411, 0, -0.9900, 68.00, 0.000, 30.60)
+mesh = ExtResource("add_life_meadow_d")
+
+[node name="WildFlowers12" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7884, 0, -0.3178, 0, 0.8500, 0, 0.3178, 0, 0.7884, 69.90, 0.000, 29.70)
+mesh = ExtResource("add_life_meadow_b")
+
+[node name="BareFlowers1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 68.10, 0.000, 29.70)
+script = ExtResource("bare")
+Size = Vector2(3.6, 1.9)
+
+[node name="Butterflies1" parent="." instance=ExtResource("add_butterflies")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 68.10, 0.000, 29.70)
+
+[node name="Bees1" parent="." instance=ExtResource("add_bees")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 68.10, 0.000, 29.70)
+
+[node name="BeeTree1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.40, 0.000, 13.00)
+mesh = ExtResource("add_life_bee_tree")
+
+[node name="BeeHole1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.40, 0.000, 13.00)
+mesh = ExtResource("add_life_bee_hole")
+
+[node name="BlockBeeTree1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.40, 1.100, 13.00)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBeeTree1"]
+shape = SubResource("add_box_095_22_095")
+
+[node name="BareBeeTree1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.40, 0.000, 13.00)
+script = ExtResource("bare")
+Size = Vector2(1.9, 1.9)
+
+[node name="BeesAtHome1" parent="." instance=ExtResource("add_bees_at_home")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.40, 0.000, 13.00)
+
+[node name="BeesHum" type="Node3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.40, 1.200, 13.50)
+script = ExtResource("add_PlacedSound")
+Loop = ExtResource("add_bees_hum")
+VolumeDb = -15.0
+NearMetres = 1.5
+FarMetres = 7.5
+
+[node name="Cairn1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8253, 0, 0.5646, 0, 1.0000, 0, -0.5646, 0, 0.8253, 22.30, 0.000, 57.60)
+mesh = ExtResource("add_life_cairn")
+
+[node name="BlockCairn1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 22.30, 0.450, 57.60)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockCairn1"]
+shape = SubResource("add_box_095_09_095")
+
+[node name="BareCairn1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 22.30, 0.000, 57.60)
+script = ExtResource("bare")
+Size = Vector2(0.9, 0.9)
+
+[node name="Butterflies2" parent="." instance=ExtResource("add_butterflies")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 14.60, 0.000, 54.60)
+Count = 2
+Room = Vector2(3, 1.2)
+
+[node name="Dragonflies1" parent="." instance=ExtResource("add_dragonflies")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 51.00, 0.000, 49.30)
+
+[node name="Dragonflies2" parent="." instance=ExtResource("add_dragonflies")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 59.20, 0.000, 53.00)
+
+[node name="DoeNorth1Refuge1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 29.60, 0.000, 7.60)
+
+[node name="DoeNorth1Refuge2" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 28.50, 0.000, 15.50)
+
+[node name="DoeNorth1" parent="." node_paths=PackedStringArray("Refuges") instance=ExtResource("add_doe")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 30.20, 0.000, 11.20)
+Facing = Vector2(1, 0)
+StartFrame = 3
+Refuges = [NodePath("../DoeNorth1Refuge1"), NodePath("../DoeNorth1Refuge2")]
+
+[node name="DoeNorth2Refuge1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 30.40, 0.000, 7.60)
+
+[node name="DoeNorth2Refuge2" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 28.80, 0.000, 15.60)
+
+[node name="DoeNorth2" parent="." node_paths=PackedStringArray("Refuges", "Follows") instance=ExtResource("add_doe")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 31.80, 0.000, 12.40)
+Facing = Vector2(-1, 0)
+StartFrame = 15
+Refuges = [NodePath("../DoeNorth2Refuge1"), NodePath("../DoeNorth2Refuge2")]
+Follows = NodePath("../DoeNorth1")
+FollowSeconds = 0.35
+
+[node name="DoeNorth3Refuge1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 30.30, 0.000, 7.40)
+
+[node name="DoeNorth3Refuge2" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 29.00, 0.000, 15.40)
+
+[node name="DoeNorth3" parent="." node_paths=PackedStringArray("Refuges", "Follows") instance=ExtResource("add_doe")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 31.40, 0.000, 9.80)
+Facing = Vector2(-1, 0)
+StartFrame = 24
+Refuges = [NodePath("../DoeNorth3Refuge1"), NodePath("../DoeNorth3Refuge2")]
+Follows = NodePath("../DoeNorth1")
+FollowSeconds = 0.15
+
+[node name="DoeSouth1Refuge1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 53.40, 0.000, 61.60)
+
+[node name="DoeSouth1" parent="." node_paths=PackedStringArray("Refuges") instance=ExtResource("add_doe")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 59.40, 0.000, 57.80)
+Facing = Vector2(-1, 0)
+StartFrame = 8
+Refuges = [NodePath("../DoeSouth1Refuge1")]
+
+[node name="DoeSouth2Refuge1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 54.00, 0.000, 62.40)
+
+[node name="DoeSouth2" parent="." node_paths=PackedStringArray("Refuges", "Follows") instance=ExtResource("add_doe")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 61.20, 0.000, 58.70)
+Facing = Vector2(-1, 0)
+StartFrame = 20
+Refuges = [NodePath("../DoeSouth2Refuge1")]
+Follows = NodePath("../DoeSouth1")
+FollowSeconds = 0.3
+
+[node name="RabbitHill1Refuge1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 46.50, 0.000, 21.60)
+
+[node name="RabbitHill1" parent="." node_paths=PackedStringArray("Refuges") instance=ExtResource("add_rabbit")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 48.40, 0.250, 18.70)
+Facing = Vector2(1, 0)
+StartFrame = 0
+Refuges = [NodePath("../RabbitHill1Refuge1")]
+
+[node name="RabbitHill2Refuge1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 46.40, 0.000, 21.40)
+
+[node name="RabbitHill2" parent="." node_paths=PackedStringArray("Refuges", "Follows") instance=ExtResource("add_rabbit")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 47.20, 0.062, 19.50)
+Facing = Vector2(1, 0)
+StartFrame = 9
+Refuges = [NodePath("../RabbitHill2Refuge1")]
+Follows = NodePath("../RabbitHill1")
+FollowSeconds = 0.2
+
+[node name="HearthMouth1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 10.90, 0.000, 47.40)
+mesh = ExtResource("add_life_hearth_mouth")
+
+[node name="look_apples_a" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.8, 0, 57.3)
+ReachSize = Vector3(3.4, 2, 3.6)
+LitThings = [NodePath("../Windfalls1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_09_windfall_apples"), SubResource("talk_09_windfall_apples_over")])
+
+[node name="look_apples_b" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.1, 0, 57.6)
+ReachSize = Vector3(3.4, 2, 3.6)
+LitThings = [NodePath("../Windfalls2")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_09_windfall_apples"), SubResource("talk_09_windfall_apples_over")])
+
+[node name="look_well" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 48.0)
+ReachSize = Vector3(4, 2, 4.2)
+LitThings = [NodePath("../Well1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_10_well")])
+
+[node name="look_hearth" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.9, 0, 47.8)
+ReachSize = Vector3(2.6, 2, 3)
+LitThings = [NodePath("../HearthMouth1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_11_farm_hearth")])
+
+[node name="look_field_wall" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 0, 39.7)
+ReachSize = Vector3(7.5, 2, 3.4)
+LitThings = [NodePath("../FieldWallA1"), NodePath("../FieldWallB1"), NodePath("../FieldWallC1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_12_field_wall")])
+
+[node name="look_deer_bones" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.4, 0, 42.3)
+ReachSize = Vector3(3, 2, 3)
+LitThings = [NodePath("../DeerBones1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_13_deer_bones")])
+
+[node name="look_wild_patch" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68.1, 0, 29.9)
+ReachSize = Vector3(5.6, 2, 5.8)
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_14_wild_flowers")])
+
+[node name="look_bee_tree" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.4, 0, 13.4)
+ReachSize = Vector3(4.4, 2, 4)
+LitThings = [NodePath("../BeeHole1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_15_bee_tree")])
+
+[node name="look_cairn" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.3, 0, 57.6)
+ReachSize = Vector3(3.6, 2, 3.6)
+LitThings = [NodePath("../Cairn1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_16_cairn")])
+
+; End of the things to look at outside.

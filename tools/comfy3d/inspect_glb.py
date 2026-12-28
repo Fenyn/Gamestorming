@@ -1,6 +1,10 @@
 """Report mesh stats and render preview views of a GLB in headless Blender.
 
-    blender -b --factory-startup --python tools/comfy3d/inspect_glb.py -- model.glb out_prefix [size]
+    blender -b --factory-startup --python tools/comfy3d/inspect_glb.py -- model.glb out_prefix [size] [turn] [tilt]
+
+turn and tilt (degrees) square up a Pixal3D mesh, which comes out posed to the painting's camera.
+tilt levels it (try -20 to -30 for a view from above) and turn makes the first view the front. The
+slices only mean anything after that.
 
 Prints faces, verts, boundary and non-manifold edge counts (both 0 means
 watertight), materials with their image textures, and world bounds. Writes
@@ -8,19 +12,26 @@ watertight), materials with their image textures, and world bounds. Writes
 """
 
 import math
+import os
 import sys
 
 import bmesh
 import bpy
-from mathutils import Vector
+from mathutils import Matrix, Vector
 
 argv = sys.argv[sys.argv.index("--") + 1:]
-glb, out_prefix = argv[0], argv[1]
+glb, out_prefix = argv[0], os.path.abspath(argv[1])
 size = int(argv[2]) if len(argv) > 2 else 450
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=glb)
 meshes = [o for o in bpy.context.scene.objects if o.type == "MESH"]
+if len(argv) > 3:
+    tilt = float(argv[4]) if len(argv) > 4 else 0
+    spin = Matrix.Rotation(math.radians(float(argv[3])), 4, "Z") @ Matrix.Rotation(math.radians(tilt), 4, "X")
+    for o in [o for o in bpy.context.scene.objects if o.parent is None]:
+        o.matrix_world = spin @ o.matrix_world
+    bpy.context.view_layer.update()
 
 lo = Vector((1e9, 1e9, 1e9))
 hi = Vector((-1e9, -1e9, -1e9))
@@ -61,17 +72,28 @@ for o in meshes:
             if bsdf and bsdf.inputs["Base Color"].links:
                 m.node_tree.nodes.active = bsdf.inputs["Base Color"].links[0].from_node
         print(f"  material {m.name if m else None}: {imgs}")
-    for c in o.bound_box:
-        w = o.matrix_world @ Vector(c)
+    for v in me.vertices:  # bound_box would be loose on a turned mesh
+        w = o.matrix_world @ v.co
         lo = Vector(map(min, lo, w))
         hi = Vector(map(max, hi, w))
 print(f"BOUNDS min={tuple(round(x, 3) for x in lo)} max={tuple(round(x, 3) for x in hi)} "
       f"size={tuple(round(x, 3) for x in hi - lo)}")
 
+# Width and depth at ten heights, as fractions of the full height: the proportions to rebuild to.
+tall = hi.z - lo.z
+pts = [o.matrix_world @ v.co for o in meshes for v in o.data.vertices]
+for i in range(10):
+    band = [p for p in pts if i <= (p.z - lo.z) / tall * 10 <= i + 1]
+    if band:
+        xs, ys = [p.x for p in band], [p.y for p in band]
+        print(f"SLICE {i * 10:3d}-{i * 10 + 10}%: width {(max(xs) - min(xs)) / tall:.2f} depth {(max(ys) - min(ys)) / tall:.2f}")
+
 scene = bpy.context.scene
 scene.render.engine = "BLENDER_WORKBENCH"
 scene.display.shading.light = "STUDIO"
-scene.display.shading.color_type = "TEXTURE"
+# A raw trellis2.py mesh carries vertex colours and no textures.
+textured = any(n.type == "TEX_IMAGE" for m in bpy.data.materials if m.node_tree for n in m.node_tree.nodes)
+scene.display.shading.color_type = "TEXTURE" if textured or not any(o.data.color_attributes for o in meshes) else "VERTEX"
 scene.render.resolution_x = scene.render.resolution_y = size
 scene.render.film_transparent = False
 world = bpy.data.worlds.new("w")

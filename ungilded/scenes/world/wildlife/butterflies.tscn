@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+; Butterflies over a patch of flowers. The node stands in its middle, on the ground.
+
+[ext_resource type="Script" path="res://scripts/living/Insects.cs" id="insects"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/insects/butterfly_white.res" id="butterfly_white"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/insects/butterfly_orange.res" id="butterfly_orange"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/insects/butterfly_blue.res" id="butterfly_blue"]
+
+[node name="Butterflies" type="Node3D"]
+script = ExtResource("insects")
+Looks = Array[Texture2D]([ExtResource("butterfly_white"), ExtResource("butterfly_orange"), ExtResource("butterfly_blue")])
+Pictures = 4
+Count = 4
+Room = Vector2(2.1, 1.5)
+Heights = Vector2(0.45, 1.05)
+PixelSize = 0.018
+Speed = Vector2(0.25, 0.5)
+Stay = Vector2(2, 6)
+WingBeats = 9.0
+RestBeats = 1.2
+Weave = 0.12
+WeaveRate = 0.7

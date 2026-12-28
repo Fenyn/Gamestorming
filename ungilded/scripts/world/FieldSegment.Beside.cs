@@ -5,7 +5,7 @@ using Ungilded.Story.Cutscene;
 
 namespace Ungilded.World;
 
-/// <summary>The follower's step to the leader's side before a talk, when one of the two would hide the other from the camera.</summary>
+/// <summary>The follower's step to the leader's side before a talk, when one of the two would hide the other from the camera, or the follower would hide the one talked to.</summary>
 public partial class FieldSegment
 {
     /// <summary>The follower takes this step before a talk. Off, everyone stays where they stand.</summary>
@@ -35,7 +35,8 @@ public partial class FieldSegment
         var toward = Flat(eye.Z).Normalized();
         var lead = Flat(walker.GlobalPosition);
         var here = Flat(friend.GlobalPosition);
-        if (Mathf.Abs((here - lead).Dot(across)) >= HidesWithin || Mathf.Abs((here - lead).Dot(toward)) > HidesDepth) return;
+        bool beside = Mathf.Abs((here - lead).Dot(across)) >= HidesWithin || Mathf.Abs((here - lead).Dot(toward)) > HidesDepth;
+        if (beside && !HidesSpeaker()) return;
 
         var others = _people.Values.Where(p => p.Actor != null).Select(p => Flat(p.GlobalPosition)).ToList();
         var spots = from side in new[] { -BesideGap, BesideGap }
@@ -52,6 +53,13 @@ public partial class FieldSegment
             if (!WalkTo(friend, at, talk.Person is { } person and not TurnBack ? Flat(person.GlobalPosition) - spot : walker.Facing)) continue;
             while (IsInstanceValid(this) && IsInsideTree() && _approaches.ContainsKey(friend)) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             return;
+        }
+
+        bool HidesSpeaker()
+        {
+            if (talk.Person is not { Actor: not null } speaker) return false;
+            var from = here - Flat(speaker.GlobalPosition);
+            return Mathf.Abs(from.Dot(across)) < HidesWithin && from.Dot(toward) is > 0f and var near && near <= HidesDepth;
         }
     }
 }

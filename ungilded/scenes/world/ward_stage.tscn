@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://scenes/world/screen_stage.tscn" id="stage"]
 [ext_resource type="PackedScene" path="res://scenes/looks/ward.tscn" id="ward"]
 [ext_resource type="PackedScene" path="res://scenes/looks/ward_loft.tscn" id="loft"]
+[ext_resource type="PackedScene" path="res://scenes/looks/ward_home.tscn" id="home"]
+[ext_resource type="PackedScene" path="res://scenes/looks/ward_chapel.tscn" id="chapel_look"]
 [ext_resource type="PackedScene" path="res://scenes/looks/ward_forge.tscn" id="forge"]
 
 [ext_resource type="PackedScene" path="res://scenes/looks/ward_tavern.tscn" id="tavern"]
@@ -16,12 +18,13 @@ Looks = Dictionary[String, PackedScene]({
 "w3_forge": ExtResource("forge"),
 "w2_tavern": ExtResource("tavern"),
 "w5_store": ExtResource("tavern"),
-"w5_neighbour": ExtResource("loft"),
+"w5_neighbour": ExtResource("home"),
 "w6_washhouse": ExtResource("loft"),
-"w7_chapel": ExtResource("loft")
+"w7_chapel": ExtResource("chapel_look")
 })
 HaloTreeScenes = []
 BoardTreeScenes = []
+GroundCasts = false
 HazeBeginMetres = 10.0
 HazeEndMetres = 31.0
 HazeShare = 0.9

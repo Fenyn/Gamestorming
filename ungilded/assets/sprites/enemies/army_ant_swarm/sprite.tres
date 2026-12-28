@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=525 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=502 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteRow.cs" id="row"]
@@ -11,20 +11,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_7.png" id="attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_8.png" id="attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_9.png" id="attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_10.png" id="attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_11.png" id="attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_12.png" id="attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_13.png" id="attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_14.png" id="attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/idle_1.png" id="idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/idle_2.png" id="idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/idle_3.png" id="idle_3"]
@@ -57,20 +43,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_hurt_6.png" id="front_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_hurt_7.png" id="front_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_hurt_8.png" id="front_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_1.png" id="front_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_2.png" id="front_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3.png" id="front_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_4.png" id="front_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_5.png" id="front_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_6.png" id="front_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_7.png" id="front_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_8.png" id="front_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_9.png" id="front_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_10.png" id="front_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_11.png" id="front_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_12.png" id="front_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_13.png" id="front_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_14.png" id="front_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_idle_1.png" id="front_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_idle_2.png" id="front_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_idle_3.png" id="front_idle_3"]
@@ -103,20 +75,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_hurt_6.png" id="middle_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_hurt_7.png" id="middle_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_hurt_8.png" id="middle_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_1.png" id="middle_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_2.png" id="middle_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3.png" id="middle_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_4.png" id="middle_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_5.png" id="middle_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_6.png" id="middle_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_7.png" id="middle_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_8.png" id="middle_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_9.png" id="middle_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_10.png" id="middle_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_11.png" id="middle_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_12.png" id="middle_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_13.png" id="middle_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_14.png" id="middle_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_idle_1.png" id="middle_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_idle_2.png" id="middle_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_idle_3.png" id="middle_idle_3"]
@@ -149,20 +107,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_hurt_6.png" id="back_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_hurt_7.png" id="back_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_hurt_8.png" id="back_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_1.png" id="back_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_2.png" id="back_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3.png" id="back_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_4.png" id="back_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_5.png" id="back_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_6.png" id="back_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_7.png" id="back_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_8.png" id="back_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_9.png" id="back_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_10.png" id="back_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_11.png" id="back_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_12.png" id="back_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_13.png" id="back_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_14.png" id="back_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_idle_1.png" id="back_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_idle_2.png" id="back_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_idle_3.png" id="back_idle_3"]
@@ -187,94 +131,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_idle_22.png" id="back_idle_22"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_idle_23.png" id="back_idle_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_idle_24.png" id="back_idle_24"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_1.png" id="tide_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_2.png" id="tide_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3.png" id="tide_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_4.png" id="tide_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_5.png" id="tide_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_6.png" id="tide_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_7.png" id="tide_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_8.png" id="tide_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_9.png" id="tide_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_10.png" id="tide_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_11.png" id="tide_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_12.png" id="tide_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_13.png" id="tide_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_14.png" id="tide_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_15.png" id="tide_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_16.png" id="tide_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_17.png" id="tide_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_18.png" id="tide_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_19.png" id="tide_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_20.png" id="tide_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_21.png" id="tide_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_22.png" id="tide_22"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_1.png" id="front_tide_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_2.png" id="front_tide_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3.png" id="front_tide_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_4.png" id="front_tide_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_5.png" id="front_tide_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_6.png" id="front_tide_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_7.png" id="front_tide_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_8.png" id="front_tide_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_9.png" id="front_tide_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_10.png" id="front_tide_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_11.png" id="front_tide_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_12.png" id="front_tide_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_13.png" id="front_tide_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_14.png" id="front_tide_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_15.png" id="front_tide_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_16.png" id="front_tide_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_17.png" id="front_tide_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_18.png" id="front_tide_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_19.png" id="front_tide_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_20.png" id="front_tide_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_21.png" id="front_tide_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_22.png" id="front_tide_22"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_1.png" id="middle_tide_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_2.png" id="middle_tide_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3.png" id="middle_tide_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_4.png" id="middle_tide_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_5.png" id="middle_tide_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_6.png" id="middle_tide_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_7.png" id="middle_tide_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_8.png" id="middle_tide_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_9.png" id="middle_tide_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_10.png" id="middle_tide_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_11.png" id="middle_tide_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_12.png" id="middle_tide_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_13.png" id="middle_tide_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_14.png" id="middle_tide_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_15.png" id="middle_tide_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_16.png" id="middle_tide_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_17.png" id="middle_tide_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_18.png" id="middle_tide_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_19.png" id="middle_tide_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_20.png" id="middle_tide_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_21.png" id="middle_tide_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_22.png" id="middle_tide_22"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_1.png" id="back_tide_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_2.png" id="back_tide_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3.png" id="back_tide_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_4.png" id="back_tide_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_5.png" id="back_tide_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_6.png" id="back_tide_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_7.png" id="back_tide_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_8.png" id="back_tide_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_9.png" id="back_tide_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_10.png" id="back_tide_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_11.png" id="back_tide_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_12.png" id="back_tide_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_13.png" id="back_tide_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_14.png" id="back_tide_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_15.png" id="back_tide_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_16.png" id="back_tide_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_17.png" id="back_tide_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_18.png" id="back_tide_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_19.png" id="back_tide_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_20.png" id="back_tide_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_21.png" id="back_tide_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_22.png" id="back_tide_22"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/chain_1.png" id="chain_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/chain_2.png" id="chain_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/chain_3.png" id="chain_3"]
@@ -515,6 +371,126 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/walk_34.png" id="walk_34"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/walk_35.png" id="walk_35"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/walk_36.png" id="walk_36"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/attack_3m_11.png" id="attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3m_1.png" id="front_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3m_2.png" id="front_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3m_3.png" id="front_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3m_4.png" id="front_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3m_5.png" id="front_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3m_6.png" id="front_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3m_7.png" id="front_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3m_8.png" id="front_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3m_9.png" id="front_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3m_10.png" id="front_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_attack_3m_11.png" id="front_attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3m_1.png" id="middle_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3m_2.png" id="middle_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3m_3.png" id="middle_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3m_4.png" id="middle_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3m_5.png" id="middle_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3m_6.png" id="middle_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3m_7.png" id="middle_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3m_8.png" id="middle_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3m_9.png" id="middle_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3m_10.png" id="middle_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_attack_3m_11.png" id="middle_attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3m_1.png" id="back_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3m_2.png" id="back_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3m_3.png" id="back_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3m_4.png" id="back_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3m_5.png" id="back_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3m_6.png" id="back_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3m_7.png" id="back_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3m_8.png" id="back_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3m_9.png" id="back_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3m_10.png" id="back_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_attack_3m_11.png" id="back_attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_1.png" id="tide_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_2.png" id="tide_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_3.png" id="tide_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_4.png" id="tide_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_5.png" id="tide_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_6.png" id="tide_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_7.png" id="tide_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_8.png" id="tide_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_9.png" id="tide_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_10.png" id="tide_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_11.png" id="tide_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_12.png" id="tide_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_13.png" id="tide_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_14.png" id="tide_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_15.png" id="tide_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_16.png" id="tide_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_17.png" id="tide_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_18.png" id="tide_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/tide_3m_19.png" id="tide_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_1.png" id="front_tide_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_2.png" id="front_tide_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_3.png" id="front_tide_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_4.png" id="front_tide_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_5.png" id="front_tide_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_6.png" id="front_tide_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_7.png" id="front_tide_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_8.png" id="front_tide_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_9.png" id="front_tide_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_10.png" id="front_tide_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_11.png" id="front_tide_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_12.png" id="front_tide_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_13.png" id="front_tide_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_14.png" id="front_tide_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_15.png" id="front_tide_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_16.png" id="front_tide_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_17.png" id="front_tide_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_18.png" id="front_tide_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/front_tide_3m_19.png" id="front_tide_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_1.png" id="middle_tide_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_2.png" id="middle_tide_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_3.png" id="middle_tide_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_4.png" id="middle_tide_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_5.png" id="middle_tide_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_6.png" id="middle_tide_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_7.png" id="middle_tide_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_8.png" id="middle_tide_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_9.png" id="middle_tide_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_10.png" id="middle_tide_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_11.png" id="middle_tide_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_12.png" id="middle_tide_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_13.png" id="middle_tide_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_14.png" id="middle_tide_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_15.png" id="middle_tide_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_16.png" id="middle_tide_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_17.png" id="middle_tide_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_18.png" id="middle_tide_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/middle_tide_3m_19.png" id="middle_tide_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_1.png" id="back_tide_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_2.png" id="back_tide_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_3.png" id="back_tide_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_4.png" id="back_tide_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_5.png" id="back_tide_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_6.png" id="back_tide_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_7.png" id="back_tide_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_8.png" id="back_tide_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_9.png" id="back_tide_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_10.png" id="back_tide_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_11.png" id="back_tide_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_12.png" id="back_tide_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_13.png" id="back_tide_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_14.png" id="back_tide_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_15.png" id="back_tide_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_16.png" id="back_tide_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_17.png" id="back_tide_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_18.png" id="back_tide_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/army_ant_swarm/back_tide_3m_19.png" id="back_tide_3m_19"]
 
 [sub_resource type="SpriteFrames" id="whole_frames"]
 animations = [{
@@ -575,20 +551,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("attack_1")},
-{"duration": 0.6, "texture": ExtResource("attack_2")},
-{"duration": 0.5, "texture": ExtResource("attack_3")},
-{"duration": 0.5, "texture": ExtResource("attack_4")},
-{"duration": 0.5, "texture": ExtResource("attack_5")},
-{"duration": 0.5, "texture": ExtResource("attack_6")},
-{"duration": 0.5, "texture": ExtResource("attack_7")},
-{"duration": 0.6, "texture": ExtResource("attack_8")},
-{"duration": 0.6, "texture": ExtResource("attack_9")},
-{"duration": 0.5, "texture": ExtResource("attack_10")},
-{"duration": 0.5, "texture": ExtResource("attack_11")},
-{"duration": 0.5, "texture": ExtResource("attack_12")},
-{"duration": 0.5, "texture": ExtResource("attack_13")},
-{"duration": 0.5, "texture": ExtResource("attack_14")}
+{"duration": 0.7, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 1, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -625,28 +598,25 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("tide_1")},
-{"duration": 1.0, "texture": ExtResource("tide_2")},
-{"duration": 1.0, "texture": ExtResource("tide_3")},
-{"duration": 1.0, "texture": ExtResource("tide_4")},
-{"duration": 1.0, "texture": ExtResource("tide_5")},
-{"duration": 1.0, "texture": ExtResource("tide_6")},
-{"duration": 1.0, "texture": ExtResource("tide_7")},
-{"duration": 1.0, "texture": ExtResource("tide_8")},
-{"duration": 1.0, "texture": ExtResource("tide_9")},
-{"duration": 1.0, "texture": ExtResource("tide_10")},
-{"duration": 1.0, "texture": ExtResource("tide_11")},
-{"duration": 1.0, "texture": ExtResource("tide_12")},
-{"duration": 1.0, "texture": ExtResource("tide_13")},
-{"duration": 1.0, "texture": ExtResource("tide_14")},
-{"duration": 1.0, "texture": ExtResource("tide_15")},
-{"duration": 1.0, "texture": ExtResource("tide_16")},
-{"duration": 1.0, "texture": ExtResource("tide_17")},
-{"duration": 1.0, "texture": ExtResource("tide_18")},
-{"duration": 1.0, "texture": ExtResource("tide_19")},
-{"duration": 1.0, "texture": ExtResource("tide_20")},
-{"duration": 1.0, "texture": ExtResource("tide_21")},
-{"duration": 1.0, "texture": ExtResource("tide_22")}
+{"duration": 1.08, "texture": ExtResource("tide_3m_1")},
+{"duration": 1.08, "texture": ExtResource("tide_3m_2")},
+{"duration": 0.96, "texture": ExtResource("tide_3m_3")},
+{"duration": 0.84, "texture": ExtResource("tide_3m_4")},
+{"duration": 2.04, "texture": ExtResource("tide_3m_5")},
+{"duration": 0.96, "texture": ExtResource("tide_3m_6")},
+{"duration": 0.84, "texture": ExtResource("tide_3m_7")},
+{"duration": 0.84, "texture": ExtResource("tide_3m_8")},
+{"duration": 0.48, "texture": ExtResource("tide_3m_9")},
+{"duration": 1.44, "texture": ExtResource("tide_3m_10")},
+{"duration": 0.84, "texture": ExtResource("tide_3m_11")},
+{"duration": 0.84, "texture": ExtResource("tide_3m_12")},
+{"duration": 2.04, "texture": ExtResource("tide_3m_13")},
+{"duration": 0.96, "texture": ExtResource("tide_3m_14")},
+{"duration": 1.08, "texture": ExtResource("tide_3m_15")},
+{"duration": 1.08, "texture": ExtResource("tide_3m_16")},
+{"duration": 1.08, "texture": ExtResource("tide_3m_17")},
+{"duration": 0.84, "texture": ExtResource("tide_3m_18")},
+{"duration": 0.96, "texture": ExtResource("tide_3m_19")}
 ],
 "loop": false,
 "name": &"tide",
@@ -742,20 +712,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("front_attack_1")},
-{"duration": 0.6, "texture": ExtResource("front_attack_2")},
-{"duration": 0.5, "texture": ExtResource("front_attack_3")},
-{"duration": 0.5, "texture": ExtResource("front_attack_4")},
-{"duration": 0.5, "texture": ExtResource("front_attack_5")},
-{"duration": 0.5, "texture": ExtResource("front_attack_6")},
-{"duration": 0.5, "texture": ExtResource("front_attack_7")},
-{"duration": 0.6, "texture": ExtResource("front_attack_8")},
-{"duration": 0.6, "texture": ExtResource("front_attack_9")},
-{"duration": 0.5, "texture": ExtResource("front_attack_10")},
-{"duration": 0.5, "texture": ExtResource("front_attack_11")},
-{"duration": 0.5, "texture": ExtResource("front_attack_12")},
-{"duration": 0.5, "texture": ExtResource("front_attack_13")},
-{"duration": 0.5, "texture": ExtResource("front_attack_14")}
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("front_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("front_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("front_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("front_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("front_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("front_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("front_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -792,28 +759,25 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("front_tide_1")},
-{"duration": 1.0, "texture": ExtResource("front_tide_2")},
-{"duration": 1.0, "texture": ExtResource("front_tide_3")},
-{"duration": 1.0, "texture": ExtResource("front_tide_4")},
-{"duration": 1.0, "texture": ExtResource("front_tide_5")},
-{"duration": 1.0, "texture": ExtResource("front_tide_6")},
-{"duration": 1.0, "texture": ExtResource("front_tide_7")},
-{"duration": 1.0, "texture": ExtResource("front_tide_8")},
-{"duration": 1.0, "texture": ExtResource("front_tide_9")},
-{"duration": 1.0, "texture": ExtResource("front_tide_10")},
-{"duration": 1.0, "texture": ExtResource("front_tide_11")},
-{"duration": 1.0, "texture": ExtResource("front_tide_12")},
-{"duration": 1.0, "texture": ExtResource("front_tide_13")},
-{"duration": 1.0, "texture": ExtResource("front_tide_14")},
-{"duration": 1.0, "texture": ExtResource("front_tide_15")},
-{"duration": 1.0, "texture": ExtResource("front_tide_16")},
-{"duration": 1.0, "texture": ExtResource("front_tide_17")},
-{"duration": 1.0, "texture": ExtResource("front_tide_18")},
-{"duration": 1.0, "texture": ExtResource("front_tide_19")},
-{"duration": 1.0, "texture": ExtResource("front_tide_20")},
-{"duration": 1.0, "texture": ExtResource("front_tide_21")},
-{"duration": 1.0, "texture": ExtResource("front_tide_22")}
+{"duration": 1.08, "texture": ExtResource("front_tide_3m_1")},
+{"duration": 1.08, "texture": ExtResource("front_tide_3m_2")},
+{"duration": 0.96, "texture": ExtResource("front_tide_3m_3")},
+{"duration": 0.84, "texture": ExtResource("front_tide_3m_4")},
+{"duration": 2.04, "texture": ExtResource("front_tide_3m_5")},
+{"duration": 0.96, "texture": ExtResource("front_tide_3m_6")},
+{"duration": 0.84, "texture": ExtResource("front_tide_3m_7")},
+{"duration": 0.84, "texture": ExtResource("front_tide_3m_8")},
+{"duration": 0.48, "texture": ExtResource("front_tide_3m_9")},
+{"duration": 1.44, "texture": ExtResource("front_tide_3m_10")},
+{"duration": 0.84, "texture": ExtResource("front_tide_3m_11")},
+{"duration": 0.84, "texture": ExtResource("front_tide_3m_12")},
+{"duration": 2.04, "texture": ExtResource("front_tide_3m_13")},
+{"duration": 0.96, "texture": ExtResource("front_tide_3m_14")},
+{"duration": 1.08, "texture": ExtResource("front_tide_3m_15")},
+{"duration": 1.08, "texture": ExtResource("front_tide_3m_16")},
+{"duration": 1.08, "texture": ExtResource("front_tide_3m_17")},
+{"duration": 0.84, "texture": ExtResource("front_tide_3m_18")},
+{"duration": 0.96, "texture": ExtResource("front_tide_3m_19")}
 ],
 "loop": false,
 "name": &"tide",
@@ -909,20 +873,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("middle_attack_1")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_2")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_3")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_4")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_5")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_6")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_7")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_8")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_9")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_10")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_11")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_12")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_13")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_14")}
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("middle_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("middle_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("middle_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("middle_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("middle_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("middle_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("middle_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -959,28 +920,25 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("middle_tide_1")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_2")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_3")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_4")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_5")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_6")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_7")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_8")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_9")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_10")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_11")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_12")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_13")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_14")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_15")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_16")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_17")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_18")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_19")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_20")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_21")},
-{"duration": 1.0, "texture": ExtResource("middle_tide_22")}
+{"duration": 1.08, "texture": ExtResource("middle_tide_3m_1")},
+{"duration": 1.08, "texture": ExtResource("middle_tide_3m_2")},
+{"duration": 0.96, "texture": ExtResource("middle_tide_3m_3")},
+{"duration": 0.84, "texture": ExtResource("middle_tide_3m_4")},
+{"duration": 2.04, "texture": ExtResource("middle_tide_3m_5")},
+{"duration": 0.96, "texture": ExtResource("middle_tide_3m_6")},
+{"duration": 0.84, "texture": ExtResource("middle_tide_3m_7")},
+{"duration": 0.84, "texture": ExtResource("middle_tide_3m_8")},
+{"duration": 0.48, "texture": ExtResource("middle_tide_3m_9")},
+{"duration": 1.44, "texture": ExtResource("middle_tide_3m_10")},
+{"duration": 0.84, "texture": ExtResource("middle_tide_3m_11")},
+{"duration": 0.84, "texture": ExtResource("middle_tide_3m_12")},
+{"duration": 2.04, "texture": ExtResource("middle_tide_3m_13")},
+{"duration": 0.96, "texture": ExtResource("middle_tide_3m_14")},
+{"duration": 1.08, "texture": ExtResource("middle_tide_3m_15")},
+{"duration": 1.08, "texture": ExtResource("middle_tide_3m_16")},
+{"duration": 1.08, "texture": ExtResource("middle_tide_3m_17")},
+{"duration": 0.84, "texture": ExtResource("middle_tide_3m_18")},
+{"duration": 0.96, "texture": ExtResource("middle_tide_3m_19")}
 ],
 "loop": false,
 "name": &"tide",
@@ -1076,20 +1034,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("back_attack_1")},
-{"duration": 0.6, "texture": ExtResource("back_attack_2")},
-{"duration": 0.5, "texture": ExtResource("back_attack_3")},
-{"duration": 0.5, "texture": ExtResource("back_attack_4")},
-{"duration": 0.5, "texture": ExtResource("back_attack_5")},
-{"duration": 0.5, "texture": ExtResource("back_attack_6")},
-{"duration": 0.5, "texture": ExtResource("back_attack_7")},
-{"duration": 0.6, "texture": ExtResource("back_attack_8")},
-{"duration": 0.6, "texture": ExtResource("back_attack_9")},
-{"duration": 0.5, "texture": ExtResource("back_attack_10")},
-{"duration": 0.5, "texture": ExtResource("back_attack_11")},
-{"duration": 0.5, "texture": ExtResource("back_attack_12")},
-{"duration": 0.5, "texture": ExtResource("back_attack_13")},
-{"duration": 0.5, "texture": ExtResource("back_attack_14")}
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("back_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("back_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("back_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("back_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("back_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("back_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("back_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -1126,28 +1081,25 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("back_tide_1")},
-{"duration": 1.0, "texture": ExtResource("back_tide_2")},
-{"duration": 1.0, "texture": ExtResource("back_tide_3")},
-{"duration": 1.0, "texture": ExtResource("back_tide_4")},
-{"duration": 1.0, "texture": ExtResource("back_tide_5")},
-{"duration": 1.0, "texture": ExtResource("back_tide_6")},
-{"duration": 1.0, "texture": ExtResource("back_tide_7")},
-{"duration": 1.0, "texture": ExtResource("back_tide_8")},
-{"duration": 1.0, "texture": ExtResource("back_tide_9")},
-{"duration": 1.0, "texture": ExtResource("back_tide_10")},
-{"duration": 1.0, "texture": ExtResource("back_tide_11")},
-{"duration": 1.0, "texture": ExtResource("back_tide_12")},
-{"duration": 1.0, "texture": ExtResource("back_tide_13")},
-{"duration": 1.0, "texture": ExtResource("back_tide_14")},
-{"duration": 1.0, "texture": ExtResource("back_tide_15")},
-{"duration": 1.0, "texture": ExtResource("back_tide_16")},
-{"duration": 1.0, "texture": ExtResource("back_tide_17")},
-{"duration": 1.0, "texture": ExtResource("back_tide_18")},
-{"duration": 1.0, "texture": ExtResource("back_tide_19")},
-{"duration": 1.0, "texture": ExtResource("back_tide_20")},
-{"duration": 1.0, "texture": ExtResource("back_tide_21")},
-{"duration": 1.0, "texture": ExtResource("back_tide_22")}
+{"duration": 1.08, "texture": ExtResource("back_tide_3m_1")},
+{"duration": 1.08, "texture": ExtResource("back_tide_3m_2")},
+{"duration": 0.96, "texture": ExtResource("back_tide_3m_3")},
+{"duration": 0.84, "texture": ExtResource("back_tide_3m_4")},
+{"duration": 2.04, "texture": ExtResource("back_tide_3m_5")},
+{"duration": 0.96, "texture": ExtResource("back_tide_3m_6")},
+{"duration": 0.84, "texture": ExtResource("back_tide_3m_7")},
+{"duration": 0.84, "texture": ExtResource("back_tide_3m_8")},
+{"duration": 0.48, "texture": ExtResource("back_tide_3m_9")},
+{"duration": 1.44, "texture": ExtResource("back_tide_3m_10")},
+{"duration": 0.84, "texture": ExtResource("back_tide_3m_11")},
+{"duration": 0.84, "texture": ExtResource("back_tide_3m_12")},
+{"duration": 2.04, "texture": ExtResource("back_tide_3m_13")},
+{"duration": 0.96, "texture": ExtResource("back_tide_3m_14")},
+{"duration": 1.08, "texture": ExtResource("back_tide_3m_15")},
+{"duration": 1.08, "texture": ExtResource("back_tide_3m_16")},
+{"duration": 1.08, "texture": ExtResource("back_tide_3m_17")},
+{"duration": 0.84, "texture": ExtResource("back_tide_3m_18")},
+{"duration": 0.96, "texture": ExtResource("back_tide_3m_19")}
 ],
 "loop": false,
 "name": &"tide",
@@ -1206,7 +1158,7 @@ FootMarginPixels = 29.0
 script = ExtResource("clip_script")
 Keys = Array[String](["swarming-bites"])
 Animation = &"tide"
-ImpactFrame = 10
+ImpactFrame = 9
 
 [sub_resource type="Resource" id="Clip_chain"]
 script = ExtResource("clip_script")
@@ -1228,7 +1180,7 @@ IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveStepSeconds = 0.9735
 AttackAnimation = &"attack"
-AttackImpactFrame = 7
+AttackImpactFrame = 5
 HurtAnimation = &"hurt"
 PixelSize = 0.02
 FootMarginPixels = 29.0

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=82 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=85 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/idle_1.png" id="idle_1"]
@@ -57,17 +57,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/knockdown_8.png" id="knockdown_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/knockdown_9.png" id="knockdown_9"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_1.png" id="blast_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_2.png" id="blast_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3.png" id="blast_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_4.png" id="blast_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_5.png" id="blast_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_6.png" id="blast_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_7.png" id="blast_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_8.png" id="blast_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_9.png" id="blast_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_10.png" id="blast_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_11.png" id="blast_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/walk_3.png" id="walk_3"]
@@ -78,6 +67,19 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/walk_8.png" id="walk_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/walk_9.png" id="walk_9"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/walk_10.png" id="walk_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_1.png" id="blast_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_2.png" id="blast_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_3.png" id="blast_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_4.png" id="blast_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_5.png" id="blast_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_6.png" id="blast_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_7.png" id="blast_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_8.png" id="blast_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_9.png" id="blast_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_10.png" id="blast_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_11.png" id="blast_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_12.png" id="blast_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_tarantula/blast_3m_13.png" id="blast_3m_13"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -177,17 +179,19 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.9, "texture": ExtResource("blast_1")},
-{"duration": 1, "texture": ExtResource("blast_2")},
-{"duration": 1.1, "texture": ExtResource("blast_3")},
-{"duration": 0.8, "texture": ExtResource("blast_4")},
-{"duration": 0.7, "texture": ExtResource("blast_5")},
-{"duration": 0.8, "texture": ExtResource("blast_6")},
-{"duration": 0.7, "texture": ExtResource("blast_7")},
-{"duration": 1.2, "texture": ExtResource("blast_8")},
-{"duration": 1, "texture": ExtResource("blast_9")},
-{"duration": 0.8, "texture": ExtResource("blast_10")},
-{"duration": 0.4, "texture": ExtResource("blast_11")}
+{"duration": 0.7, "texture": ExtResource("blast_3m_1")},
+{"duration": 0.6, "texture": ExtResource("blast_3m_2")},
+{"duration": 1.7, "texture": ExtResource("blast_3m_3")},
+{"duration": 0.5, "texture": ExtResource("blast_3m_4")},
+{"duration": 1.2, "texture": ExtResource("blast_3m_5")},
+{"duration": 0.6, "texture": ExtResource("blast_3m_6")},
+{"duration": 0.8, "texture": ExtResource("blast_3m_7")},
+{"duration": 0.6, "texture": ExtResource("blast_3m_8")},
+{"duration": 0.8, "texture": ExtResource("blast_3m_9")},
+{"duration": 0.6, "texture": ExtResource("blast_3m_10")},
+{"duration": 1.6, "texture": ExtResource("blast_3m_11")},
+{"duration": 0.7, "texture": ExtResource("blast_3m_12")},
+{"duration": 0.4, "texture": ExtResource("blast_3m_13")}
 ],
 "loop": false,
 "name": &"blast",
@@ -205,7 +209,7 @@ script = ExtResource("clip_script")
 Keys = Array[String](["hair-barrage"])
 Animation = &"blast"
 ReleasePixel = Vector2i(60, 75)
-ImpactFrame = 3
+ImpactFrame = 4
 
 [sub_resource type="Resource" id="Clip_walk"]
 script = ExtResource("clip_script")

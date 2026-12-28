@@ -3,15 +3,51 @@
 import hashlib
 import json
 import mimetypes
+import os
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-DEFAULT_SERVER = "http://192.168.4.40:42009"
+HOST = os.environ.get("COMFY3D_HOST", "192.168.4.40")
+PORTS = range(42000, 42040)
+
+
+def find_server():
+    """Pinokio hands out its LAN ports again after a restart, so ask each one whether it is
+    ComfyUI. Set COMFY3D_SERVER to a full URL to skip the search."""
+    if os.environ.get("COMFY3D_SERVER"):
+        return os.environ["COMFY3D_SERVER"].rstrip("/")
+
+    def probe(port):
+        url = f"http://{HOST}:{port}"
+        try:
+            with urllib.request.urlopen(url + "/system_stats", timeout=4) as r:
+                return url if "comfyui_version" in json.loads(r.read()).get("system", {}) else None
+        except (OSError, ValueError):
+            return None
+
+    with ThreadPoolExecutor(len(PORTS)) as pool:
+        found = next((u for u in pool.map(probe, PORTS) if u), None)
+    if found is None:
+        sys.exit(f"no ComfyUI on {HOST} ports {PORTS.start}-{PORTS.stop - 1}: is it running under Pinokio?")
+    return found
+
+
+class _Lazy(str):
+    """Looks for the server when the first request is made, so --help and imports stay instant."""
+    url = None
+
+    def __add__(self, path):
+        _Lazy.url = _Lazy.url or find_server()
+        return _Lazy.url + path
+
+
+DEFAULT_SERVER = _Lazy("auto")
 
 
 def http(server, path, data=None, headers=None, timeout=60):

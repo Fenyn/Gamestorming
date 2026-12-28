@@ -31,6 +31,7 @@ PlaceNames = Dictionary[String, String]({
 "w3_forge": "The Forge",
 "w4_loft": "The Loft",
 "w5_neighbour": "The Neighbour's Room",
+"w5_store": "The Back Room",
 "w6_washhouse": "The Washhouse",
 "w7_chapel": "The Old Chapel"
 })

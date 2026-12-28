@@ -123,7 +123,7 @@ Wait = true
 script = ExtResource("2_line")
 StageCues = Array[ExtResource("cue")]([SubResource("c_bite")])
 Speaker = "The Player"
-Text = "No!"
+Text = "[fear]No![/fear]"
 Emotion = 8
 
 [sub_resource type="Resource" id="l02"]
@@ -136,7 +136,7 @@ Emotion = 8
 [sub_resource type="Resource" id="l03"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "Those are Aurenthal's colours."
+Text = "Those are [crown]Aurenthal[/crown]'s colours."
 Emotion = 15
 
 [sub_resource type="Resource" id="l04"]
@@ -155,7 +155,7 @@ Text = "You are no wildfolk. Where do you hail from?"
 script = ExtResource("2_line")
 StageCues = Array[ExtResource("cue")]([SubResource("c_doubt")])
 Speaker = "The Squad Captain"
-Text = "Aurenthal, then. By the Royal Codes, you stand in breach of the Closing. Bind them."
+Text = "Aurenthal, then. By the [crown]Royal Codes[/crown], you stand in breach of [crown]the Closing[/crown]. Bind them."
 
 [sub_resource type="Resource" id="l07"]
 script = ExtResource("2_line")

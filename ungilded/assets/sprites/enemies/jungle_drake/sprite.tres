@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=105 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=129 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/idle_1.png" id="idle_1"]
@@ -47,22 +47,7 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_1.png" id="stinger_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_2.png" id="stinger_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_3.png" id="stinger_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_4.png" id="stinger_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_5.png" id="stinger_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_6.png" id="stinger_6"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_1.png" id="spit_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_2.png" id="spit_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3.png" id="spit_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_4.png" id="spit_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_5.png" id="spit_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_6.png" id="spit_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_7.png" id="spit_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_8.png" id="spit_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_9.png" id="spit_9"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/hold_1.png" id="hold_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/hold_2.png" id="hold_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/hold_3.png" id="hold_3"]
@@ -77,23 +62,62 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/squeeze_3.png" id="squeeze_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/release_2.png" id="release_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/sting_1.png" id="sting_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/sting_2.png" id="sting_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_1.png" id="frenzy_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_2.png" id="frenzy_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_3.png" id="frenzy_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_4.png" id="frenzy_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy2_1.png" id="frenzy2_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy2_2.png" id="frenzy2_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy2_3.png" id="frenzy2_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_1.png" id="frenzy3_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_2.png" id="frenzy3_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_3.png" id="frenzy3_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_4.png" id="frenzy3_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/surge_1.png" id="surge_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/surge_2.png" id="surge_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/surge_3.png" id="surge_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/surge_4.png" id="surge_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_3m_1.png" id="frenzy_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_3m_2.png" id="frenzy_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_3m_3.png" id="frenzy_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_3m_4.png" id="frenzy_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_3m_5.png" id="frenzy_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_3m_6.png" id="frenzy_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_3m_7.png" id="frenzy_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy_3m_8.png" id="frenzy_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy2_3m_1.png" id="frenzy2_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy2_3m_2.png" id="frenzy2_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy2_3m_3.png" id="frenzy2_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy2_3m_4.png" id="frenzy2_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy2_3m_5.png" id="frenzy2_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy2_3m_6.png" id="frenzy2_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_3m_1.png" id="frenzy3_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_3m_2.png" id="frenzy3_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_3m_3.png" id="frenzy3_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_3m_4.png" id="frenzy3_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_3m_5.png" id="frenzy3_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_3m_6.png" id="frenzy3_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_3m_7.png" id="frenzy3_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_3m_8.png" id="frenzy3_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/frenzy3_3m_9.png" id="frenzy3_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_3m_1.png" id="stinger_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_3m_2.png" id="stinger_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_3m_3.png" id="stinger_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_3m_4.png" id="stinger_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_3m_5.png" id="stinger_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_3m_6.png" id="stinger_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_3m_7.png" id="stinger_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_3m_8.png" id="stinger_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_3m_9.png" id="stinger_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/stinger_3m_10.png" id="stinger_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/sting_3m_1.png" id="sting_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/sting_3m_2.png" id="sting_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/sting_3m_3.png" id="sting_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/sting_3m_4.png" id="sting_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/sting_3m_5.png" id="sting_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/sting_3m_6.png" id="sting_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/sting_3m_7.png" id="sting_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/sting_3m_8.png" id="sting_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3m_1.png" id="spit_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3m_2.png" id="spit_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3m_3.png" id="spit_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3m_4.png" id="spit_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3m_5.png" id="spit_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3m_6.png" id="spit_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3m_7.png" id="spit_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3m_8.png" id="spit_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3m_9.png" id="spit_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3m_10.png" id="spit_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/jungle_drake/spit_3m_11.png" id="spit_3m_11"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -162,27 +186,33 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.3, "texture": ExtResource("stinger_1")},
-{"duration": 0.6, "texture": ExtResource("stinger_2")},
-{"duration": 1.5, "texture": ExtResource("stinger_3")},
-{"duration": 1.1, "texture": ExtResource("stinger_4")},
-{"duration": 0.8, "texture": ExtResource("stinger_5")},
-{"duration": 0.4, "texture": ExtResource("stinger_6")}
+{"duration": 0.7, "texture": ExtResource("stinger_3m_1")},
+{"duration": 0.6, "texture": ExtResource("stinger_3m_2")},
+{"duration": 1.6, "texture": ExtResource("stinger_3m_3")},
+{"duration": 0.8, "texture": ExtResource("stinger_3m_4")},
+{"duration": 0.4, "texture": ExtResource("stinger_3m_5")},
+{"duration": 1.1, "texture": ExtResource("stinger_3m_6")},
+{"duration": 0.6, "texture": ExtResource("stinger_3m_7")},
+{"duration": 1.6, "texture": ExtResource("stinger_3m_8")},
+{"duration": 0.7, "texture": ExtResource("stinger_3m_9")},
+{"duration": 0.6, "texture": ExtResource("stinger_3m_10")}
 ],
 "loop": false,
 "name": &"stinger",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("spit_1")},
-{"duration": 1.8, "texture": ExtResource("spit_2")},
-{"duration": 0.5, "texture": ExtResource("spit_3")},
-{"duration": 1.3, "texture": ExtResource("spit_4")},
-{"duration": 1.1, "texture": ExtResource("spit_5")},
-{"duration": 1.1, "texture": ExtResource("spit_6")},
-{"duration": 0.9, "texture": ExtResource("spit_7")},
-{"duration": 0.8, "texture": ExtResource("spit_8")},
-{"duration": 0.4, "texture": ExtResource("spit_9")}
+{"duration": 1.1, "texture": ExtResource("spit_3m_1")},
+{"duration": 1.8, "texture": ExtResource("spit_3m_2")},
+{"duration": 0.5, "texture": ExtResource("spit_3m_3")},
+{"duration": 1.3, "texture": ExtResource("spit_3m_4")},
+{"duration": 1, "texture": ExtResource("spit_3m_5")},
+{"duration": 0.4, "texture": ExtResource("spit_3m_6")},
+{"duration": 0.5, "texture": ExtResource("spit_3m_7")},
+{"duration": 1.6, "texture": ExtResource("spit_3m_8")},
+{"duration": 0.7, "texture": ExtResource("spit_3m_9")},
+{"duration": 0.7, "texture": ExtResource("spit_3m_10")},
+{"duration": 0.4, "texture": ExtResource("spit_3m_11")}
 ],
 "loop": false,
 "name": &"spit",
@@ -227,37 +257,55 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.5, "texture": ExtResource("sting_1")},
-{"duration": 0.9, "texture": ExtResource("sting_2")}
+{"duration": 0.6, "texture": ExtResource("sting_3m_1")},
+{"duration": 1.3, "texture": ExtResource("sting_3m_2")},
+{"duration": 0.5, "texture": ExtResource("sting_3m_3")},
+{"duration": 0.4, "texture": ExtResource("sting_3m_4")},
+{"duration": 1, "texture": ExtResource("sting_3m_5")},
+{"duration": 0.6, "texture": ExtResource("sting_3m_6")},
+{"duration": 1.3, "texture": ExtResource("sting_3m_7")},
+{"duration": 0.7, "texture": ExtResource("sting_3m_8")}
 ],
 "loop": false,
 "name": &"sting",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.8, "texture": ExtResource("frenzy_1")},
-{"duration": 0.9, "texture": ExtResource("frenzy_2")},
-{"duration": 2.4, "texture": ExtResource("frenzy_3")},
-{"duration": 0.2, "texture": ExtResource("frenzy_4")}
+{"duration": 0.7, "texture": ExtResource("frenzy_3m_1")},
+{"duration": 0.6, "texture": ExtResource("frenzy_3m_2")},
+{"duration": 1.6, "texture": ExtResource("frenzy_3m_3")},
+{"duration": 0.8, "texture": ExtResource("frenzy_3m_4")},
+{"duration": 0.5, "texture": ExtResource("frenzy_3m_5")},
+{"duration": 1, "texture": ExtResource("frenzy_3m_6")},
+{"duration": 0.7, "texture": ExtResource("frenzy_3m_7")},
+{"duration": 0.5, "texture": ExtResource("frenzy_3m_8")}
 ],
 "loop": false,
 "name": &"frenzy",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.3, "texture": ExtResource("frenzy2_1")},
-{"duration": 2.6, "texture": ExtResource("frenzy2_2")},
-{"duration": 0.2, "texture": ExtResource("frenzy2_3")}
+{"duration": 0.5, "texture": ExtResource("frenzy2_3m_1")},
+{"duration": 1.2, "texture": ExtResource("frenzy2_3m_2")},
+{"duration": 0.4, "texture": ExtResource("frenzy2_3m_3")},
+{"duration": 1, "texture": ExtResource("frenzy2_3m_4")},
+{"duration": 0.6, "texture": ExtResource("frenzy2_3m_5")},
+{"duration": 0.5, "texture": ExtResource("frenzy2_3m_6")}
 ],
 "loop": false,
 "name": &"frenzy2",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.3, "texture": ExtResource("frenzy3_1")},
-{"duration": 2.6, "texture": ExtResource("frenzy3_2")},
-{"duration": 2.0, "texture": ExtResource("frenzy3_3")},
-{"duration": 0.4, "texture": ExtResource("frenzy3_4")}
+{"duration": 0.5, "texture": ExtResource("frenzy3_3m_1")},
+{"duration": 1.3, "texture": ExtResource("frenzy3_3m_2")},
+{"duration": 0.4, "texture": ExtResource("frenzy3_3m_3")},
+{"duration": 1.1, "texture": ExtResource("frenzy3_3m_4")},
+{"duration": 0.6, "texture": ExtResource("frenzy3_3m_5")},
+{"duration": 1.7, "texture": ExtResource("frenzy3_3m_6")},
+{"duration": 0.7, "texture": ExtResource("frenzy3_3m_7")},
+{"duration": 0.7, "texture": ExtResource("frenzy3_3m_8")},
+{"duration": 0.5, "texture": ExtResource("frenzy3_3m_9")}
 ],
 "loop": false,
 "name": &"frenzy3",
@@ -278,7 +326,8 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["stinger"])
 Animation = &"stinger"
-ImpactFrame = 2
+ImpactFrame = 5
+LeftPixels = 15
 
 [sub_resource type="Resource" id="Clip_spit"]
 script = ExtResource("clip_script")
@@ -303,25 +352,28 @@ ImpactFrame = 1
 script = ExtResource("clip_script")
 Keys = Array[String](["held/stinger"])
 Animation = &"sting"
-ImpactFrame = 0
+ImpactFrame = 4
+LeftPixels = 2
 
 [sub_resource type="Resource" id="Clip_frenzy"]
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/draconic-frenzy"])
 Animation = &"frenzy"
-ImpactFrame = 2
+ImpactFrame = 5
+LeftPixels = 14
 
 [sub_resource type="Resource" id="Clip_frenzy2"]
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/draconic-frenzy/2"])
 Animation = &"frenzy2"
-ImpactFrame = 1
+ImpactFrame = 3
+LeftPixels = 1
 
 [sub_resource type="Resource" id="Clip_frenzy3"]
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/draconic-frenzy/3"])
 Animation = &"frenzy3"
-ImpactFrame = 1
+ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_surge"]
 script = ExtResource("clip_script")

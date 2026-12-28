@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+; Dragonflies that hang over water and dart on.
+
+[ext_resource type="Script" path="res://scripts/living/Insects.cs" id="insects"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/insects/dragonfly.res" id="dragonfly"]
+
+[node name="Dragonflies" type="Node3D"]
+script = ExtResource("insects")
+Looks = Array[Texture2D]([ExtResource("dragonfly")])
+Pictures = 2
+Count = 2
+Room = Vector2(2.6, 1.8)
+Heights = Vector2(0.5, 0.95)
+PixelSize = 0.018
+Speed = Vector2(1.2, 2.2)
+Stay = Vector2(2.5, 7)
+WingBeats = 20.0
+RestBeats = 20.0
+Weave = 0.04
+WeaveRate = 0.4

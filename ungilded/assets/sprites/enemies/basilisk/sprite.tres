@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=51 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=56 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/idle_1.png" id="idle_1"]
@@ -6,25 +6,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/idle_3.png" id="idle_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/idle_4.png" id="idle_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/idle_5.png" id="idle_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_7.png" id="attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_8.png" id="attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/hurt_4.png" id="hurt_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_1.png" id="stare_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_2.png" id="stare_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_3.png" id="stare_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_4.png" id="stare_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_5.png" id="stare_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_6.png" id="stare_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_7.png" id="stare_7"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/glance_1.png" id="glance_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/glance_2.png" id="glance_2"]
@@ -47,6 +28,30 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/walk_14.png" id="walk_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/walk_15.png" id="walk_15"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/walk_16.png" id="walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_3m_1.png" id="stare_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_3m_2.png" id="stare_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_3m_3.png" id="stare_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_3m_4.png" id="stare_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_3m_5.png" id="stare_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_3m_6.png" id="stare_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_3m_7.png" id="stare_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_3m_8.png" id="stare_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/stare_3m_9.png" id="stare_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/basilisk/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -73,24 +78,27 @@ animations = [{
 "speed": 23.8095
 }, {
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("attack_1")},
-{"duration": 0.7, "texture": ExtResource("attack_2")},
-{"duration": 1.3, "texture": ExtResource("attack_3")},
-{"duration": 0.5, "texture": ExtResource("attack_4")},
-{"duration": 0.9, "texture": ExtResource("attack_5")},
-{"duration": 1.2, "texture": ExtResource("attack_6")},
-{"duration": 0.8, "texture": ExtResource("attack_7")},
-{"duration": 0.5, "texture": ExtResource("attack_8")}
+{"duration": 0.7, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.9, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 1, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_7")},
+{"duration": 1.7, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_10")}
 ],
 "loop": false,
 "name": &"attack",
@@ -108,13 +116,15 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.3, "texture": ExtResource("stare_1")},
-{"duration": 0.8, "texture": ExtResource("stare_2")},
-{"duration": 1.5, "texture": ExtResource("stare_3")},
-{"duration": 1.6, "texture": ExtResource("stare_4")},
-{"duration": 0.9, "texture": ExtResource("stare_5")},
-{"duration": 0.8, "texture": ExtResource("stare_6")},
-{"duration": 0.4, "texture": ExtResource("stare_7")}
+{"duration": 0.7, "texture": ExtResource("stare_3m_1")},
+{"duration": 1.7, "texture": ExtResource("stare_3m_2")},
+{"duration": 0.7, "texture": ExtResource("stare_3m_3")},
+{"duration": 0.4, "texture": ExtResource("stare_3m_4")},
+{"duration": 1.8, "texture": ExtResource("stare_3m_5")},
+{"duration": 0.6, "texture": ExtResource("stare_3m_6")},
+{"duration": 1.7, "texture": ExtResource("stare_3m_7")},
+{"duration": 0.7, "texture": ExtResource("stare_3m_8")},
+{"duration": 0.5, "texture": ExtResource("stare_3m_9")}
 ],
 "loop": false,
 "name": &"stare",
@@ -137,7 +147,7 @@ script = ExtResource("clip_script")
 Keys = Array[String](["petrifying-gaze"])
 Animation = &"stare"
 ReleasePixel = Vector2i(107, 19)
-ImpactFrame = 2
+ImpactFrame = 4
 
 [sub_resource type="Resource" id="Clip_glance"]
 script = ExtResource("clip_script")
@@ -154,7 +164,7 @@ IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveStepSeconds = 1.6022
 AttackAnimation = &"attack"
-AttackImpactFrame = 3
+AttackImpactFrame = 5
 
 HurtAnimation = &"hurt"
 PixelSize = 0.0128

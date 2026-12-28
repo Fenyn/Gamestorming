@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="thing"]
+
+[sub_resource type="BoxShape3D" id="boots_box"]
+size = Vector3(0.85, 1, 1)
+
+[node name="Looks" type="Node3D"]
+
+[node name="sewer_pegs" parent="." instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0, 9.5)
+ReachSize = Vector3(1.8, 1.6, 1)
+
+[node name="BlockBoots" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.575, 4.5, 9.5)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBoots"]
+shape = SubResource("boots_box")
+
+[node name="sewer_gully" parent="." instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2, 0, 13.5)
+ReachSize = Vector3(3.4, 1.6, 1.4)

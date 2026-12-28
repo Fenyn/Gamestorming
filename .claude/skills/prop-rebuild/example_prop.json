@@ -1,0 +1,22 @@
+{
+ "name": "bellows",
+ "build": "build_bellows.py",
+ "mats": "m",
+ "painting": "concept/bellowsB_s21_00001_.png",
+ "project": "G:/Godot/Gamestorming/vessel",
+ "scene": "res://scenes/main.tscn",
+ "at": "6,0,5",
+ "fov": 28,
+ "views": "hero:42:24:2.2:0.41,close:50:20:1.05:0.58,back:215:22:2.2:0.41,nozzle:38:12:1.0:0.27",
+ "set": [
+  "brass.metal=0.4",
+  "brass.wear_color=#fff0b8",
+  "brass.wear=0.35",
+  "oak.wear=0.35",
+  "oak.wear_color=#f0cf9c",
+  "leather.wear_color=#c9794a",
+  "leather.wear=0.45"
+ ],
+ "current": "res://scenes/machines/bellows.tscn",
+ "raw_sheet": "raw/raw_sheet.png"
+}

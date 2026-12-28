@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+; The field look of the sewer for the story: a cooler, slightly stronger key, so the ground past the lantern's reach is blue against its warm light.
+
+[ext_resource type="PackedScene" path="res://scenes/looks/sewer_field.tscn" id="1_field"]
+
+[sub_resource type="CameraAttributesPractical" id="camera"]
+resource_local_to_scene = true
+dof_blur_far_enabled = true
+dof_blur_far_distance = 22.0
+dof_blur_far_transition = 7.0
+dof_blur_near_enabled = true
+dof_blur_near_distance = 18.0
+dof_blur_near_transition = 2.0
+dof_blur_amount = 0.02
+
+[node name="SewerStoryLook" instance=ExtResource("1_field")]
+
+[node name="WorldEnvironment" parent="." index="0"]
+camera_attributes = SubResource("camera")
+
+[node name="KeyLight" parent="." index="2"]
+light_color = Color(0.5, 0.68, 0.86, 1)
+light_energy = 0.28

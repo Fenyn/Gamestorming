@@ -3,7 +3,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_s_foot.res" id="1_sfh1j"]
 [ext_resource type="Material" path="res://assets/models/scenery/ward/timber_solid_far.tres" id="2_4gld5"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_s_floor_0.res" id="3_ycam8"]
-[ext_resource type="Material" path="res://assets/models/scenery/ward/timber_glow_far.tres" id="4_il8jg"]
+[ext_resource type="Material" path="res://assets/models/scenery/ward/windows_glow_far.tres" id="4_sfh1j"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_s_floor_1.res" id="5_o5yjd"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_s_floor_2.res" id="6_6hj1q"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_s_roof.res" id="7_yxnsf"]
@@ -19,13 +19,12 @@ surface_material_override/0 = ExtResource("2_4gld5")
 unique_name_in_owner = true
 mesh = ExtResource("3_ycam8")
 surface_material_override/0 = ExtResource("2_4gld5")
-surface_material_override/1 = ExtResource("4_il8jg")
+surface_material_override/1 = ExtResource("4_sfh1j")
 
 [node name="floor_1" type="MeshInstance3D" parent="." unique_id=650500083]
 unique_name_in_owner = true
 mesh = ExtResource("5_o5yjd")
 surface_material_override/0 = ExtResource("2_4gld5")
-surface_material_override/1 = ExtResource("4_il8jg")
 
 [node name="floor_2" type="MeshInstance3D" parent="." unique_id=752235903]
 unique_name_in_owner = true
@@ -36,4 +35,3 @@ surface_material_override/0 = ExtResource("2_4gld5")
 unique_name_in_owner = true
 mesh = ExtResource("7_yxnsf")
 surface_material_override/0 = ExtResource("2_4gld5")
-surface_material_override/1 = ExtResource("4_il8jg")

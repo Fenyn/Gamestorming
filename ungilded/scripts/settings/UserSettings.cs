@@ -16,6 +16,7 @@ public static class UserSettings
 {
     private const string Section = "options";
     private const int MinRenderScale = 25;
+    private const int DefaultMasterVolume = 65;
     private const int DefaultMusicVolume = 80;
     private static bool _fullscreen;
     private static Vector2I _windowSize;
@@ -28,7 +29,7 @@ public static class UserSettings
     private static bool _planOrders;
     private static CombatSpeed _combatSpeed = CombatSpeed.Normal;
     private static TextSpeed _textSpeed = TextSpeed.Normal;
-    private static int _masterVolume = 100, _musicVolume = DefaultMusicVolume, _effectsVolume = 100, _ambienceVolume = 100;
+    private static int _masterVolume = DefaultMasterVolume, _musicVolume = DefaultMusicVolume, _effectsVolume = 100, _ambienceVolume = 100;
 
     /// <summary>Raised after any option changes.</summary>
     public static event Action? Changed;
@@ -110,7 +111,7 @@ public static class UserSettings
         _planOrders = file.GetValue(Section, nameof(PlanOrders), false).AsBool();
         _combatSpeed = ReadEnum(file, nameof(CombatSpeed), CombatSpeed.Normal);
         _textSpeed = ReadEnum(file, nameof(TextSpeed), TextSpeed.Normal);
-        _masterVolume = ReadVolume(file, nameof(MasterVolume), 100);
+        _masterVolume = ReadVolume(file, nameof(MasterVolume), DefaultMasterVolume);
         _musicVolume = ReadVolume(file, nameof(MusicVolume), DefaultMusicVolume);
         _effectsVolume = ReadVolume(file, nameof(EffectsVolume), 100);
         _ambienceVolume = ReadVolume(file, nameof(AmbienceVolume), 100);

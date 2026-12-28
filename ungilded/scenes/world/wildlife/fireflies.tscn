@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+; Fireflies over grass at dusk and at night. They glow by themselves and light nothing.
+
+[ext_resource type="Script" path="res://scripts/living/Insects.cs" id="insects"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/insects/firefly.res" id="firefly"]
+
+[node name="Fireflies" type="Node3D"]
+script = ExtResource("insects")
+Looks = Array[Texture2D]([ExtResource("firefly")])
+Count = 16
+Room = Vector2(4.6, 1.5)
+Heights = Vector2(0.3, 1.5)
+PixelSize = 0.02
+Speed = Vector2(0.1, 0.25)
+Stay = Vector2(1, 5)
+Weave = 0.14
+WeaveRate = 0.16
+GlowSeconds = Vector2(4.5, 8)
+Glow = Color(2.4, 2.2, 1.2, 1)

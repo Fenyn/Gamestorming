@@ -75,6 +75,7 @@ public partial class GodotPresenter3D
             at += way * look.Ahead;
         }
         var played = PlayStock(scene, on, at, look.Ahead > 0 ? 1f : null, yaw, source: look.Moment == AbilityVfxMoment.Aim ? SourceOf(on, mouth: true) : null);
+        played.User = evt.Source?.UniqueId;
         DrawVeil(look.Family, at, VeilImpactSeconds);
         Weigh(played);
         if (played.Flash.A > 0) on.TakeSpell(played.Flash, played.FlashSeconds, Vector3.Zero, 0, hurt: false);
@@ -98,12 +99,29 @@ public partial class GodotPresenter3D
             && HorizontalGap(by.Position, new Vector3(aim.x, 0, aim.y)) > evt.Source!.TileWidth * 0.75f ? SpellVfxCatalog.AbilityLook(id + "-far") : null;
     }
 
+    private static DamageType? DamageKind(BattleEvent evt) => evt.Extra?.GetValueOrDefault(AbilityEventKeys.Damage) as DamageType?;
+
+    /// <summary>The look an ability shows as it starts, or null when it only shows on what it hits.</summary>
+    private AbilityVfxLook? AreaLook(BattleEvent evt, string id)
+        => (ShapeLook(evt, id) ?? SpellVfxCatalog.BlowLook(id, DamageKind(evt), evt.Source)) is { } look
+            ? look.Moment is AbilityVfxMoment.Hit or AbilityVfxMoment.Hit2 ? look.Before : look : null;
+
+    /// <summary>The level way a breath or a line goes from its user: to the aimed square, else to the target.</summary>
+    private Vector3 AimWay(BattleEvent evt, AbilityVfxLook look, UnitVisual3D by)
+    {
+        var way = (evt.Extra?.GetValueOrDefault(AbilityEventKeys.Aim) is PF2eVec aim
+            ? GridSpace.CreatureToWorld(aim, look.Moment == AbilityVfxMoment.Line && PartnerAt(evt.Source!, aim) ? evt.Source!.TileWidth : 1, TerrainHeightMap.Flat) - by.Position
+            : HorizontalDirection(evt.Source, evt.Target)) * new Vector3(1, 0, 1);
+        return way.LengthSquared() > 0.0001f ? way.Normalized() : Vector3.Back;
+    }
+
+    private static void FaceAlong(UnitVisual3D unit, Vector3 way) => unit.Facing = new Vector2(way.X, way.Z);
+
     /// <summary>A monster's breath, wave or roar over the squares it takes in, before anyone saves against it.</summary>
     private async Task PlayMonsterArea(BattleEvent evt)
     {
-        _bombKind = evt.Extra?.GetValueOrDefault(AbilityEventKeys.Damage) as DamageType?;
-        if (evt.Get<string>(AbilityEventKeys.Id) is not { } id || (ShapeLook(evt, id) ?? SpellVfxCatalog.BlowLook(id, _bombKind, evt.Source)) is not { } look
-            || (look = look.Moment is AbilityVfxMoment.Hit or AbilityVfxMoment.Hit2 ? look.Before : look) == null
+        _bombKind = DamageKind(evt);
+        if (evt.Get<string>(AbilityEventKeys.Id) is not { } id || AreaLook(evt, id) is not { } look
             || _spellLibrary?.For(look.Family) is not { } scene || !TryGet(evt.Source, out var by) || !GodotObject.IsInstanceValid(_popupLayer)) return;
         // One that shows itself to do this is drawn as hidden until the board looks again.
         if (by.Presence == TokenPresence.Hidden && !PF2e.Spellcasting.Illusions.InvisibilityRules.IsInvisible(evt.Source!)) await Delay(TokenRefreshSeconds, paced: false);
@@ -143,11 +161,9 @@ public partial class GodotPresenter3D
         }
         else
         {
-            var way = (aimed is { } toward ? GridSpace.CreatureToWorld(toward, look.Moment == AbilityVfxMoment.Line && PartnerAt(evt.Source, toward) ? width : 1, TerrainHeightMap.Flat) - by.Position
-                : HorizontalDirection(evt.Source, evt.Target)) * new Vector3(1, 0, 1);
-            way = way.LengthSquared() > 0.0001f ? way.Normalized() : Vector3.Back;
+            var way = AimWay(evt, look, by);
             yaw = Mathf.Atan2(way.X, way.Z);
-            by.Facing = new Vector2(way.X, way.Z);
+            FaceAlong(by, way);
             float edge = (width - 1) * 0.5f;
             if (look.Moment == AbilityVfxMoment.Aim) at += way * (look.Ahead + edge);
             else
@@ -162,6 +178,8 @@ public partial class GodotPresenter3D
         if (by.Presence != TokenPresence.Hidden)
         {
             var played = PlayStock(scene, by, at, scale, yaw, stretch, SourceOf(by, mouth: true));
+            played.User = evt.Source.UniqueId;
+            played.Caught = (evt.Get<List<ICharacter>>(AbilityEventKeys.Targets) ?? new()).Select(caught => caught.UniqueId).ToHashSet();
             DrawVeil(look.Family, at, VeilImpactSeconds);
             Weigh(played);
             SpellEffectPlayed?.Invoke(played);

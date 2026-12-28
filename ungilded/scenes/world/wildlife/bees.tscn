@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+; Bees that go from flower to flower.
+
+[ext_resource type="Script" path="res://scripts/living/Insects.cs" id="insects"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/insects/bee.res" id="bee"]
+
+[node name="Bees" type="Node3D"]
+script = ExtResource("insects")
+Looks = Array[Texture2D]([ExtResource("bee")])
+Pictures = 2
+Count = 3
+Room = Vector2(1.9, 1.3)
+Heights = Vector2(0.4, 0.6)
+PixelSize = 0.0125
+Speed = Vector2(0.4, 0.8)
+Stay = Vector2(1.5, 5)
+WingBeats = 22.0
+RestBeats = 22.0
+Weave = 0.04
+WeaveRate = 1.1

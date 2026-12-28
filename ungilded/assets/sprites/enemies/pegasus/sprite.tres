@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=48 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=59 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/idle_1.png" id="idle_1"]
@@ -6,26 +6,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/idle_3.png" id="idle_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/idle_4.png" id="idle_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/idle_5.png" id="idle_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/hurt_4.png" id="hurt_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/run_1.png" id="run_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/run_2.png" id="run_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/run_3.png" id="run_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/run_4.png" id="run_4"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_1.png" id="buck_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_2.png" id="buck_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_3.png" id="buck_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_4.png" id="buck_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_5.png" id="buck_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/stair_1.png" id="stair_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/stair_2.png" id="stair_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/stair_3.png" id="stair_3"]
@@ -43,6 +28,30 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/walk_10.png" id="walk_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/walk_11.png" id="walk_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_3m_1.png" id="buck_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_3m_2.png" id="buck_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_3m_3.png" id="buck_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_3m_4.png" id="buck_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_3m_5.png" id="buck_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_3m_6.png" id="buck_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_3m_7.png" id="buck_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_3m_8.png" id="buck_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/buck_3m_9.png" id="buck_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/pegasus/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -65,22 +74,27 @@ animations = [{
 "speed": 20.0000
 }, {
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.8, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1.1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.8, "texture": ExtResource("attack_1")},
-{"duration": 1.3, "texture": ExtResource("attack_2")},
-{"duration": 1, "texture": ExtResource("attack_3")},
-{"duration": 1.2, "texture": ExtResource("attack_4")},
-{"duration": 1, "texture": ExtResource("attack_5")},
-{"duration": 0.6, "texture": ExtResource("attack_6")}
+{"duration": 0.6, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_2")},
+{"duration": 1.7, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 1, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_10")}
 ],
 "loop": false,
 "name": &"attack",
@@ -108,11 +122,15 @@ animations = [{
 "speed": 24.0
 }, {
 "frames": [
-{"duration": 1.3, "texture": ExtResource("buck_1")},
-{"duration": 0.9, "texture": ExtResource("buck_2")},
-{"duration": 1.9, "texture": ExtResource("buck_3")},
-{"duration": 1.4, "texture": ExtResource("buck_4")},
-{"duration": 0.4, "texture": ExtResource("buck_5")}
+{"duration": 1, "texture": ExtResource("buck_3m_1")},
+{"duration": 1.6, "texture": ExtResource("buck_3m_2")},
+{"duration": 0.9, "texture": ExtResource("buck_3m_3")},
+{"duration": 0.5, "texture": ExtResource("buck_3m_4")},
+{"duration": 1.3, "texture": ExtResource("buck_3m_5")},
+{"duration": 0.5, "texture": ExtResource("buck_3m_6")},
+{"duration": 1.6, "texture": ExtResource("buck_3m_7")},
+{"duration": 0.8, "texture": ExtResource("buck_3m_8")},
+{"duration": 0.6, "texture": ExtResource("buck_3m_9")}
 ],
 "loop": false,
 "name": &"buck",
@@ -141,8 +159,9 @@ LeftPixels = 4
 script = ExtResource("clip_script")
 Keys = Array[String](["buck"])
 Animation = &"buck"
-ImpactFrame = 2
-SaddleShift = Array[Vector2i]([Vector2i(0, 0), Vector2i(-5, -10), Vector2i(-7, -14), Vector2i(-3, -2), Vector2i(0, 0)])
+ImpactFrame = 4
+SaddleShift = Array[Vector2i]([Vector2i(0, 0), Vector2i(-2, 2), Vector2i(-3, 3), Vector2i(-5, -10), Vector2i(-7, -14), Vector2i(-5, -10), Vector2i(0, -1), Vector2i(-3, -2), Vector2i(0, 0)])
+LeftPixels = 4
 
 [sub_resource type="Resource" id="Clip_stair"]
 script = ExtResource("clip_script")
@@ -150,15 +169,26 @@ Keys = Array[String](["assisted-mount"])
 Animation = &"stair"
 ImpactFrame = 2
 
+[sub_resource type="Resource" id="Clip_attack_3m"]
+script = ExtResource("clip_script")
+Animation = &"attack"
+LeftPixels = 5
+SaddleShift = Array[Vector2i]([Vector2i(-3, 0), Vector2i(-5, -10), Vector2i(-7, -14), Vector2i(-9, -14), Vector2i(3, 0), Vector2i(12, -8), Vector2i(0, -1), Vector2i(-3, -2), Vector2i(0, 1), Vector2i(0, 0)])
+
+[sub_resource type="Resource" id="Clip_hurt_3m"]
+script = ExtResource("clip_script")
+Animation = &"hurt"
+SaddleShift = Array[Vector2i]([Vector2i(-2, 0), Vector2i(-7, 1), Vector2i(-6, 0), Vector2i(-3, 8), Vector2i(0, 1)])
+
 [resource]
 script = ExtResource("script")
 Frames = SubResource("Frames")
-ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_buck"), SubResource("Clip_stair")])
+ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_buck"), SubResource("Clip_stair"), SubResource("Clip_attack_3m"), SubResource("Clip_hurt_3m")])
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveStepSeconds = 0.3540
 AttackAnimation = &"attack"
-AttackImpactFrame = 2
+AttackImpactFrame = 5
 
 HurtAnimation = &"hurt"
 PixelSize = 0.02

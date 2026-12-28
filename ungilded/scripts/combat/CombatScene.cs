@@ -199,6 +199,7 @@ public partial class CombatScene : Node3D
         _cameraRig.KeepSharp = setup.KeepsBoardClear ? heights.StandingBox(setup.GridWidth, setup.GridHeight) : null;
         SpawnUnits();
         _presenter.WatchSpellEffects(session.Runtime!.Events, SpellEffects);
+        Ungilded.Fx.ThreeMarks.Watch(_popupLayer, () => _board.Units.Values, heights, setup.Layout, setup.GridWidth, setup.GridHeight, session);
         _ = Ungilded.Fx.SpellVfxWarmup.PrepareOverFrames(this, SpellEffects, session.Team1.Concat(session.Team2));
         InstallRuleViews(session, heights);
         InstallLighting(setup, borrowedHeights == null);

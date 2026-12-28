@@ -4,9 +4,23 @@ Scripts that turn one reference image, or a text prompt, into a game mesh for Go
 
 ## Setup
 
-ComfyUI runs under Pinokio on 192.168.4.40. The scripts use Pinokio's LAN share of it, `http://192.168.4.40:42009` (set in `comfy_client.py`). Port 8188 on that PC answers with a Node error and is not ComfyUI.
+ComfyUI runs under Pinokio on 192.168.4.40. Pinokio shares it on the LAN on a port from 42000 up that changes between restarts, so `comfy_client.py` looks for it. Set `COMFY3D_SERVER` to a full URL to skip the search. Port 8188 on that PC answers with a Node error and is not ComfyUI.
 
 The ComfyUI PC needs ComfyUI 0.34 or later (native TRELLIS.2 nodes), the TRELLIS.2 int8 model with its two VAEs, `dino_v3_L_naf_fp32` and `birefnet` for TRELLIS.2, Qwen-Image-Edit-2509 with `qwen_2.5_vl_7b_fp8_scaled` and `qwen_image_vae` for reposing, Z-Image Turbo with `qwen_3_4b` and `ae` for text to image, and comfyui_controlnet_aux for DWPose. Blender is `C:\Program Files\Blender Foundation\Blender 5.0\blender.exe`.
+
+## Props seen up close
+
+`make_asset.py` below remeshes the generated model, which suits characters and background props. For an object the player handles or stands beside, use the `prop-rebuild` skill (`.claude/skills/prop-rebuild/`). It keeps the generated model as a reference only and rebuilds the prop from clean parts.
+
+| Script | What it does |
+|---|---|
+| `edit_ref.py` | Changes one part of a concept painting with Qwen-Image-Edit |
+| `trellis2.py --model pixal3d --raw` | Raw reference model with vertex colours |
+| `make_material.py` | Tileable albedo, normal and ORM maps in a chosen colour |
+| `partkit.py` | Part shapes, checks, wear mask and GLB export for a Blender build script |
+| `test_partkit.py` | Breaks a small prop in each way the checks should catch |
+| `install_prop.py` | Puts the GLB, maps and materials into a Godot project |
+| `prop_round.py` | One full round: build, install in a scratch copy, screenshots, comparison sheet |
 
 ## One command
 

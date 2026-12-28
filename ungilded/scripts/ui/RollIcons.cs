@@ -17,6 +17,10 @@ public partial class RollIcons : Resource
     /// <summary>The side of an icon in its own pixels, on the sheet and in the condition icons.</summary>
     [Export] public int Cell { get; set; } = 22;
 
+    /// <summary>The side to draw an icon at, near <paramref name="scale"/> cells: a pixel badge snaps to whole screen pixels.</summary>
+    public float Side(CanvasItem on, string name, int scale)
+        => Array.IndexOf(SheetOrder, name) < 0 && Conditions.Pixel(name) != null ? PixelBadge.Snap(on, (scale + 1) * PixelBadge.Art) : Cell * scale;
+
     public bool Has(string name) => Array.IndexOf(SheetOrder, name) >= 0 || Conditions.Has(name);
 
     public void Draw(CanvasItem on, string name, Rect2 place, float alpha)

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=76 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=81 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/idle_1.png" id="idle_1"]
@@ -47,30 +47,35 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_1.png" id="shout_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_2.png" id="shout_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3.png" id="shout_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_4.png" id="shout_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_5.png" id="shout_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_6.png" id="shout_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_7.png" id="shout_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_8.png" id="shout_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_9.png" id="shout_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_10.png" id="shout_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_11.png" id="shout_11"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_1.png" id="call_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_2.png" id="call_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_3.png" id="call_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_4.png" id="call_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_5.png" id="call_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_6.png" id="call_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/hop_1.png" id="hop_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/hop_2.png" id="hop_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/hop_3.png" id="hop_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/hop_4.png" id="hop_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/hop_5.png" id="hop_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/hop_6.png" id="hop_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_1.png" id="shout_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_2.png" id="shout_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_3.png" id="shout_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_4.png" id="shout_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_5.png" id="shout_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_6.png" id="shout_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_7.png" id="shout_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_8.png" id="shout_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_9.png" id="shout_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_10.png" id="shout_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_11.png" id="shout_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_12.png" id="shout_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/shout_3m_13.png" id="shout_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_3m_1.png" id="call_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_3m_2.png" id="call_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_3m_3.png" id="call_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_3m_4.png" id="call_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_3m_5.png" id="call_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_3m_6.png" id="call_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_3m_7.png" id="call_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_3m_8.png" id="call_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cauthooj/call_3m_9.png" id="call_3m_9"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -139,29 +144,34 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("shout_1")},
-{"duration": 1.6, "texture": ExtResource("shout_2")},
-{"duration": 0.5, "texture": ExtResource("shout_3")},
-{"duration": 1.1, "texture": ExtResource("shout_4")},
-{"duration": 1.1, "texture": ExtResource("shout_5")},
-{"duration": 1.1, "texture": ExtResource("shout_6")},
-{"duration": 1.1, "texture": ExtResource("shout_7")},
-{"duration": 1.1, "texture": ExtResource("shout_8")},
-{"duration": 1, "texture": ExtResource("shout_9")},
-{"duration": 0.8, "texture": ExtResource("shout_10")},
-{"duration": 0.4, "texture": ExtResource("shout_11")}
+{"duration": 1.1, "texture": ExtResource("shout_3m_1")},
+{"duration": 1.6, "texture": ExtResource("shout_3m_2")},
+{"duration": 0.5, "texture": ExtResource("shout_3m_3")},
+{"duration": 1.1, "texture": ExtResource("shout_3m_4")},
+{"duration": 1.1, "texture": ExtResource("shout_3m_5")},
+{"duration": 1.1, "texture": ExtResource("shout_3m_6")},
+{"duration": 1.1, "texture": ExtResource("shout_3m_7")},
+{"duration": 1.1, "texture": ExtResource("shout_3m_8")},
+{"duration": 0.7, "texture": ExtResource("shout_3m_9")},
+{"duration": 1.7, "texture": ExtResource("shout_3m_10")},
+{"duration": 0.7, "texture": ExtResource("shout_3m_11")},
+{"duration": 0.7, "texture": ExtResource("shout_3m_12")},
+{"duration": 0.5, "texture": ExtResource("shout_3m_13")}
 ],
 "loop": false,
 "name": &"shout",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.9, "texture": ExtResource("call_1")},
-{"duration": 1.1, "texture": ExtResource("call_2")},
-{"duration": 0.6, "texture": ExtResource("call_3")},
-{"duration": 1.1, "texture": ExtResource("call_4")},
-{"duration": 0.8, "texture": ExtResource("call_5")},
-{"duration": 0.4, "texture": ExtResource("call_6")}
+{"duration": 0.7, "texture": ExtResource("call_3m_1")},
+{"duration": 1.6, "texture": ExtResource("call_3m_2")},
+{"duration": 0.4, "texture": ExtResource("call_3m_3")},
+{"duration": 1.1, "texture": ExtResource("call_3m_4")},
+{"duration": 0.6, "texture": ExtResource("call_3m_5")},
+{"duration": 1.1, "texture": ExtResource("call_3m_6")},
+{"duration": 1.6, "texture": ExtResource("call_3m_7")},
+{"duration": 0.7, "texture": ExtResource("call_3m_8")},
+{"duration": 0.5, "texture": ExtResource("call_3m_9")}
 ],
 "loop": false,
 "name": &"call",
@@ -191,7 +201,7 @@ ImpactFrame = 3
 script = ExtResource("clip_script")
 Keys = Array[String](["staccato-strike"])
 Animation = &"call"
-ImpactFrame = 1
+ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_hop"]
 script = ExtResource("clip_script")

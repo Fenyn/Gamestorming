@@ -10,8 +10,9 @@ using Ungilded.Story;
 
 namespace Ungilded.Feedback;
 
-/// <summary>One report, held in memory only. <paramref name="Facts"/> is the text of report.json.</summary>
-public sealed record FeedbackReport(string Note, string Place, string Facts, string Log, Image Picture)
+/// <summary>One report, held in memory only. <paramref name="Facts"/> is the text of report.json, and <paramref name="Marked"/>
+/// the picture with the tester's marks, or null when there are none.</summary>
+public sealed record FeedbackReport(string Note, string Place, string Facts, string Log, Image Picture, Image? Marked)
 {
     private const int LogLines = 300;
     private static readonly JsonSerializerOptions Json = new()
@@ -22,10 +23,10 @@ public sealed record FeedbackReport(string Note, string Place, string Facts, str
     };
 
     /// <summary>A tester's note with the picture, the place in the game, the PC's basics and the end of the log.</summary>
-    public static FeedbackReport Of(string note, Image picture, SceneTree tree)
+    public static FeedbackReport Of(string note, Image picture, Image? marked, SceneTree tree)
     {
         var facts = Gather(note, tree, out string place);
-        return new FeedbackReport(note, place, JsonSerializer.Serialize(facts, Json), LogTail(), picture);
+        return new FeedbackReport(note, place, JsonSerializer.Serialize(facts, Json), LogTail(), picture, marked);
     }
 
     private static Dictionary<string, object?> Gather(string note, SceneTree tree, out string place)

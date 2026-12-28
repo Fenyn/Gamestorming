@@ -8,4 +8,3 @@ Bite = true
 Tint = Color(1, 0.96, 0.84, 0.9)
 Lifetime = 0.16
 HeightFraction = 0.57
-ForwardDistance = 1.2

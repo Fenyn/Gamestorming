@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=67 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/idle_1.png" id="idle_1"]
@@ -48,16 +48,21 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/hurt_8.png" id="hurt_8"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_1.png" id="trick_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_2.png" id="trick_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3.png" id="trick_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_4.png" id="trick_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_5.png" id="trick_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_1.png" id="snatch_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_2.png" id="snatch_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_3.png" id="snatch_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_4.png" id="snatch_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/snatch_5.png" id="snatch_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3m_1.png" id="trick_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3m_2.png" id="trick_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3m_3.png" id="trick_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3m_4.png" id="trick_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3m_5.png" id="trick_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3m_6.png" id="trick_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3m_7.png" id="trick_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3m_8.png" id="trick_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3m_9.png" id="trick_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/gimmerling/trick_3m_10.png" id="trick_3m_10"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -126,11 +131,16 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 0.9, "texture": ExtResource("trick_1")},
-{"duration": 0.9, "texture": ExtResource("trick_2")},
-{"duration": 1.5, "texture": ExtResource("trick_3")},
-{"duration": 1.4, "texture": ExtResource("trick_4")},
-{"duration": 0.4, "texture": ExtResource("trick_5")}
+{"duration": 0.8, "texture": ExtResource("trick_3m_1")},
+{"duration": 0.5, "texture": ExtResource("trick_3m_2")},
+{"duration": 1.7, "texture": ExtResource("trick_3m_3")},
+{"duration": 0.4, "texture": ExtResource("trick_3m_4")},
+{"duration": 1, "texture": ExtResource("trick_3m_5")},
+{"duration": 0.6, "texture": ExtResource("trick_3m_6")},
+{"duration": 1.1, "texture": ExtResource("trick_3m_7")},
+{"duration": 1.1, "texture": ExtResource("trick_3m_8")},
+{"duration": 0.7, "texture": ExtResource("trick_3m_9")},
+{"duration": 0.5, "texture": ExtResource("trick_3m_10")}
 ],
 "loop": false,
 "name": &"trick",
@@ -152,7 +162,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["trip-up"])
 Animation = &"trick"
-ImpactFrame = 2
+ImpactFrame = 4
 
 [sub_resource type="Resource" id="Clip_snatch"]
 script = ExtResource("clip_script")

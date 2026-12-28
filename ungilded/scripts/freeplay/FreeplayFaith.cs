@@ -12,23 +12,28 @@ namespace Ungilded.Freeplay;
 
 public static class FreeplayFaith
 {
-    public static IReadOnlyList<string> Available => ["aveline", "nethys", "droskar"];
-    public static string Normalize(string? id) => id is "nethys" or "droskar" ? id : "aveline";
-    public static DeityDefinition Deity(string id) => Normalize(id) switch
-    { "nethys" => PresetDeities.Nethys, "droskar" => PresetDeities.Droskar, _ => PresetDeities.Aveline };
+    private const string Aveline = "aveline";
+    /// <summary>A Cleric needs a domain, so a lesser god is offered only when the game has one of theirs.</summary>
+    private static readonly IReadOnlyDictionary<string, LesserGod> Lesser = PresetDeities.Lesser
+        .Where(god => god.Domains.Length > 0).ToDictionary(god => god.Id);
+    public static IReadOnlyList<string> Available { get; } = [Aveline, .. Lesser.Keys];
+    public static LesserGod? God(string? id) => Lesser.GetValueOrDefault(id ?? "");
+    public static string Normalize(string? id) => God(id)?.Id ?? Aveline;
+    public static DeityDefinition Deity(string id) => God(id)?.Definition ?? PresetDeities.Aveline;
     public static DeityDefinition Deity(FreeplayBuild build) => Deity(build.Deity);
-    public static string Name(string id) => Normalize(id) switch { "nethys" => "Nethys", "droskar" => "Droskar", _ => "Aveline" };
+    public static string Name(string id) => God(id)?.Name ?? "Aveline";
+    /// <summary>The line under the name in the list of gods.</summary>
+    public static string Summary(string id) => God(id) is { } god ? $"{god.StreetName}: {god.StandsFor}" : "";
     public static DivineFontType Font(FreeplayBuild build) => Deity(build).AllowsFont(build.Font) ? build.Font : Deity(build).DefaultFont;
     public static LegacyAlignment Alignment(FreeplayBuild build)
     {
         if (build.Alignment is { } chosen && Deity(build).AllowsFollowerAlignment(chosen)) return chosen;
-        return Normalize(build.Deity) switch { "nethys" => LegacyAlignment.Neutral, "droskar" => LegacyAlignment.NeutralEvil, _ => LegacyAlignment.NeutralGood };
+        return God(build.Deity) == null ? LegacyAlignment.NeutralGood : LegacyAlignment.Neutral;
     }
-    public static SanctificationType Sanctification(FreeplayBuild build) => Normalize(build.Deity) switch
-    { "nethys" => build.Sanctification is SanctificationType.Holy or SanctificationType.Unholy ? build.Sanctification.Value : SanctificationType.None,
-        "droskar" => SanctificationType.Unholy, _ => SanctificationType.Holy };
-    public static string StarterWeapon(FreeplayBuild build) => Normalize(build.Deity) switch
-    { "nethys" => "staff", "droskar" => "light-hammer", _ => "scimitar" };
+    public static IReadOnlyList<SanctificationType> Sanctifications(FreeplayBuild build) => God(build.Deity)?.Sanctifications ?? [SanctificationType.Holy];
+    public static SanctificationType Sanctification(FreeplayBuild build) => build.Sanctification is { } chosen
+        && Sanctifications(build).Contains(chosen) ? chosen : Sanctifications(build)[0];
+    public static string StarterWeapon(FreeplayBuild build) => God(build.Deity)?.Weapon ?? "scimitar";
     public static IReadOnlyList<DomainDefinition> SelectedDomains(FreeplayBuild build)
     {
         if (build.SplinterDomains.Count == 0) return Deity(build).Domains.ToArray();
@@ -42,7 +47,7 @@ public static class FreeplayFaith
     {
         var domains = Domains(build);
         if (domains.Contains(id ?? "")) return id!;
-        string preferred = Normalize(build.Deity) switch { "nethys" => "destruction", "droskar" => "duty", _ => "healing" };
+        string preferred = God(build.Deity)?.Domains[0] ?? "healing";
         return domains.Contains(preferred) ? preferred : domains.FirstOrDefault() ?? Deity(build).Domains[0].DefinitionId;
     }
     public static DeityDefinition SecondaryDeity(FreeplayBuild build)

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=65 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_v2/rest_1.png" id="rest_1"]
@@ -20,6 +20,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_v2/attack_5.png" id="attack_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_v2/attack_6.png" id="attack_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_v2/attack_7.png" id="attack_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_v2/attack_8.png" id="attack_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_v2/attack_9.png" id="attack_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_v2/attack_10.png" id="attack_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_v2/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_v2/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_v2/walk_3.png" id="walk_3"]
@@ -82,13 +85,16 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.80, "texture": ExtResource("attack_1")},
-{"duration": 1.50, "texture": ExtResource("attack_2")},
-{"duration": 0.50, "texture": ExtResource("attack_3")},
-{"duration": 1.00, "texture": ExtResource("attack_4")},
-{"duration": 1.20, "texture": ExtResource("attack_5")},
+{"duration": 0.70, "texture": ExtResource("attack_1")},
+{"duration": 0.60, "texture": ExtResource("attack_2")},
+{"duration": 1.50, "texture": ExtResource("attack_3")},
+{"duration": 0.80, "texture": ExtResource("attack_4")},
+{"duration": 0.40, "texture": ExtResource("attack_5")},
 {"duration": 0.90, "texture": ExtResource("attack_6")},
-{"duration": 0.90, "texture": ExtResource("attack_7")}
+{"duration": 1.40, "texture": ExtResource("attack_7")},
+{"duration": 0.80, "texture": ExtResource("attack_8")},
+{"duration": 1.20, "texture": ExtResource("attack_9")},
+{"duration": 0.90, "texture": ExtResource("attack_10")}
 ],
 "loop": false,
 "name": &"attack",
@@ -165,7 +171,7 @@ Frames = SubResource("Frames")
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 AttackAnimation = &"attack"
-AttackImpactFrame = 3
+AttackImpactFrame = 5
 HurtAnimation = &"hurt"
 EaseIdleAnimation = &"ease"
 EaseMoveAnimation = &"ease_walk"

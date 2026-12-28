@@ -1,7 +1,6 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=58 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/base.png" id="2_base"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/hurt_1.png" id="hurt_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/hurt_3.png" id="hurt_3"]
@@ -31,11 +30,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_23.png" id="idle_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/idle_24.png" id="idle_24"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_swipe.tscn" id="attack_effect"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_1.png" id="legs_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_2.png" id="legs_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3.png" id="legs_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_4.png" id="legs_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_5.png" id="legs_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/drink_1.png" id="drink_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/drink_2.png" id="drink_2"]
@@ -54,6 +48,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_10.png" id="walk_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_11.png" id="walk_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3m_1.png" id="legs_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3m_2.png" id="legs_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3m_3.png" id="legs_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3m_4.png" id="legs_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3m_5.png" id="legs_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3m_6.png" id="legs_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3m_7.png" id="legs_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3m_8.png" id="legs_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3m_9.png" id="legs_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bloodseeker/legs_3m_10.png" id="legs_3m_10"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -116,11 +120,16 @@ animations = [{
 "speed": 12.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("legs_1")},
-{"duration": 0.8, "texture": ExtResource("legs_2")},
-{"duration": 1.5, "texture": ExtResource("legs_3")},
-{"duration": 1.2, "texture": ExtResource("legs_4")},
-{"duration": 0.4, "texture": ExtResource("legs_5")}
+{"duration": 0.6, "texture": ExtResource("legs_3m_1")},
+{"duration": 0.6, "texture": ExtResource("legs_3m_2")},
+{"duration": 1.6, "texture": ExtResource("legs_3m_3")},
+{"duration": 0.8, "texture": ExtResource("legs_3m_4")},
+{"duration": 0.4, "texture": ExtResource("legs_3m_5")},
+{"duration": 1, "texture": ExtResource("legs_3m_6")},
+{"duration": 0.5, "texture": ExtResource("legs_3m_7")},
+{"duration": 1.7, "texture": ExtResource("legs_3m_8")},
+{"duration": 0.7, "texture": ExtResource("legs_3m_9")},
+{"duration": 0.6, "texture": ExtResource("legs_3m_10")}
 ],
 "loop": false,
 "name": &"legs",
@@ -142,7 +151,8 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["barbed-leg"])
 Animation = &"legs"
-ImpactFrame = 2
+ImpactFrame = 5
+LeftPixels = 2
 
 [sub_resource type="Resource" id="Clip_drink"]
 script = ExtResource("clip_script")
@@ -159,7 +169,7 @@ IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveRisePixels = 1
 AttackAnimation = &"legs"
-AttackImpactFrame = 2
+AttackImpactFrame = 5
 AttackEffect = ExtResource("attack_effect")
 HurtAnimation = &"hurt"
 PixelSize = 0.012

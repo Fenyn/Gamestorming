@@ -18,12 +18,12 @@ public static class FreeplaySymbols
     {
         if (hero.BuildChoices?.Deity is not { } patron) return;
         // Wooden religious symbols form one basic starting item; each affiliation is a separate physical item.
-        foreach (var deity in Deities.Concat(DeityFaithRules.FollowedDeities(hero)).DistinctBy(d => d.DefinitionId))
+        foreach (var deity in DeityFaithRules.FollowedDeities(hero).Prepend(patron).DistinctBy(d => d.DefinitionId))
         {
             if (ItemRules.Owned(hero).Any(item => item.ItemId == SelectionId && ReligiousSymbolRules.DeityId(item) == deity.DefinitionId)) continue;
             var pack = GameDataLoader.FindEquipment(SelectionId);
             var symbol = new ItemInstance(new MiscItemDefinition { ItemId = SelectionId, ItemName = $"{deity.DisplayName} symbol",
-                Description = pack?.Description ?? "Religious symbol", Bulk = pack?.Bulk ?? .1f,
+                Description = FreeplayFaith.God(deity.DefinitionId)?.Symbol ?? pack?.Description ?? "Religious symbol", Bulk = pack?.Bulk ?? .1f,
                 Traits = new(new[] { new TraitDefinition { TraitId = "religious-symbol" } }) });
             ReligiousSymbolRules.Bind(symbol, deity.DefinitionId); hero.Equipment.CarryItem(symbol);
         }

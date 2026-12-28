@@ -38,6 +38,8 @@ shader_parameter/grain_fps = 8.0
 
 [node name="WardTavernLook" instance=ExtResource("ward")]
 SpriteTint = Color(1, 1, 1, 1)
+SpriteAmbient = 1.0
+SpriteLamps = 1.0
 
 [node name="WorldEnvironment" parent="." index="0"]
 environment = SubResource("environment")

@@ -15,13 +15,10 @@ public class FreeplayPreparationPersistenceHostTests
         if (hero == "tharr")
         {
             build.Doctrine = "cloistered-cleric"; build.DoctrineDomain = "healing";
-            build.SyncreticDeity = "nethys"; build.SyncreticDomain = "magic";
-            build.Alignment = PF2e.Data.LegacyAlignment.NeutralGood;
-            build.Picks.Add(new(2, FreeplayOptions.Class, "syncretism"));
         }
         var original = PresetCharacters.BuildFreeplay(build, 3);
         var focus = original.Spellcasting.LeveledSpells.Where(spell => spell.Spell.IsFocusSpell).ToArray();
-        Assert.That(focus.Length, Is.EqualTo(hero == "tharr" ? 2 : 1));
+        Assert.That(focus.Length, Is.EqualTo(1));
         original.Spellcasting.ConsumePreparedSpell(original.Spellcasting.LeveledSpells.First(spell => !spell.Spell.IsFocusSpell));
         original.Spellcasting.ConsumeFocusPoint();
         var save = FreeplayResources.Capture(original);

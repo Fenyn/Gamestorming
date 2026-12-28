@@ -46,6 +46,7 @@ public partial class FieldSegment
 
     public async Task ResumeAsync()
     {
+        Audio.SoundBoard.Instance?.LeaveContact();
         if (_parked is not { } parked) return;
         _parked = null;
         Visible = true;

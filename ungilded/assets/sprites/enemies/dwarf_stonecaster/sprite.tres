@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=45 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=54 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/idle_1.png" id="idle_1"]
@@ -6,18 +6,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/idle_3.png" id="idle_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/idle_4.png" id="idle_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/idle_5.png" id="idle_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_7.png" id="attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_8.png" id="attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_4.png" id="hurt_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/bowl_1.png" id="bowl_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/bowl_2.png" id="bowl_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/bowl_3.png" id="bowl_3"]
@@ -41,6 +29,27 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/walk_10.png" id="walk_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/walk_11.png" id="walk_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_11.png" id="attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_12.png" id="attack_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_13.png" id="attack_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_14.png" id="attack_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_15.png" id="attack_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/attack_3m_16.png" id="attack_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/dwarf_stonecaster/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -63,24 +72,33 @@ animations = [{
 "speed": 19.5065
 }, {
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.9, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("attack_1")},
-{"duration": 0.7, "texture": ExtResource("attack_2")},
-{"duration": 1.3, "texture": ExtResource("attack_3")},
-{"duration": 0.5, "texture": ExtResource("attack_4")},
-{"duration": 0.9, "texture": ExtResource("attack_5")},
-{"duration": 1.2, "texture": ExtResource("attack_6")},
-{"duration": 0.8, "texture": ExtResource("attack_7")},
-{"duration": 0.5, "texture": ExtResource("attack_8")}
+{"duration": 0.5, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_2")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_4")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_5")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_7")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.3, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.3, "texture": ExtResource("attack_3m_10")},
+{"duration": 1, "texture": ExtResource("attack_3m_11")},
+{"duration": 1, "texture": ExtResource("attack_3m_12")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_13")},
+{"duration": 1.5, "texture": ExtResource("attack_3m_14")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_15")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_16")}
 ],
 "loop": false,
 "name": &"attack",
@@ -142,7 +160,7 @@ IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveStepSeconds = 0.95
 AttackAnimation = &"attack"
-AttackImpactFrame = 3
+AttackImpactFrame = 10
 
 HurtAnimation = &"hurt"
 PixelSize = 0.02

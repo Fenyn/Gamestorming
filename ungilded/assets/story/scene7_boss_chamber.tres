@@ -158,7 +158,7 @@ StageCues = Array[ExtResource("4_cue")]([SubResource("place_player"), SubResourc
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "Aveline preserve us, it is as large as a pony. What does a rat eat, to grow so?"
+Text = "[faith]Aveline[/faith] preserve us, it is as large as a pony. What does a rat eat, to grow so?"
 Emotion = 8
 StageCues = Array[ExtResource("4_cue")]([SubResource("shot_friend"), SubResource("emote_beasts")])
 

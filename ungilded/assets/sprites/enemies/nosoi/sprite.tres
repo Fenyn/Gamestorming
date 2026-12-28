@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=69 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=72 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/idle_1.png" id="idle_1"]
@@ -53,10 +53,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/song_4.png" id="song_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/song_5.png" id="song_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_1.png" id="encore_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_2.png" id="encore_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_3.png" id="encore_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_4.png" id="encore_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/walk_3.png" id="walk_3"]
@@ -65,6 +61,13 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/walk_6.png" id="walk_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/walk_7.png" id="walk_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/walk_8.png" id="walk_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_3m_1.png" id="encore_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_3m_2.png" id="encore_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_3m_3.png" id="encore_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_3m_4.png" id="encore_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_3m_5.png" id="encore_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_3m_6.png" id="encore_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/nosoi/encore_3m_7.png" id="encore_3m_7"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -158,10 +161,13 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.4, "texture": ExtResource("encore_1")},
-{"duration": 3.4, "texture": ExtResource("encore_2")},
-{"duration": 1.6, "texture": ExtResource("encore_3")},
-{"duration": 0.4, "texture": ExtResource("encore_4")}
+{"duration": 0.5, "texture": ExtResource("encore_3m_1")},
+{"duration": 1.7, "texture": ExtResource("encore_3m_2")},
+{"duration": 3.4, "texture": ExtResource("encore_3m_3")},
+{"duration": 0.5, "texture": ExtResource("encore_3m_4")},
+{"duration": 2.2, "texture": ExtResource("encore_3m_5")},
+{"duration": 0.7, "texture": ExtResource("encore_3m_6")},
+{"duration": 0.5, "texture": ExtResource("encore_3m_7")}
 ],
 "loop": false,
 "name": &"encore",
@@ -180,7 +186,7 @@ script = ExtResource("clip_script")
 Keys = Array[String](["sustain-haunting-melody"])
 Animation = &"encore"
 ReleasePixel = Vector2i(53, 18)
-ImpactFrame = 1
+ImpactFrame = 2
 
 [resource]
 script = ExtResource("script")

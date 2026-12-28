@@ -292,7 +292,7 @@ StageCues = Array[ExtResource("3_cue")]([SubResource("father_fourth")])
 [sub_resource type="Resource" id="m03"]
 script = ExtResource("2_line")
 Speaker = "The Father"
-Text = "A sign would bring the Smithing Guild to our door. I have no license, son. If they find this forge, they will take it, and me with it."
+Text = "A sign would bring the [guild]Smithing Guild[/guild] to our door. I have no license, son. If they find this forge, they will take it, and me with it."
 
 [sub_resource type="Resource" id="m04"]
 script = ExtResource("2_line")

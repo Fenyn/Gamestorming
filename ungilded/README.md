@@ -270,6 +270,8 @@ The internal [creature art backlog](design/creature-art-backlog/README.md) lists
 Run from the project folder after a palette change in `assets/ui/ui_theme.tres`:
 
 - `python tools/art/kenney_chrome.py` rewrites `assets/ui/kenney/`.
+- `python tools/art/draw_condition_badges.py` draws the condition badges in `assets/ui/conditions/`, and `draw_broken_armor.py` draws Broken Armor.
+- `python tools/art/draw_pixel_badges.py` writes the 16x16 condition badges the game shows. It needs the Raven Premium pack.
 - `python tools/art/bake_condition_tiles.py` rewrites `assets/ui/conditions/tiles/`.
 - `python tools/art/import_goldenskull.py` rewrites `assets/textures/terrain/gs/` from the source pack.
 - `python tools/art/import_sewer.py` rewrites `assets/textures/terrain/sewer/` and `assets/sprites/decor/sewer/`. It fails when an object crop has a visible pixel on its edge.

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Cooper"
-Text = "My cousin got into the Smithing Guild, and they gave him a second name to go with it."
+Text = "My cousin got into the [guild]Smithing Guild[/guild], and they gave him a second name to go with it."
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")

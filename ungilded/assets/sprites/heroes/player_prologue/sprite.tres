@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=828 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=837 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/rest_1.png" id="rest_1"]
@@ -20,6 +20,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/attack_5.png" id="attack_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/attack_6.png" id="attack_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/attack_7.png" id="attack_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/attack_8.png" id="attack_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/attack_9.png" id="attack_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/attack_10.png" id="attack_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/walk_3.png" id="walk_3"]
@@ -32,10 +35,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/walk_10.png" id="walk_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/walk_11.png" id="walk_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/walk_12.png" id="walk_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/hurt_4.png" id="hurt_4"]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/stand_front_1.png" id="stand_front_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/stand_front_2.png" id="stand_front_2"]
@@ -430,9 +429,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_9.png" id="take_half_9"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_10.png" id="take_half_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_11.png" id="take_half_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_12.png" id="take_half_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_13.png" id="take_half_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/take_half_14.png" id="take_half_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_1.png" id="map_open_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_2.png" id="map_open_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/map_open_3.png" id="map_open_3"]
@@ -827,9 +823,36 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/crawl_7.png" id="crawl_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/crawl_8.png" id="crawl_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/crawl_9.png" id="crawl_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/go_down_1.png" id="go_down_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/go_down_2.png" id="go_down_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/go_down_3.png" id="go_down_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/go_down_4.png" id="go_down_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/go_down_5.png" id="go_down_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/go_down_6.png" id="go_down_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/go_down_7.png" id="go_down_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/go_down_8.png" id="go_down_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/player_prologue/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
+"frames": [
+{"duration": 0.6, "texture": ExtResource("go_down_1")},
+{"duration": 1, "texture": ExtResource("go_down_2")},
+{"duration": 0.9, "texture": ExtResource("go_down_3")},
+{"duration": 0.9, "texture": ExtResource("go_down_4")},
+{"duration": 0.7, "texture": ExtResource("go_down_5")},
+{"duration": 0.6, "texture": ExtResource("go_down_6")},
+{"duration": 0.8, "texture": ExtResource("go_down_7")},
+{"duration": 1.4, "texture": ExtResource("go_down_8")}
+],
+"loop": false,
+"name": &"go_down",
+"speed": 10.0
+}, {
 "frames": [
 {"duration": 1.50, "texture": ExtResource("rest_1")},
 {"duration": 1.50, "texture": ExtResource("rest_2")},
@@ -849,13 +872,16 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.80, "texture": ExtResource("attack_1")},
-{"duration": 1.50, "texture": ExtResource("attack_2")},
-{"duration": 0.50, "texture": ExtResource("attack_3")},
-{"duration": 1.00, "texture": ExtResource("attack_4")},
-{"duration": 1.20, "texture": ExtResource("attack_5")},
+{"duration": 0.70, "texture": ExtResource("attack_1")},
+{"duration": 0.60, "texture": ExtResource("attack_2")},
+{"duration": 1.50, "texture": ExtResource("attack_3")},
+{"duration": 0.80, "texture": ExtResource("attack_4")},
+{"duration": 0.40, "texture": ExtResource("attack_5")},
 {"duration": 0.90, "texture": ExtResource("attack_6")},
-{"duration": 0.90, "texture": ExtResource("attack_7")}
+{"duration": 1.40, "texture": ExtResource("attack_7")},
+{"duration": 0.80, "texture": ExtResource("attack_8")},
+{"duration": 1.20, "texture": ExtResource("attack_9")},
+{"duration": 0.90, "texture": ExtResource("attack_10")}
 ],
 "loop": false,
 "name": &"attack",
@@ -880,10 +906,11 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.70, "texture": ExtResource("hurt_1")},
-{"duration": 1.10, "texture": ExtResource("hurt_2")},
-{"duration": 0.90, "texture": ExtResource("hurt_3")},
-{"duration": 0.80, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.6, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.6, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
@@ -2216,7 +2243,7 @@ EaseViews = true
 EaseMoveSpeed = 1.6
 EaseRunSpeed = 3.6
 AttackAnimation = &"attack"
-AttackImpactFrame = 3
+AttackImpactFrame = 5
 HurtAnimation = &"hurt"
 DownedAnimation = &"downed"
 DownedAwakeAnimation = &"awake"
@@ -2245,3 +2272,4 @@ HandPixels = Dictionary[StringName, PackedVector2Array]({
 &"run_back34": PackedVector2Array(67, 62, 66, 66, 61, 71, 56, 69, 55, 68, 54, 70, 54, 72, 57, 74, 62, 72, 65, 66, 67, 63, 67, 61),
 &"run_back": PackedVector2Array(62, 70, 62, 70, 62, 70, 62, 66, 62, 66, 62, 67, 63, 69, 62, 72, 61, 70, 61, 70, 61, 70, 62, 70)
 })
+DropAnimation = &"go_down"

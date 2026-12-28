@@ -80,12 +80,14 @@ public sealed partial class GodotPresenter3D
         bool InCast(HealingOutcome healed) => ReferenceEquals(healed.Action, occurrence)
             || ReferenceEquals(healed.Action?.Action, completed.Context?.SourceAction);
         var links = SpellVfxPlan.Links(completed.Context);
+        var caught = Touched(completed.Context);
         foreach (var cue in SpellVfxPlan.From(completed.Context))
         {
             float delay = links.FirstOrDefault(link => ReferenceEquals(link.Target, cue.Target))?.Delay ?? 0;
             if (!TryPlaySpellEffect(cue, completed.Caster, delay, out var effect)) continue;
             if (occurrence != null && cue.Target != null) _spellRecipients.Add((occurrence, cue.Target.UniqueId));
             foreach (var damage in cue.Damage) _spellDamage.Add(damage);
+            (effect.User, effect.Caught) = (completed.Caster.UniqueId, caught);
             LandSpell(effect, cue, completed);
             foreach (var healed in _pendingSpellHealing.Where(healed => ReferenceEquals(healed.Target, cue.Target)
                 && InCast(healed)))
@@ -93,7 +95,7 @@ public sealed partial class GodotPresenter3D
             SpellEffectPlayed?.Invoke(effect);
         }
         foreach (var link in links) PlaySpellLink(link, completed.Caster);
-        foreach (var path in SpellVfxPaths.From(completed.Context)) PlaySpellPath(path, completed.Caster);
+        foreach (var path in SpellVfxPaths.From(completed.Context)) PlaySpellPath(path, completed.Caster, caught);
         _pendingSpellHealing.RemoveAll(healed => InCast(healed));
     }
 
@@ -158,6 +160,12 @@ public sealed partial class GodotPresenter3D
         return true;
     }
 
+    /// <summary>Everyone the spell did something to. A miss, or a save that shrugs all of it off, touches nobody.</summary>
+    private static IReadOnlySet<int>? Touched(SpellContext? context)
+        => context?.TargetResults?.Where(result => result.Target != null && !result.ConcealmentMiss
+                && (result.RollKind == null || result.TargetAffected || result.ConditionApplied || result.DamageResult is { } damage && damage.TotalDamage + damage.TempHpAbsorbed > 0))
+            .Select(result => result.Target.UniqueId).ToHashSet();
+
     private bool ConsumeSpellDamage(BattleEvent evt)
         => evt.Damage != null && _spellDamage.Remove(evt.Damage);
 
@@ -188,7 +196,7 @@ public sealed partial class GodotPresenter3D
         return matched;
     }
 
-    private void PlaySpellPath(SpellVfxPathCue cue, ICharacter caster)
+    private void PlaySpellPath(SpellVfxPathCue cue, ICharacter caster, IReadOnlySet<int>? caught)
     {
         var scene = _spellLibrary?.LinkFor(cue.Family);
         if (scene == null) return;
@@ -199,6 +207,7 @@ public sealed partial class GodotPresenter3D
         link.Position = (TryGetUnit(caster.UniqueId, out var source) ? SourceOf(source, mouth: false) : null) ?? At(cue.Start);
         link.EndOffset = At(cue.End) - link.Position;
         link.FxScale = Mathf.Sqrt(cue.Power);
+        (link.User, link.Caught) = (caster.UniqueId, caught);
         _popupLayer.AddChild(link);
     }
 }

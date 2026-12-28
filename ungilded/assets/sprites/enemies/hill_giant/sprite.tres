@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=79 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=87 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/idle_1.png" id="idle_1"]
@@ -47,16 +47,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_1.png" id="swing_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_2.png" id="swing_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3.png" id="swing_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_4.png" id="swing_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_5.png" id="swing_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_6.png" id="swing_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_7.png" id="swing_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_8.png" id="swing_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_9.png" id="swing_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_10.png" id="swing_10"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/toss_1.png" id="toss_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/toss_2.png" id="toss_2"]
@@ -74,6 +64,24 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/catch_3.png" id="catch_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/catch_4.png" id="catch_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/catch_5.png" id="catch_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_1.png" id="swing_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_2.png" id="swing_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_3.png" id="swing_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_4.png" id="swing_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_5.png" id="swing_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_6.png" id="swing_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_7.png" id="swing_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_8.png" id="swing_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_9.png" id="swing_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_10.png" id="swing_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_11.png" id="swing_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_12.png" id="swing_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_13.png" id="swing_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_14.png" id="swing_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_15.png" id="swing_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_16.png" id="swing_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_17.png" id="swing_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/hill_giant/swing_3m_18.png" id="swing_3m_18"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -142,16 +150,24 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.4, "texture": ExtResource("swing_1")},
-{"duration": 0.7, "texture": ExtResource("swing_2")},
-{"duration": 0.5, "texture": ExtResource("swing_3")},
-{"duration": 1.0, "texture": ExtResource("swing_4")},
-{"duration": 0.8, "texture": ExtResource("swing_5")},
-{"duration": 1.1, "texture": ExtResource("swing_6")},
-{"duration": 1.1, "texture": ExtResource("swing_7")},
-{"duration": 0.9, "texture": ExtResource("swing_8")},
-{"duration": 0.8, "texture": ExtResource("swing_9")},
-{"duration": 0.4, "texture": ExtResource("swing_10")}
+{"duration": 0.4, "texture": ExtResource("swing_3m_1")},
+{"duration": 0.5, "texture": ExtResource("swing_3m_2")},
+{"duration": 0.5, "texture": ExtResource("swing_3m_3")},
+{"duration": 0.5, "texture": ExtResource("swing_3m_4")},
+{"duration": 1.6, "texture": ExtResource("swing_3m_5")},
+{"duration": 0.5, "texture": ExtResource("swing_3m_6")},
+{"duration": 0.5, "texture": ExtResource("swing_3m_7")},
+{"duration": 0.4, "texture": ExtResource("swing_3m_8")},
+{"duration": 0.4, "texture": ExtResource("swing_3m_9")},
+{"duration": 0.3, "texture": ExtResource("swing_3m_10")},
+{"duration": 1, "texture": ExtResource("swing_3m_11")},
+{"duration": 0.6, "texture": ExtResource("swing_3m_12")},
+{"duration": 0.5, "texture": ExtResource("swing_3m_13")},
+{"duration": 1.5, "texture": ExtResource("swing_3m_14")},
+{"duration": 0.5, "texture": ExtResource("swing_3m_15")},
+{"duration": 0.5, "texture": ExtResource("swing_3m_16")},
+{"duration": 0.5, "texture": ExtResource("swing_3m_17")},
+{"duration": 0.4, "texture": ExtResource("swing_3m_18")}
 ],
 "loop": false,
 "name": &"swing",
@@ -189,9 +205,9 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/wide-swing"])
 Animation = &"swing"
-ImpactFrame = 3
+ImpactFrame = 10
 OneSwing = true
-LeftPixels = 12
+LeftPixels = 25
 
 [sub_resource type="Resource" id="Clip_toss"]
 script = ExtResource("clip_script")

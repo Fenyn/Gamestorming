@@ -22,9 +22,9 @@ def mat(name,shader,tex=None,**p):
     (M/(name+'.tres')).write_text(o,'utf8',newline='\n')
 
 # ---- the lights of the chapel that dust can catch: place and reach, colour
-LAMPS=[((1.02,1.35,.82,.95),(.95,.55,.24)),((1.4,1.13,.86,.7),(.85,.48,.2)),((2.6,1.08,.86,.95),(.9,.5,.21)),((.15,1.8,2.9,1.3),(.1,.13,.19)),
-       ((3.33,.62,.3,1.0),(.85,.48,.2)),((2.0,1.55,.8,.6),(.3,.4,.55)),((.62,1.65,.3,1.0),(.13,.2,.32)),((3.3,1.7,.35,1.3),(.15,.21,.32))]
-BEAM=dict(beam_from=(.77,3.24,2.78),beam_to=(2,.35,1.5),beam_wide=(.31,.6),beam_colour=Col([.95,.77,.57]))
+LAMPS=[((1.02,1.35,.82,.95),(1.0,.72,.44)),((1.4,1.13,.86,.7),(.9,.64,.39)),((2.6,1.08,.86,.95),(.95,.67,.41)),((.15,1.8,2.9,1.3),(0.1,0.13,0.19)),
+       ((3.33,.62,.3,1.0),(.9,.64,.39)),((2.0,1.55,.8,.6),(0.3,0.4,0.55)),((.62,1.65,.3,1.0),(0.13,0.2,0.32)),((3.3,1.7,.35,1.3),(0.15,0.21,0.32))]
+BEAM=dict(beam_from=(.77,3.24,2.78),beam_to=(2,.35,1.5),beam_wide=(.31,.6),beam_colour=Col([.36,.37,.41]))
 LIT=dict(BEAM,lamp_at=V4s([a for a,_ in LAMPS]),lamp_colour=V3s([c for _,c in LAMPS]))
 WICKS=V4s([(1.02,.82,1.31,.112),(1.4,.86,1.10,.098),(2.6,.86,1.05,.098),(2.012,.95,1.027,.084),(3.07,.32,.58,.07),(3.33,.26,.55,.07),(3.52,.25,.60,.07),(0,0,0,0)])
 
@@ -41,7 +41,7 @@ mat('glow_motes','glow_motes',**T['glow_motes'])
 mat('mote','mote'); mat('mote_near','mote',near_lens=True)
 mat('lamp_shaft','lamp_shaft',colour=Col(T['shaft']))
 # The same shaft and haze for a room whose camera turns.
-mat('lamp_shaft_turning','lamp_shaft',colour=Col((.43,.285,.155)),turns=True)
+mat('lamp_shaft_turning','lamp_shaft',colour=Col((.25,.26,.31)),turns=True)
 mat('haze_turning','floor_haze',thick=T['haze'],warm_at=(2,.8,.9,1.8),turns=True,inside=(.02,.02,3.98,6.98))
 mat('flame','flame',tex=dict(atlas='res://assets/models/scenery/ward/atlas_chapel.res'),wick=WICKS)
 mat('smoke','smoke_wisp',wick=WICKS,**{k:(tuple(x) if isinstance(x,list) else x) for k,x in T['smoke'].items()})

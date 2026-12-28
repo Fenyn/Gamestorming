@@ -44,10 +44,10 @@ public partial class FieldRoamSpike
     /// <summary>World size of a ground item's icon pixel (the ground items scene's PixelSize).</summary>
     [Export] public float GroundItemPixelSize { get; set; } = 0.024f;
 
-    /// <summary>Metres toward the camera and apart that items sit on an occupied square
-    /// (the ground items scene's FrontMetres and SpreadMetres).</summary>
-    [Export] public float GroundItemFront { get; set; } = 0.4f;
-    [Export] public float GroundItemSpread { get; set; } = 0.25f;
+    /// <summary>Metres from the hero's feet to each item on an occupied square, and between one on the right and one
+    /// on the left (the ground items scene's SideMetres, once and twice).</summary>
+    [Export] public float GroundItemSide { get; set; } = 0.5f;
+    [Export] public float GroundItemSpread { get; set; } = 1f;
 
     private ulong _dropAt;
     private string? _lobBadge;
@@ -81,7 +81,7 @@ public partial class FieldRoamSpike
         var dyingBadge = _net.Scene!.UnitVisual(player)?.Dying;
         bool badge = dyingBadge?.ProneShown == true && dyingBadge.Text == nameof(Condition.Prone);
         var offsets = _net.Scene.GroundItemOffsets;
-        bool inFront = offsets.Count == 2 && offsets.All(o => o.Length() >= GroundItemFront - 0.001f)
+        bool beside = offsets.Count == 2 && offsets.All(o => o.Length() >= GroundItemSide - 0.001f)
             && Mathf.IsEqualApprox((offsets[0] - offsets[1]).Length(), GroundItemSpread, 0.001f);
         bool onSquare = lying.Count > 0 && lying.All(l => l.Square == player.GridPosition);
         bool drawn = _net.Scene.GroundItemSquares.Contains(player.GridPosition);
@@ -89,9 +89,9 @@ public partial class FieldRoamSpike
         bool handsEmpty = player.Equipment.MainHandWeapon == null;
         string counts = Counts(player, Condition.Unconscious, Condition.Prone, Condition.OffGuard);
         _risen = $"prone {prone}, chip {mark}, board mark '{dyingBadge?.Text}' {badge}, {counts}, {lying.Count} items on {player.GridPosition} {onSquare}, "
-            + $"drawn {drawn} at {_net.Scene.GroundItemPixelSize}, in front and apart {inFront} ({string.Join(" ", offsets.Select(o => $"{o.Length():0.00}"))}), "
+            + $"drawn {drawn} at {_net.Scene.GroundItemPixelSize}, beside and apart {beside} ({string.Join(" ", offsets.Select(o => $"{o.Length():0.00}"))}), "
             + $"Pick Up {pickUp}, hands empty {handsEmpty}";
-        _risenOk = prone && mark && badge && inFront && counts == "0 Unconscious, 1 Prone, 1 OffGuard" && onSquare && drawn
+        _risenOk = prone && mark && badge && beside && counts == "0 Unconscious, 1 Prone, 1 OffGuard" && onSquare && drawn
             && Mathf.IsEqualApprox(_net.Scene.GroundItemPixelSize, GroundItemPixelSize) && pickUp && handsEmpty;
         if (!_shootProne) return Task.CompletedTask;
         _shootProne = false;

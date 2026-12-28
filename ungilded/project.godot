@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Ungilded"
+config/version="0.1.3"
 run/main_scene="res://scenes/story/title.tscn"
 config/features=PackedStringArray("4.6", "C#", "Forward Plus")
 config/icon="res://icon.png"

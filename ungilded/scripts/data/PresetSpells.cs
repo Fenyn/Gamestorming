@@ -25,7 +25,6 @@ public static partial class PresetSpells
     public const string DazeId = "daze";
     public const string FrostbiteId = "frostbite";
     public const string TelekineticProjectileId = "telekinetic-projectile";
-    public const string NeedleDartsId = "needle-darts";
     public const string SootheId = "soothe";
     public const string FearId = "fear";
     public const string BreatheFireId = "breathe-fire";
@@ -34,7 +33,6 @@ public static partial class PresetSpells
     public const string ThunderstrikeId = "thunderstrike";
     public const string GrimTendrilsId = "grim-tendrils";
     public const string BlazingBoltId = "blazing-bolt";
-    public const string SplinterVolleyId = "splinter-volley";
     public const string NoiseBlastId = "noise-blast";
     public const string FireballId = "fireball";
     public const string LightningBoltId = "lightning-bolt";
@@ -50,11 +48,10 @@ public static partial class PresetSpells
 
     private static readonly string[] CatalogIds =
     {
-        DivineLanceId, ElectricArcId, IgnitionId, DazeId, FrostbiteId, TelekineticProjectileId, NeedleDartsId,
+        DivineLanceId, ElectricArcId, IgnitionId, DazeId, FrostbiteId, TelekineticProjectileId,
         SootheId, FearId, BreatheFireId, ForceBarrageId, EnfeebleId, ThunderstrikeId, "embed-message", "levitate",
-        GrimTendrilsId, BlazingBoltId, SplinterVolleyId, NoiseBlastId, ForceBoltId,
+        GrimTendrilsId, BlazingBoltId, NoiseBlastId, ForceBoltId,
         FireballId, LightningBoltId, SlowId, HolyLightId,
-        "admonishing-ray", "bone-spray", "agonizing-despair",
     };
 
     /// <summary>
@@ -67,7 +64,6 @@ public static partial class PresetSpells
         ["harm"] = HarmId,
         ["freeplay-scorching-ray"] = BlazingBoltId,
         ["freeplay-shocking-grasp"] = ThunderstrikeId,
-        ["freeplay-acid-arrow"] = SplinterVolleyId,
         ["freeplay-inner-radiance-torrent"] = NoiseBlastId,
         ["preset-force-bolt"] = ForceBoltId,
     };

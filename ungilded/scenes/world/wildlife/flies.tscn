@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+; A few flies over old bones.
+
+[ext_resource type="Script" path="res://scripts/living/Insects.cs" id="insects"]
+[ext_resource type="Texture2D" path="res://assets/sprites/wildlife/insects/fly.res" id="fly"]
+
+[node name="Flies" type="Node3D"]
+script = ExtResource("insects")
+Looks = Array[Texture2D]([ExtResource("fly")])
+Pictures = 2
+Count = 5
+Room = Vector2(0.7, 0.45)
+Heights = Vector2(0.2, 0.75)
+PixelSize = 0.016
+Speed = Vector2(0.4, 0.8)
+Stay = Vector2(0.4, 2.5)
+WingBeats = 18.0
+RestBeats = 0.0
+Weave = 0.05
+WeaveRate = 1.2

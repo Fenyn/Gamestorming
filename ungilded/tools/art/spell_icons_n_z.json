@@ -31,6 +31,10 @@
     "icon": 2844,
     "reason": "Earthen spikes mark the spell's earth or terrain effect."
   },
+  "overstuff": {
+    "icon": 2185,
+    "reason": "The loaf marks the food that fills the target."
+  },
   "overwhelming-memory": {
     "icon": 2720,
     "reason": "A brain represents the memory forced into the mind."
@@ -122,6 +126,10 @@
   "pummeling-rubble": {
     "icon": 2847,
     "reason": "Loose flying rocks match the rubble attack."
+  },
+  "pushing-gust": {
+    "icon": 2756,
+    "reason": "The gray wind curl marks the push of air."
   },
   "radiant-field": {
     "icon": 3126,
@@ -307,6 +315,10 @@
     "icon": 1253,
     "reason": "A flower stalk matches the healing blossoms."
   },
+  "soothing-words": {
+    "icon": 3110,
+    "reason": "A blue heart matches the calming words."
+  },
   "sound-body": {
     "icon": 3109,
     "reason": "A green healing cross matches recovery from bodily afflictions."
@@ -475,6 +487,10 @@
     "icon": 3521,
     "reason": "Yellow lightning marks the spell's electricity and thunder."
   },
+  "tidal-surge": {
+    "icon": 2940,
+    "reason": "The blue wave carries the target."
+  },
   "timber": {
     "icon": 635,
     "reason": "A cut wooden log matches the falling timber."
@@ -511,6 +527,10 @@
     "icon": 173,
     "reason": "Gold coins match the treasure that rains down."
   },
+  "unimpeded-stride": {
+    "icon": 3246,
+    "reason": "The violet runner breaks free and moves."
+  },
   "vampiric-feast": {
     "icon": 3095,
     "reason": "Red linked hearts represent life drained from a foe."
@@ -526,6 +546,10 @@
   "ventriloquism": {
     "icon": 3334,
     "reason": "A speech bubble represents a voice placed elsewhere."
+  },
+  "vibrant-thorns": {
+    "icon": 2932,
+    "reason": "The crossed green strands match the coat of thorns."
   },
   "vitality-lash": {
     "icon": 3124,
@@ -598,6 +622,10 @@
   "whirling-scarves": {
     "icon": 4271,
     "reason": "A curling purple strip matches the scarves whirling around the caster."
+  },
+  "whispering-quiet": {
+    "icon": 4391,
+    "reason": "The ear marks the hearing that the spell dulls."
   },
   "wings-of-the-valkyrie": {
     "icon": 3341,

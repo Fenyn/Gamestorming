@@ -13,7 +13,7 @@ public partial class RollModifiers : Control
     [Export] public float ChipTop { get; set; } = 52;
     /// <summary>From the panel's edge to the first icon, past the face.</summary>
     [Export] public float IconInset { get; set; } = 94;
-    [Export] public float IconStep { get; set; } = 42;
+    [Export] public float IconStep { get; set; } = 50;
     [Export] public float IconTop { get; set; } = 12;
     [Export] public int IconScale { get; set; } = 2;
     [Export] public float NumberTop { get; set; } = 72;
@@ -74,7 +74,7 @@ public partial class RollModifiers : Control
     /// <summary>Returns the place of the number under the icon.</summary>
     private Vector2 DrawIcon(RollAddend addend, int index, bool left, float alpha)
     {
-        float side = Icons.Cell * IconScale, x = IconInset + index * IconStep;
+        float side = Icons.Side(this, addend.Icon, IconScale), x = IconInset + index * IconStep;
         if (!left) x = Size.X - x - side;
         Icons.Draw(this, addend.Icon, new Rect2(x, IconTop, side, side), alpha);
         return new Vector2(x + side / 2, NumberTop);

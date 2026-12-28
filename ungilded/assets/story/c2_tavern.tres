@@ -1203,7 +1203,7 @@ Wait = true
 script = ExtResource("2_line")
 StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l09_01"), SubResource("cue_l09_02"), SubResource("cue_l09_03"), SubResource("cue_l09_04"), SubResource("cue_l09_05"), SubResource("cue_l09_06"), SubResource("cue_l09_07"), SubResource("cue_l09_08"), SubResource("cue_l09_09"), SubResource("cue_l09_10"), SubResource("cue_l09_11"), SubResource("cue_l09_12"), SubResource("cue_l09_13"), SubResource("cue_l09_14"), SubResource("cue_l09_15"), SubResource("cue_l09_16"), SubResource("cue_l09_17"), SubResource("cue_l09_18"), SubResource("cue_l09_19")])
 Speaker = "The Player"
-Text = "No! 'Twas my hand! I stole the map, please. No fault lies with him!"
+Text = "[fear]No![/fear] 'Twas my hand! I stole the map, please. No fault lies with him!"
 Emotion = 8
 
 [sub_resource type="Resource" id="cue_l10_01"]
@@ -1301,6 +1301,12 @@ Delay = 0.05
 [sub_resource type="Resource" id="cue_l11_03"]
 script = ExtResource("stage_PieceCue")
 Piece = &"Fire"
+Seconds = 5
+Energy = 4.4
+
+[sub_resource type="Resource" id="cue_l11_03b"]
+script = ExtResource("stage_PieceCue")
+Piece = &"FirePeople"
 Seconds = 5
 Energy = 1.5
 
@@ -1439,7 +1445,7 @@ Wait = true
 
 [sub_resource type="Resource" id="l11"]
 script = ExtResource("2_line")
-StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l11_01"), SubResource("cue_l11_02"), SubResource("cue_l11_03"), SubResource("cue_l11_04"), SubResource("cue_l11_05"), SubResource("cue_l11_06"), SubResource("cue_l11_07"), SubResource("cue_l11_08"), SubResource("cue_l11_09"), SubResource("cue_l11_10"), SubResource("cue_l11_11"), SubResource("cue_l11_12")])
+StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l11_01"), SubResource("cue_l11_02"), SubResource("cue_l11_03"), SubResource("cue_l11_03b"), SubResource("cue_l11_04"), SubResource("cue_l11_05"), SubResource("cue_l11_06"), SubResource("cue_l11_07"), SubResource("cue_l11_08"), SubResource("cue_l11_09"), SubResource("cue_l11_10"), SubResource("cue_l11_11"), SubResource("cue_l11_12")])
 Speaker = "The Magistrate"
 Text = "It is time. Please, say your farewells."
 
@@ -1708,7 +1714,7 @@ Wait = true
 script = ExtResource("2_line")
 StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l14_01"), SubResource("cue_l14_02"), SubResource("cue_l14_03"), SubResource("cue_l14_04"), SubResource("cue_l14_05"), SubResource("cue_l14_06")])
 Speaker = "The Father"
-Text = "She is out there, somewhere. A woman in white. She knows something about this world... and I never rested a night without thinking of her words. I am sorry, my son."
+Text = "She is out there, somewhere. A [arcane]woman in white[/arcane]. She knows something about this world... and I never rested a night without thinking of her words. I am sorry, my son."
 
 [sub_resource type="Resource" id="cue_l15_01"]
 script = ExtResource("stage_PairCue")
@@ -1874,7 +1880,7 @@ Wait = true
 script = ExtResource("2_line")
 StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l17_01"), SubResource("cue_l17_02"), SubResource("cue_l17_03"), SubResource("cue_l17_04"), SubResource("cue_l17_05"), SubResource("cue_l17_06"), SubResource("cue_l17_07"), SubResource("cue_l17_08"), SubResource("cue_l17_09"), SubResource("cue_l17_10"), SubResource("cue_l17_11")])
 Speaker = "The Father"
-Text = "For a world with no more shadows."
+Text = "[whisper]For a world with no more shadows.[/whisper]"
 
 [sub_resource type="Resource" id="cue_end_01"]
 script = ExtResource("stage_PoseCue")

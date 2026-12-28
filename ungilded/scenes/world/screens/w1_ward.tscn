@@ -75,6 +75,7 @@ TargetScreen = "w5_neighbour"
 TargetExit = "A"
 Door = "door"
 DoorSide = 0
+StandsOpen = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/D" unique_id=647765081]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -88,6 +89,7 @@ TargetScreen = "w6_washhouse"
 TargetExit = "A"
 Door = "door"
 DoorSide = 3
+StandsOpen = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/E" unique_id=687235106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
@@ -101,6 +103,7 @@ TargetScreen = "w7_chapel"
 TargetExit = "A"
 Door = "door"
 DoorSide = 0
+StandsOpen = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Exits/F" unique_id=63283435]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=117 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=125 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/idle_1.png" id="idle_1"]
@@ -62,14 +62,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/squeeze_3.png" id="squeeze_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/release_2.png" id="release_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/sting_1.png" id="sting_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/sting_2.png" id="sting_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/sting_3.png" id="sting_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_1.png" id="feast_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_2.png" id="feast_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_3.png" id="feast_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_4.png" id="feast_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_5.png" id="feast_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_1.png" id="spawn_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_2.png" id="spawn_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/spawn_3.png" id="spawn_3"]
@@ -110,6 +102,22 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/walk_10.png" id="walk_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/walk_11.png" id="walk_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/sting_3m_1.png" id="sting_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/sting_3m_2.png" id="sting_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/sting_3m_3.png" id="sting_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/sting_3m_4.png" id="sting_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/sting_3m_5.png" id="sting_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/sting_3m_6.png" id="sting_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/sting_3m_7.png" id="sting_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/sting_3m_8.png" id="sting_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_3m_1.png" id="feast_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_3m_2.png" id="feast_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_3m_3.png" id="feast_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_3m_4.png" id="feast_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_3m_5.png" id="feast_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_3m_6.png" id="feast_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_3m_7.png" id="feast_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_queen/feast_3m_8.png" id="feast_3m_8"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -234,20 +242,28 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.8, "texture": ExtResource("sting_1")},
-{"duration": 1.4, "texture": ExtResource("sting_2")},
-{"duration": 0.9, "texture": ExtResource("sting_3")}
+{"duration": 0.5, "texture": ExtResource("sting_3m_1")},
+{"duration": 0.5, "texture": ExtResource("sting_3m_2")},
+{"duration": 1.5, "texture": ExtResource("sting_3m_3")},
+{"duration": 0.4, "texture": ExtResource("sting_3m_4")},
+{"duration": 1, "texture": ExtResource("sting_3m_5")},
+{"duration": 0.5, "texture": ExtResource("sting_3m_6")},
+{"duration": 1.4, "texture": ExtResource("sting_3m_7")},
+{"duration": 0.7, "texture": ExtResource("sting_3m_8")}
 ],
 "loop": false,
 "name": &"sting",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("feast_1")},
-{"duration": 0.7, "texture": ExtResource("feast_2")},
-{"duration": 2.2, "texture": ExtResource("feast_3")},
-{"duration": 1.1, "texture": ExtResource("feast_4")},
-{"duration": 0.4, "texture": ExtResource("feast_5")}
+{"duration": 0.7, "texture": ExtResource("feast_3m_1")},
+{"duration": 1.7, "texture": ExtResource("feast_3m_2")},
+{"duration": 0.5, "texture": ExtResource("feast_3m_3")},
+{"duration": 1.8, "texture": ExtResource("feast_3m_4")},
+{"duration": 0.6, "texture": ExtResource("feast_3m_5")},
+{"duration": 1.7, "texture": ExtResource("feast_3m_6")},
+{"duration": 0.7, "texture": ExtResource("feast_3m_7")},
+{"duration": 0.4, "texture": ExtResource("feast_3m_8")}
 ],
 "loop": false,
 "name": &"feast",
@@ -304,13 +320,13 @@ ImpactFrame = 1
 script = ExtResource("clip_script")
 Keys = Array[String](["held/stinger"])
 Animation = &"sting"
-ImpactFrame = 1
+ImpactFrame = 4
 
 [sub_resource type="Resource" id="Clip_feast"]
 script = ExtResource("clip_script")
 Keys = Array[String](["feeding-time"])
 Animation = &"feast"
-ImpactFrame = 2
+ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_spawn"]
 script = ExtResource("clip_script")

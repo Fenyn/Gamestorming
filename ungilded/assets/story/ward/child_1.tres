@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Child"
-Text = "I am King Lanric! Bow down, or I'll get my magic sword!"
+Text = "I am [crown]King Lanric[/crown]! Bow down, or I'll get my magic sword!"
 
 [resource]
 script = ExtResource("1_seq")

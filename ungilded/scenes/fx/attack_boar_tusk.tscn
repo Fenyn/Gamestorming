@@ -7,4 +7,3 @@ script = ExtResource("1")
 Tint = Color(1, 0.94, 0.8, 0.9)
 Lifetime = 0.18
 HeightFraction = 0.38
-ForwardDistance = 1.1

@@ -36,6 +36,8 @@
 /story/*
 !/story/*.tres
 !/story/ward/
+!/story/sewer/
+!/story/outside/
 !/ui/
 /ui/*
 !/ui/*.tres
@@ -48,12 +50,7 @@
 !/ui/map_icons/
 !/ui/party/
 !/ui/conditions/
-/ui/conditions/*
-!/ui/conditions/*.tres
-!/ui/conditions/brokenarmor.png*
-!/ui/conditions/tiles/
-/ui/conditions/tiles/*
-!/ui/conditions/tiles/brokenarmor.png*
+/ui/conditions/pixel/raven/
 !/textures/
 /textures/*
 !/textures/terrain/

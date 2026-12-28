@@ -52,6 +52,8 @@ shader_parameter/grain_fps = 8.0
 HaloDesaturate = 0.0
 HaloDarken = 0.0
 SpriteTint = Color(1.08, 1.08, 1.1, 1)
+SpriteAmbient = 0.42
+SpriteLamps = 0.45
 KeyLight = NodePath("KeyLight")
 
 [node name="WorldEnvironment" parent="." index="0"]

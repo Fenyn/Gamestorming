@@ -13,7 +13,7 @@ namespace Ungilded.Freeplay;
 /// <summary>Persistent replacements of existing spell slots, using executable game spells.</summary>
 public static partial class FreeplaySpellbook
 {
-    private static readonly string[] UtilityIds = ["feat-haunting-hymn", "feat-timber", "feat-caustic-blast", "feat-void-warp"];
+    private static readonly string[] UtilityIds = ["feat-haunting-hymn", "feat-caustic-blast", "feat-void-warp"];
     internal static List<SpellCastAction> Catalog()
     {
         PresetSpells.EnsureRegistered();
@@ -24,7 +24,16 @@ public static partial class FreeplaySpellbook
         return CantripCatalog(db).Concat(db.Spells.OfType<SpellCastAction>().Where(s => !s.SpellId.Contains("-rank-")
             && (PresetSpells.Get(s.SpellId) != null || UtilityIds.Contains(s.SpellId)) && !s.Spell.IsFocusSpell))
             .Concat(ExplorationCatalog()).Concat(CurriculumCatalog())
-            .DistinctBy(BaseId).OrderBy(s => s.ActionName).ToList();
+            .Where(s => OpenContent.AllowsSpell(s.SpellId)).DistinctBy(BaseId).OrderBy(s => s.ActionName).ToList();
+    }
+
+    /// <summary>The catalog and the spells the hero's god grants.</summary>
+    private static List<SpellCastAction> Catalog(PF2eCharacter hero)
+    {
+        var catalog = Catalog();
+        if (hero.BuildChoices?.Deity is not { } god) return catalog;
+        return catalog.Concat(god.GrantedSpells.Select(grant => grant.Spell).OfType<SpellCastAction>()).DistinctBy(BaseId)
+            .OrderBy(s => s.ActionName).ToList();
     }
 
     private static List<SpellCastAction>? _exploration, _curriculum;
@@ -86,7 +95,7 @@ public static partial class FreeplaySpellbook
         : spell.SpellId.Split("-rank-")[0];
 
     public static List<SpellCastAction> Eligible(PF2eCharacter hero, int rank, int slot)
-        => Eligible(hero, rank, slot, Catalog());
+        => Eligible(hero, rank, slot, Catalog(hero));
 
     private static List<SpellCastAction> Eligible(PF2eCharacter hero, int rank, int slot,
         IReadOnlyList<SpellCastAction> catalog)
@@ -121,7 +130,7 @@ public static partial class FreeplaySpellbook
 
     public static List<SpellCastAction> Pool(PF2eCharacter hero, int rank)
     {
-        var catalog = Catalog();
+        var catalog = Catalog(hero);
         return Enumerable.Range(0, Assigned(hero, rank).Count)
             .SelectMany(slot => Eligible(hero, rank, slot, catalog))
             .DistinctBy(s => s.SpellId).OrderBy(s => s.ActionName).ToList();
@@ -166,7 +175,7 @@ public static partial class FreeplaySpellbook
     {
         var casting = hero.Spellcasting;
         if (casting == null) return;
-        var catalog = Catalog();
+        var catalog = Catalog(hero);
         if (hero.Features.ActiveFeatures.OfType<PF2e.RuleEvents.Features.MinorMagicFeature>().Any())
         { FreeplayMinorMagic.Apply(hero, build); return; }
         foreach (var group in build.Spells.GroupBy(p => p.Rank))

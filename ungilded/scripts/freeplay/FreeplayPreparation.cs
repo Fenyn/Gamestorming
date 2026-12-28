@@ -37,7 +37,8 @@ public static class FreeplayPreparation
     {
         if (string.IsNullOrEmpty(id)) return null;
         string baseId = BaseId(id);
-        var spell = PresetSpells.Get(baseId) ?? FreeplaySpellbook.Catalog().FirstOrDefault(s => s.SpellId == baseId);
+        var spell = PresetSpells.Get(baseId) ?? FreeplaySpellbook.Catalog().FirstOrDefault(s => s.SpellId == baseId)
+            ?? PresetDeities.FindGrantedSpell(baseId);
         if (spell == null) return null;
         int suffix = id.LastIndexOf("-rank-", StringComparison.Ordinal);
         if (suffix < 0 || !int.TryParse(id[(suffix + 6)..], out int rank) || rank <= spell.Spell.SpellLevel) return spell;

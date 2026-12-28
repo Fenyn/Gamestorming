@@ -8,7 +8,11 @@
 ; Of the title's ceiling only the broken ends are here (tools/art/title/chapel_ends.gd), each under the wall it goes away with.
 ; Room/Air holds the dust, smoke, haze and draught (scripts/living/RoomAir.cs): turn them up or down there. The looks are the title's,
 ; from tools/vfx/living_room/build.py.
+; Gloom/Brightness makes the whole room a step darker or brighter; Aveline and OnPeople keep their own light (scripts/living/RoomGloom.cs).
 
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="thing"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/mug_a.res" id="mug_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/mug_b.res" id="mug_b"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/chapel_room.tscn" id="room"]
 [ext_resource type="Shader" path="res://assets/shaders/chapel_night.gdshader" id="night"]
 [ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]
@@ -37,11 +41,18 @@
 [ext_resource type="Script" path="res://scripts/living/RoomAir.cs" id="c_RoomAir"]
 [ext_resource type="Script" path="res://scripts/living/CandleLight.cs" id="c_CandleLight"]
 [ext_resource type="Script" path="res://scripts/living/LampWalker.cs" id="c_LampWalker"]
+[ext_resource type="Script" path="res://scripts/living/RoomGloom.cs" id="c_RoomGloom"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/chapel_ivy_line.res" id="ivy_line"]
+
+[sub_resource type="StandardMaterial3D" id="unseen"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 0)
 
 [sub_resource type="ShaderMaterial" id="glass"]
 shader = ExtResource("night")
 shader_parameter/atlas = ExtResource("atlas")
-shader_parameter/glass = Vector3(0.3, 0.33, 0.4)
+shader_parameter/glass = Vector3(0.15, 0.18, 0.27)
 
 [sub_resource type="ShaderMaterial" id="glass_south"]
 shader = ExtResource("night")
@@ -51,7 +62,7 @@ shader_parameter/glass = Vector3(0.05, 0.06, 0.09)
 [sub_resource type="ShaderMaterial" id="glass_west"]
 shader = ExtResource("night")
 shader_parameter/atlas = ExtResource("atlas")
-shader_parameter/glass = Vector3(0.17, 0.18, 0.21)
+shader_parameter/glass = Vector3(0.1, 0.115, 0.16)
 shader_parameter/broken = true
 
 [sub_resource type="QuadMesh" id="shaft_sheet"]
@@ -90,6 +101,12 @@ surface_material_override/1 = ExtResource("m_flame")
 [node name="ChapelIvy" parent="Room/wall_w"]
 surface_material_override/0 = ExtResource("m_ivy")
 
+; The outer shape of the ivy, never seen itself. The line of light goes round it, since each leaf of the ivy would get a line of its own.
+[node name="ChapelIvyLine" type="MeshInstance3D" parent="Room/wall_w"]
+cast_shadow = 0
+mesh = ExtResource("ivy_line")
+surface_material_override/0 = SubResource("unseen")
+
 [node name="ChapelLamp" parent="Room/Lamps"]
 surface_material_override/1 = ExtResource("m_flame")
 
@@ -118,46 +135,60 @@ visible = false
 visible = false
 
 [node name="BoardDay" parent="Room/Lights"]
-light_color = Color(0.66, 0.74, 0.88, 1)
+light_color = Color(0.58, 0.64, 0.85, 1)
 light_cull_mask = 4294443007
-light_energy = 1.3
+light_energy = 0.45
 
 [node name="DoorDay" parent="Room/Lights"]
-light_color = Color(0.66, 0.74, 0.88, 1)
+light_color = Color(0.58, 0.64, 0.85, 1)
 light_cull_mask = 4294443007
-light_energy = 0.25
+light_energy = 0.2
 
 [node name="Fill" parent="Room/Lights"]
-light_color = Color(0.7, 0.74, 0.84, 1)
-light_energy = 0.4
+light_color = Color(0.6, 0.64, 0.82, 1)
+light_energy = 0.2
 
 [node name="AltarLight" parent="Room/Lamps" node_paths=PackedStringArray("Air")]
-light_energy = 1.3
+omni_attenuation = 1.3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.45, 1.7)
+omni_range = 3.0
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 1.35
 script = ExtResource("c_CandleLight")
 Air = NodePath("../../Air")
 Flames = PackedInt32Array(1, 2, 3)
 GutterShare = 0.3
 
 [node name="StandLight" parent="Room/Lamps" node_paths=PackedStringArray("Air")]
-light_energy = 0.42
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 1.5, 1.25)
+omni_range = 2.1
+light_color = Color(1, 0.84, 0.66, 1)
+light_energy = 0.75
 script = ExtResource("c_CandleLight")
 Air = NodePath("../../Air")
 Flames = PackedInt32Array(0)
 GutterShare = 0.3
 
 [node name="StandLight2" parent="Room/Lamps" node_paths=PackedStringArray("Air")]
-light_energy = 0.36
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0.95, 0.85)
+omni_range = 1.9
+light_color = Color(1, 0.84, 0.66, 1)
+light_energy = 0.6
 script = ExtResource("c_CandleLight")
 Air = NodePath("../../Air")
 Flames = PackedInt32Array(4, 5, 6)
 GutterShare = 0.35
 
+[node name="RoomAmbient" parent="Room"]
+ambient_color = Color(0.42, 0.47, 0.66, 1)
+ambient_color_energy = 0.42
+
 [node name="Above" type="Node3D" parent="Room"]
 
 [node name="LampAbove" type="OmniLight3D" parent="Room/Above"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.3, 4.3, 3)
-light_color = Color(1, 0.68, 0.38, 1)
-light_energy = 1.6
+light_color = Color(1, 0.8, 0.6, 1)
+light_energy = 0.2
 light_specular = 0.0
 shadow_enabled = true
 omni_range = 3.2
@@ -168,8 +199,8 @@ GutterDepth = 0.06
 [node name="LampBeam" type="SpotLight3D" parent="Room/Above"]
 light_cull_mask = 4294443007
 transform = Transform3D(0.76259, 0.50204, -0.40794, -0, 0.63063, 0.77609, 0.64688, -0.59183, 0.48091, 0.40285, 3.9385, 3.2128)
-light_color = Color(1, 0.76, 0.5, 1)
-light_energy = 5.0
+light_color = Color(0.9, 0.9, 1, 1)
+light_energy = 0.25
 light_specular = 0.0
 shadow_enabled = true
 spot_range = 8.0
@@ -177,8 +208,8 @@ spot_angle = 12.0
 
 [node name="OnPeople" type="OmniLight3D" parent="Room/Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.2, 3.6)
-light_color = Color(0.7, 0.78, 0.92, 1)
-light_energy = 0.6
+light_color = Color(0.7, 0.76, 0.95, 1)
+light_energy = 0.75
 light_specular = 0.0
 light_cull_mask = 2
 omni_range = 5.5
@@ -192,6 +223,7 @@ mesh = SubResource("shaft_sheet")
 
 [node name="Air" type="Node3D" parent="Room"]
 script = ExtResource("c_RoomAir")
+Shaft = 0.22
 DustLooks = Array[ShaderMaterial]([ExtResource("m_dust_beam"), ExtResource("m_dust_room"), ExtResource("m_dust_fall_a"), ExtResource("m_glow_motes")])
 ShaftLooks = Array[ShaderMaterial]([ExtResource("m_lamp_shaft_turning")])
 SmokeLooks = Array[ShaderMaterial]([ExtResource("m_smoke")])
@@ -297,5 +329,74 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 3.58, 2.77, 2.24)
 material_override = ExtResource("m_cobweb_small")
 cast_shadow = 0
 mesh = SubResource("web_small")
+
+[node name="Gloom" type="Node" parent="." node_paths=PackedStringArray("Lights", "AllRound")]
+script = ExtResource("c_RoomGloom")
+Brightness = 1.0
+Lights = [NodePath("../Room/Lights/BoardDay"), NodePath("../Room/Lights/DoorDay"), NodePath("../Room/Lights/Fill"), NodePath("../Room/Lamps/AltarLight"), NodePath("../Room/Lamps/StandLight"), NodePath("../Room/Lamps/StandLight2"), NodePath("../Room/Above/LampAbove"), NodePath("../Room/Above/LampBeam")]
+AllRound = NodePath("../Room/RoomAmbient")
+Glass = Array[ShaderMaterial]([SubResource("glass"), SubResource("glass_south"), SubResource("glass_west")])
+
+[node name="Things" type="Node3D" parent="."]
+
+[node name="chapel_gifts" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0, 0.1)
+ReachSize = Vector3(1.1, 1, 1.3)
+LitThings = [NodePath("../../Room/Gifts/ChapelGifts"), NodePath("../../Room/Gifts/Toy")]
+
+[node name="chapel_candles" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 0.1)
+ReachSize = Vector3(1.1, 1, 1.3)
+LitThings = [NodePath("../../Room/Lamps/ChapelStand")]
+
+[node name="chapel_ivy" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 1.7)
+ReachSize = Vector3(1.9, 1, 0.9)
+LitThings = [NodePath("../../Room/wall_w/ChapelIvyLine")]
+
+[node name="chapel_pew" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05, 0, 2.6)
+ReachSize = Vector3(1.9, 1, 0.8)
+LitThings = [NodePath("../../Room/Things/ChapelPewB")]
+
+[node name="chapel_post" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0, 3.6)
+ReachSize = Vector3(2, 1, 1)
+LitThings = [NodePath("../../Room/wall_w/ChapelPost")]
+
+[node name="Cups" type="Node3D" parent="."]
+transform = Transform3D(0.9982, 0, 0.05996, 0, 1, 0, -0.05996, 0, 0.9982, 2.46, 0.415, 4)
+
+[node name="Cup1" type="MeshInstance3D" parent="Cups"]
+transform = Transform3D(-1.832, 0, -0.6669, 0, 1.95, 0, 0.6669, 0, -1.832, -0.41, 0, 0)
+mesh = ExtResource("mug_b")
+
+[node name="Cup2" type="MeshInstance3D" parent="Cups"]
+transform = Transform3D(0.4104, 0, 1.128, 0, 1.2, 0, -1.128, 0, 0.4104, -0.17, 0, 0.03)
+mesh = ExtResource("mug_a")
+
+[node name="Cup3" type="MeshInstance3D" parent="Cups"]
+transform = Transform3D(0.881, 0, -0.7392, 0, 1.15, 0, 0.7392, 0, 0.881, 0, 0, -0.045)
+mesh = ExtResource("mug_b")
+
+[node name="Cup4" type="MeshInstance3D" parent="Cups"]
+transform = Transform3D(-0.9526, 0, 0.55, 0, 1.1, 0, -0.55, 0, -0.9526, 0.17, 0, 0.035)
+mesh = ExtResource("mug_a")
+
+[node name="Cup5" type="MeshInstance3D" parent="Cups"]
+transform = Transform3D(1.039, 0, 0.6, 0, 1.2, 0, -0.6, 0, 1.039, 0.35, 0, -0.02)
+mesh = ExtResource("mug_b")
+
+[node name="chapel_cups" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 4)
+GoneAfter = "ward_4_friend"
+ReachSize = Vector3(1.9, 1, 0.9)
+LitThings = [NodePath("../../Cups/Cup1"), NodePath("../../Cups/Cup2"), NodePath("../../Cups/Cup3"), NodePath("../../Cups/Cup4"), NodePath("../../Cups/Cup5")]
+
+[node name="chapel_cups_friend" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.2, 0, 4)
+HereAfter = "ward_4_friend"
+ReachSize = Vector3(1.9, 1, 0.9)
+LitThings = [NodePath("../../Cups/Cup1"), NodePath("../../Cups/Cup2"), NodePath("../../Cups/Cup3"), NodePath("../../Cups/Cup4"), NodePath("../../Cups/Cup5")]
 
 [editable path="Room"]

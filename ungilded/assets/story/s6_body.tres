@@ -50,7 +50,7 @@ StageCues = Array[ExtResource("4_cue")]([SubResource("approach_player"), SubReso
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "Aveline preserve us... That is blood."
+Text = "[faith]Aveline[/faith] preserve us... That is blood."
 Emotion = 8
 StageCues = Array[ExtResource("4_cue")]([SubResource("emote_flee")])
 

@@ -117,7 +117,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["dagger"])
 Animation = &"stab"
-ImpactFrame = 2
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_shove"]
 script = ExtResource("clip_script")
@@ -132,7 +132,7 @@ Frames = SubResource("Frames")
 ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_stab"), SubResource("Clip_shove")])
 IdleAnimation = &"dagger_cage"
 AttackAnimation = &"stab"
-AttackImpactFrame = 2
+AttackImpactFrame = 5
 HurtAnimation = &"hurt"
 PixelSize = 0.02
 FootMarginPixels = 6.0

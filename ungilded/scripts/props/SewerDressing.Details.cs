@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Ungilded.Look;
 using PF2eVec = PF2e.Vector2Int;
@@ -10,6 +11,8 @@ public partial class SewerDressing
 {
     /// <summary>The <see cref="RoomDetail"/> scenes by the name a room file uses.</summary>
     [Export] public Godot.Collections.Dictionary<string, PackedScene> Details { get; set; } = new();
+
+    public override Node3D? DetailAt(Vector2I tile) => _props?.GetChildren().OfType<RoomDetail>().FirstOrDefault(detail => detail.Tile == tile);
 
     private void PlaceDetails(Pass pass)
     {
@@ -24,6 +27,7 @@ public partial class SewerDressing
             var face = prop.Side == ClimbSite.NoWall ? null : FaceBeside(pass, prop.Tile, prop.ToWall);
             if (prop.Side != ClimbSite.NoWall && face == null) GD.PushWarning($"SewerDressing: detail '{prop.Detail}' at {prop.Tile} has no wall on its side");
             detail.Name = $"Detail_{prop.Detail}_{prop.Tile.X}_{prop.Tile.Y}";
+            detail.Tile = prop.Tile;
             detail.Transform = face is { } wall
                 ? new Transform3D(wall.Facing, wall.Foot(pass.Margin))
                 : new Transform3D(Basis.Identity, TileCentre(pass, prop.Tile));

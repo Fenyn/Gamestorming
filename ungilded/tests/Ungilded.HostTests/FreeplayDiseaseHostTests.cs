@@ -14,7 +14,7 @@ namespace Ungilded.HostTests;
 [TestFixture, NonParallelizable]
 public class FreeplayDiseaseHostTests
 {
-    private const string Plague = "putrid-plague", Fever = "ghoul-fever", Weeps = "wretched-weeps";
+    private const string Plague = "putrid-plague", Rot = "zombie-rot", Weeps = "wretched-weeps";
     private static FreeplayRules Rules => new(160, 1200, 10, 3, 8, 4, 8, 35, 8, 4);
     private static readonly Dictionary<string, AfflictionDefinition> diseases = new();
 
@@ -25,10 +25,10 @@ public class FreeplayDiseaseHostTests
         var loader = new PackLoader(HostData.PacksRoot);
         loader.LoadAll();
         diseases[Plague] = CaughtInAFight(loader, "giant-rat", allowed: true)!;
-        diseases[Fever] = CaughtInAFight(loader, "ghoul", allowed: true)!;
+        diseases[Rot] = CaughtInAFight(loader, "plague-zombie", allowed: true)!;
         diseases[Weeps] = CaughtInAFight(loader, "larval-ofalth", allowed: true)!;
         Assert.That(diseases.Values, Has.None.Null);
-        Assert.That(CaughtInAFight(loader, "ghoul", allowed: false), Is.Null, "a mode that keeps no time leaves diseases out");
+        Assert.That(CaughtInAFight(loader, "plague-zombie", allowed: false), Is.Null, "a mode that keeps no time leaves diseases out");
     }
 
     /// <summary>The disease a hero has after foes of this kind bite it in a fight; null when it has none.</summary>
@@ -84,7 +84,7 @@ public class FreeplayDiseaseHostTests
     [Test]
     public void ThreeRestsAreADayAndTheSaveComesOnceEvenAcrossASave()
     {
-        using var session = Party("player", Fever);
+        using var session = Party("player", Rot);
         Assert.That(session.Rest(false), Is.True);
         Assert.That(Of(session, "player")!.Interval, Is.EqualTo(16 * AfflictionTime.Hour).Within(1), "8 hours are counted once");
         using var loaded = Reloaded(session);
@@ -93,8 +93,8 @@ public class FreeplayDiseaseHostTests
         loaded.Exploration.Random.EnqueueD20(Roll(loaded, "player", DegreeOfSuccess.Failure));
         loaded.Rest(false);
         Assert.That(Of(loaded, "player")!.Stage, Is.EqualTo(2));
-        Assert.That(loaded.Notice, Is.EqualTo("Rest complete · Player: Ghoul Fever, stage 2").Or.Contains("Ghoul Fever, stage 2"));
-        Assert.That(Hero(loaded, "player").Health.IsFullHealth, Is.False, "the fever's damage heals only by half");
+        Assert.That(loaded.Notice, Is.EqualTo("Rest complete · Player: Zombie Rot, stage 2").Or.Contains("Zombie Rot, stage 2"));
+        Assert.That(Hero(loaded, "player").Health.IsFullHealth, Is.False, "rot damage does not heal");
         loaded.Rest(true);
     }
 
@@ -116,16 +116,16 @@ public class FreeplayDiseaseHostTests
     [Test]
     public void TreatDiseaseTakesEightHoursAndHelpsTheNextSave()
     {
-        using var session = Party("player", Fever, dc: 22);
+        using var session = Party("player", Rot, dc: 22);
         int hours = session.Run.Hours;
-        Assert.That(session.TreatDisease("player", "player", Fever), Is.False, "the Player has no toolkit or training");
+        Assert.That(session.TreatDisease("player", "player", Rot), Is.False, "the Player has no toolkit or training");
         session.Exploration.Random.EnqueueD20(20);
-        Assert.That(session.TreatDisease("tharr", "player", Fever), Is.True);
+        Assert.That(session.TreatDisease("tharr", "player", Rot), Is.True);
         Assert.That(session.Run.Hours - hours, Is.EqualTo(8));
         Assert.That(session.Notice, Does.Contain("to the next save"));
         int bonus = Of(session, "player")!.TreatmentBonus;
         Assert.That(bonus, Is.EqualTo(4));
-        Assert.That(session.TreatDisease("tharr", "player", Fever), Is.False, "once before the next save");
+        Assert.That(session.TreatDisease("tharr", "player", Rot), Is.False, "once before the next save");
         using var loaded = Reloaded(session);
         Assert.That(Of(loaded, "player") is { Treated: true, TreatmentBonus: 4 }, Is.True);
         Assert.That(AfflictionLabels.Hover(Of(loaded, "player")!), Is.EqualTo("Carrier with no ill effect. Next save in 16 h, Fortitude DC 22, +4 from Treat Disease."));
@@ -133,7 +133,7 @@ public class FreeplayDiseaseHostTests
         loaded.Exploration.Random.EnqueueD20(Roll(loaded, "player", DegreeOfSuccess.Success) - bonus);
         loaded.Rest(false);
         Assert.That(Of(loaded, "player"), Is.Null);
-        Assert.That(loaded.Notice, Does.Contain("recovered from Ghoul Fever"));
+        Assert.That(loaded.Notice, Does.Contain("recovered from Zombie Rot"));
     }
 
     [Test]
@@ -162,7 +162,7 @@ public class FreeplayDiseaseHostTests
     [Test]
     public void ABleedingHeroIsHelpedAndTheNoticeSaysWhatItCost()
     {
-        using var session = Party("fenwick", Fever);
+        using var session = Party("fenwick", Rot);
         var player = Hero(session, "player");
         using (session.Exploration.Enter()) player.Conditions.ApplyPersistentDamage(new DiceFormula(0, 0, 3), DamageType.Bleed);
         // First aid fails, the bleed deals 3, the hero's own check fails; next round first aid works.
@@ -186,7 +186,7 @@ public class FreeplayDiseaseHostTests
     [Test]
     public void AFightsWoundsOnASickHeroGetNoFreeTreatment()
     {
-        using var session = Party("player", Fever);
+        using var session = Party("player", Rot);
         Hero(session, "player").Health.SetCurrentHP(5);
         session.Rest(false);
         Assert.That(session.Notice, Does.Not.Contain("treated"));

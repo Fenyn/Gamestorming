@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=79 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=85 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/idle_1.png" id="idle_1"]
@@ -52,11 +52,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/run_3.png" id="run_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/run_4.png" id="run_4"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_1.png" id="ram_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_2.png" id="ram_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3.png" id="ram_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_4.png" id="ram_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_5.png" id="ram_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/walk_3.png" id="walk_3"]
@@ -75,6 +70,17 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/walk_16.png" id="walk_16"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/walk_17.png" id="walk_17"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/walk_18.png" id="walk_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3m_1.png" id="ram_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3m_2.png" id="ram_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3m_3.png" id="ram_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3m_4.png" id="ram_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3m_5.png" id="ram_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3m_6.png" id="ram_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3m_7.png" id="ram_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3m_8.png" id="ram_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3m_9.png" id="ram_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3m_10.png" id="ram_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bottlenose_dolphin/ram_3m_11.png" id="ram_3m_11"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -177,11 +183,17 @@ animations = [{
 "speed": 24.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("ram_1")},
-{"duration": 1.6, "texture": ExtResource("ram_2")},
-{"duration": 4.0, "texture": ExtResource("ram_3")},
-{"duration": 1.4, "texture": ExtResource("ram_4")},
-{"duration": 0.3, "texture": ExtResource("ram_5")}
+{"duration": 0.5, "texture": ExtResource("ram_3m_1")},
+{"duration": 0.7, "texture": ExtResource("ram_3m_2")},
+{"duration": 1.6, "texture": ExtResource("ram_3m_3")},
+{"duration": 0.7, "texture": ExtResource("ram_3m_4")},
+{"duration": 0.4, "texture": ExtResource("ram_3m_5")},
+{"duration": 1, "texture": ExtResource("ram_3m_6")},
+{"duration": 0.5, "texture": ExtResource("ram_3m_7")},
+{"duration": 1.7, "texture": ExtResource("ram_3m_8")},
+{"duration": 1, "texture": ExtResource("ram_3m_9")},
+{"duration": 0.7, "texture": ExtResource("ram_3m_10")},
+{"duration": 0.6, "texture": ExtResource("ram_3m_11")}
 ],
 "loop": false,
 "name": &"ram",
@@ -198,7 +210,7 @@ ImpactFrame = 0
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/ramming-speed"])
 Animation = &"ram"
-ImpactFrame = 1
+ImpactFrame = 5
 
 [resource]
 script = ExtResource("script")

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=67 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/idle_1.png" id="idle_1"]
@@ -53,11 +53,16 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/shake_4.png" id="shake_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/shake_5.png" id="shake_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_1.png" id="heap_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_2.png" id="heap_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3.png" id="heap_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_4.png" id="heap_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_5.png" id="heap_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3m_1.png" id="heap_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3m_2.png" id="heap_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3m_3.png" id="heap_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3m_4.png" id="heap_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3m_5.png" id="heap_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3m_6.png" id="heap_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3m_7.png" id="heap_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3m_8.png" id="heap_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3m_9.png" id="heap_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shambler/heap_3m_10.png" id="heap_3m_10"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -137,11 +142,16 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.6, "texture": ExtResource("heap_1")},
-{"duration": 1.4, "texture": ExtResource("heap_2")},
-{"duration": 1.9, "texture": ExtResource("heap_3")},
-{"duration": 1.6, "texture": ExtResource("heap_4")},
-{"duration": 0.4, "texture": ExtResource("heap_5")}
+{"duration": 1.4, "texture": ExtResource("heap_3m_1")},
+{"duration": 0.8, "texture": ExtResource("heap_3m_2")},
+{"duration": 1.6, "texture": ExtResource("heap_3m_3")},
+{"duration": 0.7, "texture": ExtResource("heap_3m_4")},
+{"duration": 0.4, "texture": ExtResource("heap_3m_5")},
+{"duration": 1, "texture": ExtResource("heap_3m_6")},
+{"duration": 0.7, "texture": ExtResource("heap_3m_7")},
+{"duration": 1.7, "texture": ExtResource("heap_3m_8")},
+{"duration": 0.9, "texture": ExtResource("heap_3m_9")},
+{"duration": 0.5, "texture": ExtResource("heap_3m_10")}
 ],
 "loop": false,
 "name": &"heap",
@@ -159,7 +169,7 @@ OneSwing = true
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/shamble"])
 Animation = &"heap"
-ImpactFrame = 2
+ImpactFrame = 5
 Reveals = true
 
 [resource]

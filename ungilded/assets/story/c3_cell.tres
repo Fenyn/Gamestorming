@@ -283,7 +283,7 @@ Delay = 0.15
 script = ExtResource("2_line")
 StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l03_01"), SubResource("cue_l03_02"), SubResource("cue_l03_03"), SubResource("cue_l03_04")])
 Speaker = "The Friend"
-Text = "No..."
+Text = "[whisper]No...[/whisper]"
 Emotion = 4
 
 [sub_resource type="Resource" id="cue_l04_01"]

@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Old Woman"
-Text = "The Guilds say anyone who works hard may join. First the fee, then the sponsor, then the dues."
+Text = "The [guild]Guilds[/guild] say anyone who works hard may join. First the fee, then the sponsor, then the dues."
 
 [sub_resource type="Resource" id="l02"]
 script = ExtResource("2_line")

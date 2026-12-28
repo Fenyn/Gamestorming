@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=440 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=413 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteRow.cs" id="row"]
@@ -11,20 +11,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_7.png" id="attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_8.png" id="attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_9.png" id="attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_10.png" id="attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_11.png" id="attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_12.png" id="attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_13.png" id="attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_14.png" id="attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/idle_1.png" id="idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/idle_2.png" id="idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/idle_3.png" id="idle_3"]
@@ -57,20 +43,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_hurt_6.png" id="front_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_hurt_7.png" id="front_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_hurt_8.png" id="front_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_1.png" id="front_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_2.png" id="front_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3.png" id="front_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_4.png" id="front_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_5.png" id="front_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_6.png" id="front_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_7.png" id="front_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_8.png" id="front_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_9.png" id="front_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_10.png" id="front_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_11.png" id="front_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_12.png" id="front_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_13.png" id="front_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_14.png" id="front_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_idle_1.png" id="front_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_idle_2.png" id="front_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_idle_3.png" id="front_idle_3"]
@@ -103,20 +75,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_hurt_6.png" id="middle_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_hurt_7.png" id="middle_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_hurt_8.png" id="middle_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_1.png" id="middle_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_2.png" id="middle_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3.png" id="middle_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_4.png" id="middle_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_5.png" id="middle_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_6.png" id="middle_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_7.png" id="middle_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_8.png" id="middle_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_9.png" id="middle_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_10.png" id="middle_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_11.png" id="middle_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_12.png" id="middle_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_13.png" id="middle_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_14.png" id="middle_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_idle_1.png" id="middle_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_idle_2.png" id="middle_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_idle_3.png" id="middle_idle_3"]
@@ -149,20 +107,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_hurt_6.png" id="back_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_hurt_7.png" id="back_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_hurt_8.png" id="back_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_1.png" id="back_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_2.png" id="back_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3.png" id="back_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_4.png" id="back_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_5.png" id="back_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_6.png" id="back_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_7.png" id="back_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_8.png" id="back_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_9.png" id="back_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_10.png" id="back_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_11.png" id="back_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_12.png" id="back_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_13.png" id="back_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_14.png" id="back_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_idle_1.png" id="back_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_idle_2.png" id="back_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_idle_3.png" id="back_idle_3"]
@@ -187,106 +131,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_idle_22.png" id="back_idle_22"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_idle_23.png" id="back_idle_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_idle_24.png" id="back_idle_24"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_1.png" id="great_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_2.png" id="great_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3.png" id="great_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_4.png" id="great_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_5.png" id="great_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_6.png" id="great_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_7.png" id="great_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_8.png" id="great_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_9.png" id="great_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_10.png" id="great_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_11.png" id="great_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_12.png" id="great_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_13.png" id="great_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_14.png" id="great_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_15.png" id="great_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_16.png" id="great_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_17.png" id="great_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_18.png" id="great_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_19.png" id="great_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_20.png" id="great_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_21.png" id="great_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_22.png" id="great_22"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_23.png" id="great_23"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_24.png" id="great_24"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_25.png" id="great_25"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_1.png" id="front_great_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_2.png" id="front_great_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3.png" id="front_great_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_4.png" id="front_great_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_5.png" id="front_great_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_6.png" id="front_great_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_7.png" id="front_great_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_8.png" id="front_great_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_9.png" id="front_great_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_10.png" id="front_great_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_11.png" id="front_great_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_12.png" id="front_great_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_13.png" id="front_great_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_14.png" id="front_great_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_15.png" id="front_great_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_16.png" id="front_great_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_17.png" id="front_great_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_18.png" id="front_great_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_19.png" id="front_great_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_20.png" id="front_great_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_21.png" id="front_great_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_22.png" id="front_great_22"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_23.png" id="front_great_23"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_24.png" id="front_great_24"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_25.png" id="front_great_25"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_1.png" id="middle_great_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_2.png" id="middle_great_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3.png" id="middle_great_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_4.png" id="middle_great_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_5.png" id="middle_great_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_6.png" id="middle_great_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_7.png" id="middle_great_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_8.png" id="middle_great_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_9.png" id="middle_great_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_10.png" id="middle_great_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_11.png" id="middle_great_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_12.png" id="middle_great_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_13.png" id="middle_great_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_14.png" id="middle_great_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_15.png" id="middle_great_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_16.png" id="middle_great_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_17.png" id="middle_great_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_18.png" id="middle_great_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_19.png" id="middle_great_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_20.png" id="middle_great_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_21.png" id="middle_great_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_22.png" id="middle_great_22"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_23.png" id="middle_great_23"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_24.png" id="middle_great_24"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_25.png" id="middle_great_25"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_1.png" id="back_great_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_2.png" id="back_great_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3.png" id="back_great_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_4.png" id="back_great_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_5.png" id="back_great_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_6.png" id="back_great_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_7.png" id="back_great_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_8.png" id="back_great_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_9.png" id="back_great_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_10.png" id="back_great_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_11.png" id="back_great_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_12.png" id="back_great_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_13.png" id="back_great_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_14.png" id="back_great_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_15.png" id="back_great_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_16.png" id="back_great_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_17.png" id="back_great_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_18.png" id="back_great_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_19.png" id="back_great_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_20.png" id="back_great_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_21.png" id="back_great_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_22.png" id="back_great_22"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_23.png" id="back_great_23"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_24.png" id="back_great_24"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_25.png" id="back_great_25"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_1.png" id="front_walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_2.png" id="front_walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_walk_3.png" id="front_walk_3"]
@@ -431,6 +275,134 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_34.png" id="walk_34"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_35.png" id="walk_35"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/walk_36.png" id="walk_36"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/attack_3m_11.png" id="attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3m_1.png" id="front_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3m_2.png" id="front_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3m_3.png" id="front_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3m_4.png" id="front_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3m_5.png" id="front_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3m_6.png" id="front_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3m_7.png" id="front_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3m_8.png" id="front_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3m_9.png" id="front_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3m_10.png" id="front_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_attack_3m_11.png" id="front_attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3m_1.png" id="middle_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3m_2.png" id="middle_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3m_3.png" id="middle_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3m_4.png" id="middle_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3m_5.png" id="middle_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3m_6.png" id="middle_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3m_7.png" id="middle_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3m_8.png" id="middle_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3m_9.png" id="middle_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3m_10.png" id="middle_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_attack_3m_11.png" id="middle_attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3m_1.png" id="back_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3m_2.png" id="back_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3m_3.png" id="back_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3m_4.png" id="back_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3m_5.png" id="back_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3m_6.png" id="back_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3m_7.png" id="back_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3m_8.png" id="back_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3m_9.png" id="back_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3m_10.png" id="back_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_attack_3m_11.png" id="back_attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_1.png" id="great_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_2.png" id="great_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_3.png" id="great_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_4.png" id="great_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_5.png" id="great_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_6.png" id="great_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_7.png" id="great_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_8.png" id="great_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_9.png" id="great_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_10.png" id="great_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_11.png" id="great_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_12.png" id="great_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_13.png" id="great_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_14.png" id="great_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_15.png" id="great_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_16.png" id="great_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_17.png" id="great_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_18.png" id="great_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_19.png" id="great_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_20.png" id="great_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/great_3m_21.png" id="great_3m_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_1.png" id="front_great_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_2.png" id="front_great_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_3.png" id="front_great_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_4.png" id="front_great_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_5.png" id="front_great_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_6.png" id="front_great_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_7.png" id="front_great_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_8.png" id="front_great_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_9.png" id="front_great_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_10.png" id="front_great_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_11.png" id="front_great_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_12.png" id="front_great_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_13.png" id="front_great_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_14.png" id="front_great_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_15.png" id="front_great_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_16.png" id="front_great_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_17.png" id="front_great_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_18.png" id="front_great_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_19.png" id="front_great_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_20.png" id="front_great_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/front_great_3m_21.png" id="front_great_3m_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_1.png" id="middle_great_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_2.png" id="middle_great_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_3.png" id="middle_great_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_4.png" id="middle_great_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_5.png" id="middle_great_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_6.png" id="middle_great_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_7.png" id="middle_great_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_8.png" id="middle_great_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_9.png" id="middle_great_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_10.png" id="middle_great_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_11.png" id="middle_great_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_12.png" id="middle_great_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_13.png" id="middle_great_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_14.png" id="middle_great_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_15.png" id="middle_great_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_16.png" id="middle_great_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_17.png" id="middle_great_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_18.png" id="middle_great_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_19.png" id="middle_great_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_20.png" id="middle_great_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/middle_great_3m_21.png" id="middle_great_3m_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_1.png" id="back_great_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_2.png" id="back_great_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_3.png" id="back_great_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_4.png" id="back_great_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_5.png" id="back_great_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_6.png" id="back_great_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_7.png" id="back_great_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_8.png" id="back_great_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_9.png" id="back_great_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_10.png" id="back_great_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_11.png" id="back_great_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_12.png" id="back_great_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_13.png" id="back_great_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_14.png" id="back_great_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_15.png" id="back_great_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_16.png" id="back_great_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_17.png" id="back_great_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_18.png" id="back_great_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_19.png" id="back_great_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_20.png" id="back_great_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/centipede_swarm/back_great_3m_21.png" id="back_great_3m_21"]
 
 [sub_resource type="SpriteFrames" id="whole_frames"]
 animations = [{
@@ -491,20 +463,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("attack_1")},
-{"duration": 0.6, "texture": ExtResource("attack_2")},
-{"duration": 0.5, "texture": ExtResource("attack_3")},
-{"duration": 0.5, "texture": ExtResource("attack_4")},
-{"duration": 0.5, "texture": ExtResource("attack_5")},
-{"duration": 0.5, "texture": ExtResource("attack_6")},
-{"duration": 0.5, "texture": ExtResource("attack_7")},
-{"duration": 0.6, "texture": ExtResource("attack_8")},
-{"duration": 0.6, "texture": ExtResource("attack_9")},
-{"duration": 0.5, "texture": ExtResource("attack_10")},
-{"duration": 0.5, "texture": ExtResource("attack_11")},
-{"duration": 0.5, "texture": ExtResource("attack_12")},
-{"duration": 0.5, "texture": ExtResource("attack_13")},
-{"duration": 0.5, "texture": ExtResource("attack_14")}
+{"duration": 0.7, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 1, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -541,31 +510,27 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("great_1")},
-{"duration": 1.0, "texture": ExtResource("great_2")},
-{"duration": 1.0, "texture": ExtResource("great_3")},
-{"duration": 1.0, "texture": ExtResource("great_4")},
-{"duration": 1.0, "texture": ExtResource("great_5")},
-{"duration": 1.0, "texture": ExtResource("great_6")},
-{"duration": 1.0, "texture": ExtResource("great_7")},
-{"duration": 1.0, "texture": ExtResource("great_8")},
-{"duration": 1.0, "texture": ExtResource("great_9")},
-{"duration": 1.0, "texture": ExtResource("great_10")},
-{"duration": 1.0, "texture": ExtResource("great_11")},
-{"duration": 1.0, "texture": ExtResource("great_12")},
-{"duration": 1.0, "texture": ExtResource("great_13")},
-{"duration": 1.0, "texture": ExtResource("great_14")},
-{"duration": 1.0, "texture": ExtResource("great_15")},
-{"duration": 1.0, "texture": ExtResource("great_16")},
-{"duration": 1.0, "texture": ExtResource("great_17")},
-{"duration": 1.0, "texture": ExtResource("great_18")},
-{"duration": 1.0, "texture": ExtResource("great_19")},
-{"duration": 1.0, "texture": ExtResource("great_20")},
-{"duration": 1.0, "texture": ExtResource("great_21")},
-{"duration": 1.0, "texture": ExtResource("great_22")},
-{"duration": 1.0, "texture": ExtResource("great_23")},
-{"duration": 1.0, "texture": ExtResource("great_24")},
-{"duration": 1.0, "texture": ExtResource("great_25")}
+{"duration": 0.84, "texture": ExtResource("great_3m_1")},
+{"duration": 0.84, "texture": ExtResource("great_3m_2")},
+{"duration": 0.84, "texture": ExtResource("great_3m_3")},
+{"duration": 0.84, "texture": ExtResource("great_3m_4")},
+{"duration": 1.08, "texture": ExtResource("great_3m_5")},
+{"duration": 0.96, "texture": ExtResource("great_3m_6")},
+{"duration": 0.96, "texture": ExtResource("great_3m_7")},
+{"duration": 0.96, "texture": ExtResource("great_3m_8")},
+{"duration": 0.96, "texture": ExtResource("great_3m_9")},
+{"duration": 2.4, "texture": ExtResource("great_3m_10")},
+{"duration": 0.48, "texture": ExtResource("great_3m_11")},
+{"duration": 1.44, "texture": ExtResource("great_3m_12")},
+{"duration": 0.96, "texture": ExtResource("great_3m_13")},
+{"duration": 0.84, "texture": ExtResource("great_3m_14")},
+{"duration": 2.04, "texture": ExtResource("great_3m_15")},
+{"duration": 0.96, "texture": ExtResource("great_3m_16")},
+{"duration": 0.96, "texture": ExtResource("great_3m_17")},
+{"duration": 0.96, "texture": ExtResource("great_3m_18")},
+{"duration": 0.96, "texture": ExtResource("great_3m_19")},
+{"duration": 0.96, "texture": ExtResource("great_3m_20")},
+{"duration": 0.96, "texture": ExtResource("great_3m_21")}
 ],
 "loop": false,
 "name": &"great",
@@ -631,20 +596,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("front_attack_1")},
-{"duration": 0.6, "texture": ExtResource("front_attack_2")},
-{"duration": 0.5, "texture": ExtResource("front_attack_3")},
-{"duration": 0.5, "texture": ExtResource("front_attack_4")},
-{"duration": 0.5, "texture": ExtResource("front_attack_5")},
-{"duration": 0.5, "texture": ExtResource("front_attack_6")},
-{"duration": 0.5, "texture": ExtResource("front_attack_7")},
-{"duration": 0.6, "texture": ExtResource("front_attack_8")},
-{"duration": 0.6, "texture": ExtResource("front_attack_9")},
-{"duration": 0.5, "texture": ExtResource("front_attack_10")},
-{"duration": 0.5, "texture": ExtResource("front_attack_11")},
-{"duration": 0.5, "texture": ExtResource("front_attack_12")},
-{"duration": 0.5, "texture": ExtResource("front_attack_13")},
-{"duration": 0.5, "texture": ExtResource("front_attack_14")}
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("front_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("front_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("front_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("front_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("front_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("front_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("front_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -681,31 +643,27 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("front_great_1")},
-{"duration": 1.0, "texture": ExtResource("front_great_2")},
-{"duration": 1.0, "texture": ExtResource("front_great_3")},
-{"duration": 1.0, "texture": ExtResource("front_great_4")},
-{"duration": 1.0, "texture": ExtResource("front_great_5")},
-{"duration": 1.0, "texture": ExtResource("front_great_6")},
-{"duration": 1.0, "texture": ExtResource("front_great_7")},
-{"duration": 1.0, "texture": ExtResource("front_great_8")},
-{"duration": 1.0, "texture": ExtResource("front_great_9")},
-{"duration": 1.0, "texture": ExtResource("front_great_10")},
-{"duration": 1.0, "texture": ExtResource("front_great_11")},
-{"duration": 1.0, "texture": ExtResource("front_great_12")},
-{"duration": 1.0, "texture": ExtResource("front_great_13")},
-{"duration": 1.0, "texture": ExtResource("front_great_14")},
-{"duration": 1.0, "texture": ExtResource("front_great_15")},
-{"duration": 1.0, "texture": ExtResource("front_great_16")},
-{"duration": 1.0, "texture": ExtResource("front_great_17")},
-{"duration": 1.0, "texture": ExtResource("front_great_18")},
-{"duration": 1.0, "texture": ExtResource("front_great_19")},
-{"duration": 1.0, "texture": ExtResource("front_great_20")},
-{"duration": 1.0, "texture": ExtResource("front_great_21")},
-{"duration": 1.0, "texture": ExtResource("front_great_22")},
-{"duration": 1.0, "texture": ExtResource("front_great_23")},
-{"duration": 1.0, "texture": ExtResource("front_great_24")},
-{"duration": 1.0, "texture": ExtResource("front_great_25")}
+{"duration": 0.84, "texture": ExtResource("front_great_3m_1")},
+{"duration": 0.84, "texture": ExtResource("front_great_3m_2")},
+{"duration": 0.84, "texture": ExtResource("front_great_3m_3")},
+{"duration": 0.84, "texture": ExtResource("front_great_3m_4")},
+{"duration": 1.08, "texture": ExtResource("front_great_3m_5")},
+{"duration": 0.96, "texture": ExtResource("front_great_3m_6")},
+{"duration": 0.96, "texture": ExtResource("front_great_3m_7")},
+{"duration": 0.96, "texture": ExtResource("front_great_3m_8")},
+{"duration": 0.96, "texture": ExtResource("front_great_3m_9")},
+{"duration": 2.4, "texture": ExtResource("front_great_3m_10")},
+{"duration": 0.48, "texture": ExtResource("front_great_3m_11")},
+{"duration": 1.44, "texture": ExtResource("front_great_3m_12")},
+{"duration": 0.96, "texture": ExtResource("front_great_3m_13")},
+{"duration": 0.84, "texture": ExtResource("front_great_3m_14")},
+{"duration": 2.04, "texture": ExtResource("front_great_3m_15")},
+{"duration": 0.96, "texture": ExtResource("front_great_3m_16")},
+{"duration": 0.96, "texture": ExtResource("front_great_3m_17")},
+{"duration": 0.96, "texture": ExtResource("front_great_3m_18")},
+{"duration": 0.96, "texture": ExtResource("front_great_3m_19")},
+{"duration": 0.96, "texture": ExtResource("front_great_3m_20")},
+{"duration": 0.96, "texture": ExtResource("front_great_3m_21")}
 ],
 "loop": false,
 "name": &"great",
@@ -771,20 +729,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("middle_attack_1")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_2")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_3")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_4")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_5")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_6")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_7")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_8")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_9")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_10")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_11")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_12")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_13")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_14")}
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("middle_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("middle_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("middle_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("middle_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("middle_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("middle_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("middle_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -821,31 +776,27 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("middle_great_1")},
-{"duration": 1.0, "texture": ExtResource("middle_great_2")},
-{"duration": 1.0, "texture": ExtResource("middle_great_3")},
-{"duration": 1.0, "texture": ExtResource("middle_great_4")},
-{"duration": 1.0, "texture": ExtResource("middle_great_5")},
-{"duration": 1.0, "texture": ExtResource("middle_great_6")},
-{"duration": 1.0, "texture": ExtResource("middle_great_7")},
-{"duration": 1.0, "texture": ExtResource("middle_great_8")},
-{"duration": 1.0, "texture": ExtResource("middle_great_9")},
-{"duration": 1.0, "texture": ExtResource("middle_great_10")},
-{"duration": 1.0, "texture": ExtResource("middle_great_11")},
-{"duration": 1.0, "texture": ExtResource("middle_great_12")},
-{"duration": 1.0, "texture": ExtResource("middle_great_13")},
-{"duration": 1.0, "texture": ExtResource("middle_great_14")},
-{"duration": 1.0, "texture": ExtResource("middle_great_15")},
-{"duration": 1.0, "texture": ExtResource("middle_great_16")},
-{"duration": 1.0, "texture": ExtResource("middle_great_17")},
-{"duration": 1.0, "texture": ExtResource("middle_great_18")},
-{"duration": 1.0, "texture": ExtResource("middle_great_19")},
-{"duration": 1.0, "texture": ExtResource("middle_great_20")},
-{"duration": 1.0, "texture": ExtResource("middle_great_21")},
-{"duration": 1.0, "texture": ExtResource("middle_great_22")},
-{"duration": 1.0, "texture": ExtResource("middle_great_23")},
-{"duration": 1.0, "texture": ExtResource("middle_great_24")},
-{"duration": 1.0, "texture": ExtResource("middle_great_25")}
+{"duration": 0.84, "texture": ExtResource("middle_great_3m_1")},
+{"duration": 0.84, "texture": ExtResource("middle_great_3m_2")},
+{"duration": 0.84, "texture": ExtResource("middle_great_3m_3")},
+{"duration": 0.84, "texture": ExtResource("middle_great_3m_4")},
+{"duration": 1.08, "texture": ExtResource("middle_great_3m_5")},
+{"duration": 0.96, "texture": ExtResource("middle_great_3m_6")},
+{"duration": 0.96, "texture": ExtResource("middle_great_3m_7")},
+{"duration": 0.96, "texture": ExtResource("middle_great_3m_8")},
+{"duration": 0.96, "texture": ExtResource("middle_great_3m_9")},
+{"duration": 2.4, "texture": ExtResource("middle_great_3m_10")},
+{"duration": 0.48, "texture": ExtResource("middle_great_3m_11")},
+{"duration": 1.44, "texture": ExtResource("middle_great_3m_12")},
+{"duration": 0.96, "texture": ExtResource("middle_great_3m_13")},
+{"duration": 0.84, "texture": ExtResource("middle_great_3m_14")},
+{"duration": 2.04, "texture": ExtResource("middle_great_3m_15")},
+{"duration": 0.96, "texture": ExtResource("middle_great_3m_16")},
+{"duration": 0.96, "texture": ExtResource("middle_great_3m_17")},
+{"duration": 0.96, "texture": ExtResource("middle_great_3m_18")},
+{"duration": 0.96, "texture": ExtResource("middle_great_3m_19")},
+{"duration": 0.96, "texture": ExtResource("middle_great_3m_20")},
+{"duration": 0.96, "texture": ExtResource("middle_great_3m_21")}
 ],
 "loop": false,
 "name": &"great",
@@ -911,20 +862,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("back_attack_1")},
-{"duration": 0.6, "texture": ExtResource("back_attack_2")},
-{"duration": 0.5, "texture": ExtResource("back_attack_3")},
-{"duration": 0.5, "texture": ExtResource("back_attack_4")},
-{"duration": 0.5, "texture": ExtResource("back_attack_5")},
-{"duration": 0.5, "texture": ExtResource("back_attack_6")},
-{"duration": 0.5, "texture": ExtResource("back_attack_7")},
-{"duration": 0.6, "texture": ExtResource("back_attack_8")},
-{"duration": 0.6, "texture": ExtResource("back_attack_9")},
-{"duration": 0.5, "texture": ExtResource("back_attack_10")},
-{"duration": 0.5, "texture": ExtResource("back_attack_11")},
-{"duration": 0.5, "texture": ExtResource("back_attack_12")},
-{"duration": 0.5, "texture": ExtResource("back_attack_13")},
-{"duration": 0.5, "texture": ExtResource("back_attack_14")}
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("back_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("back_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("back_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("back_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("back_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("back_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("back_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -961,31 +909,27 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("back_great_1")},
-{"duration": 1.0, "texture": ExtResource("back_great_2")},
-{"duration": 1.0, "texture": ExtResource("back_great_3")},
-{"duration": 1.0, "texture": ExtResource("back_great_4")},
-{"duration": 1.0, "texture": ExtResource("back_great_5")},
-{"duration": 1.0, "texture": ExtResource("back_great_6")},
-{"duration": 1.0, "texture": ExtResource("back_great_7")},
-{"duration": 1.0, "texture": ExtResource("back_great_8")},
-{"duration": 1.0, "texture": ExtResource("back_great_9")},
-{"duration": 1.0, "texture": ExtResource("back_great_10")},
-{"duration": 1.0, "texture": ExtResource("back_great_11")},
-{"duration": 1.0, "texture": ExtResource("back_great_12")},
-{"duration": 1.0, "texture": ExtResource("back_great_13")},
-{"duration": 1.0, "texture": ExtResource("back_great_14")},
-{"duration": 1.0, "texture": ExtResource("back_great_15")},
-{"duration": 1.0, "texture": ExtResource("back_great_16")},
-{"duration": 1.0, "texture": ExtResource("back_great_17")},
-{"duration": 1.0, "texture": ExtResource("back_great_18")},
-{"duration": 1.0, "texture": ExtResource("back_great_19")},
-{"duration": 1.0, "texture": ExtResource("back_great_20")},
-{"duration": 1.0, "texture": ExtResource("back_great_21")},
-{"duration": 1.0, "texture": ExtResource("back_great_22")},
-{"duration": 1.0, "texture": ExtResource("back_great_23")},
-{"duration": 1.0, "texture": ExtResource("back_great_24")},
-{"duration": 1.0, "texture": ExtResource("back_great_25")}
+{"duration": 0.84, "texture": ExtResource("back_great_3m_1")},
+{"duration": 0.84, "texture": ExtResource("back_great_3m_2")},
+{"duration": 0.84, "texture": ExtResource("back_great_3m_3")},
+{"duration": 0.84, "texture": ExtResource("back_great_3m_4")},
+{"duration": 1.08, "texture": ExtResource("back_great_3m_5")},
+{"duration": 0.96, "texture": ExtResource("back_great_3m_6")},
+{"duration": 0.96, "texture": ExtResource("back_great_3m_7")},
+{"duration": 0.96, "texture": ExtResource("back_great_3m_8")},
+{"duration": 0.96, "texture": ExtResource("back_great_3m_9")},
+{"duration": 2.4, "texture": ExtResource("back_great_3m_10")},
+{"duration": 0.48, "texture": ExtResource("back_great_3m_11")},
+{"duration": 1.44, "texture": ExtResource("back_great_3m_12")},
+{"duration": 0.96, "texture": ExtResource("back_great_3m_13")},
+{"duration": 0.84, "texture": ExtResource("back_great_3m_14")},
+{"duration": 2.04, "texture": ExtResource("back_great_3m_15")},
+{"duration": 0.96, "texture": ExtResource("back_great_3m_16")},
+{"duration": 0.96, "texture": ExtResource("back_great_3m_17")},
+{"duration": 0.96, "texture": ExtResource("back_great_3m_18")},
+{"duration": 0.96, "texture": ExtResource("back_great_3m_19")},
+{"duration": 0.96, "texture": ExtResource("back_great_3m_20")},
+{"duration": 0.96, "texture": ExtResource("back_great_3m_21")}
 ],
 "loop": false,
 "name": &"great",
@@ -1014,7 +958,7 @@ FootMarginPixels = 29.0
 script = ExtResource("clip_script")
 Keys = Array[String](["swarming-bites"])
 Animation = &"great"
-ImpactFrame = 13
+ImpactFrame = 11
 
 [sub_resource type="Resource" id="Clip_walk"]
 script = ExtResource("clip_script")
@@ -1030,7 +974,7 @@ IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveStepSeconds = 0.9735
 AttackAnimation = &"attack"
-AttackImpactFrame = 7
+AttackImpactFrame = 5
 HurtAnimation = &"hurt"
 PixelSize = 0.02
 FootMarginPixels = 29.0

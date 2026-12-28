@@ -48,6 +48,7 @@ public sealed partial class CombatSession
         clean(() => _playerTurnTcs?.TrySetResult(PlayerTurnResolution.EndTurn));
         if (_turnManager != null)
         {
+            _turnManager.OnRoundStart -= NoteRound;
             _turnManager.OnTurnStart -= HandleTurnStart;
             _turnManager.OnActionsRegained -= HandleActionsRegained;
             _turnManager.OnTurnResumed -= HandleTurnResumed;

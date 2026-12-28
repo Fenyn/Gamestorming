@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=103 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=115 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/idle_1.png" id="idle_1"]
@@ -63,17 +63,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/release_1.png" id="release_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/release_2.png" id="release_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/release_3.png" id="release_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/gulp_1.png" id="gulp_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/gulp_2.png" id="gulp_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/gulp_3.png" id="gulp_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/sting_1.png" id="sting_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/sting_2.png" id="sting_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/sting_3.png" id="sting_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_1.png" id="extend_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_2.png" id="extend_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_3.png" id="extend_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_4.png" id="extend_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_5.png" id="extend_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/drum_1.png" id="drum_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/drum_2.png" id="drum_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/drum_3.png" id="drum_3"]
@@ -95,6 +84,29 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/walk_14.png" id="walk_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/walk_15.png" id="walk_15"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/walk_16.png" id="walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/gulp_3m_1.png" id="gulp_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/gulp_3m_2.png" id="gulp_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/gulp_3m_3.png" id="gulp_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/gulp_3m_4.png" id="gulp_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/gulp_3m_5.png" id="gulp_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/gulp_3m_6.png" id="gulp_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/gulp_3m_7.png" id="gulp_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/gulp_3m_8.png" id="gulp_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/sting_3m_1.png" id="sting_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/sting_3m_2.png" id="sting_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/sting_3m_3.png" id="sting_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/sting_3m_4.png" id="sting_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/sting_3m_5.png" id="sting_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/sting_3m_6.png" id="sting_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/sting_3m_7.png" id="sting_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_3m_1.png" id="extend_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_3m_2.png" id="extend_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_3m_3.png" id="extend_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_3m_4.png" id="extend_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_3m_5.png" id="extend_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_3m_6.png" id="extend_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_3m_7.png" id="extend_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/roper/extend_3m_8.png" id="extend_3m_8"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -224,29 +236,41 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.3, "texture": ExtResource("gulp_1")},
-{"duration": 1.2, "texture": ExtResource("gulp_2")},
-{"duration": 0.9, "texture": ExtResource("gulp_3")}
+{"duration": 0.5, "texture": ExtResource("gulp_3m_1")},
+{"duration": 0.6, "texture": ExtResource("gulp_3m_2")},
+{"duration": 1.5, "texture": ExtResource("gulp_3m_3")},
+{"duration": 0.4, "texture": ExtResource("gulp_3m_4")},
+{"duration": 1, "texture": ExtResource("gulp_3m_5")},
+{"duration": 0.5, "texture": ExtResource("gulp_3m_6")},
+{"duration": 1.4, "texture": ExtResource("gulp_3m_7")},
+{"duration": 0.7, "texture": ExtResource("gulp_3m_8")}
 ],
 "loop": false,
 "name": &"gulp",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("sting_1")},
-{"duration": 1.2, "texture": ExtResource("sting_2")},
-{"duration": 0.9, "texture": ExtResource("sting_3")}
+{"duration": 0.5, "texture": ExtResource("sting_3m_1")},
+{"duration": 0.5, "texture": ExtResource("sting_3m_2")},
+{"duration": 1.5, "texture": ExtResource("sting_3m_3")},
+{"duration": 0.4, "texture": ExtResource("sting_3m_4")},
+{"duration": 1, "texture": ExtResource("sting_3m_5")},
+{"duration": 1.4, "texture": ExtResource("sting_3m_6")},
+{"duration": 0.7, "texture": ExtResource("sting_3m_7")}
 ],
 "loop": false,
 "name": &"sting",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.2, "texture": ExtResource("extend_1")},
-{"duration": 0.6, "texture": ExtResource("extend_2")},
-{"duration": 1.4, "texture": ExtResource("extend_3")},
-{"duration": 1.2, "texture": ExtResource("extend_4")},
-{"duration": 0.4, "texture": ExtResource("extend_5")}
+{"duration": 0.6, "texture": ExtResource("extend_3m_1")},
+{"duration": 1.8, "texture": ExtResource("extend_3m_2")},
+{"duration": 0.5, "texture": ExtResource("extend_3m_3")},
+{"duration": 1.6, "texture": ExtResource("extend_3m_4")},
+{"duration": 0.7, "texture": ExtResource("extend_3m_5")},
+{"duration": 1.7, "texture": ExtResource("extend_3m_6")},
+{"duration": 0.7, "texture": ExtResource("extend_3m_7")},
+{"duration": 0.4, "texture": ExtResource("extend_3m_8")}
 ],
 "loop": false,
 "name": &"extend",
@@ -280,19 +304,19 @@ ImpactFrame = 1
 script = ExtResource("clip_script")
 Keys = Array[String](["held/jaws"])
 Animation = &"gulp"
-ImpactFrame = 1
+ImpactFrame = 4
 
 [sub_resource type="Resource" id="Clip_sting"]
 script = ExtResource("clip_script")
 Keys = Array[String](["held/strand"])
 Animation = &"sting"
-ImpactFrame = 0
+ImpactFrame = 4
 
 [sub_resource type="Resource" id="Clip_extend"]
 script = ExtResource("clip_script")
 Keys = Array[String](["extend-strands"])
 Animation = &"extend"
-ImpactFrame = 2
+ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_drum"]
 script = ExtResource("clip_script")

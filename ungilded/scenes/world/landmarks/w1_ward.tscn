@@ -33389,14 +33389,24 @@ mesh = ExtResource("washing_line_4b")
 
 [node name="Lamp0" type="MeshInstance3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.42, 0, 20.6)
+cast_shadow = 0
 mesh = ExtResource("street_lamp")
 
 [node name="Light" type="OmniLight3D" parent="Lamps/Lamp0"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 1.4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 1.7, 0)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 4.8
+light_energy = 12.0
 light_specular = 0.15
-omni_range = 6.0
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 7.0
+omni_attenuation = 1.2
 
 [node name="cleric_lantern" type="Node3D" parent="Things"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.15, 0, 16.95)
@@ -33542,14 +33552,24 @@ HeldBy = [NodePath("../HouseG")]
 
 [node name="Mesh" type="MeshInstance3D" parent="Houses/Lantern0"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+cast_shadow = 0
 mesh = ExtResource("wall_lantern")
 
 [node name="WallLight0" type="OmniLight3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 1.75, 18.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.4, 1.95, 18.4)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="Lantern1" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 2.1, 21)
@@ -33559,14 +33579,24 @@ HeldBy = [NodePath("../HouseA")]
 
 [node name="Mesh" type="MeshInstance3D" parent="Houses/Lantern1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
 mesh = ExtResource("wall_lantern")
 
 [node name="WallLight1" type="OmniLight3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 1.75, 21.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 1.95, 21.4)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="Lantern4" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23, 2.1, 30.6)
@@ -33576,14 +33606,25 @@ HeldBy = [NodePath("../HouseU")]
 
 [node name="Mesh" type="MeshInstance3D" parent="Houses/Lantern4"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+cast_shadow = 0
 mesh = ExtResource("wall_lantern")
 
 [node name="WallLight4" type="OmniLight3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.4, 1.75, 30.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.4, 1.95, 30.6)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_shadow_mode = 0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="Lantern5" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 2.1, 14)
@@ -33593,14 +33634,24 @@ HeldBy = [NodePath("../HouseM")]
 
 [node name="Mesh" type="MeshInstance3D" parent="Houses/Lantern5"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
 mesh = ExtResource("wall_lantern")
 
 [node name="WallLight5" type="OmniLight3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 1.75, 14.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 1.95, 14.4)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="Lantern6" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 2.1, 14)
@@ -33610,14 +33661,24 @@ HeldBy = [NodePath("../HouseN")]
 
 [node name="Mesh" type="MeshInstance3D" parent="Houses/Lantern6"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
 mesh = ExtResource("wall_lantern")
 
 [node name="WallLight6" type="OmniLight3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 1.75, 14.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6, 1.95, 14.4)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 light_cull_mask = 4294967293
 
 [node name="Lantern7" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
@@ -33628,14 +33689,24 @@ HeldBy = [NodePath("../HouseD")]
 
 [node name="Mesh" type="MeshInstance3D" parent="Houses/Lantern7"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+cast_shadow = 0
 mesh = ExtResource("wall_lantern")
 
 [node name="WallLight7" type="OmniLight3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.4, 1.75, 17.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.4, 1.95, 17.4)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="Lantern8" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26, 2.1, 17.8)
@@ -33645,14 +33716,25 @@ HeldBy = [NodePath("../HouseD")]
 
 [node name="Mesh" type="MeshInstance3D" parent="Houses/Lantern8"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+cast_shadow = 0
 mesh = ExtResource("wall_lantern")
 
 [node name="WallLight8" type="OmniLight3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.6, 1.75, 17.8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.6, 1.95, 17.8)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_shadow_mode = 0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="Lantern9" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 2.1, 25.4)
@@ -33662,14 +33744,34 @@ HeldBy = [NodePath("../HouseP")]
 
 [node name="Mesh" type="MeshInstance3D" parent="Houses/Lantern9"]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0, 0, 0)
+cast_shadow = 0
 mesh = ExtResource("wall_lantern")
 
 [node name="WallLight9" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.6, 1.75, 25.4)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 3.8
 light_specular = 0.15
-omni_range = 4.4
+light_cull_mask = 4294967285
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.4
+
+[node name="WallLight9People" type="OmniLight3D" parent="Lamps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.6, 1.75, 25.4)
+light_color = Color(1, 0.77, 0.52, 1)
+light_energy = 1.6
+light_specular = 0.0
+light_cull_mask = 2
+omni_range = 5.4
+omni_attenuation = 1.4
 
 [node name="Lantern10" type="Node3D" parent="Houses" node_paths=PackedStringArray("HeldBy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.1, 32.5)
@@ -33679,49 +33781,97 @@ HeldBy = [NodePath("../HouseY")]
 
 [node name="Mesh" type="MeshInstance3D" parent="Houses/Lantern10"]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 0, 0, 0)
+cast_shadow = 0
 mesh = ExtResource("wall_lantern")
 
 [node name="WallLight10" type="OmniLight3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.75, 32.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.4, 1.95, 32.5)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseB0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.84, 1.99, 8.45)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseC0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.7, 1.78, 7.9)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_shadow_mode = 0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseC0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.18, 1.95, 7.47)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseG0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 1.47, 22.25)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseG0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.66, 1.55, 23.18)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseJ0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0.6, 8.35)
@@ -33733,115 +33883,228 @@ omni_range = 3
 [node name="HouseK0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.98, 1.87, 9.55)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseK0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.3, 1.65, 11.45)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseM0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.27, 1.7, 15.6)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseT0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.18, 1.77, 25.2)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseT0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.24, 1.9, 26.14)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
+light_cull_mask = 4294967285
 
 [node name="HouseD0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.8, 1.73, 19.4)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseD1_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.38, 4.53, 19.42)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseE0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.8, 1.58, 10.66)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseF0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.8, 1.52, 17.72)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 light_cull_mask = 4294967293
 
 [node name="HouseF0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.4, 1.52, 21.2)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseP0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.2, 1.52, 27.05)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseR0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.62, 1.41, 29.5)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseR0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.65, 1.47, 23.8)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseW0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.05, 1.1, 5.25)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseX0_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8, 1.52, 32.95)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseX0_1" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.7, 1.42, 27.8)
 light_color = Color(1, 0.77, 0.52, 1)
-light_energy = 2.4
+light_energy = 4.4
 light_specular = 0.15
-omni_range = 4.4
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 5.4
+omni_attenuation = 1.2
 
 [node name="HouseRoadd_0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.74, 4.1, -4.95)
@@ -33912,26 +34175,38 @@ GutterInterval = Vector2(2, 5)
 [node name="Tavern0" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 1, 13.6)
 light_color = Color(1, 0.75, 0.5, 1)
-light_energy = 2.0
-omni_range = 4.4
+light_energy = 0.8
+omni_range = 5.0
+omni_attenuation = 1.4
 
 [node name="Tavern1" type="OmniLight3D" parent="Lamps"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 1, 14.7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.1, 1.3, 14.7)
 light_color = Color(1, 0.75, 0.5, 1)
-light_energy = 2.0
-omni_range = 4.4
+light_energy = 8.0
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_range = 7.0
+omni_attenuation = 1.4
 
 [node name="Tavern2" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 1, 15.8)
 light_color = Color(1, 0.75, 0.5, 1)
-light_energy = 2.0
-omni_range = 4.4
+light_energy = 0.8
+omni_range = 5.0
+omni_attenuation = 1.4
 
 [node name="Tavern3" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.35, 1, 11.7)
 light_color = Color(1, 0.75, 0.5, 1)
 light_energy = 2.0
-omni_range = 4.4
+omni_range = 5.0
+omni_attenuation = 1.4
 
 [node name="GlowWashRoom" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.4, 1.3, 25.5)
@@ -33939,12 +34214,22 @@ light_color = Color(1, 0.66, 0.28, 1)
 light_energy = 3.0
 light_specular = 0.1
 omni_range = 4.8
+light_cull_mask = 4294967285
 
 [node name="GlowWashDoor" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.1, 1.4, 26.7)
 light_color = Color(1, 0.62, 0.26, 1)
 light_energy = 3.0
 light_specular = 0.1
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
+omni_shadow_mode = 0
 omni_range = 2.8
 
 [node name="GlowHoops" type="OmniLight3D" parent="Lamps"]
@@ -33984,30 +34269,54 @@ omni_range = 4.5
 
 [node name="GlowWindowD" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.6, 2.2, 21.9)
-light_color = Color(1, 0.72, 0.30, 1)
-light_energy = 2.0
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 1.7
 light_specular = 0.1
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
 omni_range = 4.6
 
 [node name="GlowWindowA" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.3, 2.0, 18.6)
-light_color = Color(1, 0.74, 0.31, 1)
-light_energy = 1.6
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 1.4
 light_specular = 0.1
 omni_range = 4.5
 
 [node name="GlowWindowQ" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.8, 1.7, 30.8)
-light_color = Color(1, 0.74, 0.31, 1)
-light_energy = 3.2
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 3.0
 light_specular = 0.1
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
 omni_range = 5.5
 
 [node name="GlowWindowZ" type="OmniLight3D" parent="Lamps"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.8, 1.7, 35.0)
-light_color = Color(1, 0.74, 0.31, 1)
-light_energy = 3.0
+light_color = Color(1, 0.86, 0.62, 1)
+light_energy = 2.8
 light_specular = 0.1
+shadow_enabled = true
+shadow_bias = 0.05
+shadow_normal_bias = 0.6
+shadow_blur = 0.7
+distance_fade_enabled = true
+distance_fade_begin = 60.0
+distance_fade_shadow = 16.0
+distance_fade_length = 6.0
 omni_range = 5.5
 
 [node name="warden" parent="People" instance=ExtResource("person")]
@@ -34322,12 +34631,12 @@ StartFrame = 4
 Facing = Vector2(-1, 0)
 
 [node name="raker" parent="People" instance=ExtResource("person")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.6, 0, 34.25)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.8, 0, 33.6)
 PersonId = &"raker"
 Definition = ExtResource("who_ward_raker")
 IdleClip = &"work"
 StartFrame = 9
-ReachSize = Vector3(6, 1, 5)
+ReachSize = Vector3(4, 1, 4)
 Lift = 0.84
 TurnsToTalk = false
 Facing = Vector2(-0.3, 1)

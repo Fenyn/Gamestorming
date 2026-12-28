@@ -96,7 +96,7 @@ public sealed class HeroLevels
     /// <summary>Bring a hero who starts the run up to the saved level.</summary>
     public void Restore(LevelSave saved)
     {
-        while (Level < saved.Level) Raise(saved.Picks.Where(p => p.Level == Level + 1).ToList());
+        while (Level < saved.Level) Raise(saved.Picks.Where(p => p.Level == Level + 1 && FreeplayOptions.All.Any(o => o.Id == p.Option)).ToList());
         Waiting = saved.Waiting;
     }
 

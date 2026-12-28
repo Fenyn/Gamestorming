@@ -150,7 +150,9 @@ public sealed partial class CombatSession
     public IReadOnlyList<TurnEntry>? TurnOrder => _turnManager?.TurnOrder;
     /// <summary>Combatants waiting out a Delay, in the order they delayed (see <see cref="TurnEntry.ReturnAfter"/>).</summary>
     public IReadOnlyList<TurnEntry>? DelayedEntries => _turnManager?.Delayed;
-    public int RoundNumber => _turnManager?.RoundNumber ?? 0;
+    private int _lastRound;
+    /// <summary>The round being fought; after the fight, the round it ended in. The engine's own count goes back to 1 there.</summary>
+    public int RoundNumber => _turnManager is { IsEncounterActive: true } turns ? turns.RoundNumber : _lastRound;
     public IReadOnlyList<ICharacter> Team1 => _team1;
     public IReadOnlyList<ICharacter> Team2 => _team2;
     public EnemyLetters Letters { get; } = new();
@@ -296,6 +298,8 @@ public sealed partial class CombatSession
         FeatEncounter.Prepare(_team1);
         StartTutorialWatch();
 
+        _lastRound = 1;
+        _turnManager.OnRoundStart += NoteRound;
         _turnManager.OnTurnStart += HandleTurnStart;
         // Regaining actions is the last step of starting a turn: the turn shows once it is done.
         _turnManager.OnActionsRegained += HandleActionsRegained;
@@ -715,6 +719,8 @@ public sealed partial class CombatSession
                 RemoveCombatant(c);
         }
     }
+
+    private void NoteRound(int round) => _lastRound = round;
 
     private void Finish(BattleResult result)
     {

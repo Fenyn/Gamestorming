@@ -25,6 +25,8 @@ R = {
     "gold": "3c2915 5e4120 86602c b0843b d2a94f ecd07c",
     "iron": "101115 1a1c21 282b31 3a3e45 50555d 6d737b",
     "pewter": "33363d 4a4e56 666b74 868c94 a9afb4 cfd3d3",
+    # Warm grey, because the taverns' room light is blue: the mugs, plates and shelf cups come out grey under it.
+    "mug": "3d372d 584f41 786c58 9d8d71 c6b18a f2d5a3",
     "ember": "2a0d0a 5c1a0d a03410 e0641a ffa53a ffe08a",
     "straw": "33281a 4a3a22 65502d 82693a a0844b bc9f62",
     "leather": "1e1512 30211a 453024 5c4231 755642 8f6c55",
@@ -239,7 +241,7 @@ n_e, n_i = noise("ember", 4), noise("iron", 4)
 paint("ember", 64, 32, lambda x, y: ("ember", n_e(x, y * 2 % 64) * 6.4 - 0.9))
 paint("iron", 32, 32, lambda x, y: ("iron", 1.6 + n_i(x, y) * 2.2))
 paint("gold", 16, 16, lambda x, y: ("gold", 2 + n_i(x, y) * 2.4))
-paint("pewter", 16, 16, lambda x, y: ("pewter", 1 + 3.4 * math.sin(x / 15 * math.pi) + n_i(x, y)))
+paint("pewter", 16, 16, lambda x, y: ("mug", 1 + 3.4 * math.sin(x / 15 * math.pi) + n_i(x, y)))
 paint("steel", 16, 16, lambda x, y: ("pewter", 5 if y < 5 else 3 if y < 8 else 2))
 paint("leather", 32, 32, lambda x, y: ("leather", 1.6 + n_i(x, y) * 2 - (y % 16 == 0)))
 paint("cloth", 32, 32, lambda x, y: ("cloth", 1.6 + n_i(x, y) * 1.6 + math.sin(x / 3)))
@@ -303,6 +305,51 @@ paint("copper", 32, 32, lambda x, y: ("copper", 1.7 + n_i(x, y) * 1.8 + (1.2 if 
 # Field stone: rough blocks for the arch, courses of it for the foot of the walls.
 paint("rough", 32, 32, lambda x, y: ("cloth", 2.2 + (n_i(x, y) - .5) * 2.2 + (y == 0)))
 blocks("rubble", "cloth", [(13, [22, 18, 24]), (12, [26, 38]), (14, [19, 25, 20]), (12, [34, 30]), (13, [24, 18, 22])], 2.0, 1.7)
+
+
+# New pictures go below this line, so that the ones above keep their place and their pixels.
+# The tavern's floor: four boards of 25 cm with no ends. The two strips beside it are a board's first and last 12 cm, with the gap and the nails.
+def grain(seed):
+    rnd = random.Random(seed)
+    runs = [[rnd.random() for _ in range(8)] for _ in range(32)]
+    return lambda x, y: runs[y // 2 % 32][(x + y // 2 * 7) // 16 % 8]
+
+
+grain_t = grain("tavfloor")
+
+
+def board(x, y, end=""):
+    if y % 16 == 15 or end == "start" and x == 0:
+        return "poor", 1
+    if y % 16 in (4, 11) and (end == "start" and x == 3 or end == "stop" and x == 4):
+        return "poor", 1
+    return "poor", 3.3 + (grain_t(x, y) - .5) * .9 + (.6 if y % 16 == 0 else 0)
+
+
+paint("tavfloor", 128, 64, board)
+paint("tavstart", 8, 64, lambda x, y: board(x, y, "start"))
+paint("tavstop", 8, 64, lambda x, y: board(x, y, "stop"))
+
+
+# A notice, 31 x 41 cm. Its lines are strokes, not letters.
+def notice(x, y):
+    if x in (0, 19) or y in (0, 25):
+        return "paper", 1.6 + n_i(x, y)
+    if (x - 13) ** 2 + (y - 21) ** 2 < 5:
+        return "red", 2.4
+    if y == 4 and 4 <= x <= 15 or y == 5 and x in (4, 7, 8, 11, 14):
+        return "paper", 0
+    if y in (9, 12, 15, 18) and 3 <= x <= {9: 16, 12: 14, 15: 16, 18: 8}[y] and (x * 5 + y) % 7 > 1:
+        return "paper", 1
+    return "paper", 3.1 + n_i(x, y) * 1.3
+
+
+paint("notice_top", 20, 18, notice)
+paint("notice_foot", 20, 8, lambda x, y: notice(x, y + 18))
+R["oldiron"] = [tuple(int(c[i:i + 2], 16) for i in (0, 2, 4)) for c in "1f2126 34373d 4d5158 6a6f76 5e3a2a 7a4d36".split()]
+paint("oldiron", 32, 32, lambda x, y: ("oldiron", 4 + (n_i(y, x) > .85) if n_i(x, y) > .84 else 1.5 + n_i(y, x) * 1.3 + (y < 10) * .7))
+# The Father's dagger keeps the cold steel.
+paint("blade", 16, 16, lambda x, y: ("pewter", 1 + 3.4 * math.sin(x / 15 * math.pi) + n_i(x, y)))
 
 img.save(HERE / "atlas.png")
 (HERE / "regions.json").write_text(json.dumps(REGIONS, indent=1), encoding="utf-8")

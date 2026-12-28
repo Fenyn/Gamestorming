@@ -11,7 +11,7 @@ namespace Ungilded.Freeplay;
 public partial class RunHeroCard : PanelContainer
 {
     [Export] public ConditionIconSet? Icons { get; set; }
-    [Export] public int MarkIconSize { get; set; } = 22;
+    [Export] public int MarkIconSize { get; set; } = 32;
 
     /// <summary>Icons before "+N".</summary>
     [Export] public int MaxMarks { get; set; } = 6;

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "The Player"
+Text = "A loaf, a bowl of meal and a clean shirt. The bread is still soft. Someone must have come by this morning."
+Emotion = 7
+
+[resource]
+script = ExtResource("1_seq")
+Id = "ward_chapel_gifts_alone"
+Backdrop = 3
+Lines = Array[ExtResource("2_line")]([SubResource("l01")])

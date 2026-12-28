@@ -86,6 +86,8 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
     /// <summary>The encounter with the boss's music.</summary>
     [Export] public int BossEncounter { get; set; } = 4;
 
+    public string MusicOf(int index) => index == BossEncounter ? "boss" : WaveFights.Of(index)?.Music ?? "battle";
+
     public override void _ExitTree() => _stage?.Cancel();
 
     // ---------------------------------------------------------------- IEncounterRunner
@@ -109,8 +111,7 @@ public partial class PrologueEncounterRunner : Node, IEncounterRunner
     {
         var enemies = battle.CreateEnemies();
         _script = script;
-        var setup = _script.Configure(battle.ToSetup(Player!, Friend!, enemies));
-        if (index == BossEncounter) setup = setup with { Music = "boss" };
+        var setup = _script.Configure(battle.ToSetup(Player!, Friend!, enemies)) with { Music = MusicOf(index) };
 
         ResetHooks();
         Hooks.ControlLocked = _script.LocksControl;

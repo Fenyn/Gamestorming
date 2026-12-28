@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=424 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=413 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteRow.cs" id="row"]
@@ -11,20 +11,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_7.png" id="attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_8.png" id="attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_9.png" id="attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_10.png" id="attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_11.png" id="attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_12.png" id="attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_13.png" id="attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_14.png" id="attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/idle_1.png" id="idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/idle_2.png" id="idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/idle_3.png" id="idle_3"]
@@ -57,20 +43,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hurt_6.png" id="front_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hurt_7.png" id="front_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_hurt_8.png" id="front_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_1.png" id="front_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_2.png" id="front_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3.png" id="front_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_4.png" id="front_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_5.png" id="front_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_6.png" id="front_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_7.png" id="front_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_8.png" id="front_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_9.png" id="front_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_10.png" id="front_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_11.png" id="front_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_12.png" id="front_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_13.png" id="front_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_14.png" id="front_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_idle_1.png" id="front_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_idle_2.png" id="front_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_idle_3.png" id="front_idle_3"]
@@ -103,20 +75,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hurt_6.png" id="middle_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hurt_7.png" id="middle_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_hurt_8.png" id="middle_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_1.png" id="middle_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_2.png" id="middle_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3.png" id="middle_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_4.png" id="middle_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_5.png" id="middle_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_6.png" id="middle_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_7.png" id="middle_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_8.png" id="middle_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_9.png" id="middle_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_10.png" id="middle_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_11.png" id="middle_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_12.png" id="middle_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_13.png" id="middle_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_14.png" id="middle_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_idle_1.png" id="middle_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_idle_2.png" id="middle_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_idle_3.png" id="middle_idle_3"]
@@ -149,20 +107,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hurt_6.png" id="back_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hurt_7.png" id="back_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_hurt_8.png" id="back_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_1.png" id="back_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_2.png" id="back_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3.png" id="back_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_4.png" id="back_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_5.png" id="back_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_6.png" id="back_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_7.png" id="back_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_8.png" id="back_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_9.png" id="back_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_10.png" id="back_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_11.png" id="back_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_12.png" id="back_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_13.png" id="back_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_14.png" id="back_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_idle_1.png" id="back_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_idle_2.png" id="back_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_idle_3.png" id="back_idle_3"]
@@ -415,6 +359,50 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/walk_30.png" id="walk_30"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/walk_31.png" id="walk_31"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/walk_32.png" id="walk_32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/attack_3m_11.png" id="attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3m_1.png" id="front_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3m_2.png" id="front_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3m_3.png" id="front_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3m_4.png" id="front_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3m_5.png" id="front_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3m_6.png" id="front_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3m_7.png" id="front_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3m_8.png" id="front_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3m_9.png" id="front_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3m_10.png" id="front_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/front_attack_3m_11.png" id="front_attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3m_1.png" id="middle_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3m_2.png" id="middle_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3m_3.png" id="middle_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3m_4.png" id="middle_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3m_5.png" id="middle_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3m_6.png" id="middle_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3m_7.png" id="middle_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3m_8.png" id="middle_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3m_9.png" id="middle_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3m_10.png" id="middle_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/middle_attack_3m_11.png" id="middle_attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3m_1.png" id="back_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3m_2.png" id="back_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3m_3.png" id="back_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3m_4.png" id="back_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3m_5.png" id="back_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3m_6.png" id="back_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3m_7.png" id="back_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3m_8.png" id="back_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3m_9.png" id="back_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3m_10.png" id="back_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vampire_bat_swarm/back_attack_3m_11.png" id="back_attack_3m_11"]
 
 [sub_resource type="SpriteFrames" id="whole_frames"]
 animations = [{
@@ -471,20 +459,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("attack_1")},
-{"duration": 0.6, "texture": ExtResource("attack_2")},
-{"duration": 0.5, "texture": ExtResource("attack_3")},
-{"duration": 0.5, "texture": ExtResource("attack_4")},
-{"duration": 0.5, "texture": ExtResource("attack_5")},
-{"duration": 0.5, "texture": ExtResource("attack_6")},
-{"duration": 0.5, "texture": ExtResource("attack_7")},
-{"duration": 0.6, "texture": ExtResource("attack_8")},
-{"duration": 0.6, "texture": ExtResource("attack_9")},
-{"duration": 0.5, "texture": ExtResource("attack_10")},
-{"duration": 0.5, "texture": ExtResource("attack_11")},
-{"duration": 0.5, "texture": ExtResource("attack_12")},
-{"duration": 0.5, "texture": ExtResource("attack_13")},
-{"duration": 0.5, "texture": ExtResource("attack_14")}
+{"duration": 0.7, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 1, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -607,20 +592,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("front_attack_1")},
-{"duration": 0.6, "texture": ExtResource("front_attack_2")},
-{"duration": 0.5, "texture": ExtResource("front_attack_3")},
-{"duration": 0.5, "texture": ExtResource("front_attack_4")},
-{"duration": 0.5, "texture": ExtResource("front_attack_5")},
-{"duration": 0.5, "texture": ExtResource("front_attack_6")},
-{"duration": 0.5, "texture": ExtResource("front_attack_7")},
-{"duration": 0.6, "texture": ExtResource("front_attack_8")},
-{"duration": 0.6, "texture": ExtResource("front_attack_9")},
-{"duration": 0.5, "texture": ExtResource("front_attack_10")},
-{"duration": 0.5, "texture": ExtResource("front_attack_11")},
-{"duration": 0.5, "texture": ExtResource("front_attack_12")},
-{"duration": 0.5, "texture": ExtResource("front_attack_13")},
-{"duration": 0.5, "texture": ExtResource("front_attack_14")}
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("front_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("front_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("front_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("front_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("front_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("front_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("front_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -743,20 +725,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("middle_attack_1")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_2")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_3")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_4")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_5")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_6")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_7")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_8")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_9")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_10")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_11")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_12")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_13")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_14")}
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("middle_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("middle_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("middle_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("middle_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("middle_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("middle_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("middle_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -879,20 +858,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("back_attack_1")},
-{"duration": 0.6, "texture": ExtResource("back_attack_2")},
-{"duration": 0.5, "texture": ExtResource("back_attack_3")},
-{"duration": 0.5, "texture": ExtResource("back_attack_4")},
-{"duration": 0.5, "texture": ExtResource("back_attack_5")},
-{"duration": 0.5, "texture": ExtResource("back_attack_6")},
-{"duration": 0.5, "texture": ExtResource("back_attack_7")},
-{"duration": 0.6, "texture": ExtResource("back_attack_8")},
-{"duration": 0.6, "texture": ExtResource("back_attack_9")},
-{"duration": 0.5, "texture": ExtResource("back_attack_10")},
-{"duration": 0.5, "texture": ExtResource("back_attack_11")},
-{"duration": 0.5, "texture": ExtResource("back_attack_12")},
-{"duration": 0.5, "texture": ExtResource("back_attack_13")},
-{"duration": 0.5, "texture": ExtResource("back_attack_14")}
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("back_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("back_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("back_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("back_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("back_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("back_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("back_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -997,7 +973,7 @@ ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_hush"), SubRe
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 AttackAnimation = &"attack"
-AttackImpactFrame = 7
+AttackImpactFrame = 5
 HurtAnimation = &"hurt"
 PixelSize = 0.02
 FootMarginPixels = 19.0

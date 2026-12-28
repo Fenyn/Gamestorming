@@ -3,9 +3,42 @@
 ; The washhouse. The origin is the map's north-west tile. People, things and talks go here, beside the room.
 ; The room itself is written by tools/art/lower_ward/rooms/make_scenes.py. Its corner is 1.4 m west and 0.8 m north of the origin.
 
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="thing"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/laundry_room.tscn" id="room"]
 
 [node name="Landmarks" type="Node3D"]
 
 [node name="Room" parent="." instance=ExtResource("room")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.01, -0.8)
+
+[node name="Things" type="Node3D" parent="."]
+
+[node name="wash_copper" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 0.8)
+ReachSize = Vector3(1.3, 1, 1)
+LitThings = [NodePath("../../Room/Things/LaundryCopper")]
+
+[node name="wash_lye" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.05, 0, 1.85)
+ReachSize = Vector3(1.1, 1, 1)
+LitThings = [NodePath("../../Room/Things/LaundryLye")]
+
+[node name="wash_mangle" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 0, 0.15)
+ReachSize = Vector3(1.3, 1, 1.3)
+LitThings = [NodePath("../../Room/Things/LaundryMangle")]
+
+[node name="wash_soap" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05, 0, 0.2)
+ReachSize = Vector3(0.8, 1, 1.2)
+LitThings = [NodePath("../../Room/wall_n/LaundrySoap")]
+
+[node name="wash_trough" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0, 0.7)
+ReachSize = Vector3(1.5, 1, 1.4)
+LitThings = [NodePath("../../Room/Things/LaundryTrough")]
+
+[node name="wash_sheets" parent="Things" node_paths=PackedStringArray("LitThings") instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 2.05)
+ReachSize = Vector3(1.3, 1, 1.3)
+LitThings = [NodePath("../../Room/Things/LaundryHeap")]

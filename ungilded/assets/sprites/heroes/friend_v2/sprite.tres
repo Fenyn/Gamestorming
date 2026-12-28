@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=70 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=77 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/rest_1.png" id="rest_1"]
@@ -13,13 +13,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/rest_10.png" id="rest_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/rest_11.png" id="rest_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/rest_12.png" id="rest_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/attack_7.png" id="attack_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/walk_3.png" id="walk_3"]
@@ -36,14 +29,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/hurt_4.png" id="hurt_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/throw_1.png" id="throw_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/throw_2.png" id="throw_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/throw_3.png" id="throw_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/throw_4.png" id="throw_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/throw_5.png" id="throw_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/throw_6.png" id="throw_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/throw_7.png" id="throw_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/throw_8.png" id="throw_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/ease_1.png" id="ease_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/ease_2.png" id="ease_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/ease_3.png" id="ease_3"]
@@ -68,6 +53,28 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/ease_walk_10.png" id="ease_walk_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/ease_walk_11.png" id="ease_walk_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v2/ease_walk_12.png" id="ease_walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/attack_3m_11.png" id="attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/throw_3m_1.png" id="throw_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/throw_3m_2.png" id="throw_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/throw_3m_3.png" id="throw_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/throw_3m_4.png" id="throw_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/throw_3m_5.png" id="throw_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/throw_3m_6.png" id="throw_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/throw_3m_7.png" id="throw_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/throw_3m_8.png" id="throw_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/throw_3m_9.png" id="throw_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/throw_3m_10.png" id="throw_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/heroes/friend_v3/throw_3m_11.png" id="throw_3m_11"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -90,13 +97,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.70, "texture": ExtResource("attack_1")},
-{"duration": 1.30, "texture": ExtResource("attack_2")},
-{"duration": 0.50, "texture": ExtResource("attack_3")},
-{"duration": 1.00, "texture": ExtResource("attack_4")},
-{"duration": 0.90, "texture": ExtResource("attack_5")},
-{"duration": 0.80, "texture": ExtResource("attack_6")},
-{"duration": 0.80, "texture": ExtResource("attack_7")}
+{"duration": 0.7, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 1, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_7")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_8")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -131,14 +142,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.80, "texture": ExtResource("throw_1")},
-{"duration": 0.80, "texture": ExtResource("throw_2")},
-{"duration": 0.60, "texture": ExtResource("throw_3")},
-{"duration": 1.40, "texture": ExtResource("throw_4")},
-{"duration": 0.50, "texture": ExtResource("throw_5")},
-{"duration": 0.90, "texture": ExtResource("throw_6")},
-{"duration": 1.10, "texture": ExtResource("throw_7")},
-{"duration": 1.00, "texture": ExtResource("throw_8")}
+{"duration": 0.7, "texture": ExtResource("throw_3m_1")},
+{"duration": 0.6, "texture": ExtResource("throw_3m_2")},
+{"duration": 0.5, "texture": ExtResource("throw_3m_3")},
+{"duration": 1.6, "texture": ExtResource("throw_3m_4")},
+{"duration": 0.6, "texture": ExtResource("throw_3m_5")},
+{"duration": 0.4, "texture": ExtResource("throw_3m_6")},
+{"duration": 1, "texture": ExtResource("throw_3m_7")},
+{"duration": 0.7, "texture": ExtResource("throw_3m_8")},
+{"duration": 1.6, "texture": ExtResource("throw_3m_9")},
+{"duration": 0.8, "texture": ExtResource("throw_3m_10")},
+{"duration": 0.7, "texture": ExtResource("throw_3m_11")}
 ],
 "loop": false,
 "name": &"throw",
@@ -187,14 +201,14 @@ Frames = SubResource("Frames")
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 AttackAnimation = &"attack"
-AttackImpactFrame = 3
+AttackImpactFrame = 5
 HurtAnimation = &"hurt"
 EaseIdleAnimation = &"ease"
 EaseMoveAnimation = &"ease_walk"
 HandBehindAnimations = Array[StringName]([&"ease", &"ease_walk"])
 ThrowAnimation = &"throw"
-ThrowReleaseFrame = 5
-ThrowReleasePixel = Vector2i(88, 45)
+ThrowReleaseFrame = 6
+ThrowReleasePixel = Vector2i(95, 47)
 PixelSize = 0.02
 FootMarginPixels = 6.0
 GroundAnchorX = 52.0
@@ -202,10 +216,10 @@ FacesRight = true
 FaceRect = Rect2i(50, 40, 19, 19)
 HandPixels = Dictionary[StringName, PackedVector2Array]({
 &"rest": PackedVector2Array(75, 76, 75, 76, 75, 76, 75, 76, 75, 76, 75, 76, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75, 75),
-&"attack": PackedVector2Array(76, 72, 75, 68, 64, 73, 46, 72, 47, 74, 71, 77, 76, 75),
+&"attack": PackedVector2Array(74, 69, 71, 66, 69, 64, 68, 65, 64, 73, 48, 73, 49, 75, 47, 74, 32, 71, 72, 72, 73, 75),
 &"walk": PackedVector2Array(62, 79, 59, 81, 61, 80, 62, 79, 65, 78, 68, 78, 71, 77, 72, 77, 71, 76, 69, 76, 67, 77, 64, 79),
 &"hurt": PackedVector2Array(72, 72, 70, 72, 72, 75, 74, 76),
-&"throw": PackedVector2Array(60, 70, 60, 70, 59, 70, 57, 70, 59, 69, 61, 69, 64, 70, 61, 69),
+&"throw": PackedVector2Array(60, 70, 60, 70, 58, 69, 52, 68, 51, 69, 62, 70, 66, 72, 70, 74, 71, 77, 64, 72, 61, 69),
 &"ease": PackedVector2Array(65, 68, 64, 68, 64, 68, 64, 68, 65, 67, 65, 67, 65, 67, 65, 67, 65, 67, 65, 67, 65, 68, 65, 68),
 &"ease_walk": PackedVector2Array(63, 69, 63, 70, 64, 69, 65, 68, 65, 68, 66, 68, 66, 69, 66, 68, 65, 67, 64, 68, 64, 68, 63, 68)
 })

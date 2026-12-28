@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=7 format=3]
+[gd_resource type="SpriteFrames" load_steps=17 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/base_dagger_cage.png" id="1_equipped"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/base_unarmed.png" id="2_unarmed"]
@@ -6,9 +6,35 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/hurt_2.png" id="hurt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/hurt_3.png" id="hurt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/hurt_4.png" id="hurt_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_3m_1.png" id="stab_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_3m_2.png" id="stab_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_3m_3.png" id="stab_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_3m_4.png" id="stab_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_3m_5.png" id="stab_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_3m_6.png" id="stab_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_3m_7.png" id="stab_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_3m_8.png" id="stab_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_3m_9.png" id="stab_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/azarketi_crab_catcher/stab_3m_10.png" id="stab_3m_10"]
 
 [resource]
 animations = [{
+"frames": [
+{"duration": 0.7, "texture": ExtResource("stab_3m_1")},
+{"duration": 0.6, "texture": ExtResource("stab_3m_2")},
+{"duration": 1.6, "texture": ExtResource("stab_3m_3")},
+{"duration": 1, "texture": ExtResource("stab_3m_4")},
+{"duration": 0.4, "texture": ExtResource("stab_3m_5")},
+{"duration": 1, "texture": ExtResource("stab_3m_6")},
+{"duration": 0.6, "texture": ExtResource("stab_3m_7")},
+{"duration": 1.6, "texture": ExtResource("stab_3m_8")},
+{"duration": 0.8, "texture": ExtResource("stab_3m_9")},
+{"duration": 0.7, "texture": ExtResource("stab_3m_10")}
+],
+"loop": false,
+"name": &"stab",
+"speed": 10.0
+}, {
 "frames": [
 {"duration": 0.7, "texture": ExtResource("hurt_1")},
 {"duration": 1.1, "texture": ExtResource("hurt_2")},

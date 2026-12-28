@@ -42,6 +42,14 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/outer_step_stone.res" id="outer_step_stone"]
 [ext_resource type="PackedScene" path="res://scenes/world/wildlife/frog.tscn" id="frog"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/o1_hollow_sounds.tscn" id="sounds"]
+; The files of the things to look at outside.
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="look_thing"]
+[ext_resource type="Script" path="res://scripts/world/TalkEntry.cs" id="look_talk"]
+[ext_resource type="Resource" path="res://assets/story/outside/05_ring_stone.tres" id="look_05_ring_stone"]
+[ext_resource type="Resource" path="res://assets/story/outside/06_branch_shelter.tres" id="look_06_branch_shelter"]
+[ext_resource type="Resource" path="res://assets/story/outside/07_fallen_oak.tres" id="look_07_fallen_oak"]
+[ext_resource type="Resource" path="res://assets/story/outside/08_frog_pond.tres" id="look_08_frog_pond"]
+; End of those files.
 
 [sub_resource type="BoxShape3D" id="box_19_06_06"]
 size = Vector3(1.9, 0.6, 0.6)
@@ -116,6 +124,25 @@ height = 0.8
 
 [sub_resource type="BoxShape3D" id="box_14_08_07"]
 size = Vector3(1.4, 0.8, 0.7)
+
+; The things to look at outside. Their words are in assets/story/outside.
+[sub_resource type="Resource" id="talk_05_ring_stone"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_05_ring_stone")
+
+[sub_resource type="Resource" id="talk_06_branch_shelter"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_06_branch_shelter")
+
+[sub_resource type="Resource" id="talk_07_fallen_oak"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_07_fallen_oak")
+
+[sub_resource type="Resource" id="talk_08_frog_pond"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_08_frog_pond")
+
+; End of the things to look at outside.
 
 [node name="Details" type="Node3D" node_paths=PackedStringArray("Trees")]
 script = ExtResource("landmark")
@@ -1119,3 +1146,31 @@ StartFrame = 16
 Refuges = [NodePath("../FrogRefuge3")]
 Follows = NodePath("../Frog1")
 FollowSeconds = 0.4
+
+; The things to look at outside. Their words are in assets/story/outside.
+
+[node name="look_ring_stone" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0, 21.6)
+ReachSize = Vector3(3.8, 2, 3.8)
+LitThings = [NodePath("../StoneFallen1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_05_ring_stone")])
+
+[node name="look_shelter" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.6, 0, 27.3)
+ReachSize = Vector3(1.6, 2, 2.4)
+LitThings = [NodePath("../BoughShelter1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_06_branch_shelter")])
+
+[node name="look_oak" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.6, 0, 33.6)
+ReachSize = Vector3(6, 2, 3.6)
+LitThings = [NodePath("../OakFallen1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_07_fallen_oak")])
+
+[node name="look_frog_pond" parent="." instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 29.6)
+ReachSize = Vector3(3.6, 2, 2.6)
+Verb = "Listen"
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_08_frog_pond")])
+
+; End of the things to look at outside.

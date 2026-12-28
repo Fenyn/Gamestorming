@@ -21,7 +21,7 @@ public partial class FreeplayDirector
         SetCampBack(() => ShowCharacterFeats(heroId), "Back to loadout");
         var deities = new ButtonGroup();
         foreach (string id in FreeplayFaith.Available)
-            _assembly.AddChoice(_assembly.Left, FreeplayFaith.Name(id), "", id == FreeplayFaith.Normalize(draft.Deity) ? "Assigned" : "Available",
+            _assembly.AddChoice(_assembly.Left, FreeplayFaith.Name(id), FreeplayFaith.Summary(id), id == FreeplayFaith.Normalize(draft.Deity) ? "Assigned" : "Available",
                 id == FreeplayFaith.Normalize(draft.Deity), deities, () => Guard(() =>
                 {
                     draft.Deity = id; draft.Font = DivineFontType.Heal; draft.Sanctification = null;
@@ -46,7 +46,7 @@ public partial class FreeplayDirector
             }, disabled: !progress.Heroes.Contains(heroId) || progress.Run != null);
             CampHeading(_assembly.Right, "Divine font");
             var fonts = new ButtonGroup();
-            foreach (var choice in candidate.Deity == "nethys" ? new[] { DivineFontType.Heal, DivineFontType.Harm } : [FreeplayFaith.Font(candidate)])
+            foreach (var choice in deity.AllowedFonts)
                 _assembly.AddChoice(_assembly.Right, choice == DivineFontType.Heal ? "Healing font" : "Harmful font", "", "",
                     FreeplayFaith.Font(candidate) == choice, fonts, () => Guard(() => { draft.Font = choice; draft.HealingFontSlots = null; Preview(); }));
             if (font.IsVersatile)
@@ -60,21 +60,15 @@ public partial class FreeplayDirector
                         () => Guard(() => { draft.HealingFontSlots = selected; Preview(); }));
                 }
             }
-            if (candidate.Deity == "nethys")
+            if (FreeplayFaith.Sanctifications(candidate).Count > 1)
             {
                 CampHeading(_assembly.Right, "Sanctification"); var sanctifications = new ButtonGroup();
-                foreach (var choice in Enum.GetValues<SanctificationType>())
+                foreach (var choice in FreeplayFaith.Sanctifications(candidate))
                     _assembly.AddChoice(_assembly.Right, choice.ToString(), "", "", choice == FreeplayFaith.Sanctification(candidate), sanctifications,
                         () => Guard(() => { draft.Sanctification = choice; Preview(); }));
             }
-            CampHeading(_assembly.Right, "Legacy alignment"); var alignments = new ButtonGroup();
-            foreach (var alignment in deity.AllowedFollowerAlignments)
-                _assembly.AddChoice(_assembly.Right, AlignmentLabel(alignment), "", "", FreeplayFaith.Alignment(candidate) == alignment, alignments,
-                    () => Guard(() => { draft.Alignment = alignment; Preview(); }),
-                    "Legacy feats can require an alignment. Sanctification is a separate choice.");
-            foreach (string feat in new[] { "syncretism", "splinter-faith" })
-                Button(_assembly.Right, feat == "syncretism" ? "Secondary deity" : "Splinter domains", () =>
-                    ShowFaithFeatSelection(candidate, feat, progress.StartingLevel, true, selection =>
+            Button(_assembly.Right, "Splinter domains", () =>
+                    ShowFaithFeatSelection(candidate, "splinter-faith", progress.StartingLevel, true, selection =>
                     {
                         if (!progress.Heroes.Contains(heroId) || progress.Run != null) return;
                         progress.Builds[heroId] = FreeplayDoctrines.Change(selection, selection.Doctrine, selection.DoctrineDomain, progress.StartingLevel);

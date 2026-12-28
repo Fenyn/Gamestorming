@@ -76,6 +76,8 @@ public sealed class FreeplayWeaponInventory
         {
             var definition = Find(item.Id)?.ToWeaponDefinition()
                 ?? builtWeapons.FirstOrDefault(weapon => weapon.ItemId == item.Id && (item.Name == "" || weapon.ItemName == item.Name))?.WeaponDef
+                // A save can name a weapon the game no longer has. A dagger fits either hand.
+                ?? Find("dagger")?.ToWeaponDefinition()
                 ?? throw new InvalidOperationException($"Unknown carried weapon: {item.Id}");
             var weapon = new WeaponInstance(definition) { PotencyBonus = item.Potency, Striking = (PF2e.Data.StrikingRuneLevel)item.Striking, BuiltForSize = item.BuiltForSize };
             weapon.PropertyRunes.Clear();

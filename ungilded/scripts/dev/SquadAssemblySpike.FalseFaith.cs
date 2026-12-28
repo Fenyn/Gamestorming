@@ -18,7 +18,7 @@ public partial class SquadAssemblySpike
                 Current = new(1, FreeplayNodeKind.Camp, 0, "forest", ""), CurrentResolved = true };
             screen.Session.Rebuild(); screen.ShowFalseFaith("tharr");
             Check("False Faith shows its one-hour prayer and both alternate faith choices", Descendants<Label>(ui.Right).Any(label => label.Text == "1 h")
-                && Descendants<Button>(ui.Left).Count(button => Caption(button).Contains("Aveline") || Caption(button).Contains("Nethys")) >= 2);
+                && Descendants<Button>(ui.Left).Count(button => Caption(button).Contains("Aveline") || Caption(button).Contains("Thessora")) >= 2);
             if (!Headless)
                 foreach (var size in DetailResolutions)
                 {

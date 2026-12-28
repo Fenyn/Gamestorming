@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=27 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=58 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/idle_1.png" id="idle_1"]
@@ -39,14 +39,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/attack_12.png" id="attack_12"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/attack_13.png" id="attack_13"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/attack_14.png" id="attack_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_4.png" id="hurt_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_5.png" id="hurt_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_6.png" id="hurt_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_7.png" id="hurt_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_8.png" id="hurt_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/walk_3.png" id="walk_3"]
@@ -59,6 +51,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/walk_10.png" id="walk_10"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/walk_11.png" id="walk_11"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/walk_12.png" id="walk_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/bogwid/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -81,14 +78,11 @@ animations = [{
 "speed": 28.5714
 }, {
 "frames": [
-{"duration": 0.55, "texture": ExtResource("hurt_1")},
-{"duration": 0.5, "texture": ExtResource("hurt_2")},
-{"duration": 0.5, "texture": ExtResource("hurt_3")},
-{"duration": 0.5, "texture": ExtResource("hurt_4")},
-{"duration": 0.5, "texture": ExtResource("hurt_5")},
-{"duration": 0.5, "texture": ExtResource("hurt_6")},
-{"duration": 0.5, "texture": ExtResource("hurt_7")},
-{"duration": 0.5, "texture": ExtResource("hurt_8")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",

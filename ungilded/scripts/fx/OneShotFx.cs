@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 
 namespace Ungilded.Fx;
@@ -33,6 +34,12 @@ public abstract partial class OneShotFx : Node3D
 
     /// <summary>Cosmetic staging only. The effect owns its delayed start and frees normally if cancelled.</summary>
     public float PlaybackDelay { get; set; }
+
+    /// <summary>The creatures it touches, by id. Null when the sender does not know them.</summary>
+    public IReadOnlySet<int>? Caught { get; set; }
+
+    /// <summary>The creature that made it.</summary>
+    public int? User { get; set; }
 
     /// <summary>Stand-in for "invisible" in a scale tween. A literal <see cref="Vector3.Zero"/> makes a
     /// singular billboard transform, which trips the renderer's determinant assertion.</summary>

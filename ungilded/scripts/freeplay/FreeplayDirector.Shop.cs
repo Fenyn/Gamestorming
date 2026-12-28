@@ -38,17 +38,6 @@ public partial class FreeplayDirector
                 if (Session.Run.Level >= poison.Level) choices.Add(new(id, poison.ItemName, PF2e.Equipment.PoisonCatalog.GoldCost(id), "", [],
                     () => Session.BuyPoison(hero.Id, id), $"{poison.Exposure} poison. Fortitude DC {poison.SaveDC}."));
             }
-            choices.Add(new("playing-cards", "Playing cards", PlayingCardCost, "", [], () => Session.BuyPlayingCards(hero.Id), "A deck of 52 cards."));
-            if (PF2e.RuleEvents.Features.RogueFeatCatalog.Has(hero, "fanes-fourberie"))
-            {
-                var deck = PF2e.Utilities.PlayingCardRules.Decks(hero).FirstOrDefault(deck =>
-                    deck.Enchantment.PotencyBonus == 0 || deck.Enchantment.Striking == StrikingRuneLevel.None);
-                int deckRuneLevel = deck?.Enchantment.PotencyBonus > 0 ? 4 : 2;
-                if (Session.Run.Level >= deckRuneLevel)
-                    choices.Add(new("deck-rune", "Playing-card deck rune", RuneCost, "",
-                        deck == null ? ["Playing-card deck"] : [], () => Session.BuyDeckRune(hero.Id),
-                        "Etch a potency or striking rune on a carried deck. Its cards share the rune."));
-            }
             foreach (var (mount, animal) in FreeplayMounts.For(Ungilded.Autoload.DataManager.Instance, hero))
                 choices.Add(new(mount.Kind, animal.CreatureName, mount.Gold, "", [], () => Session.BuyMount(hero.Id, mount.Kind),
                     $"{animal.StatBlock.MaxHP} HP, Speed {animal.StatBlock.SpeedInFeet} feet. {hero.Name} starts each fight on its back. It takes one action for each Command an Animal."

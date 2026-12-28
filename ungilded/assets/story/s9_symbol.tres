@@ -117,27 +117,27 @@ Emotion = 8
 
 [sub_resource type="Resource" id="l07"]
 script = ExtResource("2_line")
-Text = "The same white light begins to fill the grooves in the stone."
+Text = "The same [magic]white light[/magic] begins to fill the grooves in the stone."
 IsNarration = true
 StageCues = Array[ExtResource("4_cue")]([SubResource("fill_begins")])
 
 [sub_resource type="Resource" id="l08"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "Then close the book. Close it!"
+Text = "Then close the book. [fear]Close it![/fear]"
 Emotion = 8
 StageCues = Array[ExtResource("4_cue")]([SubResource("quake_soft")])
 
 [sub_resource type="Resource" id="l09"]
 script = ExtResource("2_line")
 Speaker = "The Player"
-Text = "It will not shut!"
+Text = "[fear]It will not shut![/fear]"
 Emotion = 8
 StageCues = Array[ExtResource("4_cue")]([SubResource("fill_ends"), SubResource("quake_hard")])
 
 [sub_resource type="Resource" id="l10"]
 script = ExtResource("2_line")
-Text = "The light fills the hall, and the floor is gone."
+Text = "[magic]The light[/magic] fills the hall, and the floor is gone."
 IsNarration = true
 StageCues = Array[ExtResource("4_cue")]([SubResource("quake_hard"), SubResource("white_out")])
 

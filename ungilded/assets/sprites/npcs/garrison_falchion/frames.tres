@@ -14,12 +14,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/run_4.png" id="run_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/run_5.png" id="run_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/run_6.png" id="run_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_6.png" id="attack_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/walk_3.png" id="walk_3"]
@@ -114,9 +108,35 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_bag_5.png" id="search_bag_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_bag_6.png" id="search_bag_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/search_bag_7.png" id="search_bag_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/garrison_falchion/hurt_3m_5.png" id="hurt_3m_5"]
 
 [resource]
 animations = [{
+"frames": [
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.9, "texture": ExtResource("hurt_3m_5")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
 "frames": [{"duration": 1.67, "texture": ExtResource("stand_1")}, {"duration": 1.67, "texture": ExtResource("stand_2")}, {"duration": 1.67, "texture": ExtResource("stand_3")}, {"duration": 1.67, "texture": ExtResource("stand_4")}, {"duration": 1.67, "texture": ExtResource("stand_5")}, {"duration": 1.67, "texture": ExtResource("stand_6")}, {"duration": 1.67, "texture": ExtResource("stand_7")}, {"duration": 1.67, "texture": ExtResource("stand_8")}],
 "loop": true,
 "name": &"stand",
@@ -127,7 +147,18 @@ animations = [{
 "name": &"run",
 "speed": 10.0
 }, {
-"frames": [{"duration": 1.80, "texture": ExtResource("attack_1")}, {"duration": 1.20, "texture": ExtResource("attack_2")}, {"duration": 0.90, "texture": ExtResource("attack_3")}, {"duration": 1.70, "texture": ExtResource("attack_4")}, {"duration": 1.20, "texture": ExtResource("attack_5")}, {"duration": 1.30, "texture": ExtResource("attack_6")}],
+"frames": [
+{"duration": 0.7, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 1, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_7")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_8")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_10")}
+],
 "loop": false,
 "name": &"attack",
 "speed": 10.0

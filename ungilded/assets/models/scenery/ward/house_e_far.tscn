@@ -4,6 +4,7 @@
 [ext_resource type="Material" path="res://assets/models/scenery/ward/stone_solid_far.tres" id="2_4a7em"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_e_floor_0.res" id="3_drkl7"]
 [ext_resource type="Material" path="res://assets/models/scenery/ward/stone_glow_far.tres" id="4_kr3pq"]
+[ext_resource type="Material" path="res://assets/models/scenery/ward/windows_glow_far.tres" id="5_4a7em"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_e_floor_1.res" id="5_ko6l1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_e_floor_2.res" id="6_83qi1"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/house_e_floor_3.res" id="7_skuil"]
@@ -23,39 +24,39 @@ unique_name_in_owner = true
 mesh = ExtResource("3_drkl7")
 surface_material_override/0 = ExtResource("2_4a7em")
 surface_material_override/1 = ExtResource("4_kr3pq")
+surface_material_override/2 = ExtResource("5_4a7em")
 
 [node name="floor_1" type="MeshInstance3D" parent="." unique_id=938450958]
 unique_name_in_owner = true
 mesh = ExtResource("5_ko6l1")
 surface_material_override/0 = ExtResource("2_4a7em")
-surface_material_override/1 = ExtResource("4_kr3pq")
 
 [node name="floor_2" type="MeshInstance3D" parent="." unique_id=1355588059]
 unique_name_in_owner = true
 mesh = ExtResource("6_83qi1")
 surface_material_override/0 = ExtResource("2_4a7em")
-surface_material_override/1 = ExtResource("4_kr3pq")
+surface_material_override/1 = ExtResource("5_4a7em")
 
 [node name="floor_3" type="MeshInstance3D" parent="." unique_id=1106674125]
 unique_name_in_owner = true
 mesh = ExtResource("7_skuil")
 surface_material_override/0 = ExtResource("2_4a7em")
-surface_material_override/1 = ExtResource("4_kr3pq")
+surface_material_override/1 = ExtResource("5_4a7em")
 
 [node name="floor_4" type="MeshInstance3D" parent="." unique_id=706537831]
 unique_name_in_owner = true
 mesh = ExtResource("8_01udt")
 surface_material_override/0 = ExtResource("2_4a7em")
-surface_material_override/1 = ExtResource("4_kr3pq")
+surface_material_override/1 = ExtResource("5_4a7em")
 
 [node name="floor_5" type="MeshInstance3D" parent="." unique_id=423037726]
 unique_name_in_owner = true
 mesh = ExtResource("9_csuci")
 surface_material_override/0 = ExtResource("2_4a7em")
-surface_material_override/1 = ExtResource("4_kr3pq")
+surface_material_override/1 = ExtResource("5_4a7em")
 
 [node name="roof" type="MeshInstance3D" parent="." unique_id=91374366]
 unique_name_in_owner = true
 mesh = ExtResource("10_lfvig")
 surface_material_override/0 = ExtResource("2_4a7em")
-surface_material_override/1 = ExtResource("4_kr3pq")
+surface_material_override/1 = ExtResource("5_4a7em")

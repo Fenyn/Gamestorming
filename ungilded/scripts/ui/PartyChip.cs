@@ -10,7 +10,7 @@ namespace Ungilded.UI;
 public partial class PartyChip : Button
 {
     [Export] public ConditionIconSet? Icons { get; set; }
-    [Export] public int ConditionIconSize { get; set; } = 22;
+    [Export] public int ConditionIconSize { get; set; } = 32;
 
     /// <summary>Icons before "+N". Matches the initiative row's count.</summary>
     [Export] public int MaxMarks { get; set; } = 2;

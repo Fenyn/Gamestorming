@@ -35,9 +35,11 @@ class Scene:
         if scale != 1: lines.append(f"scale = {v(scale, scale, scale)}")
         self.nodes.append("\n".join(lines) + f'\nmesh = ExtResource("{model}")\n{extra}')
 
-    def omni(self, node, at, colour, energy, reach, flicker=0., shadow=False, parent="Lights", size=0.):
+    def omni(self, node, at, colour, energy, reach, flicker=0., shadow=False, parent="Lights", size=0., fall=1.2, who=""):
+        """who: "things" spares the people, who then need a weaker light of their own, "people" lights only them."""
+        cull = {"things": "light_cull_mask = 4294967285\n", "people": "light_cull_mask = 2\n"}.get(who) or self.mask()
         s = f'[node name="{node}" type="OmniLight3D" parent="{parent}"]\nposition = {v(*at)}\nlight_color = {col(colour)}\nlight_energy = {energy:g}\n'
-        s += "light_specular = 0.0\n" + ("shadow_enabled = true\nshadow_blur = 1.5\n" if shadow else "") + (f"light_size = {size:g}\n" if size else "") + self.mask() + f"omni_range = {reach:g}\nomni_attenuation = 1.2\n"
+        s += "light_specular = 0.0\n" + ("shadow_enabled = true\nshadow_bias = 0.03\nshadow_normal_bias = 0.4\nshadow_blur = 1.5\n" if shadow else "") + (f"light_size = {size:g}\n" if size else "") + cull + f"omni_range = {reach:g}\nomni_attenuation = {fall:g}\n"
         if flicker: s += f'script = ExtResource("flicker")\nEnergySwing = {flicker:g}\nRate = 1.3\n'
         self.nodes.append(s)
 
@@ -46,10 +48,10 @@ class Scene:
         self.ext["motes"] = ("PackedScene", "res://scenes/story/cutscene/torch_motes.tscn")
         self.nodes.append(f'[node name="{node}" parent="Room" instance=ExtResource("motes")]\nposition = {v(*at)}\ntransparency = 0.6\namount = 9\n')
 
-    def spot(self, node, at, turn, colour, energy, reach, angle, parent="Lights", shadow=True):
+    def spot(self, node, at, turn, colour, energy, reach, angle, parent="Lights", shadow=True, blur=0., fade=.7, who=""):
         self.nodes.append(f'[node name="{node}" type="SpotLight3D" parent="{parent}"]\nposition = {v(*at)}\nrotation_degrees = {v(*turn)}\n'
-            f"light_color = {col(colour)}\nlight_energy = {energy:g}\nlight_specular = 0.0\n" + ("shadow_enabled = true\n" if shadow else "") + self.mask() +
-            f"spot_range = {reach:g}\nspot_angle = {angle:g}\nspot_angle_attenuation = 0.7\n")
+            f"light_color = {col(colour)}\nlight_energy = {energy:g}\nlight_specular = 0.0\n" + ("shadow_enabled = true\n" if shadow else "") + (f"shadow_blur = {blur:g}\n" if blur else "") + ("light_cull_mask = 4294967285\n" if who == "things" else self.mask()) +
+            f"spot_range = {reach:g}\nspot_angle = {angle:g}\nspot_angle_attenuation = {fade:g}\n")
 
     def mask(self):
         """Lamps leave out the layer of the people who stay outlines (RoomSet.OutlineLayer 6)."""
@@ -164,16 +166,21 @@ def court():
     s = Scene("CourtRoom", ["The Magistrate's court at night, 13 x 11 m. The doors are in the west wall at z 6.2 to 7.4. The platform is north of z 3.9, its steps from x 4.6 to 8.4.",
         "The Magistrate's desk stands at x 5.0 to 8.0, the window behind it. The clerk's desk is at (2.6, 5.1), the evidence table at (10.2, 5.0). The captive's mark is (6.5, 6.0).",
         "Light: the three windows, the hearth, and a candle on each of the two desks and the table."],
-        "7084B4", .26, "050608", 1.1, .42, 'Platforms = Dictionary[Rect2i, float]({\nRect2i(0, 0, 13, 4): 0.3\n})\n', rim=1.2)
+        "7084B4", .3, "050608", 1.1, .42, 'Platforms = Dictionary[Rect2i, float]({\nRect2i(0, 0, 13, 4): 0.3\n})\n', rim=1.2)
     s.file = "court_room"
     s.sun("Fill", (-38, -24, 0), "94A8D6", .24)
     for i, x in enumerate((2.4, 6.5, 10.6)):
-        s.spot(f"Window{i + 1}", (x, 3.9, .35), (-42, 180, 0), "9DB4DC", 6, 11, 36, shadow=i == 1)
-    s.omni("Embers", (11.9, .55, 6.25), "FFB47E", 2.8, 7.5, .22, True, size=.15)
+        s.spot(f"Window{i + 1}", (x, 3.9, .35), (-42, 180, 0), "9DB4DC", 7.5, 11, 36, blur=0. if i == 1 else 1.)
+    s.omni("Embers", (11.9, .55, 6.25), "FFA361", 6, 9, .2, True, size=.15, fall=1.4, who="things")
+    s.omni("EmbersPeople", (11.9, .55, 6.25), "FFA361", 3.2, 9, .2, fall=1.1, who="people")
     s.omni("DeskLight", (5.45, 1.75, 3.1), "FFB765", 2.4, 4.6, .1, parent="Pieces")
-    s.omni("TableCandle", (10.98, 1.05, 4.85), "FFB765", 1.2, 3.6, .1)
-    s.omni("ClerkCandle", (3.05, 1.28, 5.15), "FFB765", 1.5, 3.8, .1)
+    s.omni("TableCandle", (10.98, 1.05, 4.85), "FFB86B", 2.6, 3.8, .1, True, fall=1.3, who="things")
+    s.omni("TableCandlePeople", (10.98, 1.05, 4.85), "FFB86B", 1.4, 3.6, .1, who="people")
+    s.omni("ClerkCandle", (3.05, 1.28, 5.15), "FFB86B", 3, 4, .1, True, fall=1.3, who="things")
+    s.omni("ClerkCandlePeople", (3.05, 1.28, 5.15), "FFB86B", 1.4, 3.8, .1, who="people")
     s.mesh("Walls", "court_room", (0, 0, 0))
+    s.mesh("Lattice", "court_lattice", (0, 0, 0), extra="cast_shadow = 0\n")
+    s.mesh("Skyline", "court_skyline", (0, 0, 0), extra="cast_shadow = 0\n")
     s.mesh("Bench", "court_bench", (6.5, .3, 2.75))
     s.mesh("Chair", "court_chair", (7.75, .3, 1.35), -18)
     s.mesh("Table", "court_table", (10.2, 0, 5.0))
@@ -204,19 +211,24 @@ def tavern():
     s = Scene("TavernRoom", ["The Father's tavern in the Lower Ward, 10 x 8 m. The street door is in the north wall at x 1.0 to 2.4 and the back room's",
         "door in the west wall at z 4.6 to 5.3. The bar runs from x 4.7 to 8.9 with the Father's side to the north. The lamp hangs over the",
         "Father's mark at (4.6, 4.7), and nothing stands within 1.5 m of it. Seats 0.32 m, tables 0.50 m, bar 0.68 m high."],
-        "A88C78", .17, "060505", 1.1, .42, rim=1.)
+        "8087A8", .5, "060505", 1.1, .42, rim=1.)
     s.file, s.tint = "tavern_room", "FFFFFF"
-    s.sun("Fill", (-42, -22, 0), "FFD9B4", .1)
-    for i, (x, sh) in enumerate(((2.9, False), (7.2, True))):
+    # The lamps, the fire and the room light are those of the walked room (make_tavern.py). Only the door and the window are at night.
+    for i, (x, energy, who) in enumerate(((2.9, 2, "things"), (7.2, 3.2, "things"))):
         s.mesh(f"Lamp{i + 1}", "tavern_lantern", (x, 2.55, 2.55))
-        s.omni(f"LampLight{i + 1}", (x, 2.0, 2.85), "FFC58C", .55, 6, .07, sh)
+        s.omni(f"LampLight{i + 1}", (x, 2.0, 2.85), "FFC58C", energy, 6, .07, True, fall=1.5, who=who)
+    s.omni("LampLight1People", (2.9, 2.0, 2.85), "FFC58C", .55, 6, .07, who="people")
+    s.omni("LampLight2People", (7.2, 2.0, 2.85), "FFC58C", .8, 6, .07, who="people")
     # Over the open floor, on an arm from the post. Its own iron casts no shadow, or the cage would stripe the room.
     s.mesh("Lamp3", "tavern_lantern_short", (4.5, 2.51, 4.7), extra="cast_shadow = 0\n", parent="Pieces")
-    s.omni("LampLight3", (0, -.53, 0), "FFC58C", 2, 5.5, .07, True, size=.12, parent="Pieces/Lamp3")
-    s.omni("Fire", (9.0, .6, 4.6), "FF8B46", 2.2, 5.5, .2, True, parent="Pieces")
+    s.omni("LampLight3", (0, -.53, 0), "FFC58C", 4.8, 7, .07, True, size=.12, parent="Pieces/Lamp3", fall=1.6, who="things")
+    s.omni("LampLight3People", (0, -.53, 0), "FFC58C", 1.1, 7, .07, parent="Pieces/Lamp3", who="people")
+    s.omni("Fire", (9.0, .6, 4.6), "FF8B46", 6.5, 7, .2, True, parent="Pieces", fall=1.4, who="things")
+    s.omni("FirePeople", (9.0, .6, 4.6), "FF8B46", 2.2, 5.5, .2, parent="Pieces", who="people")
     s.mesh("BarCandle", "candle", (4.95, .68, 2.45))
     s.omni("BarCandleLight", (4.95, 1.15, 2.35), "FFC48A", 1.2, 3.8, .1)
-    s.omni("TableCandleLight", (1.6, .95, 6.85), "FFC48A", .7, 2.6, .1)
+    s.omni("TableCandleLight", (1.55, .9, 6.9), "FFB86B", 2, 2.6, .1, True, who="things")
+    s.omni("TableCandlePeople", (1.55, .9, 6.9), "FFB86B", 1, 2.6, .1, who="people")
     s.spot("Street", (1.7, 2.2, -1.9), (-28, 180, 0), "7F9AD0", 9, 8, 32)
     s.motes("Dust", (4.5, 1.1, 4.3))
     # The street lamp outside, through the coloured glass.
@@ -236,11 +248,29 @@ def tavern():
     s.mesh("StoolWest", "tavern_stool", (2.65, 0, 6.95))
     s.mesh("StoolEast1", "tavern_stool", (6.81, 0, 4.8))
     s.mesh("StoolEast2", "tavern_stool", (8.99, 0, 4.85))
-    s.mesh("BarrelSouth", "tavern_barrel_table", (7.5, 0, 7.2))
-    s.mesh("BarrelCandle", "candle", (7.62, .5, 7.24))
-    s.omni("BarrelCandleLight", (7.62, .95, 7.2), "FFC48A", 1.5, 3.4, .1)
-    s.mesh("StoolSouth1", "tavern_stool", (6.85, 0, 7.35))
-    s.mesh("StoolSouth2", "tavern_stool", (8.1, 0, 7.0))
+    s.mesh("BarrelSouth", "tavern_barrel_table", (6.95, 0, 7.2))
+    s.mesh("BarrelCandle", "candle", (7.07, .5, 7.24))
+    s.omni("BarrelCandleLight", (7.07, .95, 7.2), "FFC58C", 1, 3.4, .1)
+    s.omni("MiddleCandleLight", (5.35, .9, 7.26), "FFB86B", 1.6, 2.4, .1, True, who="things")
+    s.omni("EastCandleLight", (7.9, .9, 4.8), "FFB86B", 1.4, 2.4, .1, True, who="things")
+    s.omni("SouthCandleLight", (9, .9, 7.24), "FFB86B", 1.4, 2.4, .1, True, who="things")
+    s.mesh("StoolSouth1", "tavern_stool", (6.58, 0, 6.68))
+    s.mesh("StoolSouth2", "tavern_stool", (7.54, 0, 6.98))
+    # By day TableMiddle stands at (5.15, 5.5), see make_tavern.py. The Father dies there, so for this evening it is at the south side.
+    s.mesh("TableMiddle", "tavern_table", (5.35, 0, 7.26), 2)
+    s.mesh("BenchMiddleFar", "tavern_bench", (5.3, 0, 6.68))
+    s.mesh("BenchMiddleNear", "tavern_bench", (5.35, 0, 7.83), 1)
+    s.mesh("TableCorner", "tavern_table", (9.0, 0, 7.24), 2)
+    s.mesh("BenchCornerFar", "tavern_bench", (8.6, 0, 6.6))
+    s.mesh("BenchCornerNear", "tavern_bench", (9.0, 0, 7.82))
+    s.mesh("BarrelSouthWest", "tavern_barrel_table", (3.55, 0, 7.42), 200)
+    s.mesh("StoolSouth3", "tavern_stool", (3.6, 0, 6.8))
+    s.mesh("StoolSouth4", "tavern_stool", (2.94, 0, 7.66))
+    s.mesh("BenchWindow", "tavern_bench", (3.5, 0, .22))
+    s.mesh("BenchWall", "tavern_bench", (.23, 0, 3.55), 90)
+    s.mesh("StoolFire", "tavern_stool", (9.05, 0, 5.62))
+    s.mesh("Notice", "tavern_notice", (.46, 1.15, 0))
+    s.mesh("Helmet", "tavern_helmet", (0, 1.35, 3.15), 90)
     s.mesh("BarStool1", "tavern_stool", (8.0, 0, 2.98))
     s.mesh("BarStool2", "tavern_stool", (8.6, 0, 3.0))
     s.mesh("Barrels", "rooms_rooms_barrel_stack", (9.4, 0, 1.0), root=CUTS)
@@ -260,14 +290,15 @@ def tavern():
 
 def store():
     s = Scene("BackRoom", ["The back room of the tavern. Its door to the tavern is in the north wall by tile (1, 0)."],
-        "80788C", .3, "040405", 1.1, .45, rim=.5)
+        "757DA3", .46, "040405", 1.1, .45, rim=.5)
     s.file = "back_room"
-    s.sun("Fill", (-40, -20, 0), "B4B0C8", .2)
-    s.omni("Candle", (4.7, 1.05, 1.85), "FFB05E", 2.4, 6.5, .12, True, size=.3)
-    s.omni("Doorway", (1.35, 1.5, -.75), "FFA855", .8, 2.6)
-    s.spot("Tavern", (1.35, 1.9, -1.4), (-26, 180, 0), "FFA855", 8, 8, 32)
+    s.omni("Candle", (4.72, 1.2, 2), "FFB05E", 5, 7, .12, True, size=.12, fall=1.4, who="things")
+    s.omni("CandlePeople", (4.7, 1.05, 1.85), "FFB05E", 2.4, 6.5, .12, who="people")
+    s.omni("Doorway", (1.35, 1.5, -.75), "FFB36B", 1.6, 2.6, who="things")
+    s.omni("DoorwayPeople", (1.35, 1.5, .3), "FFB36B", 1.7, 4, who="people")
+    s.spot("Tavern", (1.35, 1.9, -1.4), (-26, 180, 0), "FFB36B", 12, 8, 32, blur=1.5, fade=.8, who="things")
     # What the floor throws back of the doorway's light, low, or the round table's barrel is a black shape under its own top.
-    s.omni("FloorBounce", (3.75, .35, 2.75), "D99058", .45, 1.7)
+    s.omni("FloorBounce", (3.2, .6, 3.6), "D99058", .3, 3)
     s.mesh("Walls", "store_room", (0, 0, 0))
     s.mesh("Shelf", "store_shelf", (5.55, 0, .12))
     s.mesh("Table", "tavern_barrel_table", (4.6, 0, 1.6))

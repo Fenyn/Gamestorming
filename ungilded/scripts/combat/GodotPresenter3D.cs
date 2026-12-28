@@ -299,7 +299,7 @@ public sealed partial class GodotPresenter3D
                 {
                     if (thrown) await ThrowFlask(strikingUnit, evt.Target);
                     else if (strikingUnit.Projectile is { } shot) await ThrowSprite(strikingUnit, evt, shot.Scene, shot.From);
-                    else PlayAttackAccent(strikingUnit, HorizontalDirection(evt.Source, evt.Target));
+                    else PlayAttackAccent(strikingUnit, evt.Target, evt.Degree < DegreeOfSuccess.Success);
                     await ThrowAtTarget(strikingUnit, evt);
                 }
 
@@ -559,20 +559,6 @@ public sealed partial class GodotPresenter3D
     /// </summary>
     private static float UnitSizeFactor(UnitVisual3D unit) =>
         Mathf.Max(0.66f, unit.HpBarHeight / UnitVisual3D.HeroHpBarY);
-
-    /// <summary>Motion accent at contact; damage sparks remain a separate hit-only effect.</summary>
-    public void PlayAttackAccent(UnitVisual3D on, Vector3 direction)
-    {
-        if (!GodotObject.IsInstanceValid(on) || on.AttackEffect == null) return;
-        var accent = on.AttackEffect.Instantiate<AttackAccent>();
-        accent.Direction = direction;
-        // Match the billboard's screen-space reach; advancing in world X/Z
-        // would lift the marks above the muzzle at oblique camera angles.
-        var right = on.GetViewport().GetCamera3D()?.GlobalBasis.X ?? Vector3.Right;
-        var forward = right * (direction.Dot(right) < 0 ? -1 : 1);
-        SpawnFx(accent, on, on.Position + forward * accent.ForwardDistance * UnitSizeFactor(on)
-            + Vector3.Up * on.HpBarHeight * accent.HeightFraction);
-    }
 
     /// <summary>The impact effect of one damage event. Acid gets an <see cref="AcidSplash"/>: the full
     /// shatter where a flask struck the creature, the <see cref="AcidSplash.Minor"/> one for the splash

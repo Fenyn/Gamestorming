@@ -1,11 +1,7 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=38 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=39 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/base.png" id="2_base"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/hurt_4.png" id="hurt_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/walk_3.png" id="walk_3"]
@@ -36,6 +32,11 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/walk_28.png" id="walk_28"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/walk_29.png" id="walk_29"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/walk_30.png" id="walk_30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/crawling_hand/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -76,10 +77,11 @@ animations = [{
 "speed": 29.4118
 }, {
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",

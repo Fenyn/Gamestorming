@@ -29,6 +29,9 @@ public interface IEncounterRunner
     /// first turn. The screen is black while this runs.</summary>
     Task Prepare(int index);
 
+    /// <summary>The score encounter <paramref name="index"/> is fought to.</summary>
+    string MusicOf(int index) => "battle";
+
     /// <summary>Play encounter <paramref name="index"/> on the prepared board until it ends. Mid-fight
     /// lines, tutorial popups and the Encounter 4 victory and closing lines belong here.</summary>
     Task<EncounterOutcome> Run(int index);

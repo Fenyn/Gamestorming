@@ -21,7 +21,7 @@ public partial class DyingBadge : Node3D
     [Export] public ConditionIconSet Icons { get; set; } = null!;
     /// <summary>Screen pixels per art pixel; the pack's art is 22 px.</summary>
     [Export] public int IconScale { get; set; } = 1;
-    [Export] public int NativeIconSize { get; set; } = 22;
+    [Export] public int NativeIconSize { get; set; } = 32;
     /// <summary>Screen pixels between the plate and the bar, and between the icon and the value.</summary>
     [Export] public float Gap { get; set; } = 4;
     [Export] public float Padding { get; set; } = 3;
@@ -59,7 +59,7 @@ public partial class DyingBadge : Node3D
     private bool _shownProne;
     private Texture2D? _dyingIcon, _proneIcon;
 
-    private float IconPixels => NativeIconSize * IconScale;
+    private float IconPixels => UI.PixelBadge.Snap(this, NativeIconSize * IconScale);
 
     public override void _Ready()
     {

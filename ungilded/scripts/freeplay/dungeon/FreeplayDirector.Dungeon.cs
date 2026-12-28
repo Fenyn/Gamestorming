@@ -239,6 +239,7 @@ public partial class FreeplayDirector
             var foes = field.Roamers.FirstOrDefault(roamer => roamer.Fight?.Id == fight.Id);
             Session.Meet(at, foes == null ? at : GridSpace.WorldToGrid(foes.GlobalPosition));
             Save();
+            Ungilded.Audio.SoundBoard.Instance?.MeetFight(FightMusic);
             await field.ContactAsync(fight);
             await field.Fade.FadeIn(Dungeon!.ContactBlackSeconds);
             field.ReleaseDialogue();
@@ -252,6 +253,7 @@ public partial class FreeplayDirector
         }
         catch (Exception e)
         {
+            Ungilded.Audio.SoundBoard.Instance?.LeaveContact();
             if (IsInstanceValid(field)) field.Fade.SetOpaque(false);
             ShowFault(e);
         }

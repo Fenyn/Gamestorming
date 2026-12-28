@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="ThreeMarkLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/ThreeMarkLook.cs" id="1"]
+
+[sub_resource type="Gradient" id="colour"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(0.85, 0.9, 1, 1, 0.85, 0.9, 1, 1)
+
+[sub_resource type="Curve" id="energy"]
+_data = [Vector2(0, 1), 0.0, -14.0, 1, 1, Vector2(0.05, 0.3), -14.0, 4.2857, 1, 1, Vector2(0.12, 0.6), 4.2857, -8.4, 1, 1, Vector2(0.17, 0.18), -8.4, 3.2, 1, 1, Vector2(0.27, 0.5), 3.2, -4.1667, 1, 1, Vector2(0.33, 0.25), -4.1667, 2.9412, 1, 1, Vector2(0.5, 0.75), 2.9412, -2.8571, 1, 1, Vector2(0.57, 0.55), -2.8571, 2.5, 1, 1, Vector2(0.75, 1), 2.5, 0.0, 1, 1, Vector2(1, 1), 0.0, 0.0, 1, 1]
+point_count = 10
+
+[resource]
+script = ExtResource("1")
+LightColour = SubResource("colour")
+LightEnergy = SubResource("energy")
+Families = PackedStringArray("feat-tremor")
+Replaces = PackedStringArray("Pattern", "Glow", "FloorLight")
+Crumbles = "Slab*"
+CrumbleSeconds = Vector2(0.34, 0.3)
+Shape = 0
+Reach = 2.5
+SourceIsCreature = true
+SweepSeconds = 0.35
+Body = 4
+BodyDark = Color(0.27, 0.24, 0.21, 1)
+BodyPale = Color(0.52, 0.48, 0.42, 1)
+BodyGlow = Color(0, 0, 0, 1)
+BodyCover = 0.9
+BodySeconds = Vector3(0.18, 1.7, 1.3)
+BodyHeatSeconds = 0.1
+LightPeak = 1.0
+LightSeconds = 1.9
+LightRange = 9.0
+LightHeight = 1.0
+Gutters = true
+Ground = 4
+GroundDark = Color(0.03, 0.027, 0.025, 1)
+GroundPale = Color(0.44, 0.4, 0.35, 1)
+GroundGlow = Color(0, 0, 0, 1)
+GroundOpacity = 0.9
+GroundHeatSeconds = 0.1
+GroundSeconds = Vector3(6.0, 5.0, 20.0)
+FaintShare = 0.45
+Rubble = 22

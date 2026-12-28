@@ -83,7 +83,7 @@ snd("ui_press", "artisan:interface1", -7)
 snd("ui_focus", "kui:tick_001", -17, PitchSpread=0.03)
 snd("ui_step", "kui:select_001", -11, PitchSpread=0.02)
 snd("page", "krpg:bookFlip2 krpg:bookFlip3", -9)
-snd("encounter", "obj:gong_02", -1, PitchSpread=0.0)
+snd("encounter", "mix:fight_start", -1, PitchSpread=0.0)
 snd("dice", "kcasino:dice-throw-*", -5)
 snd("dice_damage", "kcasino:die-throw-*", -6)
 snd("fight_won", "music:medieval-victory-theme/victory_0", -6, 9.0, PitchSpread=0.0)
@@ -285,13 +285,17 @@ LONG = {
     "amb_hearth": ("SFX", "fireplace-sound-loop", "*.wav", -34, 1, 0),
 }
 
+# Finished tracks this script leaves as they are: a slide composed for the game, then the whole of the pack's track.
+MADE = {"battle_start": "battle-theme-a", "boss_start": "determined-pursuit-epic-orchestra-loop"}
+SLIDE = ("Battle Start Slide", "Composed for Ungilded, played with FluidR3 GM by Frank Wen (MIT)", "FluidR3_LICENSE.txt")
+
 # The music and the ambience of a place or beat, then how many dB to change each by, then seconds into the music it starts at.
 SCORES = {
     "title": ("title", ""),
     "freeplay": ("camp", ""),
     "dungeon": ("crawl", "amb_drips"),
-    "battle": ("battle", ""),
-    "boss": ("boss", ""),
+    "battle": ("battle_start", ""),
+    "boss": ("boss_start", ""),
     "evening": ("", "amb_evening"),
     "title_card": ("prologue", ""),
     "beat:tutorial_narrative_intro": ("prologue", ""),
@@ -449,13 +453,16 @@ def main():
             continue
         longs[name] = (found[0], lufs, quality, longest)
         credit(folder, f"music/{name}.ogg")
+    for name, sub in MADE.items():
+        longs[name] = None
+        credit(os.path.join(a.library, "Music/OpenGameArt", sub), f"music/{name}.ogg")
     if missing:
         sys.exit("Not in the library:\n  " + "\n  ".join(missing))
 
     os.makedirs(os.path.join(OUT, "sfx"), exist_ok=True)
     os.makedirs(os.path.join(OUT, "music"), exist_ok=True)
     with ThreadPoolExecutor(6) as pool:
-        waits = [pool.submit(make_long, a.ffmpeg, f, os.path.join(OUT, "music", n + ".ogg"), l, q, t) for n, (f, l, q, t) in longs.items()]
+        waits = [pool.submit(make_long, a.ffmpeg, row[0], os.path.join(OUT, "music", n + ".ogg"), *row[1:]) for n, row in longs.items() if row]
         waits += [pool.submit(make_sound, a.ffmpeg, f, os.path.join(OUT, "sfx", n), t) for n, (f, t) in jobs.items()]
         for w in waits:
             w.result()
@@ -466,9 +473,10 @@ def main():
 
     write_bank(sets, longs)
     with open(os.path.join(OUT, "SOURCES.md"), "w", encoding="utf8", newline="\n") as out:
-        out.write("# Sound and music sources\n\nEvery file here is CC0 1.0 (public domain). `tools/audio/build_sounds.py` trims them, "
+        out.write("# Sound and music sources\n\nEvery file here is CC0 1.0 (public domain), except the slide that opens `music/battle_start.ogg` and `music/boss_start.ogg`. `tools/audio/build_sounds.py` trims them, "
                   "sets their loudness and writes them as ogg.\n\n| Pack | Author | Page | Files |\n|---|---|---|---|\n")
         rows = [(*source_note(folder), sorted(files)) for folder, files in credits.items()]
+        rows.append((*SLIDE, [f"music/{n}.ogg" for n in MADE]))
         for title, author, page, files in sorted(rows):
             out.write(f"| {title} | {author} | {page} | {', '.join(files)} |\n")
     size = sum(os.path.getsize(os.path.join(OUT, d, f)) for d in ("sfx", "music") for f in os.listdir(os.path.join(OUT, d)))

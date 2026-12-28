@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=91 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=104 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/idle_1.png" id="idle_1"]
@@ -52,23 +52,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/run_3.png" id="run_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/run_4.png" id="run_4"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_1.png" id="chomp_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_2.png" id="chomp_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_3.png" id="chomp_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_4.png" id="chomp_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_5.png" id="chomp_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_1.png" id="savage_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_2.png" id="savage_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_3.png" id="savage_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_4.png" id="savage_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_5.png" id="savage_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_6.png" id="savage_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_7.png" id="savage_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_1.png" id="breach_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_2.png" id="breach_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3.png" id="breach_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_4.png" id="breach_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_5.png" id="breach_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_3.png" id="walk_3"]
@@ -85,6 +68,36 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_14.png" id="walk_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_15.png" id="walk_15"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/walk_16.png" id="walk_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_3m_1.png" id="chomp_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_3m_2.png" id="chomp_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_3m_3.png" id="chomp_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_3m_4.png" id="chomp_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_3m_5.png" id="chomp_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_3m_6.png" id="chomp_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_3m_7.png" id="chomp_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_3m_8.png" id="chomp_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_3m_9.png" id="chomp_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/chomp_3m_10.png" id="chomp_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3m_1.png" id="breach_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3m_2.png" id="breach_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3m_3.png" id="breach_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3m_4.png" id="breach_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3m_5.png" id="breach_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3m_6.png" id="breach_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3m_7.png" id="breach_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3m_8.png" id="breach_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3m_9.png" id="breach_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/breach_3m_10.png" id="breach_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_3m_1.png" id="savage_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_3m_2.png" id="savage_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_3m_3.png" id="savage_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_3m_4.png" id="savage_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_3m_5.png" id="savage_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_3m_6.png" id="savage_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_3m_7.png" id="savage_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_3m_8.png" id="savage_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_3m_9.png" id="savage_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/great_white_shark/savage_3m_10.png" id="savage_3m_10"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -185,35 +198,48 @@ animations = [{
 "speed": 24.0
 }, {
 "frames": [
-{"duration": 1.4, "texture": ExtResource("chomp_1")},
-{"duration": 1.8, "texture": ExtResource("chomp_2")},
-{"duration": 1.4, "texture": ExtResource("chomp_3")},
-{"duration": 2.0, "texture": ExtResource("chomp_4")},
-{"duration": 0.3, "texture": ExtResource("chomp_5")}
+{"duration": 0.6, "texture": ExtResource("chomp_3m_1")},
+{"duration": 0.7, "texture": ExtResource("chomp_3m_2")},
+{"duration": 1.7, "texture": ExtResource("chomp_3m_3")},
+{"duration": 0.8, "texture": ExtResource("chomp_3m_4")},
+{"duration": 0.4, "texture": ExtResource("chomp_3m_5")},
+{"duration": 1.1, "texture": ExtResource("chomp_3m_6")},
+{"duration": 0.7, "texture": ExtResource("chomp_3m_7")},
+{"duration": 1.7, "texture": ExtResource("chomp_3m_8")},
+{"duration": 0.9, "texture": ExtResource("chomp_3m_9")},
+{"duration": 0.6, "texture": ExtResource("chomp_3m_10")}
 ],
 "loop": false,
 "name": &"chomp",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.4, "texture": ExtResource("savage_1")},
-{"duration": 0.8, "texture": ExtResource("savage_2")},
-{"duration": 1.0, "texture": ExtResource("savage_3")},
-{"duration": 0.8, "texture": ExtResource("savage_4")},
-{"duration": 1.0, "texture": ExtResource("savage_5")},
-{"duration": 1.6, "texture": ExtResource("savage_6")},
-{"duration": 0.4, "texture": ExtResource("savage_7")}
+{"duration": 0.7, "texture": ExtResource("savage_3m_1")},
+{"duration": 1.6, "texture": ExtResource("savage_3m_2")},
+{"duration": 0.8, "texture": ExtResource("savage_3m_3")},
+{"duration": 0.5, "texture": ExtResource("savage_3m_4")},
+{"duration": 1.1, "texture": ExtResource("savage_3m_5")},
+{"duration": 0.5, "texture": ExtResource("savage_3m_6")},
+{"duration": 0.8, "texture": ExtResource("savage_3m_7")},
+{"duration": 0.5, "texture": ExtResource("savage_3m_8")},
+{"duration": 1.6, "texture": ExtResource("savage_3m_9")},
+{"duration": 0.6, "texture": ExtResource("savage_3m_10")}
 ],
 "loop": false,
 "name": &"savage",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.4, "texture": ExtResource("breach_1")},
-{"duration": 1.0, "texture": ExtResource("breach_2")},
-{"duration": 1.8, "texture": ExtResource("breach_3")},
-{"duration": 2.6, "texture": ExtResource("breach_4")},
-{"duration": 0.4, "texture": ExtResource("breach_5")}
+{"duration": 0.7, "texture": ExtResource("breach_3m_1")},
+{"duration": 0.6, "texture": ExtResource("breach_3m_2")},
+{"duration": 1.6, "texture": ExtResource("breach_3m_3")},
+{"duration": 0.8, "texture": ExtResource("breach_3m_4")},
+{"duration": 0.5, "texture": ExtResource("breach_3m_5")},
+{"duration": 1.1, "texture": ExtResource("breach_3m_6")},
+{"duration": 0.5, "texture": ExtResource("breach_3m_7")},
+{"duration": 1.7, "texture": ExtResource("breach_3m_8")},
+{"duration": 0.8, "texture": ExtResource("breach_3m_9")},
+{"duration": 0.6, "texture": ExtResource("breach_3m_10")}
 ],
 "loop": false,
 "name": &"breach",
@@ -230,19 +256,19 @@ ImpactFrame = 0
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/strafing-chomp"])
 Animation = &"chomp"
-ImpactFrame = 1
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_savage"]
 script = ExtResource("clip_script")
 Keys = Array[String](["savage"])
 Animation = &"savage"
-ImpactFrame = 2
+ImpactFrame = 4
 
 [sub_resource type="Resource" id="Clip_breach"]
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/breach"])
 Animation = &"breach"
-ImpactFrame = 2
+ImpactFrame = 5
 LeftPixels = 12
 
 [resource]

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "authoritative_source": "F:/dev/Pf2e.Core/Pf2e.Core/Spellcasting/Catalog/SpellCatalog.cs EnsureInitialized invokes the listed registration partials. Imported PF2e pack entries without a factory are excluded. Host additions are separate.",
-  "core_registered_count": 405,
+  "core_registered_count": 417,
   "host_action_count": 4,
   "spells": [
     {
@@ -50,6 +50,14 @@
       "aliases": [],
       "effect": "Your touch afflicts the target with an advanced form of scurvy, a mariner's disease stemming from improper nutrition.",
       "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Cond1\\Cond1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "agile-feet",
+      "name": "Agile Feet",
+      "aliases": [],
+      "effect": "Blessings quicken your feet and carry you over rough ground.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
       "availability": "Core registered; exposed through supported spell lists or feature grants"
     },
     {
@@ -197,11 +205,27 @@
       "availability": "Core registered; exposed through supported spell lists or feature grants"
     },
     {
+      "id": "appearance-of-wealth",
+      "name": "Appearance of Wealth",
+      "aliases": [],
+      "effect": "A vision of riches holds the eyes of those near it.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
       "id": "aqueous-orb",
       "name": "Aqueous Orb",
       "aliases": [],
       "effect": "A sphere of water 10 feet in diameter forms in an unoccupied space in range, either on the ground or on the surface of a liquid.",
       "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Zone2\\Zone2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "athletic-rush",
+      "name": "Athletic Rush",
+      "aliases": [],
+      "effect": "Your body fills with strength and speed.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
       "availability": "Core registered; exposed through supported spell lists or feature grants"
     },
     {
@@ -643,6 +667,14 @@
       "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
     },
     {
+      "id": "creative-splash",
+      "name": "Creative Splash",
+      "aliases": [],
+      "effect": "Random colours splash over an area.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
       "id": "crisis-of-faith",
       "name": "Crisis of Faith",
       "aliases": [],
@@ -738,6 +770,14 @@
       "aliases": [],
       "effect": "The target loses hearing; it must attempt a Fortitude save.",
       "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Dmg2\\Dmg2.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "deaths-call",
+      "name": "Death's Call",
+      "aliases": [],
+      "effect": "A death nearby gives you strength.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
       "availability": "Core registered; exposed through supported spell lists or feature grants"
     },
     {
@@ -2151,6 +2191,14 @@
       "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
     },
     {
+      "id": "overstuff",
+      "name": "Overstuff",
+      "aliases": [],
+      "effect": "Food and drink fill the target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
       "id": "overwhelming-memory",
       "name": "Overwhelming Memory",
       "aliases": [],
@@ -2332,6 +2380,14 @@
       "aliases": [],
       "effect": "A spray of heavy rocks flies through the air in front of you.",
       "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Move1\\Move1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "pushing-gust",
+      "name": "Pushing Gust",
+      "aliases": [],
+      "effect": "Wind pushes the target away.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
       "availability": "Core registered; exposed through supported spell lists or feature grants"
     },
     {
@@ -2707,6 +2763,14 @@
       "availability": "Core registered; exposed through supported spell lists or feature grants"
     },
     {
+      "id": "soothing-words",
+      "name": "Soothing Words",
+      "aliases": [],
+      "effect": "Calm words steady an ally's mind.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
       "id": "sound-body",
       "name": "Sound Body",
       "aliases": [],
@@ -3050,6 +3114,14 @@
       "availability": "Core registered; exposed through supported spell lists or feature grants"
     },
     {
+      "id": "tidal-surge",
+      "name": "Tidal Surge",
+      "aliases": [],
+      "effect": "A wave moves the target.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
       "id": "timber",
       "name": "Timber",
       "aliases": [
@@ -3124,6 +3196,14 @@
       "availability": "Core registered; exposed through supported spell lists or feature grants"
     },
     {
+      "id": "unimpeded-stride",
+      "name": "Unimpeded Stride",
+      "aliases": [],
+      "effect": "You escape magic that holds you, then Stride.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
       "id": "vampiric-feast",
       "name": "Vampiric Feast",
       "aliases": [],
@@ -3154,6 +3234,14 @@
       "effect": "Whenever you speak or make any other sound vocally, you can make your vocalization seem to originate from somewhere else within 60 feet, and you can change that apparent location freely as you vocalize.",
       "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Expl2\\Expl2.Meta.g.cs",
       "availability": "Core registered exploration spell; selectable when supported by the host spellbook"
+    },
+    {
+      "id": "vibrant-thorns",
+      "name": "Vibrant Thorns",
+      "aliases": [],
+      "effect": "Thorns cover your body.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
     },
     {
       "id": "vitality-lash",
@@ -3299,6 +3387,14 @@
       "aliases": [],
       "effect": "You surround yourself in a vortex of whirling colorful scarves of force that obfuscate you and disorient your foes.",
       "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Eff1\\Eff1.Rules.cs",
+      "availability": "Core registered; exposed through supported spell lists or feature grants"
+    },
+    {
+      "id": "whispering-quiet",
+      "name": "Whispering Quiet",
+      "aliases": [],
+      "effect": "Sounds in the area fall to a whisper.",
+      "source": "F:/dev/Pf2e.Core/Pf2e.Core\\Spellcasting\\Catalog\\Spells\\Domains\\LesserDomainSpells.cs",
       "availability": "Core registered; exposed through supported spell lists or feature grants"
     },
     {

@@ -28,6 +28,8 @@ static func write(data: Dictionary) -> String:
 			target += " " + e.door
 			if e.get("door_side", -1) >= 0:
 				target += " " + ScreenText.FACES[e.door_side]
+			if e.get("stands_open", false):
+				target += " open"
 		out.append("exit: %s -> %s" % [e.id, target])
 	for s in data.spots:
 		var size: Vector2i = s.get("size", Vector2i.ONE)

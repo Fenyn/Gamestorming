@@ -8,8 +8,9 @@
 ; light only her, and HandLight, BoardDay, DoorDay and LampBeam light everything but her.
 ; Air holds the dust, smoke, haze and draught (scripts/living/RoomAir.cs): turn them up or down there. tools/vfx/living_room/build.py
 ; writes their looks. tools/art/title/chapel_ceiling.gd builds the meshes from res://assets/models/scenery/title_chapel/
+; Gloom/Brightness makes the whole room a step darker or brighter; Aveline keeps her own light (scripts/living/RoomGloom.cs).
 
-[ext_resource type="PackedScene" path="res://scenes/looks/ward_loft.tscn" id="look"]
+[ext_resource type="PackedScene" path="res://scenes/looks/ward_chapel.tscn" id="look"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/chapel_room.tscn" id="room"]
 [ext_resource type="PackedScene" path="res://scenes/world/save_point.tscn" id="statue"]
 [ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]
@@ -57,22 +58,23 @@
 [ext_resource type="Script" path="res://scripts/living/CandleLight.cs" id="c_CandleLight"]
 [ext_resource type="Script" path="res://scripts/living/SlowGlow.cs" id="c_SlowGlow"]
 [ext_resource type="Script" path="res://scripts/living/LampWalker.cs" id="c_LampWalker"]
+[ext_resource type="Script" path="res://scripts/living/RoomGloom.cs" id="c_RoomGloom"]
 
 [sub_resource type="ShaderMaterial" id="glass"]
 shader = ExtResource("night")
 shader_parameter/atlas = ExtResource("atlas")
-shader_parameter/glass = Vector3(0.3, 0.33, 0.4)
+shader_parameter/glass = Vector3(0.15, 0.18, 0.27)
 
 [sub_resource type="ShaderMaterial" id="glass_west"]
 shader = ExtResource("night")
 shader_parameter/atlas = ExtResource("atlas")
-shader_parameter/glass = Vector3(0.17, 0.18, 0.21)
+shader_parameter/glass = Vector3(0.1, 0.115, 0.16)
 shader_parameter/broken = true
 
 [sub_resource type="ShaderMaterial" id="cracks_look"]
 shader = ExtResource("cracks")
-shader_parameter/colour = Color(0.95, 0.6, 0.28, 1)
-shader_parameter/strength = 0.8
+shader_parameter/colour = Color(0.95, 0.72, 0.48, 1)
+shader_parameter/strength = 0.3
 
 [sub_resource type="Gradient" id="glow_steps"]
 offsets = PackedFloat32Array(0, 0.25, 0.6, 1)
@@ -158,40 +160,52 @@ visible = false
 
 [node name="BoardDay" parent="Room/Lights"]
 light_cull_mask = 4294443007
-light_color = Color(0.66, 0.74, 0.88, 1)
-light_energy = 1.3
+light_color = Color(0.58, 0.64, 0.85, 1)
+light_energy = 0.45
 
 [node name="DoorDay" parent="Room/Lights"]
 light_cull_mask = 4294443007
-light_color = Color(0.66, 0.74, 0.88, 1)
-light_energy = 1.1
+light_color = Color(0.58, 0.64, 0.85, 1)
+light_energy = 0.35
 
 [node name="Fill" parent="Room/Lights"]
-light_color = Color(0.7, 0.74, 0.84, 1)
-light_energy = 0.4
+light_color = Color(0.6, 0.64, 0.82, 1)
+light_energy = 0.14
 
 [node name="AltarLight" parent="Room/Lamps" node_paths=PackedStringArray("Air")]
-light_energy = 1.3
+omni_attenuation = 1.3
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.45, 1.7)
+omni_range = 3.0
+light_color = Color(1, 0.86, 0.7, 1)
+light_energy = 1.35
 script = ExtResource("c_CandleLight")
 Air = NodePath("../../../Air")
 Flames = PackedInt32Array(1, 2, 3)
 GutterShare = 0.3
 
 [node name="StandLight" parent="Room/Lamps" node_paths=PackedStringArray("Air")]
-light_energy = 0.42
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.02, 1.5, 1.25)
+omni_range = 2.1
+light_color = Color(1, 0.84, 0.66, 1)
+light_energy = 0.75
 script = ExtResource("c_CandleLight")
 Air = NodePath("../../../Air")
 Flames = PackedInt32Array(0)
 GutterShare = 0.3
 
 [node name="StandLight2" parent="Room/Lamps" node_paths=PackedStringArray("Air")]
-light_energy = 0.36
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0.95, 0.85)
+omni_range = 1.9
+light_color = Color(1, 0.84, 0.66, 1)
+light_energy = 0.6
 script = ExtResource("c_CandleLight")
 Air = NodePath("../../../Air")
 Flames = PackedInt32Array(4, 5, 6)
 GutterShare = 0.35
 
 [node name="RoomAmbient" parent="Room"]
+ambient_color_energy = 0.31
+ambient_color = Color(0.42, 0.47, 0.66, 1)
 size = Vector3(7, 12, 9)
 
 [node name="SavePointStatue" parent="." instance=ExtResource("statue")]
@@ -214,16 +228,16 @@ mesh = SubResource("hand_quad")
 [node name="HandLight" type="OmniLight3D" parent="Aveline"]
 light_cull_mask = 4294443007
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 0, 1.15, 0.5)
-light_color = Color(0.66, 0.8, 1, 1)
-light_energy = 0.55
+light_color = Color(0.58, 0.76, 1, 1)
+light_energy = 0.7
 light_specular = 0.0
 omni_range = 2.2
 
 [node name="BeamOnHer" type="SpotLight3D" parent="."]
 light_cull_mask = 524288
 transform = Transform3D(0.87472, 0.29203, -0.38675, 0.00000, 0.79805, 0.60259, 0.48462, -0.52710, 0.69807, 0.40285, 3.9385, 3.2128)
-light_color = Color(1, 0.86, 0.7, 1)
-light_energy = 3.2
+light_color = Color(1, 0.9, 0.8, 1)
+light_energy = 0.3
 light_specular = 0.0
 shadow_enabled = true
 spot_range = 8.0
@@ -231,15 +245,15 @@ spot_angle = 12.0
 
 [node name="HandsOnHer" type="OmniLight3D" parent="Aveline"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16, 0.40)
-light_color = Color(0.7, 0.82, 1, 1)
-light_energy = 0.42
+light_color = Color(0.6, 0.78, 1, 1)
+light_energy = 0.5
 light_specular = 0.0
 light_cull_mask = 524288
 omni_range = 0.62
 
 [node name="WarmLeft" type="OmniLight3D" parent="Aveline"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0, 1.7, 0.35)
-light_color = Color(1, 0.74, 0.48, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.85, 0.6)
+light_color = Color(1, 0.83, 0.63, 1)
 light_energy = 0.5
 light_specular = 0.0
 light_cull_mask = 524288
@@ -268,8 +282,8 @@ mesh = ExtResource("ceiling_cracks")
 
 [node name="LampAbove" type="OmniLight3D" parent="Above"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, -0, 0, 1, 1.3, 4.3, 3)
-light_color = Color(1, 0.68, 0.38, 1)
-light_energy = 1.6
+light_color = Color(1, 0.8, 0.6, 1)
+light_energy = 0.2
 light_specular = 0.0
 shadow_enabled = true
 omni_range = 3.2
@@ -280,8 +294,8 @@ GutterDepth = 0.06
 [node name="LampBeam" type="SpotLight3D" parent="Above"]
 light_cull_mask = 4294443007
 transform = Transform3D(0.76259, 0.50204, -0.40794, -0, 0.63063, 0.77609, 0.64688, -0.59183, 0.48091, 0.40285, 3.9385, 3.2128)
-light_color = Color(1, 0.76, 0.5, 1)
-light_energy = 5.0
+light_color = Color(0.9, 0.9, 1, 1)
+light_energy = 0.25
 light_specular = 0.0
 shadow_enabled = true
 spot_range = 8.0
@@ -294,6 +308,7 @@ mesh = ExtResource("lamp_shaft")
 
 [node name="Air" type="Node3D" parent="."]
 script = ExtResource("c_RoomAir")
+Shaft = 0.22
 DustLooks = Array[ShaderMaterial]([ExtResource("m_dust_beam"), ExtResource("m_dust_room"), ExtResource("m_dust_near"), ExtResource("m_dust_fall_a"), ExtResource("m_dust_fall_b"), ExtResource("m_dust_fall_c"), ExtResource("m_dust_plume_a"), ExtResource("m_dust_plume_b"), ExtResource("m_dust_plume_c"), ExtResource("m_glow_motes")])
 ShaftLooks = Array[ShaderMaterial]([ExtResource("m_lamp_shaft")])
 SmokeLooks = Array[ShaderMaterial]([ExtResource("m_smoke")])
@@ -415,5 +430,12 @@ transform = Transform3D(1, 0, 0, 0, 0.97679, -0.21421, -0, 0.21421, 0.97679, 2, 
 current = true
 fov = 50.0
 far = 60.0
+
+[node name="Gloom" type="Node" parent="." node_paths=PackedStringArray("Lights", "AllRound")]
+script = ExtResource("c_RoomGloom")
+Brightness = 1.0
+Lights = [NodePath("../Room/Lights/BoardDay"), NodePath("../Room/Lights/DoorDay"), NodePath("../Room/Lights/Fill"), NodePath("../Room/Lamps/AltarLight"), NodePath("../Room/Lamps/StandLight"), NodePath("../Room/Lamps/StandLight2"), NodePath("../Above/LampAbove"), NodePath("../Above/LampBeam")]
+AllRound = NodePath("../Room/RoomAmbient")
+Glass = Array[ShaderMaterial]([SubResource("glass"), SubResource("glass_west")])
 
 [editable path="Room"]

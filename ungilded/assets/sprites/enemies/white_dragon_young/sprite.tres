@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=106 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=122 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/idle_1.png" id="idle_1"]
@@ -47,13 +47,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_1.png" id="tail_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_2.png" id="tail_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3.png" id="tail_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_4.png" id="tail_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_5.png" id="tail_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_6.png" id="tail_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_7.png" id="tail_7"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/breath_1.png" id="breath_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/breath_2.png" id="breath_2"]
@@ -80,22 +73,45 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/spray_3.png" id="spray_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/spray_4.png" id="spray_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/spray_5.png" id="spray_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_1.png" id="frenzy_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_2.png" id="frenzy_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_3.png" id="frenzy_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_4.png" id="frenzy_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy2_1.png" id="frenzy2_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy2_2.png" id="frenzy2_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy2_3.png" id="frenzy2_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_1.png" id="frenzy3_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_2.png" id="frenzy3_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_3.png" id="frenzy3_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_4.png" id="frenzy3_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/ice_1.png" id="ice_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/ice_2.png" id="ice_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/ice_3.png" id="ice_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/ice_4.png" id="ice_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/ice_5.png" id="ice_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_3m_1.png" id="frenzy_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_3m_2.png" id="frenzy_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_3m_3.png" id="frenzy_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_3m_4.png" id="frenzy_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_3m_5.png" id="frenzy_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_3m_6.png" id="frenzy_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_3m_7.png" id="frenzy_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy_3m_8.png" id="frenzy_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy2_3m_1.png" id="frenzy2_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy2_3m_2.png" id="frenzy2_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy2_3m_3.png" id="frenzy2_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy2_3m_4.png" id="frenzy2_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy2_3m_5.png" id="frenzy2_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy2_3m_6.png" id="frenzy2_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_3m_1.png" id="frenzy3_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_3m_2.png" id="frenzy3_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_3m_3.png" id="frenzy3_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_3m_4.png" id="frenzy3_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_3m_5.png" id="frenzy3_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_3m_6.png" id="frenzy3_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_3m_7.png" id="frenzy3_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_3m_8.png" id="frenzy3_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/frenzy3_3m_9.png" id="frenzy3_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3m_1.png" id="tail_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3m_2.png" id="tail_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3m_3.png" id="tail_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3m_4.png" id="tail_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3m_5.png" id="tail_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3m_6.png" id="tail_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3m_7.png" id="tail_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3m_8.png" id="tail_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3m_9.png" id="tail_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3m_10.png" id="tail_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/white_dragon_young/tail_3m_11.png" id="tail_3m_11"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -164,13 +180,17 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("tail_1")},
-{"duration": 0.7, "texture": ExtResource("tail_2")},
-{"duration": 1.1, "texture": ExtResource("tail_3")},
-{"duration": 1.2, "texture": ExtResource("tail_4")},
-{"duration": 0.8, "texture": ExtResource("tail_5")},
-{"duration": 0.7, "texture": ExtResource("tail_6")},
-{"duration": 0.4, "texture": ExtResource("tail_7")}
+{"duration": 0.7, "texture": ExtResource("tail_3m_1")},
+{"duration": 0.6, "texture": ExtResource("tail_3m_2")},
+{"duration": 1.6, "texture": ExtResource("tail_3m_3")},
+{"duration": 0.8, "texture": ExtResource("tail_3m_4")},
+{"duration": 0.4, "texture": ExtResource("tail_3m_5")},
+{"duration": 1, "texture": ExtResource("tail_3m_6")},
+{"duration": 0.5, "texture": ExtResource("tail_3m_7")},
+{"duration": 1.7, "texture": ExtResource("tail_3m_8")},
+{"duration": 0.7, "texture": ExtResource("tail_3m_9")},
+{"duration": 0.6, "texture": ExtResource("tail_3m_10")},
+{"duration": 0.5, "texture": ExtResource("tail_3m_11")}
 ],
 "loop": false,
 "name": &"tail",
@@ -220,29 +240,41 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.8, "texture": ExtResource("frenzy_1")},
-{"duration": 0.9, "texture": ExtResource("frenzy_2")},
-{"duration": 2.4, "texture": ExtResource("frenzy_3")},
-{"duration": 0.2, "texture": ExtResource("frenzy_4")}
+{"duration": 0.7, "texture": ExtResource("frenzy_3m_1")},
+{"duration": 0.6, "texture": ExtResource("frenzy_3m_2")},
+{"duration": 1.6, "texture": ExtResource("frenzy_3m_3")},
+{"duration": 0.8, "texture": ExtResource("frenzy_3m_4")},
+{"duration": 0.4, "texture": ExtResource("frenzy_3m_5")},
+{"duration": 1, "texture": ExtResource("frenzy_3m_6")},
+{"duration": 0.7, "texture": ExtResource("frenzy_3m_7")},
+{"duration": 0.5, "texture": ExtResource("frenzy_3m_8")}
 ],
 "loop": false,
 "name": &"frenzy",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.3, "texture": ExtResource("frenzy2_1")},
-{"duration": 2.6, "texture": ExtResource("frenzy2_2")},
-{"duration": 0.2, "texture": ExtResource("frenzy2_3")}
+{"duration": 0.5, "texture": ExtResource("frenzy2_3m_1")},
+{"duration": 1.2, "texture": ExtResource("frenzy2_3m_2")},
+{"duration": 0.4, "texture": ExtResource("frenzy2_3m_3")},
+{"duration": 1, "texture": ExtResource("frenzy2_3m_4")},
+{"duration": 0.6, "texture": ExtResource("frenzy2_3m_5")},
+{"duration": 0.5, "texture": ExtResource("frenzy2_3m_6")}
 ],
 "loop": false,
 "name": &"frenzy2",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.3, "texture": ExtResource("frenzy3_1")},
-{"duration": 2.6, "texture": ExtResource("frenzy3_2")},
-{"duration": 2.0, "texture": ExtResource("frenzy3_3")},
-{"duration": 0.4, "texture": ExtResource("frenzy3_4")}
+{"duration": 0.5, "texture": ExtResource("frenzy3_3m_1")},
+{"duration": 1.3, "texture": ExtResource("frenzy3_3m_2")},
+{"duration": 0.4, "texture": ExtResource("frenzy3_3m_3")},
+{"duration": 1.1, "texture": ExtResource("frenzy3_3m_4")},
+{"duration": 0.6, "texture": ExtResource("frenzy3_3m_5")},
+{"duration": 1.7, "texture": ExtResource("frenzy3_3m_6")},
+{"duration": 0.7, "texture": ExtResource("frenzy3_3m_7")},
+{"duration": 0.7, "texture": ExtResource("frenzy3_3m_8")},
+{"duration": 0.5, "texture": ExtResource("frenzy3_3m_9")}
 ],
 "loop": false,
 "name": &"frenzy3",
@@ -264,7 +296,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["tail"])
 Animation = &"tail"
-ImpactFrame = 2
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_breath"]
 script = ExtResource("clip_script")
@@ -289,19 +321,19 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/draconic-frenzy"])
 Animation = &"frenzy"
-ImpactFrame = 2
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_frenzy2"]
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/draconic-frenzy/2"])
 Animation = &"frenzy2"
-ImpactFrame = 1
+ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_frenzy3"]
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/draconic-frenzy/3"])
 Animation = &"frenzy3"
-ImpactFrame = 1
+ImpactFrame = 3
 
 [sub_resource type="Resource" id="Clip_ice"]
 script = ExtResource("clip_script")

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=49 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=64 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/idle_1.png" id="idle_1"]
@@ -6,18 +6,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/idle_3.png" id="idle_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/idle_4.png" id="idle_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/idle_5.png" id="idle_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_7.png" id="attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_8.png" id="attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hurt_4.png" id="hurt_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/run_1.png" id="run_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/run_2.png" id="run_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/run_3.png" id="run_3"]
@@ -27,45 +15,84 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/run_7.png" id="run_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/run_8.png" id="run_8"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_1.png" id="charge_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_2.png" id="charge_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3.png" id="charge_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_4.png" id="charge_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_5.png" id="charge_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_6.png" id="charge_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_7.png" id="charge_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_8.png" id="charge_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_9.png" id="charge_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_10.png" id="charge_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_11.png" id="charge_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_12.png" id="charge_12"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hunt_1.png" id="hunt_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hunt_2.png" id="hunt_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hunt_3.png" id="hunt_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hunt_4.png" id="hunt_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hunt_5.png" id="hunt_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_11.png" id="attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_12.png" id="attack_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_13.png" id="attack_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_14.png" id="attack_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_15.png" id="attack_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_16.png" id="attack_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_17.png" id="attack_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_18.png" id="attack_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/attack_3m_19.png" id="attack_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_1.png" id="charge_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_2.png" id="charge_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_3.png" id="charge_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_4.png" id="charge_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_5.png" id="charge_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_6.png" id="charge_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_7.png" id="charge_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_8.png" id="charge_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_9.png" id="charge_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_10.png" id="charge_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_11.png" id="charge_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_12.png" id="charge_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_13.png" id="charge_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_14.png" id="charge_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/charge_3m_15.png" id="charge_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/minotaur_hunter/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.6, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.9, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("attack_1")},
-{"duration": 0.7, "texture": ExtResource("attack_2")},
-{"duration": 1.3, "texture": ExtResource("attack_3")},
-{"duration": 0.5, "texture": ExtResource("attack_4")},
-{"duration": 0.9, "texture": ExtResource("attack_5")},
-{"duration": 1.2, "texture": ExtResource("attack_6")},
-{"duration": 0.8, "texture": ExtResource("attack_7")},
-{"duration": 0.5, "texture": ExtResource("attack_8")}
+{"duration": 0.4, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_2")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_6")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_7")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_10")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_11")},
+{"duration": 0.3, "texture": ExtResource("attack_3m_12")},
+{"duration": 1, "texture": ExtResource("attack_3m_13")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_14")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_15")},
+{"duration": 1.5, "texture": ExtResource("attack_3m_16")},
+{"duration": 0.5, "texture": ExtResource("attack_3m_17")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_18")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_19")}
 ],
 "loop": false,
 "name": &"attack",
@@ -97,18 +124,21 @@ animations = [{
 "speed": 24.0
 }, {
 "frames": [
-{"duration": 0.625, "texture": ExtResource("charge_1")},
-{"duration": 0.625, "texture": ExtResource("charge_2")},
-{"duration": 1.1, "texture": ExtResource("charge_3")},
-{"duration": 0.625, "texture": ExtResource("charge_4")},
-{"duration": 0.625, "texture": ExtResource("charge_5")},
-{"duration": 0.625, "texture": ExtResource("charge_6")},
-{"duration": 0.625, "texture": ExtResource("charge_7")},
-{"duration": 0.625, "texture": ExtResource("charge_8")},
-{"duration": 0.625, "texture": ExtResource("charge_9")},
-{"duration": 0.625, "texture": ExtResource("charge_10")},
-{"duration": 0.625, "texture": ExtResource("charge_11")},
-{"duration": 0.625, "texture": ExtResource("charge_12")}
+{"duration": 0.5, "texture": ExtResource("charge_3m_1")},
+{"duration": 0.5, "texture": ExtResource("charge_3m_2")},
+{"duration": 0.5, "texture": ExtResource("charge_3m_3")},
+{"duration": 1.6, "texture": ExtResource("charge_3m_4")},
+{"duration": 0.4, "texture": ExtResource("charge_3m_5")},
+{"duration": 0.4, "texture": ExtResource("charge_3m_6")},
+{"duration": 0.3, "texture": ExtResource("charge_3m_7")},
+{"duration": 1, "texture": ExtResource("charge_3m_8")},
+{"duration": 0.5, "texture": ExtResource("charge_3m_9")},
+{"duration": 0.6, "texture": ExtResource("charge_3m_10")},
+{"duration": 1.5, "texture": ExtResource("charge_3m_11")},
+{"duration": 0.5, "texture": ExtResource("charge_3m_12")},
+{"duration": 0.5, "texture": ExtResource("charge_3m_13")},
+{"duration": 0.5, "texture": ExtResource("charge_3m_14")},
+{"duration": 0.4, "texture": ExtResource("charge_3m_15")}
 ],
 "loop": false,
 "name": &"charge",
@@ -136,7 +166,7 @@ ImpactFrame = 0
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/powerful-charge"])
 Animation = &"charge"
-ImpactFrame = 2
+ImpactFrame = 7
 
 [sub_resource type="Resource" id="Clip_hunt"]
 script = ExtResource("clip_script")
@@ -150,7 +180,7 @@ Frames = SubResource("Frames")
 ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_run"), SubResource("Clip_charge"), SubResource("Clip_hunt")])
 IdleAnimation = &"rest"
 AttackAnimation = &"attack"
-AttackImpactFrame = 3
+AttackImpactFrame = 12
 
 HurtAnimation = &"hurt"
 PixelSize = 0.02

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=62 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=66 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/idle_1.png" id="idle_1"]
@@ -47,17 +47,21 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_1.png" id="shroud_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_2.png" id="shroud_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_3.png" id="shroud_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_4.png" id="shroud_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_5.png" id="shroud_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/fish_1.png" id="fish_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/fish_2.png" id="fish_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/fish_3.png" id="fish_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/fish_4.png" id="fish_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/fish_5.png" id="fish_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_3m_1.png" id="shroud_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_3m_2.png" id="shroud_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_3m_3.png" id="shroud_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_3m_4.png" id="shroud_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_3m_5.png" id="shroud_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_3m_6.png" id="shroud_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_3m_7.png" id="shroud_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_3m_8.png" id="shroud_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/shadow_giant/shroud_3m_9.png" id="shroud_3m_9"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -126,11 +130,15 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 0.9, "texture": ExtResource("shroud_1")},
-{"duration": 0.8, "texture": ExtResource("shroud_2")},
-{"duration": 2.6, "texture": ExtResource("shroud_3")},
-{"duration": 1.1, "texture": ExtResource("shroud_4")},
-{"duration": 0.4, "texture": ExtResource("shroud_5")}
+{"duration": 0.7, "texture": ExtResource("shroud_3m_1")},
+{"duration": 1.7, "texture": ExtResource("shroud_3m_2")},
+{"duration": 0.5, "texture": ExtResource("shroud_3m_3")},
+{"duration": 0.5, "texture": ExtResource("shroud_3m_4")},
+{"duration": 2.8, "texture": ExtResource("shroud_3m_5")},
+{"duration": 0.6, "texture": ExtResource("shroud_3m_6")},
+{"duration": 1.7, "texture": ExtResource("shroud_3m_7")},
+{"duration": 0.7, "texture": ExtResource("shroud_3m_8")},
+{"duration": 0.5, "texture": ExtResource("shroud_3m_9")}
 ],
 "loop": false,
 "name": &"shroud",
@@ -152,7 +160,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["shadowcloak"])
 Animation = &"shroud"
-ImpactFrame = 2
+ImpactFrame = 4
 
 [sub_resource type="Resource" id="Clip_fish"]
 script = ExtResource("clip_script")

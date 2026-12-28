@@ -44,7 +44,7 @@ public partial class SquadAssemblySpike
             };
             screen.ShowFaith("tharr");
             Press(assembly.Right.GetChildren().OfType<Button>().Single(button => Caption(button) == "Secondary deity"));
-            SelectChoice(assembly.Left, "Nethys"); SelectChoice(assembly.Right, "Magic");
+            SelectChoice(assembly.Left, "Thessora"); SelectChoice(assembly.Right, "Magic");
             Check("Syncretism frames the selected secondary domain spell separately",
                 Descendants<GrantedDetailPanel>(assembly.Right).Any(panel => panel.Card.Detail?.Id == "magics-vessel"));
             await Capture("cleric_syncretism_configuration.png");
@@ -52,7 +52,7 @@ public partial class SquadAssemblySpike
             saved = store.Load().BuildFor("tharr");
             var hero = PresetCharacters.BuildFreeplay(saved, progress.StartingLevel);
             Check("Syncretism selection saves its secondary deity and domain without replacing the primary",
-                saved.Deity == "aveline" && saved.SyncreticDeity == "nethys" && saved.SyncreticDomain == "magic"
+                saved.Deity == "aveline" && saved.SyncreticDeity == "thessora" && saved.SyncreticDomain == "magic"
                 && hero.BuildChoices.Deity.DefinitionId == "aveline" && hero.Features.ActiveFeatures.OfType<SyncretismFeature>().Any()
                 && hero.Spellcasting.LeveledSpells.Any(spell => spell.SpellId == "magics-vessel"));
 

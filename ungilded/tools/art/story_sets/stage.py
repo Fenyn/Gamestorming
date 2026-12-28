@@ -414,7 +414,7 @@ def tavern(irons=None):
         10: [face("magistrate", W), both("hold_player", "guard", "player_chained", 2.22, 3.71, E, .6), pose("hold_player", "release"), go("guard", (1.5, 4.45), face=E, speed=.8, keep=True, delay=.75), shot(4.35, 3.2, 6.9, 16, 2, .85), face("father", "magistrate", 6.), beat(1.)],
         # The last round: no toast. The Father fills his own cup and drinks, and the Magistrate's hand trembles. As he says that it is time
         # he sets his cup down, once the Father's hand is off the bar, and goes.
-        11: (lambda p: (lambda d: (lambda t: [*along(2.8, 3.2, 8.), piece("Fire", seconds=5., energy=1.5), face("magistrate", E), face("father", W), pour(.5, cups=1), up("father", "CupFather", round(p + .2, 2)), pose("magistrate", "cup_tremble", round(d - .3, 2)),
+        11: (lambda p: (lambda d: (lambda t: [*along(2.8, 3.2, 8.), piece("Fire", seconds=5., energy=4.4), piece("FirePeople", seconds=5., energy=1.5), face("magistrate", E), face("father", W), pour(.5, cups=1), up("father", "CupFather", round(p + .2, 2)), pose("magistrate", "cup_tremble", round(d - .3, 2)),
              pose("father", "drink", d, marks={-1: [pose("father", "cup"), *down("father", "CupFather", .2)]}), *down("magistrate", "CupMagistrate", round(t + 1., 2)), go("magistrate", *OUT, face=W, speed=1.2, delay=round(t + 1. + length("magistrate", "cup_down", .9) + .3, 2)), beat(t)])
              (round(d + length("father", "drink") + .1, 2)))(round(p + .2 + lift + .3, 2)))(.5 + length("father", "pour")),
         # Farewells, at the end of the bar. He goes there, she comes to meet him, and the Cleric after her.

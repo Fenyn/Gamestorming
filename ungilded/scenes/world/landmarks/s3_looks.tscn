@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="thing"]
+
+[node name="Looks" type="Node3D"]
+
+[node name="sewer_stool" parent="." instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 1.3)
+ReachSize = Vector3(1.2, 1.6, 1.8)
+
+[node name="sewer_post" parent="." instance=ExtResource("thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 3.3)
+ReachSize = Vector3(1.2, 1.6, 2)

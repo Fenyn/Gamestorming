@@ -31,11 +31,11 @@ public partial class CinemaTextBox : PanelContainer
         Portrait = GetNode<PortraitView>("%CinemaPortrait");
         _frame = GetNode<Control>("%CinemaFrame");
         _screen = GetViewport();
-        _screen.SizeChanged += Fit;
+        _screen.SizeChanged += Refit;
         MinimumSizeChanged += Arrange;
     }
 
-    public override void _ExitTree() => _screen.SizeChanged -= Fit;
+    public override void _ExitTree() => _screen.SizeChanged -= Refit;
 
     public void Place(TextPlacement place, bool portrait)
     {
@@ -43,14 +43,18 @@ public partial class CinemaTextBox : PanelContainer
         _frame.Visible = portrait;
     }
 
-    /// <summary>Size the box to the text it holds and put it in its place.</summary>
-    public void Fit()
+    private int _textSize;
+
+    private void Refit() => Fit(_textSize);
+
+    /// <summary>Size the box to the text it holds, drawn at <paramref name="size"/>, and put it in its place.</summary>
+    public void Fit(int size)
     {
+        _textSize = size;
         if (_place == null || !Visible) return;
         var screen = GetViewportRect().Size;
         float room = screen.X * _place.MaxWidth - WidthBesideText() - WidthSlack;
         var font = Text.GetThemeFont("normal_font");
-        int size = Text.GetThemeFontSize("normal_font_size");
         string text = Text.GetParsedText();
         float width = Mathf.Min(TextFit.Width(font, text, size), room);
         width = TextFit.Narrowest(width, at => TextFit.Rows(font, text, at + 1f, size));

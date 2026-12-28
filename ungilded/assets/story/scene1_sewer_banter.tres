@@ -118,16 +118,21 @@ Speaker = "The Player"
 Text = "The old man is too busy trying to turn rusted horseshoes to coin. We have until twilight."
 Emotion = 6
 
+[sub_resource type="Resource" id="l12_sigh"]
+script = ExtResource("2_line")
+Text = "Your friend heaves a sigh that echoes down the tunnel."
+IsNarration = true
+StageCues = Array[ExtResource("4_cue")]([SubResource("face_player_ahead"), SubResource("shot_ahead")])
+
 [sub_resource type="Resource" id="l12"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "*sigh* Then may Aveline grant us haste."
+Text = "Then may [faith]Aveline[/faith] grant us haste."
 Emotion = 9
-StageCues = Array[ExtResource("4_cue")]([SubResource("face_player_ahead"), SubResource("shot_ahead")])
 
 [resource]
 script = ExtResource("1_seq")
 Id = "tutorial_scene1_sewer_banter"
-Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l03"), SubResource("l10"), SubResource("l11"), SubResource("l12")])
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l03"), SubResource("l10"), SubResource("l11"), SubResource("l12_sigh"), SubResource("l12")])
 Backdrop = 2
 CutsceneSet = ExtResource("3_set")

@@ -94,6 +94,7 @@ __pycache__/
 !/ungilded/scripts/dev/SpellVfxRange.Auras.cs*
 !/ungilded/scripts/dev/SpellVfxRange.Hd.cs*
 !/ungilded/scripts/dev/SpellVfxRange.Monsters.cs*
+!/ungilded/scripts/dev/SpellVfxRange.Reel.cs*
 !/ungilded/scripts/dev/WardJump.cs*
 !/ungilded/scripts/dev/WardPlay.cs*
 /ungilded/**/*.bak

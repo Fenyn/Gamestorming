@@ -8,6 +8,13 @@ namespace Ungilded.Combat;
 
 public partial class CombatScene
 {
+    /// <summary>The lantern on a board it lights alone, as in the story sewer (scenes/world/field.tscn), with a little more reach, and
+    /// lighter shadows so that a creature in one still reads.</summary>
+    private static readonly HandLantern.FigureLight StoryLantern = new(3.6f, 1.0f, 0.5f, 0.6f);
+
+    /// <summary>The blur past the board's sharp ground there.</summary>
+    private const float StoryBlur = 0.02f;
+
     /// <summary>Give the rules the board's lights: the look's ambient level, the torches its
     /// dressing hung, and each carried lantern bound to its carrier. Runs after the terrain build
     /// and the unit spawn, so the lights match what the player sees.</summary>
@@ -24,8 +31,11 @@ public partial class CombatScene
             {
                 carried.Add((unit, rule.ToSource()));
                 lantern.LightsRoom = LanternOnly;
+                // For the eye alone: the rules read the lantern's own radii.
+                if (LanternOnly) lantern.ThrowFigures(StoryLantern);
                 if (look != null && look.OpenLantern != Godot.Colors.Black) lantern.BurnInOpen(look);
             }
+        if (LanternOnly && look?.Environment.CameraAttributes is Godot.CameraAttributesPractical lens) lens.DofBlurAmount = StoryBlur;
         _session.DrawsPackLights = !LanternOnly;
         _session.InstallLighting(ambient, placed, carried);
         GetNode<BoardLightView>("%BoardLights").SetDrawnElsewhere(placed.Select(light => light.Item2).Concat(carried.Select(light => light.Item2)));

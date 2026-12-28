@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="ThreeMarkLook" format=3]
+
+[ext_resource type="Script" path="res://scripts/fx/ThreeMarkLook.cs" id="1"]
+
+[sub_resource type="Gradient" id="colour"]
+offsets = PackedFloat32Array(0, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="Curve" id="energy"]
+_data = [Vector2(0, 0.4), 0.0, 6.0, 1, 1, Vector2(0.1, 1), 6.0, -1.3333, 1, 1, Vector2(0.4, 0.6), -1.3333, -1.0, 1, 1, Vector2(1, 0), -1.0, 0.0, 1, 1]
+point_count = 4
+
+[resource]
+script = ExtResource("1")
+LightColour = SubResource("colour")
+LightEnergy = SubResource("energy")
+Tint = 2
+Body = 6
+BodyCover = 0.7
+BodySeconds = Vector3(0.12, 3.4, 1.4)
+BodyHeatSeconds = 3.0
+LightPeak = 3.0
+LightSeconds = 1.3
+LightRange = 7.0
+LightHeight = 1.1
+Ground = 16
+GroundOpacity = 0.75
+GroundHeatSeconds = 2.0
+GroundSeconds = Vector3(4.0, 4.0, 12.0)
+FaintShare = 0.35

@@ -272,7 +272,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/obj2_sfx100v2_stones_02_20.ogg" id="t266"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/obj2_sfx100v2_stones_03_20.ogg" id="t267"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/obj2_sfx100v2_thunder_01_26.ogg" id="t268"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/obj_gong_02_20.ogg" id="t269"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/mix_fight_start_20.ogg" id="t269"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/obj_paper_01_20.ogg" id="t270"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/obj_paper_03_20.ogg" id="t271"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/obj_paper_04_20.ogg" id="t272"]
@@ -1822,11 +1822,11 @@ Ambience = "res://assets/audio/music/amb_drips.ogg"
 
 [sub_resource type="Resource" id="c_battle"]
 script = ExtResource("SceneScore")
-Music = "res://assets/audio/music/battle.ogg"
+Music = "res://assets/audio/music/battle_start.ogg"
 
 [sub_resource type="Resource" id="c_boss"]
 script = ExtResource("SceneScore")
-Music = "res://assets/audio/music/boss.ogg"
+Music = "res://assets/audio/music/boss_start.ogg"
 
 [sub_resource type="Resource" id="c_evening"]
 script = ExtResource("SceneScore")

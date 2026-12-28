@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+; The neighbour's one room: the loft's look, and the Friend's lantern burns in it.
+
+[ext_resource type="PackedScene" path="res://scenes/looks/ward_loft.tscn" id="loft"]
+
+[node name="WardHomeLook" instance=ExtResource("loft")]
+OpenLantern = Color(0.3, 0.215, 0.14, 1)

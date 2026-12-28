@@ -7,7 +7,6 @@ public partial class AttackAccent : OneShotFx
 {
     [Export] public bool Bite { get; set; }
     [Export] public float HeightFraction { get; set; } = 0.65f;
-    [Export] public float ForwardDistance { get; set; } = 0.35f;
     public Vector3 Direction { get; set; } = Vector3.Right;
 
     protected override void Build(Tween tween)

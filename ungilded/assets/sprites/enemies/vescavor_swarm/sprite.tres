@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=592 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=565 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteRow.cs" id="row"]
@@ -11,20 +11,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_1.png" id="attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_2.png" id="attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3.png" id="attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_4.png" id="attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_5.png" id="attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_6.png" id="attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_7.png" id="attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_8.png" id="attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_9.png" id="attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_10.png" id="attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_11.png" id="attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_12.png" id="attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_13.png" id="attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_14.png" id="attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/idle_1.png" id="idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/idle_2.png" id="idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/idle_3.png" id="idle_3"]
@@ -57,20 +43,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_hurt_6.png" id="front_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_hurt_7.png" id="front_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_hurt_8.png" id="front_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_1.png" id="front_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_2.png" id="front_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3.png" id="front_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_4.png" id="front_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_5.png" id="front_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_6.png" id="front_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_7.png" id="front_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_8.png" id="front_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_9.png" id="front_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_10.png" id="front_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_11.png" id="front_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_12.png" id="front_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_13.png" id="front_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_14.png" id="front_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_idle_1.png" id="front_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_idle_2.png" id="front_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_idle_3.png" id="front_idle_3"]
@@ -103,20 +75,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_hurt_6.png" id="middle_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_hurt_7.png" id="middle_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_hurt_8.png" id="middle_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_1.png" id="middle_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_2.png" id="middle_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3.png" id="middle_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_4.png" id="middle_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_5.png" id="middle_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_6.png" id="middle_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_7.png" id="middle_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_8.png" id="middle_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_9.png" id="middle_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_10.png" id="middle_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_11.png" id="middle_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_12.png" id="middle_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_13.png" id="middle_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_14.png" id="middle_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_idle_1.png" id="middle_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_idle_2.png" id="middle_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_idle_3.png" id="middle_idle_3"]
@@ -149,20 +107,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_hurt_6.png" id="back_hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_hurt_7.png" id="back_hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_hurt_8.png" id="back_hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_1.png" id="back_attack_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_2.png" id="back_attack_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3.png" id="back_attack_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_4.png" id="back_attack_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_5.png" id="back_attack_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_6.png" id="back_attack_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_7.png" id="back_attack_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_8.png" id="back_attack_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_9.png" id="back_attack_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_10.png" id="back_attack_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_11.png" id="back_attack_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_12.png" id="back_attack_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_13.png" id="back_attack_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_14.png" id="back_attack_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_idle_1.png" id="back_idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_idle_2.png" id="back_idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_idle_3.png" id="back_idle_3"]
@@ -187,118 +131,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_idle_22.png" id="back_idle_22"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_idle_23.png" id="back_idle_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_idle_24.png" id="back_idle_24"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_1.png" id="gibber_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_2.png" id="gibber_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3.png" id="gibber_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_4.png" id="gibber_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_5.png" id="gibber_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_6.png" id="gibber_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_7.png" id="gibber_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_8.png" id="gibber_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_9.png" id="gibber_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_10.png" id="gibber_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_11.png" id="gibber_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_12.png" id="gibber_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_13.png" id="gibber_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_14.png" id="gibber_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_15.png" id="gibber_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_16.png" id="gibber_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_17.png" id="gibber_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_18.png" id="gibber_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_19.png" id="gibber_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_20.png" id="gibber_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_1.png" id="front_gibber_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_2.png" id="front_gibber_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3.png" id="front_gibber_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_4.png" id="front_gibber_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_5.png" id="front_gibber_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_6.png" id="front_gibber_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_7.png" id="front_gibber_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_8.png" id="front_gibber_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_9.png" id="front_gibber_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_10.png" id="front_gibber_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_11.png" id="front_gibber_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_12.png" id="front_gibber_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_13.png" id="front_gibber_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_14.png" id="front_gibber_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_15.png" id="front_gibber_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_16.png" id="front_gibber_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_17.png" id="front_gibber_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_18.png" id="front_gibber_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_19.png" id="front_gibber_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_20.png" id="front_gibber_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_1.png" id="middle_gibber_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_2.png" id="middle_gibber_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3.png" id="middle_gibber_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_4.png" id="middle_gibber_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_5.png" id="middle_gibber_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_6.png" id="middle_gibber_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_7.png" id="middle_gibber_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_8.png" id="middle_gibber_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_9.png" id="middle_gibber_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_10.png" id="middle_gibber_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_11.png" id="middle_gibber_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_12.png" id="middle_gibber_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_13.png" id="middle_gibber_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_14.png" id="middle_gibber_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_15.png" id="middle_gibber_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_16.png" id="middle_gibber_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_17.png" id="middle_gibber_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_18.png" id="middle_gibber_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_19.png" id="middle_gibber_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_20.png" id="middle_gibber_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_1.png" id="back_gibber_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_2.png" id="back_gibber_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3.png" id="back_gibber_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_4.png" id="back_gibber_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_5.png" id="back_gibber_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_6.png" id="back_gibber_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_7.png" id="back_gibber_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_8.png" id="back_gibber_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_9.png" id="back_gibber_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_10.png" id="back_gibber_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_11.png" id="back_gibber_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_12.png" id="back_gibber_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_13.png" id="back_gibber_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_14.png" id="back_gibber_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_15.png" id="back_gibber_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_16.png" id="back_gibber_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_17.png" id="back_gibber_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_18.png" id="back_gibber_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_19.png" id="back_gibber_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_20.png" id="back_gibber_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_1.png" id="drop_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_2.png" id="drop_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_3.png" id="drop_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_4.png" id="drop_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_5.png" id="drop_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_6.png" id="drop_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_7.png" id="drop_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_8.png" id="drop_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_1.png" id="front_drop_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_2.png" id="front_drop_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_3.png" id="front_drop_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_4.png" id="front_drop_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_5.png" id="front_drop_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_6.png" id="front_drop_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_7.png" id="front_drop_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_8.png" id="front_drop_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_1.png" id="middle_drop_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_2.png" id="middle_drop_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_3.png" id="middle_drop_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_4.png" id="middle_drop_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_5.png" id="middle_drop_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_6.png" id="middle_drop_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_7.png" id="middle_drop_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_8.png" id="middle_drop_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_1.png" id="back_drop_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_2.png" id="back_drop_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_3.png" id="back_drop_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_4.png" id="back_drop_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_5.png" id="back_drop_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_6.png" id="back_drop_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_7.png" id="back_drop_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_8.png" id="back_drop_8"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/eat_1.png" id="eat_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/eat_2.png" id="eat_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/eat_3.png" id="eat_3"]
@@ -355,102 +187,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_rise_4.png" id="back_rise_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_rise_5.png" id="back_rise_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_rise_6.png" id="back_rise_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_1.png" id="maw_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_2.png" id="maw_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3.png" id="maw_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_4.png" id="maw_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_5.png" id="maw_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_6.png" id="maw_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_7.png" id="maw_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_8.png" id="maw_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_9.png" id="maw_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_10.png" id="maw_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_11.png" id="maw_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_12.png" id="maw_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_13.png" id="maw_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_14.png" id="maw_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_15.png" id="maw_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_16.png" id="maw_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_17.png" id="maw_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_18.png" id="maw_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_19.png" id="maw_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_20.png" id="maw_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_21.png" id="maw_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_22.png" id="maw_22"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_23.png" id="maw_23"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_24.png" id="maw_24"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_1.png" id="front_maw_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_2.png" id="front_maw_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3.png" id="front_maw_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_4.png" id="front_maw_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_5.png" id="front_maw_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_6.png" id="front_maw_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_7.png" id="front_maw_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_8.png" id="front_maw_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_9.png" id="front_maw_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_10.png" id="front_maw_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_11.png" id="front_maw_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_12.png" id="front_maw_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_13.png" id="front_maw_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_14.png" id="front_maw_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_15.png" id="front_maw_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_16.png" id="front_maw_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_17.png" id="front_maw_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_18.png" id="front_maw_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_19.png" id="front_maw_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_20.png" id="front_maw_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_21.png" id="front_maw_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_22.png" id="front_maw_22"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_23.png" id="front_maw_23"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_24.png" id="front_maw_24"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_1.png" id="middle_maw_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_2.png" id="middle_maw_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3.png" id="middle_maw_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_4.png" id="middle_maw_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_5.png" id="middle_maw_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_6.png" id="middle_maw_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_7.png" id="middle_maw_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_8.png" id="middle_maw_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_9.png" id="middle_maw_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_10.png" id="middle_maw_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_11.png" id="middle_maw_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_12.png" id="middle_maw_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_13.png" id="middle_maw_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_14.png" id="middle_maw_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_15.png" id="middle_maw_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_16.png" id="middle_maw_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_17.png" id="middle_maw_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_18.png" id="middle_maw_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_19.png" id="middle_maw_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_20.png" id="middle_maw_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_21.png" id="middle_maw_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_22.png" id="middle_maw_22"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_23.png" id="middle_maw_23"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_24.png" id="middle_maw_24"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_1.png" id="back_maw_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_2.png" id="back_maw_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3.png" id="back_maw_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_4.png" id="back_maw_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_5.png" id="back_maw_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_6.png" id="back_maw_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_7.png" id="back_maw_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_8.png" id="back_maw_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_9.png" id="back_maw_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_10.png" id="back_maw_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_11.png" id="back_maw_11"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_12.png" id="back_maw_12"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_13.png" id="back_maw_13"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_14.png" id="back_maw_14"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_15.png" id="back_maw_15"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_16.png" id="back_maw_16"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_17.png" id="back_maw_17"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_18.png" id="back_maw_18"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_19.png" id="back_maw_19"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_20.png" id="back_maw_20"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_21.png" id="back_maw_21"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_22.png" id="back_maw_22"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_23.png" id="back_maw_23"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_24.png" id="back_maw_24"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_walk_1.png" id="front_walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_walk_2.png" id="front_walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_walk_3.png" id="front_walk_3"]
@@ -579,6 +315,242 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/walk_30.png" id="walk_30"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/walk_31.png" id="walk_31"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/walk_32.png" id="walk_32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3m_1.png" id="attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3m_2.png" id="attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3m_3.png" id="attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3m_4.png" id="attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3m_5.png" id="attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3m_6.png" id="attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3m_7.png" id="attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3m_8.png" id="attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3m_9.png" id="attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3m_10.png" id="attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/attack_3m_11.png" id="attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3m_1.png" id="front_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3m_2.png" id="front_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3m_3.png" id="front_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3m_4.png" id="front_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3m_5.png" id="front_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3m_6.png" id="front_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3m_7.png" id="front_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3m_8.png" id="front_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3m_9.png" id="front_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3m_10.png" id="front_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_attack_3m_11.png" id="front_attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3m_1.png" id="middle_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3m_2.png" id="middle_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3m_3.png" id="middle_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3m_4.png" id="middle_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3m_5.png" id="middle_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3m_6.png" id="middle_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3m_7.png" id="middle_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3m_8.png" id="middle_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3m_9.png" id="middle_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3m_10.png" id="middle_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_attack_3m_11.png" id="middle_attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3m_1.png" id="back_attack_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3m_2.png" id="back_attack_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3m_3.png" id="back_attack_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3m_4.png" id="back_attack_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3m_5.png" id="back_attack_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3m_6.png" id="back_attack_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3m_7.png" id="back_attack_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3m_8.png" id="back_attack_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3m_9.png" id="back_attack_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3m_10.png" id="back_attack_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_attack_3m_11.png" id="back_attack_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_3m_1.png" id="drop_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_3m_2.png" id="drop_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_3m_3.png" id="drop_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_3m_4.png" id="drop_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_3m_5.png" id="drop_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_3m_6.png" id="drop_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/drop_3m_7.png" id="drop_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_3m_1.png" id="front_drop_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_3m_2.png" id="front_drop_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_3m_3.png" id="front_drop_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_3m_4.png" id="front_drop_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_3m_5.png" id="front_drop_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_3m_6.png" id="front_drop_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_drop_3m_7.png" id="front_drop_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_3m_1.png" id="middle_drop_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_3m_2.png" id="middle_drop_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_3m_3.png" id="middle_drop_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_3m_4.png" id="middle_drop_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_3m_5.png" id="middle_drop_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_3m_6.png" id="middle_drop_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_drop_3m_7.png" id="middle_drop_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_3m_1.png" id="back_drop_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_3m_2.png" id="back_drop_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_3m_3.png" id="back_drop_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_3m_4.png" id="back_drop_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_3m_5.png" id="back_drop_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_3m_6.png" id="back_drop_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_drop_3m_7.png" id="back_drop_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_1.png" id="gibber_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_2.png" id="gibber_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_3.png" id="gibber_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_4.png" id="gibber_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_5.png" id="gibber_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_6.png" id="gibber_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_7.png" id="gibber_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_8.png" id="gibber_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_9.png" id="gibber_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_10.png" id="gibber_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_11.png" id="gibber_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_12.png" id="gibber_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_13.png" id="gibber_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_14.png" id="gibber_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_15.png" id="gibber_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_16.png" id="gibber_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_17.png" id="gibber_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_18.png" id="gibber_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_19.png" id="gibber_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/gibber_3m_20.png" id="gibber_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_1.png" id="front_gibber_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_2.png" id="front_gibber_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_3.png" id="front_gibber_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_4.png" id="front_gibber_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_5.png" id="front_gibber_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_6.png" id="front_gibber_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_7.png" id="front_gibber_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_8.png" id="front_gibber_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_9.png" id="front_gibber_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_10.png" id="front_gibber_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_11.png" id="front_gibber_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_12.png" id="front_gibber_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_13.png" id="front_gibber_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_14.png" id="front_gibber_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_15.png" id="front_gibber_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_16.png" id="front_gibber_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_17.png" id="front_gibber_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_18.png" id="front_gibber_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_19.png" id="front_gibber_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_gibber_3m_20.png" id="front_gibber_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_1.png" id="middle_gibber_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_2.png" id="middle_gibber_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_3.png" id="middle_gibber_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_4.png" id="middle_gibber_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_5.png" id="middle_gibber_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_6.png" id="middle_gibber_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_7.png" id="middle_gibber_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_8.png" id="middle_gibber_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_9.png" id="middle_gibber_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_10.png" id="middle_gibber_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_11.png" id="middle_gibber_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_12.png" id="middle_gibber_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_13.png" id="middle_gibber_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_14.png" id="middle_gibber_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_15.png" id="middle_gibber_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_16.png" id="middle_gibber_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_17.png" id="middle_gibber_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_18.png" id="middle_gibber_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_19.png" id="middle_gibber_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_gibber_3m_20.png" id="middle_gibber_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_1.png" id="back_gibber_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_2.png" id="back_gibber_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_3.png" id="back_gibber_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_4.png" id="back_gibber_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_5.png" id="back_gibber_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_6.png" id="back_gibber_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_7.png" id="back_gibber_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_8.png" id="back_gibber_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_9.png" id="back_gibber_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_10.png" id="back_gibber_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_11.png" id="back_gibber_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_12.png" id="back_gibber_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_13.png" id="back_gibber_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_14.png" id="back_gibber_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_15.png" id="back_gibber_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_16.png" id="back_gibber_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_17.png" id="back_gibber_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_18.png" id="back_gibber_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_19.png" id="back_gibber_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_gibber_3m_20.png" id="back_gibber_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_1.png" id="maw_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_2.png" id="maw_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_3.png" id="maw_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_4.png" id="maw_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_5.png" id="maw_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_6.png" id="maw_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_7.png" id="maw_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_8.png" id="maw_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_9.png" id="maw_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_10.png" id="maw_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_11.png" id="maw_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_12.png" id="maw_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_13.png" id="maw_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_14.png" id="maw_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_15.png" id="maw_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_16.png" id="maw_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_17.png" id="maw_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_18.png" id="maw_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_19.png" id="maw_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_20.png" id="maw_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/maw_3m_21.png" id="maw_3m_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_1.png" id="front_maw_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_2.png" id="front_maw_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_3.png" id="front_maw_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_4.png" id="front_maw_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_5.png" id="front_maw_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_6.png" id="front_maw_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_7.png" id="front_maw_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_8.png" id="front_maw_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_9.png" id="front_maw_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_10.png" id="front_maw_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_11.png" id="front_maw_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_12.png" id="front_maw_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_13.png" id="front_maw_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_14.png" id="front_maw_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_15.png" id="front_maw_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_16.png" id="front_maw_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_17.png" id="front_maw_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_18.png" id="front_maw_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_19.png" id="front_maw_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_20.png" id="front_maw_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/front_maw_3m_21.png" id="front_maw_3m_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_1.png" id="middle_maw_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_2.png" id="middle_maw_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_3.png" id="middle_maw_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_4.png" id="middle_maw_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_5.png" id="middle_maw_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_6.png" id="middle_maw_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_7.png" id="middle_maw_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_8.png" id="middle_maw_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_9.png" id="middle_maw_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_10.png" id="middle_maw_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_11.png" id="middle_maw_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_12.png" id="middle_maw_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_13.png" id="middle_maw_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_14.png" id="middle_maw_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_15.png" id="middle_maw_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_16.png" id="middle_maw_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_17.png" id="middle_maw_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_18.png" id="middle_maw_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_19.png" id="middle_maw_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_20.png" id="middle_maw_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/middle_maw_3m_21.png" id="middle_maw_3m_21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_1.png" id="back_maw_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_2.png" id="back_maw_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_3.png" id="back_maw_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_4.png" id="back_maw_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_5.png" id="back_maw_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_6.png" id="back_maw_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_7.png" id="back_maw_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_8.png" id="back_maw_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_9.png" id="back_maw_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_10.png" id="back_maw_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_11.png" id="back_maw_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_12.png" id="back_maw_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_13.png" id="back_maw_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_14.png" id="back_maw_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_15.png" id="back_maw_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_16.png" id="back_maw_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_17.png" id="back_maw_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_18.png" id="back_maw_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_19.png" id="back_maw_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_20.png" id="back_maw_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/vescavor_swarm/back_maw_3m_21.png" id="back_maw_3m_21"]
 
 [sub_resource type="SpriteFrames" id="whole_frames"]
 animations = [{
@@ -635,20 +607,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("attack_1")},
-{"duration": 0.6, "texture": ExtResource("attack_2")},
-{"duration": 0.5, "texture": ExtResource("attack_3")},
-{"duration": 0.5, "texture": ExtResource("attack_4")},
-{"duration": 0.5, "texture": ExtResource("attack_5")},
-{"duration": 0.5, "texture": ExtResource("attack_6")},
-{"duration": 0.5, "texture": ExtResource("attack_7")},
-{"duration": 0.6, "texture": ExtResource("attack_8")},
-{"duration": 0.6, "texture": ExtResource("attack_9")},
-{"duration": 0.5, "texture": ExtResource("attack_10")},
-{"duration": 0.5, "texture": ExtResource("attack_11")},
-{"duration": 0.5, "texture": ExtResource("attack_12")},
-{"duration": 0.5, "texture": ExtResource("attack_13")},
-{"duration": 0.5, "texture": ExtResource("attack_14")}
+{"duration": 0.7, "texture": ExtResource("attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("attack_3m_5")},
+{"duration": 1, "texture": ExtResource("attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -685,40 +654,39 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("gibber_1")},
-{"duration": 1.0, "texture": ExtResource("gibber_2")},
-{"duration": 1.0, "texture": ExtResource("gibber_3")},
-{"duration": 1.0, "texture": ExtResource("gibber_4")},
-{"duration": 1.0, "texture": ExtResource("gibber_5")},
-{"duration": 1.0, "texture": ExtResource("gibber_6")},
-{"duration": 1.0, "texture": ExtResource("gibber_7")},
-{"duration": 1.0, "texture": ExtResource("gibber_8")},
-{"duration": 1.0, "texture": ExtResource("gibber_9")},
-{"duration": 1.0, "texture": ExtResource("gibber_10")},
-{"duration": 1.0, "texture": ExtResource("gibber_11")},
-{"duration": 1.0, "texture": ExtResource("gibber_12")},
-{"duration": 1.0, "texture": ExtResource("gibber_13")},
-{"duration": 1.0, "texture": ExtResource("gibber_14")},
-{"duration": 1.0, "texture": ExtResource("gibber_15")},
-{"duration": 1.0, "texture": ExtResource("gibber_16")},
-{"duration": 1.0, "texture": ExtResource("gibber_17")},
-{"duration": 1.0, "texture": ExtResource("gibber_18")},
-{"duration": 1.0, "texture": ExtResource("gibber_19")},
-{"duration": 1.0, "texture": ExtResource("gibber_20")}
+{"duration": 0.96, "texture": ExtResource("gibber_3m_1")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_2")},
+{"duration": 0.84, "texture": ExtResource("gibber_3m_3")},
+{"duration": 0.72, "texture": ExtResource("gibber_3m_4")},
+{"duration": 2.04, "texture": ExtResource("gibber_3m_5")},
+{"duration": 0.48, "texture": ExtResource("gibber_3m_6")},
+{"duration": 1.56, "texture": ExtResource("gibber_3m_7")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_8")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_9")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_10")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_11")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_12")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_13")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_14")},
+{"duration": 0.72, "texture": ExtResource("gibber_3m_15")},
+{"duration": 2.04, "texture": ExtResource("gibber_3m_16")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_17")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_18")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_19")},
+{"duration": 0.96, "texture": ExtResource("gibber_3m_20")}
 ],
 "loop": false,
 "name": &"gibber",
 "speed": 12.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("drop_1")},
-{"duration": 1.0, "texture": ExtResource("drop_2")},
-{"duration": 1.0, "texture": ExtResource("drop_3")},
-{"duration": 1.0, "texture": ExtResource("drop_4")},
-{"duration": 1.0, "texture": ExtResource("drop_5")},
-{"duration": 1.0, "texture": ExtResource("drop_6")},
-{"duration": 1.0, "texture": ExtResource("drop_7")},
-{"duration": 1.0, "texture": ExtResource("drop_8")}
+{"duration": 0.96, "texture": ExtResource("drop_3m_1")},
+{"duration": 0.84, "texture": ExtResource("drop_3m_2")},
+{"duration": 2.04, "texture": ExtResource("drop_3m_3")},
+{"duration": 0.48, "texture": ExtResource("drop_3m_4")},
+{"duration": 1.44, "texture": ExtResource("drop_3m_5")},
+{"duration": 0.96, "texture": ExtResource("drop_3m_6")},
+{"duration": 0.96, "texture": ExtResource("drop_3m_7")}
 ],
 "loop": false,
 "name": &"drop",
@@ -751,30 +719,27 @@ animations = [{
 "speed": 12.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("maw_1")},
-{"duration": 1.0, "texture": ExtResource("maw_2")},
-{"duration": 1.0, "texture": ExtResource("maw_3")},
-{"duration": 1.0, "texture": ExtResource("maw_4")},
-{"duration": 1.0, "texture": ExtResource("maw_5")},
-{"duration": 1.0, "texture": ExtResource("maw_6")},
-{"duration": 1.0, "texture": ExtResource("maw_7")},
-{"duration": 1.0, "texture": ExtResource("maw_8")},
-{"duration": 1.0, "texture": ExtResource("maw_9")},
-{"duration": 1.0, "texture": ExtResource("maw_10")},
-{"duration": 1.0, "texture": ExtResource("maw_11")},
-{"duration": 1.0, "texture": ExtResource("maw_12")},
-{"duration": 1.0, "texture": ExtResource("maw_13")},
-{"duration": 1.0, "texture": ExtResource("maw_14")},
-{"duration": 1.0, "texture": ExtResource("maw_15")},
-{"duration": 1.0, "texture": ExtResource("maw_16")},
-{"duration": 1.0, "texture": ExtResource("maw_17")},
-{"duration": 1.0, "texture": ExtResource("maw_18")},
-{"duration": 1.0, "texture": ExtResource("maw_19")},
-{"duration": 1.0, "texture": ExtResource("maw_20")},
-{"duration": 1.0, "texture": ExtResource("maw_21")},
-{"duration": 1.0, "texture": ExtResource("maw_22")},
-{"duration": 1.0, "texture": ExtResource("maw_23")},
-{"duration": 1.0, "texture": ExtResource("maw_24")}
+{"duration": 0.96, "texture": ExtResource("maw_3m_1")},
+{"duration": 0.96, "texture": ExtResource("maw_3m_2")},
+{"duration": 0.96, "texture": ExtResource("maw_3m_3")},
+{"duration": 0.96, "texture": ExtResource("maw_3m_4")},
+{"duration": 0.96, "texture": ExtResource("maw_3m_5")},
+{"duration": 0.96, "texture": ExtResource("maw_3m_6")},
+{"duration": 0.72, "texture": ExtResource("maw_3m_7")},
+{"duration": 2.04, "texture": ExtResource("maw_3m_8")},
+{"duration": 0.48, "texture": ExtResource("maw_3m_9")},
+{"duration": 1.56, "texture": ExtResource("maw_3m_10")},
+{"duration": 0.96, "texture": ExtResource("maw_3m_11")},
+{"duration": 1.2, "texture": ExtResource("maw_3m_12")},
+{"duration": 0.48, "texture": ExtResource("maw_3m_13")},
+{"duration": 1.32, "texture": ExtResource("maw_3m_14")},
+{"duration": 0.84, "texture": ExtResource("maw_3m_15")},
+{"duration": 2.04, "texture": ExtResource("maw_3m_16")},
+{"duration": 0.96, "texture": ExtResource("maw_3m_17")},
+{"duration": 0.96, "texture": ExtResource("maw_3m_18")},
+{"duration": 0.96, "texture": ExtResource("maw_3m_19")},
+{"duration": 0.96, "texture": ExtResource("maw_3m_20")},
+{"duration": 0.96, "texture": ExtResource("maw_3m_21")}
 ],
 "loop": false,
 "name": &"maw",
@@ -836,20 +801,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("front_attack_1")},
-{"duration": 0.6, "texture": ExtResource("front_attack_2")},
-{"duration": 0.5, "texture": ExtResource("front_attack_3")},
-{"duration": 0.5, "texture": ExtResource("front_attack_4")},
-{"duration": 0.5, "texture": ExtResource("front_attack_5")},
-{"duration": 0.5, "texture": ExtResource("front_attack_6")},
-{"duration": 0.5, "texture": ExtResource("front_attack_7")},
-{"duration": 0.6, "texture": ExtResource("front_attack_8")},
-{"duration": 0.6, "texture": ExtResource("front_attack_9")},
-{"duration": 0.5, "texture": ExtResource("front_attack_10")},
-{"duration": 0.5, "texture": ExtResource("front_attack_11")},
-{"duration": 0.5, "texture": ExtResource("front_attack_12")},
-{"duration": 0.5, "texture": ExtResource("front_attack_13")},
-{"duration": 0.5, "texture": ExtResource("front_attack_14")}
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("front_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("front_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("front_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("front_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("front_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("front_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("front_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("front_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -886,40 +848,39 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("front_gibber_1")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_2")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_3")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_4")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_5")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_6")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_7")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_8")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_9")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_10")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_11")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_12")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_13")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_14")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_15")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_16")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_17")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_18")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_19")},
-{"duration": 1.0, "texture": ExtResource("front_gibber_20")}
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_1")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_2")},
+{"duration": 0.84, "texture": ExtResource("front_gibber_3m_3")},
+{"duration": 0.72, "texture": ExtResource("front_gibber_3m_4")},
+{"duration": 2.04, "texture": ExtResource("front_gibber_3m_5")},
+{"duration": 0.48, "texture": ExtResource("front_gibber_3m_6")},
+{"duration": 1.56, "texture": ExtResource("front_gibber_3m_7")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_8")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_9")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_10")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_11")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_12")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_13")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_14")},
+{"duration": 0.72, "texture": ExtResource("front_gibber_3m_15")},
+{"duration": 2.04, "texture": ExtResource("front_gibber_3m_16")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_17")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_18")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_19")},
+{"duration": 0.96, "texture": ExtResource("front_gibber_3m_20")}
 ],
 "loop": false,
 "name": &"gibber",
 "speed": 12.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("front_drop_1")},
-{"duration": 1.0, "texture": ExtResource("front_drop_2")},
-{"duration": 1.0, "texture": ExtResource("front_drop_3")},
-{"duration": 1.0, "texture": ExtResource("front_drop_4")},
-{"duration": 1.0, "texture": ExtResource("front_drop_5")},
-{"duration": 1.0, "texture": ExtResource("front_drop_6")},
-{"duration": 1.0, "texture": ExtResource("front_drop_7")},
-{"duration": 1.0, "texture": ExtResource("front_drop_8")}
+{"duration": 0.96, "texture": ExtResource("front_drop_3m_1")},
+{"duration": 0.84, "texture": ExtResource("front_drop_3m_2")},
+{"duration": 2.04, "texture": ExtResource("front_drop_3m_3")},
+{"duration": 0.48, "texture": ExtResource("front_drop_3m_4")},
+{"duration": 1.44, "texture": ExtResource("front_drop_3m_5")},
+{"duration": 0.96, "texture": ExtResource("front_drop_3m_6")},
+{"duration": 0.96, "texture": ExtResource("front_drop_3m_7")}
 ],
 "loop": false,
 "name": &"drop",
@@ -952,30 +913,27 @@ animations = [{
 "speed": 12.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("front_maw_1")},
-{"duration": 1.0, "texture": ExtResource("front_maw_2")},
-{"duration": 1.0, "texture": ExtResource("front_maw_3")},
-{"duration": 1.0, "texture": ExtResource("front_maw_4")},
-{"duration": 1.0, "texture": ExtResource("front_maw_5")},
-{"duration": 1.0, "texture": ExtResource("front_maw_6")},
-{"duration": 1.0, "texture": ExtResource("front_maw_7")},
-{"duration": 1.0, "texture": ExtResource("front_maw_8")},
-{"duration": 1.0, "texture": ExtResource("front_maw_9")},
-{"duration": 1.0, "texture": ExtResource("front_maw_10")},
-{"duration": 1.0, "texture": ExtResource("front_maw_11")},
-{"duration": 1.0, "texture": ExtResource("front_maw_12")},
-{"duration": 1.0, "texture": ExtResource("front_maw_13")},
-{"duration": 1.0, "texture": ExtResource("front_maw_14")},
-{"duration": 1.0, "texture": ExtResource("front_maw_15")},
-{"duration": 1.0, "texture": ExtResource("front_maw_16")},
-{"duration": 1.0, "texture": ExtResource("front_maw_17")},
-{"duration": 1.0, "texture": ExtResource("front_maw_18")},
-{"duration": 1.0, "texture": ExtResource("front_maw_19")},
-{"duration": 1.0, "texture": ExtResource("front_maw_20")},
-{"duration": 1.0, "texture": ExtResource("front_maw_21")},
-{"duration": 1.0, "texture": ExtResource("front_maw_22")},
-{"duration": 1.0, "texture": ExtResource("front_maw_23")},
-{"duration": 1.0, "texture": ExtResource("front_maw_24")}
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_1")},
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_2")},
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_3")},
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_4")},
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_5")},
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_6")},
+{"duration": 0.72, "texture": ExtResource("front_maw_3m_7")},
+{"duration": 2.04, "texture": ExtResource("front_maw_3m_8")},
+{"duration": 0.48, "texture": ExtResource("front_maw_3m_9")},
+{"duration": 1.56, "texture": ExtResource("front_maw_3m_10")},
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_11")},
+{"duration": 1.2, "texture": ExtResource("front_maw_3m_12")},
+{"duration": 0.48, "texture": ExtResource("front_maw_3m_13")},
+{"duration": 1.32, "texture": ExtResource("front_maw_3m_14")},
+{"duration": 0.84, "texture": ExtResource("front_maw_3m_15")},
+{"duration": 2.04, "texture": ExtResource("front_maw_3m_16")},
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_17")},
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_18")},
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_19")},
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_20")},
+{"duration": 0.96, "texture": ExtResource("front_maw_3m_21")}
 ],
 "loop": false,
 "name": &"maw",
@@ -1037,20 +995,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("middle_attack_1")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_2")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_3")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_4")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_5")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_6")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_7")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_8")},
-{"duration": 0.6, "texture": ExtResource("middle_attack_9")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_10")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_11")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_12")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_13")},
-{"duration": 0.5, "texture": ExtResource("middle_attack_14")}
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("middle_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("middle_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("middle_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("middle_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("middle_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("middle_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("middle_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("middle_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -1087,40 +1042,39 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("middle_gibber_1")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_2")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_3")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_4")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_5")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_6")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_7")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_8")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_9")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_10")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_11")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_12")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_13")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_14")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_15")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_16")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_17")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_18")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_19")},
-{"duration": 1.0, "texture": ExtResource("middle_gibber_20")}
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_1")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_2")},
+{"duration": 0.84, "texture": ExtResource("middle_gibber_3m_3")},
+{"duration": 0.72, "texture": ExtResource("middle_gibber_3m_4")},
+{"duration": 2.04, "texture": ExtResource("middle_gibber_3m_5")},
+{"duration": 0.48, "texture": ExtResource("middle_gibber_3m_6")},
+{"duration": 1.56, "texture": ExtResource("middle_gibber_3m_7")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_8")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_9")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_10")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_11")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_12")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_13")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_14")},
+{"duration": 0.72, "texture": ExtResource("middle_gibber_3m_15")},
+{"duration": 2.04, "texture": ExtResource("middle_gibber_3m_16")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_17")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_18")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_19")},
+{"duration": 0.96, "texture": ExtResource("middle_gibber_3m_20")}
 ],
 "loop": false,
 "name": &"gibber",
 "speed": 12.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("middle_drop_1")},
-{"duration": 1.0, "texture": ExtResource("middle_drop_2")},
-{"duration": 1.0, "texture": ExtResource("middle_drop_3")},
-{"duration": 1.0, "texture": ExtResource("middle_drop_4")},
-{"duration": 1.0, "texture": ExtResource("middle_drop_5")},
-{"duration": 1.0, "texture": ExtResource("middle_drop_6")},
-{"duration": 1.0, "texture": ExtResource("middle_drop_7")},
-{"duration": 1.0, "texture": ExtResource("middle_drop_8")}
+{"duration": 0.96, "texture": ExtResource("middle_drop_3m_1")},
+{"duration": 0.84, "texture": ExtResource("middle_drop_3m_2")},
+{"duration": 2.04, "texture": ExtResource("middle_drop_3m_3")},
+{"duration": 0.48, "texture": ExtResource("middle_drop_3m_4")},
+{"duration": 1.44, "texture": ExtResource("middle_drop_3m_5")},
+{"duration": 0.96, "texture": ExtResource("middle_drop_3m_6")},
+{"duration": 0.96, "texture": ExtResource("middle_drop_3m_7")}
 ],
 "loop": false,
 "name": &"drop",
@@ -1153,30 +1107,27 @@ animations = [{
 "speed": 12.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("middle_maw_1")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_2")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_3")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_4")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_5")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_6")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_7")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_8")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_9")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_10")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_11")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_12")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_13")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_14")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_15")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_16")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_17")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_18")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_19")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_20")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_21")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_22")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_23")},
-{"duration": 1.0, "texture": ExtResource("middle_maw_24")}
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_1")},
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_2")},
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_3")},
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_4")},
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_5")},
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_6")},
+{"duration": 0.72, "texture": ExtResource("middle_maw_3m_7")},
+{"duration": 2.04, "texture": ExtResource("middle_maw_3m_8")},
+{"duration": 0.48, "texture": ExtResource("middle_maw_3m_9")},
+{"duration": 1.56, "texture": ExtResource("middle_maw_3m_10")},
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_11")},
+{"duration": 1.2, "texture": ExtResource("middle_maw_3m_12")},
+{"duration": 0.48, "texture": ExtResource("middle_maw_3m_13")},
+{"duration": 1.32, "texture": ExtResource("middle_maw_3m_14")},
+{"duration": 0.84, "texture": ExtResource("middle_maw_3m_15")},
+{"duration": 2.04, "texture": ExtResource("middle_maw_3m_16")},
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_17")},
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_18")},
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_19")},
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_20")},
+{"duration": 0.96, "texture": ExtResource("middle_maw_3m_21")}
 ],
 "loop": false,
 "name": &"maw",
@@ -1238,20 +1189,17 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("back_attack_1")},
-{"duration": 0.6, "texture": ExtResource("back_attack_2")},
-{"duration": 0.5, "texture": ExtResource("back_attack_3")},
-{"duration": 0.5, "texture": ExtResource("back_attack_4")},
-{"duration": 0.5, "texture": ExtResource("back_attack_5")},
-{"duration": 0.5, "texture": ExtResource("back_attack_6")},
-{"duration": 0.5, "texture": ExtResource("back_attack_7")},
-{"duration": 0.6, "texture": ExtResource("back_attack_8")},
-{"duration": 0.6, "texture": ExtResource("back_attack_9")},
-{"duration": 0.5, "texture": ExtResource("back_attack_10")},
-{"duration": 0.5, "texture": ExtResource("back_attack_11")},
-{"duration": 0.5, "texture": ExtResource("back_attack_12")},
-{"duration": 0.5, "texture": ExtResource("back_attack_13")},
-{"duration": 0.5, "texture": ExtResource("back_attack_14")}
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_1")},
+{"duration": 0.6, "texture": ExtResource("back_attack_3m_2")},
+{"duration": 1.6, "texture": ExtResource("back_attack_3m_3")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_4")},
+{"duration": 0.4, "texture": ExtResource("back_attack_3m_5")},
+{"duration": 1, "texture": ExtResource("back_attack_3m_6")},
+{"duration": 0.6, "texture": ExtResource("back_attack_3m_7")},
+{"duration": 1.6, "texture": ExtResource("back_attack_3m_8")},
+{"duration": 0.8, "texture": ExtResource("back_attack_3m_9")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_10")},
+{"duration": 0.7, "texture": ExtResource("back_attack_3m_11")}
 ],
 "loop": false,
 "name": &"attack",
@@ -1288,40 +1236,39 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("back_gibber_1")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_2")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_3")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_4")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_5")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_6")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_7")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_8")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_9")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_10")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_11")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_12")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_13")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_14")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_15")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_16")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_17")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_18")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_19")},
-{"duration": 1.0, "texture": ExtResource("back_gibber_20")}
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_1")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_2")},
+{"duration": 0.84, "texture": ExtResource("back_gibber_3m_3")},
+{"duration": 0.72, "texture": ExtResource("back_gibber_3m_4")},
+{"duration": 2.04, "texture": ExtResource("back_gibber_3m_5")},
+{"duration": 0.48, "texture": ExtResource("back_gibber_3m_6")},
+{"duration": 1.56, "texture": ExtResource("back_gibber_3m_7")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_8")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_9")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_10")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_11")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_12")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_13")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_14")},
+{"duration": 0.72, "texture": ExtResource("back_gibber_3m_15")},
+{"duration": 2.04, "texture": ExtResource("back_gibber_3m_16")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_17")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_18")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_19")},
+{"duration": 0.96, "texture": ExtResource("back_gibber_3m_20")}
 ],
 "loop": false,
 "name": &"gibber",
 "speed": 12.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("back_drop_1")},
-{"duration": 1.0, "texture": ExtResource("back_drop_2")},
-{"duration": 1.0, "texture": ExtResource("back_drop_3")},
-{"duration": 1.0, "texture": ExtResource("back_drop_4")},
-{"duration": 1.0, "texture": ExtResource("back_drop_5")},
-{"duration": 1.0, "texture": ExtResource("back_drop_6")},
-{"duration": 1.0, "texture": ExtResource("back_drop_7")},
-{"duration": 1.0, "texture": ExtResource("back_drop_8")}
+{"duration": 0.96, "texture": ExtResource("back_drop_3m_1")},
+{"duration": 0.84, "texture": ExtResource("back_drop_3m_2")},
+{"duration": 2.04, "texture": ExtResource("back_drop_3m_3")},
+{"duration": 0.48, "texture": ExtResource("back_drop_3m_4")},
+{"duration": 1.44, "texture": ExtResource("back_drop_3m_5")},
+{"duration": 0.96, "texture": ExtResource("back_drop_3m_6")},
+{"duration": 0.96, "texture": ExtResource("back_drop_3m_7")}
 ],
 "loop": false,
 "name": &"drop",
@@ -1354,30 +1301,27 @@ animations = [{
 "speed": 12.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("back_maw_1")},
-{"duration": 1.0, "texture": ExtResource("back_maw_2")},
-{"duration": 1.0, "texture": ExtResource("back_maw_3")},
-{"duration": 1.0, "texture": ExtResource("back_maw_4")},
-{"duration": 1.0, "texture": ExtResource("back_maw_5")},
-{"duration": 1.0, "texture": ExtResource("back_maw_6")},
-{"duration": 1.0, "texture": ExtResource("back_maw_7")},
-{"duration": 1.0, "texture": ExtResource("back_maw_8")},
-{"duration": 1.0, "texture": ExtResource("back_maw_9")},
-{"duration": 1.0, "texture": ExtResource("back_maw_10")},
-{"duration": 1.0, "texture": ExtResource("back_maw_11")},
-{"duration": 1.0, "texture": ExtResource("back_maw_12")},
-{"duration": 1.0, "texture": ExtResource("back_maw_13")},
-{"duration": 1.0, "texture": ExtResource("back_maw_14")},
-{"duration": 1.0, "texture": ExtResource("back_maw_15")},
-{"duration": 1.0, "texture": ExtResource("back_maw_16")},
-{"duration": 1.0, "texture": ExtResource("back_maw_17")},
-{"duration": 1.0, "texture": ExtResource("back_maw_18")},
-{"duration": 1.0, "texture": ExtResource("back_maw_19")},
-{"duration": 1.0, "texture": ExtResource("back_maw_20")},
-{"duration": 1.0, "texture": ExtResource("back_maw_21")},
-{"duration": 1.0, "texture": ExtResource("back_maw_22")},
-{"duration": 1.0, "texture": ExtResource("back_maw_23")},
-{"duration": 1.0, "texture": ExtResource("back_maw_24")}
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_1")},
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_2")},
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_3")},
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_4")},
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_5")},
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_6")},
+{"duration": 0.72, "texture": ExtResource("back_maw_3m_7")},
+{"duration": 2.04, "texture": ExtResource("back_maw_3m_8")},
+{"duration": 0.48, "texture": ExtResource("back_maw_3m_9")},
+{"duration": 1.56, "texture": ExtResource("back_maw_3m_10")},
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_11")},
+{"duration": 1.2, "texture": ExtResource("back_maw_3m_12")},
+{"duration": 0.48, "texture": ExtResource("back_maw_3m_13")},
+{"duration": 1.32, "texture": ExtResource("back_maw_3m_14")},
+{"duration": 0.84, "texture": ExtResource("back_maw_3m_15")},
+{"duration": 2.04, "texture": ExtResource("back_maw_3m_16")},
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_17")},
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_18")},
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_19")},
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_20")},
+{"duration": 0.96, "texture": ExtResource("back_maw_3m_21")}
 ],
 "loop": false,
 "name": &"maw",
@@ -1412,7 +1356,7 @@ ImpactFrame = 6
 script = ExtResource("clip_script")
 Keys = Array[String](["devour-all"])
 Animation = &"drop"
-ImpactFrame = 6
+ImpactFrame = 4
 
 [sub_resource type="Resource" id="Clip_eat"]
 script = ExtResource("clip_script")
@@ -1430,7 +1374,7 @@ ImpactFrame = 0
 script = ExtResource("clip_script")
 Keys = Array[String](["ravenous-bites"])
 Animation = &"maw"
-ImpactFrame = 11
+ImpactFrame = 9
 
 [sub_resource type="Resource" id="Clip_walk"]
 script = ExtResource("clip_script")
@@ -1445,7 +1389,7 @@ ActionClips = Array[ExtResource("clip_script")]([SubResource("Clip_gibber"), Sub
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 AttackAnimation = &"attack"
-AttackImpactFrame = 7
+AttackImpactFrame = 5
 HurtAnimation = &"hurt"
 PixelSize = 0.02
 FootMarginPixels = 24.0

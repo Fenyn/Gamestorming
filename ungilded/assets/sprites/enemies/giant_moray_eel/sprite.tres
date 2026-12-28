@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=107 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=113 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/idle_1.png" id="idle_1"]
@@ -71,10 +71,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/box_1.png" id="box_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/box_2.png" id="box_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/run_1.png" id="run_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_1.png" id="lid_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_2.png" id="lid_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_3.png" id="lid_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_4.png" id="lid_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/knot_1.png" id="knot_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/knot_2.png" id="knot_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/knot_3.png" id="knot_3"]
@@ -98,6 +94,15 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/walk_16.png" id="walk_16"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/walk_17.png" id="walk_17"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/walk_18.png" id="walk_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_3m_1.png" id="lid_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_3m_2.png" id="lid_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_3m_3.png" id="lid_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_3m_4.png" id="lid_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_3m_5.png" id="lid_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_3m_6.png" id="lid_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_3m_7.png" id="lid_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_3m_8.png" id="lid_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/giant_moray_eel/lid_3m_9.png" id="lid_3m_9"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -255,10 +260,15 @@ animations = [{
 "speed": 24.0
 }, {
 "frames": [
-{"duration": 0.6, "texture": ExtResource("lid_1")},
-{"duration": 2.4, "texture": ExtResource("lid_2")},
-{"duration": 3.2, "texture": ExtResource("lid_3")},
-{"duration": 0.4, "texture": ExtResource("lid_4")}
+{"duration": 0.6, "texture": ExtResource("lid_3m_1")},
+{"duration": 0.6, "texture": ExtResource("lid_3m_2")},
+{"duration": 1.6, "texture": ExtResource("lid_3m_3")},
+{"duration": 0.4, "texture": ExtResource("lid_3m_4")},
+{"duration": 1.1, "texture": ExtResource("lid_3m_5")},
+{"duration": 0.7, "texture": ExtResource("lid_3m_6")},
+{"duration": 1.7, "texture": ExtResource("lid_3m_7")},
+{"duration": 0.8, "texture": ExtResource("lid_3m_8")},
+{"duration": 0.7, "texture": ExtResource("lid_3m_9")}
 ],
 "loop": false,
 "name": &"lid",
@@ -310,8 +320,8 @@ ImpactFrame = 0
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/ambush"])
 Animation = &"lid"
-ImpactFrame = 1
-LeftPixels = 48
+ImpactFrame = 4
+LeftPixels = 49
 
 [sub_resource type="Resource" id="Clip_knot"]
 script = ExtResource("clip_script")

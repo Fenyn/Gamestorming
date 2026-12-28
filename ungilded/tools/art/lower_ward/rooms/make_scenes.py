@@ -18,17 +18,20 @@ import footprint
 
 WARD = ROOT / "assets/models/scenery/ward"
 N, W, E, S, T = "wall_n", "wall_w", "wall_e", "wall_s", "Things"
+# What is left of the day outside, through a window or a door.
+DUSK = (0.66, 0.75, 0.92)
 # model, parent, position, turn in degrees, lean back in degrees
 LOFT = {
     "root": "Loft",
     "size": (6, 5),
-    "ambient": (0.56, 0.57, 0.6, 1.0),
+    "ambient": (0.46, 0.51, 0.66, 0.6),
     # Fades while it hides someone: see "overhead_part" in CODE_HOWTO.md.
     "overhead": ["Line"],
     "holes": [(5, 3)],
     # Solid parts of the walls and the roof, x and z from and to: the chimney and two posts.
     "frame": [(1.76, 0, 2.74, 0.7), (2.66, 0.83, 2.82, 0.99), (4.82, 0.83, 4.98, 0.99)],
     "not_on_people": ["SkylightBeam", "WindowBeam"],
+    "only_on_things": ["HatchLamp"], "only_on_people": ["HatchLampPeople"], "flicker": {"HatchLamp": 0.07, "HatchLampPeople": 0.07},
     # Tiles (x, z) that nothing stands on: one tile wide from the hatch to the window, the wash things and the bed, and round the table.
     "clear": [(4, 3), (3, 3), (2, 3), (1, 3), (1, 2), (1, 1), (2, 1), (3, 1), (4, 1), (4, 2)],
     "marks": {"HatchMark": ((4.5, 0, 3.5), 0), "BedMark": ((1.4, 0, 1.45), 0), "WindowMark": ((1.4, 0, 3.4), 0)},
@@ -55,6 +58,7 @@ LOFT = {
         ("patched_curtain", "Curtain", N, (1.72, 1.62, 0.8), 90), ("drip_pot", "DripPot", T, (3.4, 0, 0.32), 20),
         ("basket_a", "Basket1", T, (5.6, 1.24, 1.14), 20), ("basket_b", "Basket2", T, (4.6, 0.36, 4.68), 0), ("blanket_folded", "Blanket", T, (5.72, 0.36, 2.02), -90),
         ("carved_toy", "Toy", T, (0.3, 0.37, 1.32), 60), ("sewing_box", "Sewing", T, (5.62, 0.74, 2.58), -70),
+        ("bedroll", "Bedroll", T, (2.22, 0, 0.86), 0), ("height_notches", "Notches", N, (2.74, 0, 0.976), 0),
         ("rope_coil", "Rope", E, (6.0, 1.45, 4.5), -90), ("broom", "Broom", E, (5.78, 0, 2.94), -90, 9), ("sack_a", "Sack1", T, (5.68, 0, 4.62), -30), ("sack_a", "Sack2", T, (1.62, 0, 4.66), 15),
         ("sack_a", "Sack3", T, (4.68, 0, 0.42), 200), ("story/bottle", "Bottle1", W, (0.06, 0.72, 3.7), 0), ("story/bottle", "Bottle2", T, (5.14, 0.62, 0.36), 0), ("kettle", "Kettle", T, (0.98, 0.94, 4.66), 60),
         ("blanket_folded", "Blanket2", T, (2.94, 0.18, 4.72), 4), ("blanket_folded", "Blanket3", T, (2.92, 0.32, 4.71), -6), ("blanket_folded", "Blanket4", T, (2.95, 0.46, 4.73), 10), ("basket_a", "Basket3", T, (3.62, 0.6, 4.72), 30),
@@ -62,8 +66,9 @@ LOFT = {
     "scenes": [("bucket_drip", "Drip", N, (3.95, 1.325, 0.52))],
     # name, parent, place, colour, energy, range, shadow, then for a spot: aim, angle
     "lights": [
-        ("SkylightBeam", ".", (3.27, 1.42, 0.62), (0.80, 0.84, 0.90), 11, 6.0, True, (2.9, 0, 2.6), 54), ("SkylightGlow", ".", (3.27, 1.4, 1.2), (0.80, 0.84, 0.90), 2.0, 5.5, False),
-        ("WindowBeam", ".", (-0.7, 1.75, 3.45), (0.80, 0.84, 0.90), 14, 5, True, (2.0, 0, 3.0), 34), ("WindowGlow", ".", (0.45, 1.35, 2.9), (0.80, 0.84, 0.90), 1.7, 3.8, False), ("HatchLamp", ".", (5.45, -0.3, 3.6), (1, 0.70, 0.42), 3.6, 3.6, True),
+        ("SkylightBeam", ".", (3.27, 1.42, 0.62), DUSK, 14, 6.0, True, (2.9, 0, 2.6), 54), ("SkylightGlow", ".", (3.27, 1.4, 1.2), DUSK, 1.1, 5.5, False),
+        ("WindowBeam", ".", (-0.7, 1.75, 3.45), DUSK, 18, 5, True, (2.0, 0, 3.0), 34), ("WindowGlow", ".", (0.45, 1.35, 2.9), DUSK, 1.0, 3.8, False),
+        ("HatchLamp", ".", (5.45, -0.3, 3.6), (1, 0.70, 0.42), 5.0, 4.2, True), ("HatchLampPeople", ".", (5.45, -0.3, 3.6), (1, 0.70, 0.42), 1.6, 4.2, False),
     ],
     # Every solid lies inside the tiles it blocks.
     "solids": [((0.88, 0.35, 0.5), (1.6, 0.7, 0.98)), ((2.25, 0.8, 0.35), (0.98, 1.6, 0.7)), ((0.45, 0.3, 1.5), (0.9, 0.6, 0.98)), ((3.7, 0.2, 0.4), (1.2, 0.4, 0.6)), ((2.74, 0.8, 0.91), (0.15, 1.6, 0.15)), ((4.9, 0.8, 0.91), (0.15, 1.6, 0.15)),
@@ -75,7 +80,9 @@ FORGE = {
     "size": (8, 7),
     # Two posts.
     "frame": [(3.28, 0.48, 3.52, 0.74), (5.18, 0.48, 5.42, 0.74)],
-    "ambient": (0.6, 0.56, 0.54, 0.95),
+    "ambient": (0.46, 0.49, 0.62, 0.52),
+    "only_on_things": ["Fire", "DoorLamp"], "only_on_people": ["FirePeople", "DoorLampPeople"], "falloff": {"Fire": 1.4, "NorthLamp": 1.4, "DoorLamp": 1.4},
+    "flicker": {"Fire": 0.2, "FirePeople": 0.2, "NorthLamp": 0.06, "DoorLamp": 0.06, "DoorLampPeople": 0.06, "BenchLamp": 0.06, "NotesCandle": 0.1},
     # Tiles (x, z) that nothing stands on: the two-wide walk from the door to the strongbox, and round to the bench.
     "clear": [(x, z) for x in (5, 6) for z in range(1, 7)] + [(3, 4), (4, 4), (3, 5), (4, 5), (4, 6), (2, 5), (1, 5), (1, 4), (1, 3), (3, 3), (3, 2)],
     # The story's marks. Father and Friend walk straight between marks and steer round nothing.
@@ -121,13 +128,15 @@ FORGE = {
         # South.
         ("meal", "Meal", T, (0.32, 0.52, 6.72), 90), ("candle", "Candle", T, (0.24, 0.52, 6.05)), ("paper_rolls", "Papers", T, (0.16, 0.52, 6.36), 90), ("basket_b", "SouthBasket", T, (1.42, 0.74, 6.68), 20), ("coal_sack_b", "Coal6", T, (1.95, 0, 6.32), 10), ("sack_a", "Sack2", T, (1.24, 0, 6.26), 30), ("blanket_folded", "Sacking", T, (2.36, 0.34, 6.72), 8),
         ("pot_b", "SouthPot", T, (2.86, 0, 6.42), 70), ("chain_b", "RackChain", T, (3.483, 0.79, 6.772)), ("chain_a", "RackChain2", T, (3.78, 0.79, 6.79)),
+        # Far from the loose brick: beside it the row of nails looked like a rack of keys in the strongbox scene.
+        ("nail_board", "Nails", W, (0.0, 1.3, 5.55), 90),
         # On the bench and the board under it.
         ("file_tray", "Files", T, (2.54, 0.57, 4.85)), ("tool_roll", "BenchRoll", T, (2.67, 0.18, 3.8), 80), ("pan", "BenchPan", T, (2.64, 0.18, 4.4), 100),
     ],
     "ground_rise": 3,
     "lights": [
-        ("Fire", ".", (1.05, 0.95, 2.0), (1, 0.62, 0.34), 5.0, 7.0, True), ("NorthLamp", ".", (5.86, 1.45, 0.95), (1, 0.89, 0.77), 1.6, 5.5, True), ("DoorLamp", ".", (7.2, 1.15, 6.05), (1, 0.89, 0.77), 2.0, 5.5, True),
-        ("BenchLamp", ".", (2.2, 1.45, 0.95), (1, 0.79, 0.57), 1.8, 4.0, False), ("NotesCandle", ".", (0.85, 1.2, 5.95), (1, 0.79, 0.58), 1.9, 4.8, False),
+        ("Fire", ".", (1.05, 0.95, 2.0), (1, 0.62, 0.34), 9.0, 8.0, True), ("FirePeople", ".", (1.05, 0.95, 2.0), (1, 0.62, 0.34), 3.4, 7.0, False), ("NorthLamp", ".", (5.86, 1.45, 0.95), (1, 0.82, 0.64), 2.6, 5.5, True), ("DoorLamp", ".", (7.2, 1.15, 6.05), (1, 0.82, 0.64), 3.2, 5.5, True), ("DoorLampPeople", ".", (7.2, 1.15, 6.05), (1, 0.82, 0.64), 1.3, 5.5, False),
+        ("BenchLamp", ".", (2.2, 1.45, 0.95), (1, 0.79, 0.57), 2.2, 4.0, False), ("NotesCandle", ".", (0.85, 1.2, 5.95), (1, 0.79, 0.58), 2.2, 4.0, False),
         # The hung lantern on the strongbox.
         ("BoxBeam", ".", (5.86, 1.5, 1.15), (1, 0.89, 0.77), 3, 2.6, False, (6.0, 0.35, 0.32), 24),
     ],
@@ -145,9 +154,10 @@ HOME = {
     "size": (5, 4),
     # The hearth.
     "frame": [(3.0, 0, 4.2, 0.8)],
-    "ambient": (0.52, 0.56, 0.6, 1.15),
+    "ambient": (0.46, 0.52, 0.66, 0.8),
     "overhead": ["Line"],
-    "not_on_people": ["TableCandle"],
+    "only_on_things": ["Lamp", "TableCandle"], "only_on_people": ["LampPeople", "TableCandlePeople"], "falloff": {"Lamp": 1.5, "TableCandle": 1.3},
+    "flicker": {"Lamp": 0.06, "LampPeople": 0.06, "TableCandle": 0.1, "TableCandlePeople": 0.1},
     # One tile wide from the door to the hearth, and the tile before the wash things.
     "clear": [(2, 3), (2, 2), (2, 1), (3, 1), (1, 2)],
     # spot_a faces the hearth, spot_b the table.
@@ -175,9 +185,13 @@ HOME = {
         # West and south: bedding, food, mending.
         ("blanket_folded", "Blanket2", T, (0.33, 0.42, 3.1), 86), ("blanket_folded", "Blanket3", T, (0.34, 0.562, 3.1), 94), ("basket_a", "Basket2", T, (0.33, 0.42, 2.78), 70), ("sack_b", "Sack", T, (0.29, 0, 3.66), 20), ("sack_a", "Sack2", T, (4.72, 0, 3.7), -30),
         ("rag_heap", "Mending", T, (1.46, 0, 3.72), 2), ("sewing_box", "Sewing", T, (0.76, 0.32, 3.72), -10), ("rug", "Rug", T, (1.2, 0, 2.34), 3), ("carved_toy", "Toy", T, (0.84, 0.044, 2.34), 35),
+        ("mushroom_tray", "Mushrooms", T, (3.2, 0.03, 0.72), 0), ("candle_wax", "Wax", T, (4.02, 0.455, 3.14), 0),
     ],
     # The hung lamp and the candle on the table. Glow is the lamp's light come back off the walls.
-    "lights": [("Lamp", ".", (2.3, 1.5, 3.25), (1, 0.79, 0.57), 4.8, 6.5, True), ("TableCandle", ".", (4.02, 0.95, 3.14), (1, 0.79, 0.57), 2.4, 3.8, True), ("Glow", ".", (2.6, 1.75, 1.9), (1, 0.82, 0.64), 2.0, 4.8, False)],
+    "lights": [
+        ("Lamp", ".", (2.3, 1.5, 3.25), (1, 0.79, 0.57), 2.2, 6.5, True), ("LampPeople", ".", (2.3, 1.5, 3.25), (1, 0.79, 0.57), 0.3, 6.5, False), ("Glow", ".", (2.6, 1.75, 1.9), (1, 0.82, 0.64), 0.6, 4.8, False),
+        ("TableCandle", ".", (4.02, 1.0, 3.14), (1, 0.74, 0.48), 6.5, 4.4, True), ("TableCandlePeople", ".", (4.02, 1.0, 3.14), (1, 0.74, 0.48), 0.6, 4.4, False),
+    ],
     "solids": [((0.86, 0.4, 0.9), (1.66, 0.8, 1.66)), ((2.36, 0.25, 0.22), (1.1, 0.5, 0.42)), ((3.6, 0.8, 0.4), (1.2, 1.6, 0.8)), ((4.55, 0.12, 0.35), (0.34, 0.26, 0.34)), ((4.72, 0.25, 1.38), (0.48, 0.5, 0.75)), ((4.85, 0.5, 2.08), (0.26, 1.0, 0.26)),
                ((4.12, 0.25, 2.8), (0.64, 0.5, 1.04)), ((4.72, 0.15, 2.8), (0.3, 0.3, 0.98)), ((3.42, 0.16, 2.5), (0.38, 0.32, 0.38)), ((3.42, 0.16, 3.12), (0.44, 0.32, 0.5)), ((4.1, 0.16, 3.66), (0.5, 0.32, 0.44)),
                ((4.72, 0.25, 3.7), (0.46, 0.5, 0.46)), ((0.3, 0.1, 1.95), (0.26, 0.2, 0.26)), ((0.33, 0.3, 2.98), (0.52, 0.7, 0.66)), ((0.29, 0.2, 3.66), (0.5, 0.42, 0.46)), ((0.76, 0.25, 3.72), (0.48, 0.5, 0.42)), ((1.46, 0.2, 3.72), (0.95, 0.42, 0.5)), ((0.84, 0.1, 2.34), (0.2, 0.18, 0.16))],
@@ -190,9 +204,11 @@ LAUNDRY = {
     "size": (6.4, 3.6),
     "origin": (0.4, -0.2),
     "tiles": (6, 4),
-    "ambient": (0.54, 0.58, 0.6, 1.1),
+    "ambient": (0.46, 0.53, 0.66, 0.56),
     "overhead": ["Line"],
-    "not_on_people": ["CopperFire"],
+    "not_on_people": ["ArchDay"], "only_on_things": ["CopperFire", "CopperLamp", "TroughLamp"],
+    "only_on_people": ["CopperFirePeople", "CopperLampPeople", "TroughLampPeople", "ArchDayPeople"], "falloff": {"CopperLamp": 1.5, "TroughLamp": 1.4},
+    "flicker": {"CopperFire": 0.2, "CopperFirePeople": 0.2, "CopperLamp": 0.06, "CopperLampPeople": 0.06, "TroughLamp": 0.06, "TroughLampPeople": 0.06},
     # Tiles counted from "origin". One wide from the arch past the copper, then two wide to the trough.
     "clear": [(1, 1), (2, 1), (3, 1), (1, 2), (2, 2), (3, 2), (4, 2), (5, 2)],
     # Where people can work: two at the trough facing west, one at the tub facing east.
@@ -221,8 +237,11 @@ LAUNDRY = {
     ],
     "scenes": [("laundry_steam", "Steam", T, (5.86, 0.9, 1.0)), ("laundry_haze", "Haze", T, (2.6, 1.75, 1.6))],
     "lights": [
-        ("CopperFire", ".", (6.75, 0.5, 1.0), (1, 0.62, 0.34), 1.7, 3.4, False), ("CopperLamp", ".", (5.75, 1.45, 1.2), (1, 0.79, 0.57), 4.2, 5.6, True), ("TroughLamp", ".", (0.62, 1.5, 1.85), (1, 0.79, 0.57), 2.6, 4.4, True),
-        ("ArchDay", ".", (6.9, 1.9, 1.9), (0.80, 0.84, 0.90), 8, 7.5, True, (3.2, 0, 2.2), 40), ("Glow", ".", (3.2, 1.8, 2.2), (0.86, 0.86, 0.84), 1.6, 4.6, False),
+        ("CopperFire", ".", (6.75, 0.5, 1.0), (1, 0.62, 0.34), 3.4, 3.8, False), ("CopperLamp", ".", (5.75, 1.45, 1.2), (1, 0.79, 0.57), 5.0, 5.6, True), ("TroughLamp", ".", (0.62, 1.5, 1.85), (1, 0.79, 0.57), 3.8, 4.6, True),
+        ("ArchDay", ".", (6.9, 1.9, 1.9), DUSK, 9, 7.5, True, (3.2, 0, 2.2), 40), ("Glow", ".", (3.2, 1.8, 2.2), DUSK, 0.5, 4.6, False),
+        # The copper's lamp and the day through the arch again, weaker, for the people who stand right beside them.
+        ("CopperLampPeople", ".", (5.75, 1.45, 1.2), (1, 0.79, 0.57), 1.4, 5.6, False), ("CopperFirePeople", ".", (6.75, 0.5, 1.0), (1, 0.62, 0.34), 0.9, 3.4, False),
+        ("TroughLampPeople", ".", (0.62, 1.5, 1.85), (1, 0.79, 0.57), 1.5, 4.4, False), ("ArchDayPeople", ".", (6.9, 1.9, 1.9), DUSK, 1.2, 7.5, False, (3.2, 0, 2.2), 40),
     ],
     "solids": [((5.86, 0.45, 1.0), (1.04, 0.9, 1.04)), ((4.92, 0.25, 1.12), (0.78, 0.5, 0.78)), ((0.41, 0.3, 1.75), (0.82, 0.62, 3.0)), ((1.3, 1.0, 0.35), (0.5, 2.0, 0.6)), ((2.38, 0.3, 0.36), (0.92, 0.6, 0.7)), ((3.72, 0.5, 0.4), (1.5, 1.0, 0.72)), ((4.98, 0.36, 0.36), (0.6, 0.72, 0.6)),
                ((1.28, 0.25, 3.2), (0.95, 0.5, 0.75)), ((2.62, 0.3, 3.27), (1.5, 0.6, 0.54)), ((4.3, 0.3, 3.22), (1.52, 0.8, 0.68)), ((5.98, 0.4, 3.24), (0.75, 0.8, 0.55)), ((1.7, 0.2, 0.5), (0.4, 0.4, 0.4))],
@@ -369,6 +388,29 @@ def solids(room):
     return found + [footprint.box(*b) for b in list(room.get("frame", [])) + walls]
 
 
+def lights(room):
+    nodes = []
+    for l in room["lights"]:
+        home = "Lights" if l[1] == "." else l[1]
+        kind = "Spot" if len(l) > 7 else "Omni"
+        k = kind.lower()
+        s = '[node name="%s" type="%sLight3D" parent="%s"]\ntransform = %s\nlight_color = Color(%g, %g, %g, 1)\nlight_energy = %g\nlight_specular = 0.0\n' % (l[0], kind, home, aim(l[2], l[7]) if kind == "Spot" else place(l[2]), *l[3], l[4])
+        if l[6]: s += "shadow_enabled = true\nshadow_bias = 0.03\nshadow_normal_bias = 0.4\nshadow_blur = 1.5\n"
+        # The unit sprites are on render layer 2. The strongest lights bleach them, so those leave them to the glows and the ambient light.
+        if l[0] in room.get("not_on_people", []): s += "light_cull_mask = 4294967293\n"
+        if l[0] in room.get("only_on_people", []): s += "light_cull_mask = 2\n"
+        # Lamps too strong for any person, whose share comes from a weaker light in the same place.
+        if l[0] in room.get("only_on_things", []): s += "light_cull_mask = 4294967285\n"
+        s += "%s_range = %g\n" % (k, l[5])
+        s += "spot_angle = %g\nspot_angle_attenuation = 0.8\n" % l[8] if kind == "Spot" else "omni_attenuation = %g\n" % room.get("falloff", {}).get(l[0], 1.2)
+        # The picture a spot throws, as light through coloured glass.
+        if len(l) > 9: s += 'light_projector = ExtResource("%s")\n' % l[9]
+        # A flame's light moves a little: the share of its energy it swings by.
+        if l[0] in room.get("flicker", {}): s += 'script = ExtResource("flicker")\nEnergySwing = %g\nRate = 1.3\n' % room["flicker"][l[0]]
+        nodes.append(s)
+    return nodes
+
+
 def write(name, room, note):
     game = (ROOT / "scripts/world/HouseCutaway.cs").exists()
     models, boxes, nodes, seen, wanting = [], [], [], {}, []
@@ -389,19 +431,7 @@ def write(name, room, note):
     if "marks" in room:
         nodes.append('[node name="Marks" type="Node3D" parent="."]\n')
         nodes += ['[node name="%s" type="Marker3D" parent="Marks"]\ntransform = %s\n' % (n, place(*v)) for n, v in room["marks"].items()]
-    for l in room["lights"]:
-        home = "Lights" if l[1] == "." else l[1]
-        kind = "Spot" if len(l) > 7 else "Omni"
-        k = kind.lower()
-        s = '[node name="%s" type="%sLight3D" parent="%s"]\ntransform = %s\nlight_color = Color(%g, %g, %g, 1)\nlight_energy = %g\nlight_specular = 0.0\n' % (l[0], kind, home, aim(l[2], l[7]) if kind == "Spot" else place(l[2]), *l[3], l[4])
-        if l[6]: s += "shadow_enabled = true\nshadow_bias = 0.03\nshadow_normal_bias = 0.4\nshadow_blur = 1.5\n"
-        # The unit sprites are on render layer 2. The strongest lights bleach them, so those leave them to the glows and the ambient light.
-        if l[0] in room.get("not_on_people", []): s += "light_cull_mask = 4294967293\n"
-        s += "%s_range = %g\n" % (k, l[5])
-        s += "spot_angle = %g\nspot_angle_attenuation = 0.8\n" % l[8] if kind == "Spot" else "omni_attenuation = 1.2\n"
-        # The picture a spot throws, as light through coloured glass.
-        if len(l) > 9: s += 'light_projector = ExtResource("%s")\n' % l[9]
-        nodes.append(s)
+    nodes += lights(room)
     # A centimetre short of the walls: a wall whose own line holds a point of the zone can count as in front of it and be cut away.
     if game: boxes.append('[sub_resource type="BoxShape3D" id="inside"]\nsize = Vector3(%g, 3, %g)\n' % tuple(v - 0.02 for v in room["size"]))
     if game:
@@ -420,6 +450,7 @@ def write(name, room, note):
     ext = ['[ext_resource type="ArrayMesh" path="res://assets/models/scenery/%s.res" id="%s"]' % (m if "/" in m else "ward/" + m, m) for m in dict.fromkeys(models)]
     ext += ['[ext_resource type="PackedScene" path="res://scenes/props/%s.tscn" id="%s"]' % (s[0], s[0]) for s in room.get("scenes", [])]
     ext += ['[ext_resource type="Texture2D" path="res://assets/models/scenery/ward/%s.res" id="%s"]' % (n, n) for n in dict.fromkeys(l[9] for l in room["lights"] if len(l) > 9)]
+    if "flicker" in room: ext.append('[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]')
     if game: ext += ['[ext_resource type="Script" path="res://scripts/world/HouseCutaway.cs" id="cutaway"]', '[ext_resource type="Script" path="res://scripts/world/CutHouse.cs" id="cut"]']
     frame = ['[node name="%s" type="Node3D"]\n' % room["root"]]
     frame += ['[node name="%s" type="Node3D" parent="."]\n' % s for s in [N, E, S, W] if any(t[1] == s for t in room["things"])]

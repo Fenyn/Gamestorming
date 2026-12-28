@@ -72,3 +72,9 @@ Joined pictures (`PairCue`): a new one ends only a picture that shares its two p
 Checks: `continuity.py` reads a track written by `CourtPlay` and lists who jumps, walks through things or stands in front of the speaker. Its head has the commands. Play each scene with `line=0.15` too, which clicks on as fast as the game allows.
 
 Framing: more room before a face than behind the head. The Stranger's shots have the lit wall behind the bars at the Stranger's back.
+
+Tavern floor and layout (2026-12-27): `plank_floor` in `build_sets.gd` lays one set of boards over the whole room, in the tavern and the back room. The middle table stands by the east table by day (`make_tavern.py`) and on the south side in the death scene (`write_sets.py`), where it stays out of the shots. Do not rerun `draw_atlas.py` over the shipped atlas: it draws `ashlar_a` differently each time. The new pictures were pasted in below y 352.
+
+The court's windows (2026-12-27): `draw_skyline.py` paints one night city 29 by 10 m and the windows' lead lattice. `build_sets.gd -- court_lattice court_skyline` puts them in two meshes. The city stands 3 m behind the wall's inner face, so each window shows its own part and it shifts as the camera moves. The palace is behind the west window, the clock tower and the dome behind the middle one, the foundries behind the east one. `picture()` dims it to half its painted light; keep it dimmer than the faces. The `window` picture in the atlas is no longer used.
+
+The mugs' warm grey (2026-12-27): the taverns' blue room light made cold grey pewter look blue, so the `pewter` picture in the atlas now has the `mug` colours. The dagger has the old cold steel as `blade`.

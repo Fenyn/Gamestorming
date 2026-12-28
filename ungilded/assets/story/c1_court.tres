@@ -1011,7 +1011,7 @@ Wait = true
 script = ExtResource("2_line")
 StageCues = Array[ExtResource("stage_StageCue")]([SubResource("cue_l10_01"), SubResource("cue_l10_02"), SubResource("cue_l10_03"), SubResource("cue_l10_04"), SubResource("cue_l10_05"), SubResource("cue_l10_06"), SubResource("cue_l10_07"), SubResource("cue_l10_08"), SubResource("cue_l10_09"), SubResource("cue_l10_10"), SubResource("cue_l10_11"), SubResource("cue_l10_12"), SubResource("cue_l10_13"), SubResource("cue_l10_14"), SubResource("cue_l10_15"), SubResource("cue_l10_16"), SubResource("cue_l10_17"), SubResource("cue_l10_18"), SubResource("cue_l10_19"), SubResource("cue_l10_20"), SubResource("cue_l10_21")])
 Speaker = "The Magistrate"
-Text = "SILENCE!"
+Text = "[fear]SILENCE![/fear]"
 Emotion = 1
 
 [sub_resource type="Resource" id="cue_l11_01"]

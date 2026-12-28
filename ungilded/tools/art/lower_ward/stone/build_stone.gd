@@ -2,6 +2,7 @@ extends SceneTree
 ## Builds the ward's stone and brick houses into assets/models/scenery/ward/.
 ##   python tools/art/lower_ward/stone/draw_atlas.py
 ##   Godot --headless --path . -s tools/art/lower_ward/stone/build_stone.gd
+## The windows are a step after this one: windows/put_windows.gd. Without it the old crooked panes come back.
 ## Each house is a scene with a mesh for every floor: foot, floor_0 and up, then roof. A floor's top is open.
 
 const HERE := "res://tools/art/lower_ward/stone/"

@@ -13,6 +13,12 @@ public partial class FieldSegment
     /// <summary>The step at which the scripted lantern shows. Empty: from the start.</summary>
     [Export] public string LanternAfter { get; set; } = "";
 
+    /// <summary>People and creatures throw shadows from the lantern, which burns with the three values below. Off: the lantern as its scene has it.</summary>
+    [Export] public bool LanternThrowsFigures { get; set; }
+    [Export] public float LanternEnergy { get; set; } = 2.8f;
+    [Export] public float LanternFalloff { get; set; } = 0.7f;
+    [Export] public float LanternLift { get; set; } = 0.9f;
+
     /// <summary>What the leader carries in the hand between two steps (<see cref="HandCarry"/>).</summary>
     [Export] public Godot.Collections.Array<PackedScene> Carries { get; set; } = new();
 
@@ -59,6 +65,7 @@ public partial class FieldSegment
         bearer.Lantern.Lit = LanternLit;
         bearer.Lantern.LightsRoom = LanternLit;
         bearer.Lantern.SpareHeroes();
+        if (LanternThrowsFigures) bearer.Lantern.ThrowFigures(new(LanternEnergy, LanternFalloff, LanternLift));
     }
 
     /// <summary>Bring the field up to the steps done while the party was held. It runs as the party is given back.</summary>

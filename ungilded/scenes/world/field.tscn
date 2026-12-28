@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://bf0pbjwkiohre" path="res://scripts/combat/OrbitCameraRig.cs" id="6_camera"]
 [ext_resource type="Script" uid="uid://ccorx5jxe5ukt" path="res://scripts/combat/ShakePivot.cs" id="7_shake"]
 [ext_resource type="PackedScene" path="res://scenes/story/fade_overlay.tscn" id="8_fade"]
-[ext_resource type="PackedScene" path="res://scenes/world/party_walker.tscn" id="9_walker"]
+[ext_resource type="PackedScene" path="res://scenes/world/sewer_walker.tscn" id="9_walker"]
 [ext_resource type="PackedScene" path="res://scenes/world/follower.tscn" id="10_follower"]
 [ext_resource type="PackedScene" path="res://scenes/world/interact_cue.tscn" id="11_cue"]
 [ext_resource type="PackedScene" path="res://scenes/world/screens/s4_junction.tscn" id="12_s4"]
@@ -30,11 +30,31 @@
 [ext_resource type="PackedScene" path="res://scenes/world/field_spill_fall.tscn" id="27_fall"]
 [ext_resource type="Material" path="res://assets/shaders/field_tide.tres" id="26_tide"]
 [ext_resource type="PackedScene" path="res://scenes/world/barred_gate.tscn" id="29_bars"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/s1_looks.tscn" id="looks_s1"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/s2_looks.tscn" id="looks_s2"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/s3_looks.tscn" id="looks_s3"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/s4_looks.tscn" id="looks_s4"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/s5_looks.tscn" id="looks_s5"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/s7_looks.tscn" id="looks_s7"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/s8_looks.tscn" id="looks_s8"]
+[ext_resource type="PackedScene" path="res://scenes/world/landmarks/s9_looks.tscn" id="looks_s9"]
+[ext_resource type="PackedScene" path="res://scenes/looks/sewer_story.tscn" id="look_story"]
 
 [node name="Field" type="Node3D" unique_id=362695314]
 script = ExtResource("1_segment")
 Screens = [ExtResource("2_s1"), ExtResource("3_s2"), ExtResource("4_s3"), ExtResource("12_s4"), ExtResource("13_s5"), ExtResource("14_s6"), ExtResource("15_s7"), ExtResource("16_s8"), ExtResource("17_s9")]
 Offsets = Array[Vector2i]([Vector2i(30, 32), Vector2i(30, 18), Vector2i(36, 19), Vector2i(16, 18), Vector2i(19, 28), Vector2i(9, 28), Vector2i(17, 40), Vector2i(3, 44), Vector2i(-12, 42)])
+Details = Dictionary[String, PackedScene]({
+"s1_drop_tunnel": ExtResource("looks_s1"),
+"s2_ribbed_tunnel": ExtResource("looks_s2"),
+"s3_lower_walkway": ExtResource("looks_s3"),
+"s4_junction": ExtResource("looks_s4"),
+"s5_collector_walk": ExtResource("looks_s5"),
+"s7_cistern": ExtResource("looks_s7"),
+"s8_approach": ExtResource("looks_s8"),
+"s9_hall": ExtResource("looks_s9")
+})
+WordsFolder = "res://assets/story/sewer"
 StartScreen = "s1_drop_tunnel"
 StartExit = "A"
 PartyLayers = 2
@@ -60,6 +80,10 @@ ContactPushSeconds = 0.35
 ContactFlashAlpha = 0.07
 ContactFlashSeconds = 0.1
 RoomDarken = 0.65
+LanternThrowsFigures = true
+LanternEnergy = 3.6
+LanternFalloff = 1.2
+LanternLift = 0.5
 CoveredClimbs = PackedStringArray("s2_ribbed_tunnel:C")
 ClimbWalls = Dictionary[String, int]({
 "s2_ribbed_tunnel:C": 2
@@ -67,6 +91,9 @@ ClimbWalls = Dictionary[String, int]({
 
 [node name="Stage" parent="." unique_id=1627449041 instance=ExtResource("5_stage")]
 unique_name_in_owner = true
+Looks = Dictionary[String, PackedScene]({
+"sewer": ExtResource("look_story")
+})
 
 [node name="Rooms" type="Node3D" parent="." unique_id=17428988]
 unique_name_in_owner = true

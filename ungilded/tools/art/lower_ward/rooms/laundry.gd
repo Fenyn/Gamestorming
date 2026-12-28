@@ -311,20 +311,56 @@ func laundry_tub() -> void:
 	stick(Vector3(-0.2, 1.12, -0.03), Vector3(0.09, 1.13, 0.14), 0.045, "patch")
 
 
+## The trough's front rim, with a smooth groove across it at each x in worn, where people have leaned for years. half: half a groove's width.
+func worn_rim(worn: Array, half: float, deep: float) -> void:
+	const X := 1.5
+	const TOP := 0.6
+	const LOW := 0.5
+	const BACK := 0.68
+	const FRONT := 0.8
+	var at := Vector2(rnd.randi_range(0, 3), rnd.randi_range(0, 3)) * 16.0
+	var span: float = regions["flag"][2]
+	# Below the grooves, and the ends.
+	face(Vector3(-X, LOW, FRONT), Vector3(X * 2, 0, 0), Vector3(0, 0.2 - LOW, 0), Vector3.BACK, "flag", false, at + Vector2(0, TOP - LOW) * PPM)
+	face(Vector3(-X, LOW, BACK), Vector3(X * 2, 0, 0), Vector3(0, 0.2 - LOW, 0), Vector3.FORWARD, "flag", false, at + Vector2(0, TOP - LOW) * PPM)
+	for s in [-1, 1]: face(Vector3(s * X, TOP, BACK), Vector3(0, 0, FRONT - BACK), Vector3(0, 0.2 - TOP, 0), Vector3(s, 0, 0), "flag", false, at)
+	var from := -X
+	for x in worn + [X + half]:
+		var to: float = x - half
+		for z in [BACK, FRONT]: face(Vector3(from, TOP, z), Vector3(to - from, 0, 0), Vector3(0, LOW - TOP, 0), Vector3(0, 0, 1 if z == FRONT else -1), "flag", false, at + Vector2(from + X, 0) * PPM)
+		face(Vector3(from, TOP, BACK), Vector3(to - from, 0, 0), Vector3(0, 0, FRONT - BACK), Vector3.UP, "damp_a", false, at + Vector2(from + X, 0) * PPM)
+		from = x + half
+		if to >= X: break
+		const N := 12
+		for i in N:
+			var x0 := lerpf(x - half, x + half, float(i) / N)
+			var x1 := lerpf(x - half, x + half, float(i + 1) / N)
+			var y0 := TOP - deep * 0.5 * (1.0 - cos(TAU * i / N))
+			var y1 := TOP - deep * 0.5 * (1.0 - cos(TAU * (i + 1) / N))
+			var u := fposmod(at.x + (x0 + X) * PPM, span)
+			var w := (x1 - x0) * PPM
+			for z in [BACK, FRONT]:
+				quad([Vector3(x0, y0, z), Vector3(x1, y1, z), Vector3(x1, LOW, z), Vector3(x0, LOW, z)], Vector3(0, 0, 1 if z == FRONT else -1), "flag",
+					Vector2(u, 0), Vector2(u + w, (TOP - LOW) * PPM), 1.0, false)
+			# Rubbed smooth, so it is paler than the rim.
+			quad([Vector3(x0, y0, BACK), Vector3(x1, y1, BACK), Vector3(x1, y1, FRONT), Vector3(x0, y0, FRONT)], Vector3((y0 - y1) * 0.5, x1 - x0, 0).normalized(), "damp_a",
+				Vector2(i * w, 8), Vector2((i + 1) * w, 8 + (FRONT - BACK) * PPM), 1.6, false)
+
+
 ## The long stone trough: 3.0 along x, 0.8 deep, its back at z 0. Two basins, one with suds and one for rinsing. Two people wash at it side by side.
 func laundry_trough() -> void:
 	for x in [-1.25, 0.0, 1.25]: box(Vector3(x - 0.16, 0, 0.08), Vector3(x + 0.16, 0.2, 0.74), "damp_b")
 	box(Vector3(-1.5, 0.16, 0.02), Vector3(1.5, 0.24, 0.8), "damp_a")
 	box(Vector3(-1.5, 0.2, 0.0), Vector3(1.5, 0.62, 0.11), "flag", "damp_a")
-	box(Vector3(-1.5, 0.2, 0.68), Vector3(1.5, 0.6, 0.8), "flag", "damp_a")
+	worn_rim([-0.67, 0.735], 0.12, 0.075)
 	for x in [-1.5, -0.06, 1.38]: box(Vector3(x, 0.2, 0.1), Vector3(x + 0.12, 0.6, 0.7), "flag", "damp_a")
 	face(Vector3(-1.38, 0.49, 0.11), Vector3(1.32, 0, 0), Vector3(0, 0, 0.57), Vector3.UP, "suds")
 	face(Vector3(0.06, 0.49, 0.11), Vector3(1.32, 0, 0), Vector3(0, 0, 0.57), Vector3.UP, "water")
 	for q in [[0.3, 0.2, 0.5], [0.85, 0.44, 0.34], [0.6, 0.32, 0.22]]: face(Vector3(q[0], 0.492, q[1]), Vector3(q[2], 0, 0), Vector3(0, 0, 0.03), Vector3.UP, "steel")
-	# The front rim is worn down where they lean on it.
-	for x in [-0.75, 0.72]: box(Vector3(x - 0.26, 0.55, 0.675), Vector3(x + 0.26, 0.612, 0.812), "wall_b", "flag")
+	# Four draws nobody uses, so that the linen below lies as it always has.
+	for i in 4: rnd.randi_range(0, 3)
 	# A ribbed board at each place, sloping into the water.
-	for x in [-0.98, 0.42]:
+	for x in [-0.98, 0.4]:
 		var held := xf
 		xf = Transform3D(Basis(Vector3.RIGHT, 0.62), Vector3(x, 0.66, 0.74))
 		box(Vector3(-0.17, -0.02, -0.5), Vector3(0.17, 0.015, 0.02), "patch")
@@ -337,8 +373,8 @@ func laundry_trough() -> void:
 	wad(Vector3(1.06, 0.53, 0.56), 0.46, 0.3, 0.0, "fine")
 	box(Vector3(0.88, 0.6, 0.67), Vector3(1.28, 0.625, 0.82), "fine")
 	hang(0.86, 0.62, 0.44, 0.42, 0.81)
-	box(Vector3(-0.62, 0.6, 0.66), Vector3(-0.4, 0.625, 0.82), "shirt")
-	hang(-0.62, 0.612, 0.22, 0.26, 0.805, "blue_cloth")
+	box(Vector3(-0.5, 0.6, 0.66), Vector3(-0.28, 0.625, 0.82), "shirt")
+	hang(-0.5, 0.612, 0.22, 0.26, 0.805, "blue_cloth")
 	# Soap on the back rim.
 	box(Vector3(-1.0, 0.62, 0.02), Vector3(-0.88, 0.67, 0.09), "soap")
 	box(Vector3(0.5, 0.62, 0.02), Vector3(0.6, 0.66, 0.09), "soap")

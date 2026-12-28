@@ -16,7 +16,7 @@ public partial class SpellOutcomeSpike
 {
     private async Task CheckClericFontBatch(BattleGrid grid)
     {
-        var build = new FreeplayBuild { HeroId = "tharr", Deity = "nethys", Font = DivineFontType.Harm, HealingFontSlots = 1,
+        var build = new FreeplayBuild { HeroId = "tharr", Deity = "thessora", Font = DivineFontType.Harm, HealingFontSlots = 1,
             LegacyEvilAligned = true, Picks = [new(2, FreeplayOptions.Class, "versatile-font"), new(4, FreeplayOptions.Class, "command-undead")] };
         var hero = PresetCharacters.BuildFreeplay(build, 6); var undead = Caster(); undead.TeamId = 2; undead.Stats.Level = 1;
         undead.Stats.Ancestry = new() { Traits = new(new[] { new TraitDefinition { TraitId = "undead" } }) };

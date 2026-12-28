@@ -23,7 +23,9 @@ public static partial class FreeplayOptions
 {
     public const string Class = "Class feat", Archetype = "Free archetype", General = "General feat", Skill = "Skill feat";
     public const string Fury = "Fury feat";
-    public static readonly IReadOnlyList<FreeplayOption> All = Create();
+    /// <summary>Feats the game may use, without those that only a hidden hero can take.</summary>
+    public static readonly IReadOnlyList<FreeplayOption> All = Create().Where(option => OpenContent.AllowsFeat(option.Id)
+        && (option.Heroes.Length == 0 || option.Heroes.Any(id => FreeplayRoster.All.Any(hero => hero.Id == id)))).ToList();
     public static readonly IReadOnlySet<string> StarterUnlocks = new HashSet<string>
     {
         "sudden-charge", "nimble-dodge", "reactive-shield-fighter", "raging-intimidation", "tumble-behind-swashbuckler",

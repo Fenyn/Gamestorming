@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=97 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=99 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/idle_1.png" id="idle_1"]
@@ -47,17 +47,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_1.png" id="shout_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_2.png" id="shout_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3.png" id="shout_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_4.png" id="shout_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_5.png" id="shout_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_6.png" id="shout_6"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_7.png" id="shout_7"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_8.png" id="shout_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_9.png" id="shout_9"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_10.png" id="shout_10"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_11.png" id="shout_11"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/hold_1.png" id="hold_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/hold_2.png" id="hold_2"]
@@ -92,6 +81,19 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_16.png" id="walk_16"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_17.png" id="walk_17"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/walk_18.png" id="walk_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_1.png" id="shout_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_2.png" id="shout_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_3.png" id="shout_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_4.png" id="shout_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_5.png" id="shout_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_6.png" id="shout_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_7.png" id="shout_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_8.png" id="shout_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_9.png" id="shout_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_10.png" id="shout_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_11.png" id="shout_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_12.png" id="shout_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/cloaker/shout_3m_13.png" id="shout_3m_13"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -184,17 +186,19 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("shout_1")},
-{"duration": 1.7, "texture": ExtResource("shout_2")},
-{"duration": 0.6, "texture": ExtResource("shout_3")},
-{"duration": 1.1, "texture": ExtResource("shout_4")},
-{"duration": 1.1, "texture": ExtResource("shout_5")},
-{"duration": 0.9, "texture": ExtResource("shout_6")},
-{"duration": 1.1, "texture": ExtResource("shout_7")},
-{"duration": 0.9, "texture": ExtResource("shout_8")},
-{"duration": 1, "texture": ExtResource("shout_9")},
-{"duration": 0.8, "texture": ExtResource("shout_10")},
-{"duration": 0.4, "texture": ExtResource("shout_11")}
+{"duration": 1.1, "texture": ExtResource("shout_3m_1")},
+{"duration": 1.7, "texture": ExtResource("shout_3m_2")},
+{"duration": 0.6, "texture": ExtResource("shout_3m_3")},
+{"duration": 1.1, "texture": ExtResource("shout_3m_4")},
+{"duration": 1.1, "texture": ExtResource("shout_3m_5")},
+{"duration": 0.9, "texture": ExtResource("shout_3m_6")},
+{"duration": 1.1, "texture": ExtResource("shout_3m_7")},
+{"duration": 0.9, "texture": ExtResource("shout_3m_8")},
+{"duration": 0.7, "texture": ExtResource("shout_3m_9")},
+{"duration": 1.7, "texture": ExtResource("shout_3m_10")},
+{"duration": 0.7, "texture": ExtResource("shout_3m_11")},
+{"duration": 0.7, "texture": ExtResource("shout_3m_12")},
+{"duration": 0.5, "texture": ExtResource("shout_3m_13")}
 ],
 "loop": false,
 "name": &"shout",

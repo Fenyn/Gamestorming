@@ -19,7 +19,7 @@ internal static class FeatCantrips
     {
         foreach(var id in ExtraIds(c))
         {
-            var spell=id.StartsWith("feat-")?UtilityCantrips.Get(id):PresetSpells.Get(id);
+            var spell=PresetSpells.Get(id)??UtilityCantrips.Get(id);
             if (spell!=null) yield return spell;
         }
     }
@@ -28,7 +28,7 @@ internal static class FeatCantrips
             "fenwick"=>[PresetSpells.DazeId,"feat-caustic-blast"],
             "sera"=>[PresetSpells.IgnitionId,PresetSpells.TelekineticProjectileId],
             "oskar"=>["feat-void-warp","feat-haunting-hymn"],
-            "flick"=>["feat-timber","feat-caustic-blast"],
+            "flick"=>["gouging-claw","feat-caustic-blast"],
             _=>[],
         };
 }

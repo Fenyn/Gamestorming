@@ -2,6 +2,7 @@
 
 ; The neighbour's one room. Written by tools/art/lower_ward/rooms/make_scenes.py: change the table there.
 
+[ext_resource type="Script" path="res://scripts/props/FlickerLight.cs" id="flicker"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/home_floor.res" id="home_floor"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/home_step.res" id="home_step"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/home_north.res" id="home_north"]
@@ -53,6 +54,8 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sewing_box.res" id="sewing_box"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/rug.res" id="rug"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/carved_toy.res" id="carved_toy"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/mushroom_tray.res" id="mushroom_tray"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/candle_wax.res" id="candle_wax"]
 [ext_resource type="Script" path="res://scripts/world/HouseCutaway.cs" id="cutaway"]
 [ext_resource type="Script" path="res://scripts/world/CutHouse.cs" id="cut"]
 
@@ -128,18 +131,21 @@ points = PackedVector3Array(4.549, 0, 3.602, 4.637, 0, 3.514, 4.78, 0, 3.52, 4.8
 points = PackedVector3Array(1.047, 0, 3.695, 1.049, 0, 3.539, 1.852, 0, 3.511, 1.863, 0, 3.589, 1.872, 0, 3.901, 1.329, 0, 3.982, 1.314, 0, 3.982, 1.229, 0, 3.971, 1.075, 0, 3.929, 1.056, 0, 3.851, 1.047, 1.2, 3.695, 1.049, 1.2, 3.539, 1.852, 1.2, 3.511, 1.863, 1.2, 3.589, 1.872, 1.2, 3.901, 1.329, 1.2, 3.982, 1.314, 1.2, 3.982, 1.229, 1.2, 3.971, 1.075, 1.2, 3.929, 1.056, 1.2, 3.851)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids16"]
-points = PackedVector3Array(3, 0, 0, 4.2, 0, 0, 4.2, 0, 0.8, 3, 0, 0.8, 3, 1.2, 0, 4.2, 1.2, 0, 4.2, 1.2, 0.8, 3, 1.2, 0.8)
+points = PackedVector3Array(3.027, 0, 0.661, 3.034, 0, 0.634, 3.154, 0, 0.518, 3.267, 0, 0.541, 3.392, 0, 0.643, 3.406, 0, 0.669, 3.375, 0, 0.824, 3.332, 0, 0.874, 3.216, 0, 0.884, 3.09, 0, 0.862, 3.027, 1.2, 0.661, 3.034, 1.2, 0.634, 3.154, 1.2, 0.518, 3.267, 1.2, 0.541, 3.392, 1.2, 0.643, 3.406, 1.2, 0.669, 3.375, 1.2, 0.824, 3.332, 1.2, 0.874, 3.216, 1.2, 0.884, 3.09, 1.2, 0.862)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids17"]
-points = PackedVector3Array(-1, 0, -1, 6, 0, -1, 6, 0, 0, -1, 0, 0, -1, 1.2, -1, 6, 1.2, -1, 6, 1.2, 0, -1, 1.2, 0)
+points = PackedVector3Array(3, 0, 0, 4.2, 0, 0, 4.2, 0, 0.8, 3, 0, 0.8, 3, 1.2, 0, 4.2, 1.2, 0, 4.2, 1.2, 0.8, 3, 1.2, 0.8)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids18"]
-points = PackedVector3Array(-1, 0, 4, 6, 0, 4, 6, 0, 5, -1, 0, 5, -1, 1.2, 4, 6, 1.2, 4, 6, 1.2, 5, -1, 1.2, 5)
+points = PackedVector3Array(-1, 0, -1, 6, 0, -1, 6, 0, 0, -1, 0, 0, -1, 1.2, -1, 6, 1.2, -1, 6, 1.2, 0, -1, 1.2, 0)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids19"]
-points = PackedVector3Array(-1, 0, 0, 0, 0, 0, 0, 0, 4, -1, 0, 4, -1, 1.2, 0, 0, 1.2, 0, 0, 1.2, 4, -1, 1.2, 4)
+points = PackedVector3Array(-1, 0, 4, 6, 0, 4, 6, 0, 5, -1, 0, 5, -1, 1.2, 4, 6, 1.2, 4, 6, 1.2, 5, -1, 1.2, 5)
 
 [sub_resource type="ConvexPolygonShape3D" id="solids20"]
+points = PackedVector3Array(-1, 0, 0, 0, 0, 0, 0, 0, 4, -1, 0, 4, -1, 1.2, 0, 0, 1.2, 0, 0, 1.2, 4, -1, 1.2, 4)
+
+[sub_resource type="ConvexPolygonShape3D" id="solids21"]
 points = PackedVector3Array(5, 0, 0, 6, 0, 0, 6, 0, 4, 5, 0, 4, 5, 1.2, 0, 6, 1.2, 0, 6, 1.2, 4, 5, 1.2, 4)
 
 [node name="Home" type="Node3D"]
@@ -449,6 +455,14 @@ mesh = ExtResource("rug")
 transform = Transform3D(0.8192, 0, 0.5736, 0, 1, 0, -0.5736, 0, 0.8192, 0.84, 0.044, 2.34)
 mesh = ExtResource("carved_toy")
 
+[node name="Mushrooms" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 0.03, 0.72)
+mesh = ExtResource("mushroom_tray")
+
+[node name="Wax" type="MeshInstance3D" parent="Things"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.02, 0.455, 3.14)
+mesh = ExtResource("candle_wax")
+
 [node name="Marks" type="Node3D" parent="."]
 
 [node name="DoorMark" type="Marker3D" parent="Marks"]
@@ -463,35 +477,66 @@ transform = Transform3D(6.123e-17, 0, -1, 0, 1, 0, 1, 0, 6.123e-17, 2.5, 0, 2.5)
 [node name="Lamp" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.5, 3.25)
 light_color = Color(1, 0.79, 0.57, 1)
-light_energy = 4.8
+light_energy = 2.2
 light_specular = 0.0
 shadow_enabled = true
 shadow_bias = 0.03
 shadow_normal_bias = 0.4
 shadow_blur = 1.5
+light_cull_mask = 4294967285
+omni_range = 6.5
+omni_attenuation = 1.5
+script = ExtResource("flicker")
+EnergySwing = 0.06
+Rate = 1.3
+
+[node name="LampPeople" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 1.5, 3.25)
+light_color = Color(1, 0.79, 0.57, 1)
+light_energy = 0.3
+light_specular = 0.0
+light_cull_mask = 2
 omni_range = 6.5
 omni_attenuation = 1.2
-
-[node name="TableCandle" type="OmniLight3D" parent="Lights"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.02, 0.95, 3.14)
-light_color = Color(1, 0.79, 0.57, 1)
-light_energy = 2.4
-light_specular = 0.0
-shadow_enabled = true
-shadow_bias = 0.03
-shadow_normal_bias = 0.4
-shadow_blur = 1.5
-light_cull_mask = 4294967293
-omni_range = 3.8
-omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.06
+Rate = 1.3
 
 [node name="Glow" type="OmniLight3D" parent="Lights"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1.75, 1.9)
 light_color = Color(1, 0.82, 0.64, 1)
-light_energy = 2
+light_energy = 0.6
 light_specular = 0.0
 omni_range = 4.8
 omni_attenuation = 1.2
+
+[node name="TableCandle" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.02, 1, 3.14)
+light_color = Color(1, 0.74, 0.48, 1)
+light_energy = 6.5
+light_specular = 0.0
+shadow_enabled = true
+shadow_bias = 0.03
+shadow_normal_bias = 0.4
+shadow_blur = 1.5
+light_cull_mask = 4294967285
+omni_range = 4.4
+omni_attenuation = 1.3
+script = ExtResource("flicker")
+EnergySwing = 0.1
+Rate = 1.3
+
+[node name="TableCandlePeople" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.02, 1, 3.14)
+light_color = Color(1, 0.74, 0.48, 1)
+light_energy = 0.6
+light_specular = 0.0
+light_cull_mask = 2
+omni_range = 4.4
+omni_attenuation = 1.2
+script = ExtResource("flicker")
+EnergySwing = 0.1
+Rate = 1.3
 
 [node name="Surround" type="Node3D" parent="."]
 
@@ -523,8 +568,8 @@ size = Vector3(5.5, 5, 4.5)
 interior = true
 cull_mask = 0
 ambient_mode = 2
-ambient_color = Color(0.52, 0.56, 0.6, 1)
-ambient_color_energy = 1.15
+ambient_color = Color(0.46, 0.52, 0.66, 1)
+ambient_color_energy = 0.8
 
 [node name="Solids" type="StaticBody3D" parent="." groups=["furniture"]]
 collision_mask = 0
@@ -591,3 +636,6 @@ shape = SubResource("solids19")
 
 [node name="Shape20" type="CollisionShape3D" parent="Solids"]
 shape = SubResource("solids20")
+
+[node name="Shape21" type="CollisionShape3D" parent="Solids"]
+shape = SubResource("solids21")

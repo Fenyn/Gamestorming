@@ -23,6 +23,10 @@
     "icon": 3537,
     "reason": "The green drop suggests the disease's sickening bodily effects."
   },
+  "agile-feet": {
+    "icon": 6295,
+    "reason": "The boot marks the added Speed."
+  },
   "agitate": {
     "icon": 4383,
     "reason": "Violet silhouette surrounded by energy conveys compelled agitation."
@@ -95,9 +99,17 @@
     "icon": 3959,
     "reason": "Brown ground spiral suggests a sinking earth trap."
   },
+  "appearance-of-wealth": {
+    "icon": 285,
+    "reason": "The treasure chest shows the false riches."
+  },
   "aqueous-orb": {
     "icon": 2881,
     "reason": "Blue concentric water orb distinguishes the enclosing sphere."
+  },
+  "athletic-rush": {
+    "icon": 3243,
+    "reason": "The blue runner shows the burst of speed."
   },
   "augmented-body": {
     "icon": 4130,
@@ -315,6 +327,10 @@
     "icon": 2936,
     "reason": "Blue droplet represents created water."
   },
+  "creative-splash": {
+    "icon": 2981,
+    "reason": "The purple spiral fits the burst of colour."
+  },
   "crisis-of-faith": {
     "icon": 4435,
     "reason": "The skull fits a spell that turns a target's faith against it."
@@ -362,6 +378,10 @@
   "deafness": {
     "icon": 4391,
     "reason": "Violet ear identifies loss of hearing."
+  },
+  "deaths-call": {
+    "icon": 4435,
+    "reason": "The purple skull marks a death nearby."
   },
   "debilitating-terror": {
     "icon": 3969,
@@ -430,6 +450,10 @@
   "dream-message": {
     "icon": 4390,
     "reason": "Violet sleep marks identify a message delivered through dreams."
+  },
+  "d\u00e9j\u00e0-vu": {
+    "icon": 4425,
+    "reason": "The spiral fits an effect that makes events seem to repeat."
   },
   "earthbind": {
     "icon": 3274,
@@ -1014,9 +1038,5 @@
   "mystic-armor": {
     "icon": 4130,
     "reason": "The red armor marks the protective ward that raises AC."
-  },
-  "d\u00e9j\u00e0-vu": {
-    "icon": 4425,
-    "reason": "The spiral fits an effect that makes events seem to repeat."
   }
 }

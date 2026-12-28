@@ -186,6 +186,9 @@ public partial class TerrainCutaway : Node3D
         _arches.Clear();
         _near.Clear();
         _bays.Clear();
+        _partyTiles.Clear();
+        _shut.Clear();
+        Beyond = System.Array.Empty<(int X, int Y)>();
         _fades.Clear();
         _holes.Clear();
         _open = System.Array.Empty<float>();

@@ -27,6 +27,13 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/pebble.res" id="pebble"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/grass_low_b.res" id="grass_low_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/grass_low_a.res" id="grass_low_a"]
+; The files of the things to look at outside.
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="look_thing"]
+[ext_resource type="Script" path="res://scripts/world/TalkEntry.cs" id="look_talk"]
+[ext_resource type="Resource" path="res://assets/story/outside/25_claw_marks.tres" id="look_25_claw_marks"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/crow.tscn" id="add_crow"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/flies.tscn" id="add_flies"]
+; End of those files.
 
 [sub_resource type="CylinderShape3D" id="post_034_16"]
 radius = 0.34
@@ -47,6 +54,17 @@ height = 0.8
 [sub_resource type="CylinderShape3D" id="post_0378_08"]
 radius = 0.378
 height = 0.8
+
+; The things to look at outside. Their words are in assets/story/outside.
+[sub_resource type="Resource" id="talk_25_claw_marks"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_25_claw_marks")
+
+[sub_resource type="Resource" id="talk_25_claw_marks_over"]
+script = ExtResource("look_talk")
+After = "own:o7_den:R1"
+
+; End of the things to look at outside.
 
 [node name="Details" type="Node3D" node_paths=PackedStringArray("Trees")]
 script = ExtResource("landmark")
@@ -296,3 +314,42 @@ mesh = ExtResource("fern_c")
 [node name="FernB3" type="MeshInstance3D" parent="."]
 transform = Transform3D(-0.3147, 0.0000, -0.8333, 0.0000, 0.8907, 0.0000, 0.8333, 0.0000, -0.3147, 4.71, 2.250, 2.38)
 mesh = ExtResource("fern_b")
+
+; The things to look at outside. Their words are in assets/story/outside.
+
+[node name="CrowDen1Refuge1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 24.00, 0.250, 4.00)
+
+[node name="CrowDen1Refuge2" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -2.00, 0.250, 10.00)
+
+[node name="CrowDen1" parent="." node_paths=PackedStringArray("Refuges") instance=ExtResource("add_crow")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 11.60, 0.250, 10.30)
+Facing = Vector2(-1, 0)
+StartFrame = 2
+Refuges = [NodePath("../CrowDen1Refuge1"), NodePath("../CrowDen1Refuge2")]
+
+[node name="CrowDen2Refuge1" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 25.00, 0.250, 8.00)
+
+[node name="CrowDen2Refuge2" type="Marker3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, -3.00, 0.250, 6.00)
+
+[node name="CrowDen2" parent="." node_paths=PackedStringArray("Refuges", "Follows") instance=ExtResource("add_crow")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 10.50, 0.250, 10.70)
+Facing = Vector2(-1, 0)
+StartFrame = 15
+Refuges = [NodePath("../CrowDen2Refuge1"), NodePath("../CrowDen2Refuge2")]
+Follows = NodePath("../CrowDen1")
+FollowSeconds = 0.35
+
+[node name="Flies1" parent="." instance=ExtResource("add_flies")]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 9.50, 0.250, 9.40)
+
+[node name="look_claws" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.9, 0, 14.6)
+ReachSize = Vector3(3.4, 2, 4.2)
+LitThings = [NodePath("../DenSnag1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_25_claw_marks"), SubResource("talk_25_claw_marks_over")])
+
+; End of the things to look at outside.

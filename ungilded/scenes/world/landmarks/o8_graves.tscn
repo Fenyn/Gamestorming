@@ -16,6 +16,12 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/outer_run_low_3.res" id="outer_run_low_3"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/outer_run_low_5.res" id="outer_run_low_5"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/standing_stone.res" id="standing_stone"]
+; The files of the things to look at outside.
+[ext_resource type="PackedScene" path="res://scenes/world/ward_thing.tscn" id="look_thing"]
+[ext_resource type="Script" path="res://scripts/world/TalkEntry.cs" id="look_talk"]
+[ext_resource type="Resource" path="res://assets/story/outside/27_crypt.tres" id="look_27_crypt"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_crypt_door.res" id="add_life_crypt_door"]
+; End of those files.
 
 [sub_resource type="BoxShape3D" id="box_0"]
 size = Vector3(0.7, 1.2, 0.4)
@@ -34,6 +40,13 @@ size = Vector3(5.2, 3.0, 4.6)
 
 [sub_resource type="ConvexPolygonShape3D" id="cut_outer_column_broken"]
 points = PackedVector3Array(-0.384, 0, 0.072, -0.374, 0, -0.38, 0.093, 0, -0.386, 0.381, 0, -0.386, 1.431, 0, -0.049, 1.457, 0, 0.025, 1.431, 0, 0.215, 1.408, 0, 0.343, 0.684, 0, 0.569, -0.382, 0, 0.373, -0.384, 1.2, 0.072, -0.374, 1.2, -0.38, 0.093, 1.2, -0.386, 0.381, 1.2, -0.386, 1.431, 1.2, -0.049, 1.457, 1.2, 0.025, 1.431, 1.2, 0.215, 1.408, 1.2, 0.343, 0.684, 1.2, 0.569, -0.382, 1.2, 0.373)
+
+; The things to look at outside. Their words are in assets/story/outside.
+[sub_resource type="Resource" id="talk_27_crypt"]
+script = ExtResource("look_talk")
+Sequence = ExtResource("look_27_crypt")
+
+; End of the things to look at outside.
 
 [node name="Landmarks" type="Node3D"]
 
@@ -430,3 +443,18 @@ collision_mask = 0
 [node name="Shape" type="CollisionShape3D" parent="OuterColumn1/Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
 shape = SubResource("box_2")
+
+; The things to look at outside. Their words are in assets/story/outside.
+
+[node name="CryptDoor1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1.0000, 0, -0.0000, 0, 1.0000, 23.50, 2.000, 5.00)
+instance_shader_parameters/fill = 0.3
+mesh = ExtResource("add_life_crypt_door")
+
+[node name="look_crypt" parent="." node_paths=PackedStringArray("LitThings") instance=ExtResource("look_thing")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, 6.4)
+ReachSize = Vector3(4, 2, 3.4)
+LitThings = [NodePath("../CryptDoor1")]
+Talks = Array[ExtResource("look_talk")]([SubResource("talk_27_crypt")])
+
+; End of the things to look at outside.

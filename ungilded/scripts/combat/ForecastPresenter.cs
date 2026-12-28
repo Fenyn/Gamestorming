@@ -94,7 +94,7 @@ public partial class ForecastPresenter : Node
     }
 
     /// <summary>
-    /// A place for the details panel clear of the acting hero, the target, the timeline and the forecast card,
+    /// A place for the details panel clear of the acting hero, the target, the timeline, the action row and the forecast card,
     /// tried at every <see cref="DetailsStep"/> pixels across the screen from the side away from the target,
     /// each sitting on the HUD panel under it. Strict also keeps it off the other HUD panels (the hero card,
     /// the target card, the action menu). Null when nothing fits.
@@ -111,6 +111,13 @@ public partial class ForecastPresenter : Node
         if (TurnBar.IsVisibleInTree()) hard.Add(TurnBar.ContentRect);
         hard.Add(Card.CardPanel.GetGlobalRect());
         Geometry.HudPanels(soft);
+        var under = new List<Rect2>();
+        if (strict) under.AddRange(soft);
+        if (ActionBar.AimRect is var actions && actions.HasArea())
+        {
+            hard.Add(actions);
+            under.Add(actions);
+        }
 
         float left = (TurnBar.IsVisibleInTree() ? TurnBar.ContentRect.End.X : 0) + MinGap;
         float right = screen.X - MinGap - size.X;
@@ -121,10 +128,9 @@ public partial class ForecastPresenter : Node
         {
             float x = fromLeft ? left + i * DetailsStep : right - i * DetailsStep;
             float bottom = floor;
-            if (strict)
-                foreach (var panel in soft)
-                    if (panel.Position.X < x + size.X && panel.End.X > x && panel.Position.Y > DetailsTopMargin)
-                        bottom = Mathf.Min(bottom, panel.Position.Y - MinGap);
+            foreach (var panel in under)
+                if (panel.Position.X < x + size.X && panel.End.X > x && panel.Position.Y > DetailsTopMargin)
+                    bottom = Mathf.Min(bottom, panel.Position.Y - MinGap);
             var spot = new Rect2(x, bottom - size.Y, size.X, size.Y);
             if (spot.Position.Y < DetailsTopMargin) continue;
             bool clear = true;

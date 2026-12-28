@@ -26,6 +26,9 @@ public partial class MapView3D : Node3D
     [Export] public uint CollisionLayer { get; set; } = 1;
 
     private const string TerrainNodeName = "Terrain";
+
+    /// <summary>See <see cref="TerrainStage.GroundCasts"/>.</summary>
+    public bool GroundCasts { get; init; } = true;
     private const string BodyNodeName = "TerrainBody";
     private const string ShapeNodeName = "TerrainShape";
 
@@ -56,6 +59,7 @@ public partial class MapView3D : Node3D
         var mesh = new ArrayMesh { ResourceName = $"terrain_{shape.Layout.Name ?? "map"}" };
         foreach (int _ in TerrainMeshBuilder.AddSurfaces(mesh, shape, ground, options)) yield return null;
         _terrain = new MeshInstance3D { Name = TerrainNodeName, Mesh = mesh };
+        if (!GroundCasts) _terrain.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
         AddChild(_terrain);
         yield return null;
 

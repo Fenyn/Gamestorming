@@ -6,7 +6,7 @@
 [sub_resource type="Resource" id="l01"]
 script = ExtResource("2_line")
 Speaker = "Porter"
-Text = "Got to hurry this load along. It's for the Alchemy Guild, and it's starting to get warm."
+Text = "Got to hurry this load along. It's for the [guild]Alchemy Guild[/guild], and it's starting to get warm."
 
 [resource]
 script = ExtResource("1_seq")

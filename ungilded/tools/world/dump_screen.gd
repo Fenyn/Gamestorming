@@ -106,6 +106,7 @@ func _read(root: Node) -> Dictionary:
 				"keyed": bool(_prop(child, "Keyed", false)),
 				"door": str(_prop(child, "Door", "")),
 				"door_side": int(_prop(child, "DoorSide", -1)),
+				"stands_open": bool(_prop(child, "StandsOpen", false)),
 			})
 	var spots: Array = []
 	var spots_node := root.get_node_or_null("Spots")

@@ -14,6 +14,8 @@ public partial class BillboardSpriteAnimator
     public Vector3? SourcePoint(bool mouth)
     {
         if (_isHero || Lying != LyingPose.None || _enemyDefinition is not { } art || ResolveCamera() is not { } camera) return null;
+        // A body told to turn in this same frame is drawn turned, so its mouth is already on the new side.
+        if (!TurnHeld) ApplyFacing();
         StringName shown = _enemyAnimation.Animation;
         Vector2I pixel;
         if (_enemyActing && _actionClip is { } clip && clip.ReleasePixel != Vector2I.Zero && clip.Animation == shown) pixel = clip.ReleasePixel;
@@ -25,4 +27,7 @@ public partial class BillboardSpriteAnimator
         }
         return PixelPoint(pixel) is { } drawn && OnBody(drawn) is var point ? point + (camera.GlobalPosition - point).Normalized() * SourceClearance : null;
     }
+
+    /// <summary>True while the picture stays on its side whatever <see cref="Facing"/> says, as in <see cref="_Process"/>.</summary>
+    private bool TurnHeld => Frozen || StopsForBlow || _moveClip != "" && !_moving && !_enemyActing;
 }

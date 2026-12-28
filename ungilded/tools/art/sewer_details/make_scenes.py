@@ -17,7 +17,7 @@ SEWER = "sieve rubbish_wad scrap_straw scrap_bark scrap_rag branch gilt_corner c
 
 # Models of build_deep.gd: solid ones, and thin marks that let the stone show.
 DEEP = ("weed depth_post rail_stumps silt_heap silt_bar brick_fall shoring shovel punt scoops stop_boards old_barrow old_wall old_wall_b loose_bricks brick_stack lime_tub "
-        "drag_shreds nest vault_roots root_strand pier_chunk drift_branch").split()
+        "drag_shreds nest nest_shirt vault_roots root_strand pier_chunk drift_branch").split()
 FILM = "tally foam foam_line web_corner web_strand grease worn_path".split()
 FLAT = "lye_stain rat_hole rag_crumbs lime_wall lime_floor old_wall old_wall_b drag_shreds".split() + FILM
 
@@ -46,7 +46,8 @@ DETAILS = {
     "rakes": (2, [wall(("rakes", -0.2, 0, 0.0, 0, 0, 0, .82))]),
     "raked_muck": (1, [("refuse_heap", 0, 0, .4, 20, 0, 0, .72)]),
     "raker_pegs": (1, [wall(("wall_pegs", 0, 1.25, 0, 0, 0, 0, 1), ("pegs_apron", -.1, 1.25, .03, 0, 0, 0, 1)),
-                       ("boots", .16, 0, .62, 25, 0, 0, 1.15), ("candle_stub", -.28, 0, .6, 0, 0, 0, 1.2)]),
+                       ("boot_left", -.22, 0, .67, 190, 0, 0, 1.5), ("boot_left", -.01, 0, .69, 176, 0, 0, 1.5), ("boot_left", .2, 0, .66, 186, 0, 0, 1.5),
+                       ("boot_left", .4, 0, .69, 178, 0, 0, 1.5), ("candle_stub", -.41, 0, .42, 0, 0, 0, 1.2)]),
     "street_gully": (1, [wall(("lye_stain", 0, 0, .008, 0, 0, 0, 1), dict(gully=True))]),
     "channel_snag": (1, [
         ("branch", -.02, .16, 0, 14, 0, 24, .92),
@@ -105,7 +106,7 @@ DETAILS = {
     "stair_webs": (1, [wall(("old_wall_b", 0, -.47, 0, 0, 0, 0, 1), ("web_corner", .49, 1.75, .01, 0, 0, 0, .95), move([("web_strand", 0, 0, 0, 0, 0, 0, 1)], at=(.1, 1.75, .05), sway=(9, 3, 3), sway_s=3.1),
                               move([("web_strand", 0, 0, 0, 0, 0, 0, .8)], at=(-.24, 1.8, .05), sway=(11, 4, 3), sway_s=2.7, phase=.4))]),
     # S9
-    "tyrant_nest": (2, [("nest", .5, 0, .2, 0, 0, 0, 1)]),
+    "tyrant_nest": (2, [("nest", .5, 0, .2, 0, 0, 0, 1), ("nest_shirt", .72, .085, .3, 118, 0, 0, 1)]),
     "rubbed_brick": (1, [wall(("grease", 0, 0, 0, 0, 0, 0, 1))]),
     "worn_path": (1, [("worn_path", 0, 0, 0, 0, 0, 0, 1)]),
     "vault_roots": (1, [wall(("vault_roots", 0, 0, 0, 0, 0, 0, 1), move([("root_strand", 0, 0, 0, 0, 0, 0, 1.2)], at=(.2, 1.3, .05), sway=(4, 2, 4), sway_s=5.5),

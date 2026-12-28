@@ -25,3 +25,6 @@ Rounds, 2026-12-26
    Look: scenes/dev/ward/w7_chapel_look.tscn, with the argument "study" for timing, near and far views and a film.
 7. In the walkable chapel the beam goes with the ceiling piece round it. LampWalker reads CutHouse.GoneAt(BeamFrom) each frame and writes the
    shaders' "boards" (1 stands, 0 off). The room's lights stay on. Look: the same scene with the argument "turns" films the camera going round.
+8. Anthony: "the same dusky gloom from the lower ward should reflect here", then "less light beam from the cieling and more emphasis on candle glow".
+   The beam is a hint (Air/Shaft 0.22, cooler; put it under the `script` line or Godot ignores it), its dust half as bright. The room's light comes from the candles' own lights.
+   Overall light: `Gloom` (RoomGloom.cs). Glowing rings round the flames were tried and taken out: "I want the same look and glow for the candles from before".

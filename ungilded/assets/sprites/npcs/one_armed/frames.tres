@@ -19,9 +19,71 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/lift_3.png" id="lift_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/lift_4.png" id="lift_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/lift_5.png" id="lift_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_1.png" id="strike_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_2.png" id="strike_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_3.png" id="strike_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_4.png" id="strike_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_5.png" id="strike_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_6.png" id="strike_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_7.png" id="strike_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_8.png" id="strike_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_9.png" id="strike_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_10.png" id="strike_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_11.png" id="strike_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_12.png" id="strike_3m_12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_13.png" id="strike_3m_13"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_14.png" id="strike_3m_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_15.png" id="strike_3m_15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_16.png" id="strike_3m_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_17.png" id="strike_3m_17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_18.png" id="strike_3m_18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_19.png" id="strike_3m_19"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/strike_3m_20.png" id="strike_3m_20"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/one_armed/hurt_3m_5.png" id="hurt_3m_5"]
 
 [resource]
 animations = [{
+"frames": [
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.6, "texture": ExtResource("hurt_3m_3")},
+{"duration": 1, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.9, "texture": ExtResource("hurt_3m_5")}
+],
+"loop": false,
+"name": &"hurt",
+"speed": 10.0
+}, {
+"frames": [
+{"duration": 0.5, "texture": ExtResource("strike_3m_1")},
+{"duration": 0.5, "texture": ExtResource("strike_3m_2")},
+{"duration": 0.5, "texture": ExtResource("strike_3m_3")},
+{"duration": 0.5, "texture": ExtResource("strike_3m_4")},
+{"duration": 0.8, "texture": ExtResource("strike_3m_5")},
+{"duration": 0.8, "texture": ExtResource("strike_3m_6")},
+{"duration": 0.4, "texture": ExtResource("strike_3m_7")},
+{"duration": 0.4, "texture": ExtResource("strike_3m_8")},
+{"duration": 0.4, "texture": ExtResource("strike_3m_9")},
+{"duration": 0.8, "texture": ExtResource("strike_3m_10")},
+{"duration": 0.5, "texture": ExtResource("strike_3m_11")},
+{"duration": 0.5, "texture": ExtResource("strike_3m_12")},
+{"duration": 0.8, "texture": ExtResource("strike_3m_13")},
+{"duration": 0.8, "texture": ExtResource("strike_3m_14")},
+{"duration": 0.5, "texture": ExtResource("strike_3m_15")},
+{"duration": 0.5, "texture": ExtResource("strike_3m_16")},
+{"duration": 0.5, "texture": ExtResource("strike_3m_17")},
+{"duration": 0.5, "texture": ExtResource("strike_3m_18")},
+{"duration": 0.5, "texture": ExtResource("strike_3m_19")},
+{"duration": 0.5, "texture": ExtResource("strike_3m_20")}
+],
+"loop": false,
+"name": &"strike",
+"speed": 10.0
+}, {
 "frames": [{"duration": 2.00, "texture": ExtResource("stand_1")}, {"duration": 2.00, "texture": ExtResource("stand_2")}, {"duration": 2.00, "texture": ExtResource("stand_3")}, {"duration": 2.00, "texture": ExtResource("stand_4")}, {"duration": 2.00, "texture": ExtResource("stand_5")}, {"duration": 2.00, "texture": ExtResource("stand_6")}, {"duration": 2.00, "texture": ExtResource("stand_7")}, {"duration": 2.00, "texture": ExtResource("stand_8")}],
 "loop": true,
 "name": &"stand",

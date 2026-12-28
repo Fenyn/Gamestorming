@@ -13,4 +13,8 @@
   <ItemGroup>
     <ProjectReference Include="$(Pf2eCoreProject)" SetConfiguration="Configuration=Debug" />
   </ItemGroup>
+  <!-- An export builds Core without a .pdb. In its own folders it does not make the next everyday build compile Core again. -->
+  <ItemGroup Condition="$(Configuration.StartsWith('Export'))">
+    <ProjectReference Update="$(Pf2eCoreProject)" AdditionalProperties="IntermediateOutputPath=obj\UngildedExport\;OutputPath=bin\UngildedExport\" />
+  </ItemGroup>
 </Project>

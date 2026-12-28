@@ -1,11 +1,6 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=67 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=85 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="1_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/base.png" id="2_base"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/hurt_1.png" id="hurt_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/hurt_2.png" id="hurt_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/hurt_3.png" id="hurt_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/hurt_4.png" id="hurt_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/idle_1.png" id="idle_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/idle_2.png" id="idle_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/idle_3.png" id="idle_3"]
@@ -31,22 +26,9 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/idle_23.png" id="idle_23"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/idle_24.png" id="idle_24"]
 [ext_resource type="PackedScene" path="res://scenes/fx/attack_swipe.tscn" id="attack_effect"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_1.png" id="talon_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_2.png" id="talon_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3.png" id="talon_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_4.png" id="talon_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_5.png" id="talon_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_1.png" id="beak_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_2.png" id="beak_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3.png" id="beak_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_4.png" id="beak_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_5.png" id="beak_5"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/run_1.png" id="run_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/run_2.png" id="run_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_1.png" id="stoop_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_2.png" id="stoop_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_3.png" id="stoop_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/walk_1.png" id="walk_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/walk_2.png" id="walk_2"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/walk_3.png" id="walk_3"]
@@ -61,6 +43,42 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/walk_12.png" id="walk_12"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/walk_13.png" id="walk_13"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/walk_14.png" id="walk_14"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3m_1.png" id="talon_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3m_2.png" id="talon_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3m_3.png" id="talon_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3m_4.png" id="talon_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3m_5.png" id="talon_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3m_6.png" id="talon_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3m_7.png" id="talon_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3m_8.png" id="talon_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3m_9.png" id="talon_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3m_10.png" id="talon_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/talon_3m_11.png" id="talon_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3m_1.png" id="beak_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3m_2.png" id="beak_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3m_3.png" id="beak_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3m_4.png" id="beak_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3m_5.png" id="beak_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3m_6.png" id="beak_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3m_7.png" id="beak_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3m_8.png" id="beak_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3m_9.png" id="beak_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3m_10.png" id="beak_3m_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/beak_3m_11.png" id="beak_3m_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_3m_1.png" id="stoop_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_3m_2.png" id="stoop_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_3m_3.png" id="stoop_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_3m_4.png" id="stoop_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_3m_5.png" id="stoop_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_3m_6.png" id="stoop_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_3m_7.png" id="stoop_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_3m_8.png" id="stoop_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/stoop_3m_9.png" id="stoop_3m_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/hurt_3m_1.png" id="hurt_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/hurt_3m_2.png" id="hurt_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/hurt_3m_3.png" id="hurt_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/hurt_3m_4.png" id="hurt_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/eagle/hurt_3m_5.png" id="hurt_3m_5"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -85,10 +103,11 @@ animations = [{
 "speed": 28.5714
 }, {
 "frames": [
-{"duration": 0.7, "texture": ExtResource("hurt_1")},
-{"duration": 1.1, "texture": ExtResource("hurt_2")},
-{"duration": 0.9, "texture": ExtResource("hurt_3")},
-{"duration": 0.8, "texture": ExtResource("hurt_4")}
+{"duration": 0.6, "texture": ExtResource("hurt_3m_1")},
+{"duration": 1.2, "texture": ExtResource("hurt_3m_2")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_3")},
+{"duration": 0.9, "texture": ExtResource("hurt_3m_4")},
+{"duration": 0.7, "texture": ExtResource("hurt_3m_5")}
 ],
 "loop": false,
 "name": &"hurt",
@@ -125,22 +144,34 @@ animations = [{
 "speed": 12.0
 }, {
 "frames": [
-{"duration": 1.0, "texture": ExtResource("talon_1")},
-{"duration": 0.8, "texture": ExtResource("talon_2")},
-{"duration": 1.2, "texture": ExtResource("talon_3")},
-{"duration": 1.3, "texture": ExtResource("talon_4")},
-{"duration": 0.4, "texture": ExtResource("talon_5")}
+{"duration": 0.7, "texture": ExtResource("talon_3m_1")},
+{"duration": 0.6, "texture": ExtResource("talon_3m_2")},
+{"duration": 1.6, "texture": ExtResource("talon_3m_3")},
+{"duration": 0.8, "texture": ExtResource("talon_3m_4")},
+{"duration": 0.4, "texture": ExtResource("talon_3m_5")},
+{"duration": 1, "texture": ExtResource("talon_3m_6")},
+{"duration": 0.6, "texture": ExtResource("talon_3m_7")},
+{"duration": 1.7, "texture": ExtResource("talon_3m_8")},
+{"duration": 0.8, "texture": ExtResource("talon_3m_9")},
+{"duration": 0.7, "texture": ExtResource("talon_3m_10")},
+{"duration": 0.6, "texture": ExtResource("talon_3m_11")}
 ],
 "loop": false,
 "name": &"talon",
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 1.2, "texture": ExtResource("beak_1")},
-{"duration": 1.1, "texture": ExtResource("beak_2")},
-{"duration": 1.0, "texture": ExtResource("beak_3")},
-{"duration": 1.0, "texture": ExtResource("beak_4")},
-{"duration": 0.4, "texture": ExtResource("beak_5")}
+{"duration": 0.7, "texture": ExtResource("beak_3m_1")},
+{"duration": 0.6, "texture": ExtResource("beak_3m_2")},
+{"duration": 1.6, "texture": ExtResource("beak_3m_3")},
+{"duration": 0.8, "texture": ExtResource("beak_3m_4")},
+{"duration": 0.4, "texture": ExtResource("beak_3m_5")},
+{"duration": 1, "texture": ExtResource("beak_3m_6")},
+{"duration": 0.6, "texture": ExtResource("beak_3m_7")},
+{"duration": 1.6, "texture": ExtResource("beak_3m_8")},
+{"duration": 0.7, "texture": ExtResource("beak_3m_9")},
+{"duration": 0.6, "texture": ExtResource("beak_3m_10")},
+{"duration": 0.5, "texture": ExtResource("beak_3m_11")}
 ],
 "loop": false,
 "name": &"beak",
@@ -155,9 +186,15 @@ animations = [{
 "speed": 24.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("stoop_1")},
-{"duration": 1.8, "texture": ExtResource("stoop_2")},
-{"duration": 0.4, "texture": ExtResource("stoop_3")}
+{"duration": 0.5, "texture": ExtResource("stoop_3m_1")},
+{"duration": 0.6, "texture": ExtResource("stoop_3m_2")},
+{"duration": 1.4, "texture": ExtResource("stoop_3m_3")},
+{"duration": 0.4, "texture": ExtResource("stoop_3m_4")},
+{"duration": 1, "texture": ExtResource("stoop_3m_5")},
+{"duration": 0.6, "texture": ExtResource("stoop_3m_6")},
+{"duration": 1.7, "texture": ExtResource("stoop_3m_7")},
+{"duration": 0.7, "texture": ExtResource("stoop_3m_8")},
+{"duration": 0.5, "texture": ExtResource("stoop_3m_9")}
 ],
 "loop": false,
 "name": &"stoop",
@@ -168,13 +205,13 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["talon"])
 Animation = &"talon"
-ImpactFrame = 2
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_beak"]
 script = ExtResource("clip_script")
 Keys = Array[String](["beak"])
 Animation = &"beak"
-ImpactFrame = 1
+ImpactFrame = 5
 
 [sub_resource type="Resource" id="Clip_run"]
 script = ExtResource("clip_script")
@@ -186,7 +223,8 @@ ImpactFrame = 0
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/eagle-dive"])
 Animation = &"stoop"
-ImpactFrame = 0
+ImpactFrame = 4
+LeftPixels = 3
 
 [resource]
 script = ExtResource("1_script")
@@ -196,7 +234,7 @@ IdleAnimation = &"rest"
 MoveAnimation = &"walk"
 MoveRisePixels = 16
 AttackAnimation = &"talon"
-AttackImpactFrame = 2
+AttackImpactFrame = 5
 AttackEffect = ExtResource("attack_effect")
 HurtAnimation = &"hurt"
 PixelSize = 0.014

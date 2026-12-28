@@ -76,7 +76,7 @@ Emotion = 8
 [sub_resource type="Resource" id="l04"]
 script = ExtResource("2_line")
 Speaker = "The Friend"
-Text = "And they are all around us. We must run!"
+Text = "And they are all around us. [fear]We must run![/fear]"
 Emotion = 8
 
 [sub_resource type="Resource" id="l05"]

@@ -160,7 +160,9 @@ public partial class EnemySpriteDefinition : Resource
     [Export] public StringName HurtAnimation { get; set; } = "";
     /// <summary>Optional looping picture of the body unconscious on the floor. Missing art keeps the stance.</summary>
     [Export] public StringName DownedAnimation { get; set; } = "";
-    /// <summary>The same with open eyes, for a body that woke and has not stood up. Missing art uses the downed picture.</summary>
+    /// <summary>Optional non-looping fall from the stance to the downed picture, played in a fight. Missing art lies down at once.</summary>
+    [Export] public StringName DropAnimation { get; set; } = "";
+    /// <summary>The downed picture with open eyes, for a body that woke and has not stood up. Missing art uses the downed picture.</summary>
     [Export] public StringName DownedAwakeAnimation { get; set; } = "";
     /// <summary>Optional clip from the awake picture to standing, played once at ease. Missing art stands at once.</summary>
     [Export] public StringName RiseAnimation { get; set; } = "";

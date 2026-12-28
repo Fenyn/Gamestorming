@@ -73,7 +73,8 @@ public static class FeatLookup
 
         try
         {
-            return Cache[slug] = Parse(slug, File.ReadAllText(file));
+            string json = File.ReadAllText(file);
+            return Cache[slug] = OpenContent.Allows(json) ? Parse(slug, json) : null;
         }
         catch (Exception)
         {

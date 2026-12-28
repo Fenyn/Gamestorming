@@ -27,3 +27,50 @@ The replacement draft is in `design/mitflit/original-r01/`. Its `SOURCE.md` reco
 3. Prepare the applicable ORC license text and notice, with the source publications and required attribution, from the verified retained content. Handle any retained OGL content under its own terms. Review Paizo's reserved material and trademark terms separately. Do not issue a blanket ORC notice based on the JSON counts.
 4. Confirm licenses for the other shipped assets listed in `assets/sprites/CREDITS.md` and `assets/fonts/CREDITS.md`. Those files currently flag Golden Skull textures, the medieval backdrops, and Alagard font terms for confirmation. Ensure the credits and relevant license files are present in the distributed build; `ungilded/assets` is ignored by Git unless files are force-added.
 5. Exclude the published Mitflit image, its crop, and illustration-dependent drafts from the build. Approve and credit an independently designed final sprite before adding a runtime reference.
+
+## Update, 2026-12-27: tester build content and draft notice
+
+These counts are for the `pf2e/` folder of tester build 0.1.2 (`G:\ug_tester_build\Ungilded\pf2e`), whose files match the source packs byte for byte. They replace the inventory above for the tester build, which ships no spell files and leaves out equipment types the importer drops.
+
+| Folder | Entries | ORC | OGL |
+| --- | --- | --- | --- |
+| class-features | 841 | 705 | 136 |
+| conditions | 43 | 43 | 0 |
+| equipment | 1,292 | 875 | 417 |
+| feats | 5,975 | 4,133 | 1,842 |
+| pathfinder-bestiary | 167 | 1 | 166 |
+| pathfinder-monster-core | 492 | 492 | 0 |
+| Total | 8,810 | 6,249 | 2,561 |
+
+Items nested in the creature files carry their own field: 6,215 ORC and 2,826 OGL. Of these, 2,198 ORC and 1,274 OGL items name no book.
+
+`Pf2e.Core` compiles in the rules text of 366 spells: 304 ORC, and 62 OGL from Pathfinder Rage of Elements.
+
+The `README.md` of the data source says its Pathfinder content is "used with permission granted by the license agreement between Paizo. Inc and Foundry Gaming LLC". That permission names Foundry only. No permission for Ungilded was found.
+
+`legal/PATHFINDER_NOTICE.txt` is a draft notice for the private test build. Still open in it:
+
+- Copyright lines for the titles listed under "Not settled" in that file.
+- Entries whose licence mark differs from the licence of their book.
+- The nested items that name no book.
+- The copyright holder's name for Ungilded.
+- A check of the copyright lines against the books. They come from the Archives of Nethys licence page.
+
+## Update, 2026-12-27 (later): OGL content out of the game
+
+Anthony asked for the OGL content to go and ORC content to take its place. The game now loads and offers ORC entries only.
+
+- `scripts/data/OpenContent.cs` holds the rule and the lists of removed feats (39) and spells (69). `PackLoader` and `FeatLookup` skip entries that are not ORC. An OGL item inside an ORC creature becomes the ORC item of the same name, or is left out.
+- `tools/release/tester_build.py` applies the same rule to the files it copies. A dry run gives 6,249 entries and 6,192 nested items, all ORC. Of the nested items, 2,198 name no book.
+- 36 OGL creatures left Freeplay. ORC versions of 18 of them were already in the game. The other 18 have none yet.
+- Creature lore from the packs is no longer loaded or shipped.
+- The Magus and the Summoner (Sera and Hilde) are hidden, because both classes are OGL. The Elemental instinct is out. The School of Magical Technologies is ORC, but five of its spells are OGL, so it is hidden.
+- `legal/PATHFINDER_NOTICE.txt` now follows the filtered data. Tester builds up to 0.1.3 still hold the older content.
+
+Still to do:
+
+1. Take the OGL code and rules text out of `Pf2e.Core`. The program still contains them, so the notice keeps its OGL part. The draft in `G:\ug_orc\work\core` builds, and Delve builds against it. About 40 Core test files and the Ungilded code for the removed classes and feats still need work.
+2. Paizo names. Done on 2026-12-27, with ids unchanged: three wizard schools, the five Rooted Wisdom branches, Spirit Axes, and the names in the text of Behold the Weave, Sacred Beasts, Summon Lesser Servitor, the longbow, the Caligni Skulker poison and the Forked Bipod. Anthony may still change them. `tools/SpellGen/OwnNames.cs` in the `Pf2e.Core` checkout keeps them when spell files are generated again. Left: Shroud of the Mantis (no screen shows it yet, planned name Shroud of the Quiet Blade), "Droskar" in the False Faith code that the game no longer offers, the book names under each school in Freeplay, and the names in gear and feat text in the `pf2e` folder, such as Klar and Razor Disc.
+3. Gods. Added on 2026-12-28 in `scripts/data/PresetDeities.Lesser.cs`, with mechanics from Lost Omens Divine Mysteries: Castavel, Jorrimund, Ruvene, Thessora, Nevarine, Emmerin and Haldrim can be picked beside Aveline. Nethys and Droskar are out. Twelve domains were added the same day for them, all with ORC spells from Pathfinder Player Core: Air, Creation, Death, Family, Freedom, Indulgence, Might, Nature, Secrecy, Travel, Water and Wealth. Left: Cities and Fate. Their first spells do nothing in a fight, so the game does not offer them.
+4. Trim the dev spikes that name removed content. `squad_assembly_spike` stops at the Elemental instinct.
+5. Settle the open points at the end of `legal/PATHFINDER_NOTICE.txt`.

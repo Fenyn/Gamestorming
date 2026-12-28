@@ -46,6 +46,10 @@ public partial class ScreenExit : Area3D
     /// -1 takes the first wall beside the tile.</summary>
     [Export] public int DoorSide { get; set; } = -1;
 
+    /// <summary>True for a door into a place whose model stands open: the key cue says "Enter". Leave it false on the way back out.
+    /// Written from the exit line's <c>open</c> word. A script that swings the door sets it too.</summary>
+    [Export] public bool StandsOpen { get; set; }
+
     /// <summary>True when this exit leaves the field instead of leading to a screen.</summary>
     public bool LeavesField => TargetScreen == LeaveTarget;
 

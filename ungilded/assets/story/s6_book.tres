@@ -70,7 +70,7 @@ StageCues = Array[ExtResource("4_cue")]([SubResource("friend_player")])
 
 [sub_resource type="Resource" id="l04"]
 script = ExtResource("2_line")
-Text = "The piece slides in and clicks. White lines draw themselves across the glass."
+Text = "The piece slides in and clicks. [magic]White lines[/magic] draw themselves across the glass."
 IsNarration = true
 StageCues = Array[ExtResource("4_cue")]([SubResource("hold_awake")])
 

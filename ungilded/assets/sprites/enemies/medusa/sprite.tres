@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=74 format=3]
+[gd_resource type="Resource" script_class="EnemySpriteDefinition" load_steps=80 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/idle_1.png" id="idle_1"]
@@ -47,11 +47,6 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/hurt_6.png" id="hurt_6"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/hurt_7.png" id="hurt_7"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/hurt_8.png" id="hurt_8"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_1.png" id="snakes_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_2.png" id="snakes_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_3.png" id="snakes_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_4.png" id="snakes_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_5.png" id="snakes_5"]
 [ext_resource type="Script" path="res://scripts/data/EnemyActionClip.cs" id="clip_script"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/bare_1.png" id="bare_1"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/bare_2.png" id="bare_2"]
@@ -63,11 +58,22 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/stare_3.png" id="stare_3"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/stare_4.png" id="stare_4"]
 [ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/stare_5.png" id="stare_5"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_1.png" id="lapdog_1"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_2.png" id="lapdog_2"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_3.png" id="lapdog_3"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_4.png" id="lapdog_4"]
-[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_5.png" id="lapdog_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_3m_1.png" id="snakes_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_3m_2.png" id="snakes_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_3m_3.png" id="snakes_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_3m_4.png" id="snakes_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_3m_5.png" id="snakes_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_3m_6.png" id="snakes_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_3m_7.png" id="snakes_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/snakes_3m_8.png" id="snakes_3m_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_3m_1.png" id="lapdog_3m_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_3m_2.png" id="lapdog_3m_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_3m_3.png" id="lapdog_3m_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_3m_4.png" id="lapdog_3m_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_3m_5.png" id="lapdog_3m_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_3m_6.png" id="lapdog_3m_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_3m_7.png" id="lapdog_3m_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/enemies/medusa/lapdog_3m_8.png" id="lapdog_3m_8"]
 
 [sub_resource type="SpriteFrames" id="Frames"]
 animations = [{
@@ -136,11 +142,14 @@ animations = [{
 "speed": 8.0
 }, {
 "frames": [
-{"duration": 1.1, "texture": ExtResource("snakes_1")},
-{"duration": 0.6, "texture": ExtResource("snakes_2")},
-{"duration": 1.4, "texture": ExtResource("snakes_3")},
-{"duration": 1.2, "texture": ExtResource("snakes_4")},
-{"duration": 0.4, "texture": ExtResource("snakes_5")}
+{"duration": 0.6, "texture": ExtResource("snakes_3m_1")},
+{"duration": 0.5, "texture": ExtResource("snakes_3m_2")},
+{"duration": 1.6, "texture": ExtResource("snakes_3m_3")},
+{"duration": 0.4, "texture": ExtResource("snakes_3m_4")},
+{"duration": 1, "texture": ExtResource("snakes_3m_5")},
+{"duration": 0.6, "texture": ExtResource("snakes_3m_6")},
+{"duration": 1.5, "texture": ExtResource("snakes_3m_7")},
+{"duration": 0.7, "texture": ExtResource("snakes_3m_8")}
 ],
 "loop": false,
 "name": &"snakes",
@@ -169,11 +178,14 @@ animations = [{
 "speed": 10.0
 }, {
 "frames": [
-{"duration": 2.4, "texture": ExtResource("lapdog_1")},
-{"duration": 2.0, "texture": ExtResource("lapdog_2")},
-{"duration": 2.2, "texture": ExtResource("lapdog_3")},
-{"duration": 3.2, "texture": ExtResource("lapdog_4")},
-{"duration": 0.4, "texture": ExtResource("lapdog_5")}
+{"duration": 0.7, "texture": ExtResource("lapdog_3m_1")},
+{"duration": 0.7, "texture": ExtResource("lapdog_3m_2")},
+{"duration": 1.6, "texture": ExtResource("lapdog_3m_3")},
+{"duration": 0.4, "texture": ExtResource("lapdog_3m_4")},
+{"duration": 1, "texture": ExtResource("lapdog_3m_5")},
+{"duration": 0.7, "texture": ExtResource("lapdog_3m_6")},
+{"duration": 2.2, "texture": ExtResource("lapdog_3m_7")},
+{"duration": 0.7, "texture": ExtResource("lapdog_3m_8")}
 ],
 "loop": false,
 "name": &"lapdog",
@@ -184,7 +196,7 @@ animations = [{
 script = ExtResource("clip_script")
 Keys = Array[String](["snake-fangs"])
 Animation = &"snakes"
-ImpactFrame = 2
+ImpactFrame = 4
 
 [sub_resource type="Resource" id="Clip_bare"]
 script = ExtResource("clip_script")
@@ -203,7 +215,7 @@ ImpactFrame = 2
 script = ExtResource("clip_script")
 Keys = Array[String](["strike/biting-snakes"])
 Animation = &"lapdog"
-ImpactFrame = 2
+ImpactFrame = 4
 
 [resource]
 script = ExtResource("script")

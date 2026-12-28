@@ -13,6 +13,6 @@ BranchX = 0.24
 NodeWidth = 0.48
 RowHeight = 150.0
 NodeHeight = 100.0
-PathColor = Color(0.7, 0.52, 0.3, 1)
+PathColor = Color(0.498039, 0.560784, 0.6, 1)
 PathWidth = 3.0
 

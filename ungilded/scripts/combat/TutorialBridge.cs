@@ -14,7 +14,7 @@ namespace Ungilded.Combat;
 
 /// <summary>
 /// The scene side of <see cref="TutorialHooks"/>: the command gate on the menu, the move filter and
-/// gold tiles on the board, the move hint, the knowledge rows and callout on the cards, the
+/// guide tiles on the board, the move hint, the knowledge rows and callout on the cards, the
 /// auto-pass log line, forced reveal order and the lean of a held enemy stride.
 /// </summary>
 public partial class TutorialBridge : Node

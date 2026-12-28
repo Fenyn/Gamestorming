@@ -5,7 +5,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 stencil_mode read, write, compare_not_equal, 2;
 
-uniform vec4 line_color : source_color = vec4(0.980392, 0.768627, 0.341176, 0.6);
+uniform vec4 line_color : source_color = vec4(1.0, 0.980392, 0.921569, 0.7);
 // Width of the line on a screen 1080 pixels high.
 uniform float line_pixels = 2.2;
 // Metres the line comes to the camera, so the wall a thing hangs on does not hide it.

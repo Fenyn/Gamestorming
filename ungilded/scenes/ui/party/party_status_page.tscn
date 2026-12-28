@@ -40,7 +40,7 @@ custom_minimum_size = Vector2(0, 4)
 layout_mode = 2
 mouse_filter = 2
 script = ExtResource("accent")
-Accent = Color(0.85098, 0.690196, 0.376471, 1)
+Accent = Color(1, 0.980392, 0.921569, 1)
 
 [node name="Sides" type="MarginContainer" parent="Rows"]
 layout_mode = 2

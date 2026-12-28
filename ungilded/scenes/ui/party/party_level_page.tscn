@@ -97,7 +97,7 @@ offset_right = 760.0
 offset_bottom = 194.0
 mouse_filter = 2
 script = ExtResource("accent")
-Accent = Color(0.984314, 0.803922, 0.360784, 1)
+Accent = Color(1, 0.980392, 0.921569, 1)
 
 [node name="FeatChoices" type="VBoxContainer" parent="."]
 unique_name_in_owner = true

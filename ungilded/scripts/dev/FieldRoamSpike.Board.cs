@@ -24,7 +24,7 @@ public partial class FieldRoamSpike
 {
     [Export] public float IntroTitleTop { get; set; } = 190f;
     [Export] public int IntroTitleSize { get; set; } = 40;
-    [Export] public Color IntroTagColor { get; set; } = new(0.898039f, 0.768627f, 0.486275f);
+    [Export] public Color IntroTagColor { get; set; } = new(0.901961f, 0.862745f, 0.776471f);
     [Export] public float VictoryDim { get; set; } = 0.35f;
 
     private const string BrazierWhat = "brazier";

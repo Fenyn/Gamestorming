@@ -17,9 +17,9 @@ public partial class TargetGlow : Node
     [Export] public float FadeSeconds { get; set; } = 0.12f;
 
     /// <summary>The line and its dark edge where the look uses the AgX tone map, as in daylight and in the ward's streets. That map
-    /// greys a bright gold, so this one has no blue. Elsewhere the materials' own colours stand.</summary>
-    [Export] public Color AgxLine { get; set; } = new(1.3f, 1f, 0f, 0.95f);
-    [Export] public Color AgxEdge { get; set; } = new(0.06f, 0.045f, 0.03f, 0.5f);
+    /// dims white, so this one is brighter. Elsewhere the materials' own colours stand.</summary>
+    [Export] public Color AgxLine { get; set; } = new(1.6f, 1.55f, 1.45f, 0.95f);
+    [Export] public Color AgxEdge { get; set; } = new(0.06f, 0.045f, 0.03f, 0.65f);
 
     private sealed class Target(Node3D over, List<LitThing> things)
     {
@@ -49,7 +49,7 @@ public partial class TargetGlow : Node
         _over = over;
         if (_targets.Any(target => target.Over == over) || things.Count == 0) return;
         var lit = things.Select(Lit).OfType<LitThing>().ToList();
-        if (GreysGold())
+        if (DimsWhite())
             foreach (var thing in lit) thing.Paint(AgxLine, AgxEdge);
         _targets.Add(new Target(over, lit));
     }
@@ -65,7 +65,7 @@ public partial class TargetGlow : Node
         _ => null,
     };
 
-    private bool GreysGold() =>
+    private bool DimsWhite() =>
         (GetViewport().GetCamera3D()?.Environment ?? GetViewport().FindWorld3D()?.Environment)?.TonemapMode == Environment.ToneMapper.Agx;
 
     private ArrayMesh Shell(Mesh mesh)

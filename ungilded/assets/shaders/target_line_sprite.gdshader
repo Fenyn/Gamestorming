@@ -8,7 +8,7 @@ render_mode unshaded, cull_disabled, depth_draw_never, shadows_disabled, fog_dis
 uniform sampler2D sprite_tex : source_color, filter_nearest, repeat_disable;
 // Left, top, width and height of the frame in the page, in texels.
 uniform vec4 frame = vec4(0.0, 0.0, 1.0, 1.0);
-uniform vec4 line_color : source_color = vec4(0.980392, 0.768627, 0.341176, 0.6);
+uniform vec4 line_color : source_color = vec4(1.0, 0.980392, 0.921569, 0.7);
 // Drawn where its alpha is above 0.
 uniform vec4 edge_color : source_color = vec4(0.06, 0.045, 0.03, 0.0);
 uniform float pixel_size = 0.03;

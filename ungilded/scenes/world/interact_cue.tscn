@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-; What the interact key does here: a thin gold line round the target and small words by it, as "(E) Talk".
+; What the interact key does here: a thin pale line round the target and small words by it, as "(E) Talk".
 ; The layer lies under every screen and menu. It moves the words last, after the camera.
 
 [ext_resource type="Script" path="res://scripts/world/InteractCue.cs" id="1_cue"]

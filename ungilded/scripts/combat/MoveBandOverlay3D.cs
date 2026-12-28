@@ -30,7 +30,7 @@ public partial class MoveBandOverlay3D : Node3D
 
     private const string RimAlphaUniform = "rim_alpha";
 
-    /// <summary>Alpha the gold guide tiles fall to between pulses; they rise to the palette alpha.</summary>
+    /// <summary>Alpha the guide tiles fall to between pulses; they rise to the palette alpha.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float GuideAlphaLow { get; set; } = 0.2f;
 
     /// <summary>Guide pulses per second, low to high and back counting as two.</summary>
@@ -121,8 +121,8 @@ public partial class MoveBandOverlay3D : Node3D
 
     private bool _guided;
 
-    /// <summary>Pulsing gold tiles, each framed on all four sides: the only tiles a tutorial move
-    /// accepts. While any show, the bands hide, so the gold tiles are the only move markers on the
+    /// <summary>Pulsing pale tiles, each framed on all four sides: the only tiles a tutorial move
+    /// accepts. While any show, the bands hide, so these tiles are the only move markers on the
     /// board; the bands come back when the guide clears. Empty hides them. With
     /// <paramref name="hint"/> the tiles are a suggestion over a free move and the bands stay.</summary>
     public void SetGuideTiles(IReadOnlyCollection<PF2eVec> tiles, bool hint = false)
@@ -150,7 +150,7 @@ public partial class MoveBandOverlay3D : Node3D
         Pulse();
     }
 
-    /// <summary>How many gold guide tiles show. Dev spikes read it.</summary>
+    /// <summary>How many guide tiles show. Dev spikes read it.</summary>
     public int GuideTileCount => _guideUsed / 5;
 
     public override void _Process(double delta)

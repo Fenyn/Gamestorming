@@ -18,7 +18,7 @@ public partial class TeamRing : MeshInstance3D
 
     [Export] public Shader? FootprintShader { get; set; }
     /// <summary>Ring colour while the entity has the turn.</summary>
-    [Export] public Color ActiveColor { get; set; } = new(1f, 0.9f, 0.3f, 0.9f);
+    [Export] public Color ActiveColor { get; set; } = new(1f, 0.98f, 0.92f, 0.9f);
 
     /// <summary>Alpha of the team colour while the entity waits its turn.</summary>
     [Export] public float RestAlpha { get; set; } = 0.45f;

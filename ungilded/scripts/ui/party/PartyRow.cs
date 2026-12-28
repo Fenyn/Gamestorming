@@ -18,7 +18,7 @@ public partial class PartyRow : Button
     public bool Dim { get => _dim; set { _dim = value; Paint(); } }
     public string CountText { get => _count?.Text ?? ""; set { if (_count != null) _count.Text = value; } }
 
-    /// <summary>The gold mark for something that waits on the page behind the row.</summary>
+    /// <summary>A mark at the row's end: something waits on the page behind it, or a creature is fully known.</summary>
     public bool Marked { get => _mark?.Visible == true; set { if (_mark != null) _mark.Visible = value; } }
 
     /// <summary>The words that change colour with the row, and the look each starts from.</summary>

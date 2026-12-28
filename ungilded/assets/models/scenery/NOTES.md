@@ -90,3 +90,15 @@ Four shots of Octopath Traveler, two of Octopath Traveler II and two of Final Fa
 - Trees cast shadows on the ground.
 - Stones have flat faces and a pixel texture.
 - Grass stands in short separate tufts.
+
+## The homestead
+
+The `life_yard_*` models are the homestead's planning board, stump, old footings, broken bridge ends, tent, chopping block, furrows, wheel tracks, damp ground, straw, plough and fallen scarecrow. Our own work, built by `tools/art/outer/build_homestead.gd`. The map and what stands on it come from `tools/world/homestead/draw_homestead.py`. Plants there set `sway` in `scenery.gdshader` for the wind; it is 0 everywhere else.
+
+The `life_crop_*` and `life_soil_*` models are the homestead's crops in four growth steps and its tilled earth, dry and wet. Our own work, built by `tools/art/outer/build_crops.gd`. `scripts/homestead/FarmPlots.cs` places them.
+
+The `homestead/` models are the farm's finished buildings, their frames, the scaffold, the oven, the coop and the trader's cart. Our own work, built by `tools/art/homestead/build_houses.gd` on the ward's timber parts, with the ward atlas regraded by `draw_house_atlas.py`. `tools/world/homestead/draw_buildings.py` writes the scenes in `scenes/homestead/buildings/`, and `building_sites.tscn` says which ruin each one replaces. A `_lit` model holds only the window panes that shine after dark.
+
+## The overgrown farms
+
+The models of the farm rooms (barn posts, stalls, loft front, rails, hay and doors, the mill house, wheel and stones, old beams, windfalls and the cellar tunnel) are our own work, built by `tools/art/outer/build_farm_rooms.gd`. The room dressings in `tools/world/room_life/table_farm.py` place them.

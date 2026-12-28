@@ -214,7 +214,7 @@ public sealed partial class CombatSession
             : BattleGrid.CreateFlat(setup.GridWidth, setup.GridHeight);
         Grid.IsFilthy = setup.BiomeId == Content.SewerBoard.BiomeId;
         Grid.IsUnderground = Grid.IsFilthy || setup.BiomeId == Data.RoomThemes.Cave.BiomeId || setup.BiomeId == Data.RoomThemes.Crypt.BiomeId
-            || setup.BiomeId == Data.RoomThemes.Tomb.BiomeId;
+            || setup.BiomeId == Data.RoomThemes.Tomb.BiomeId || setup.BiomeId == Data.FarmThemes.Cellar.BiomeId;
         foreach (var item in setup.ThrowableObjects) Grid.GetTile(item.Position)?.ThrowableObjects.Add(item);
         // A brazier fills its square for movement. Its tile stays flat floor with no cover flag, so
         // lines of sight and effect pass over it (GridSpatialRules, AreaLineOfEffect).
@@ -294,7 +294,6 @@ public sealed partial class CombatSession
         foreach (var c in _team2) SubscribeCharacter(c);
         // After the summoners, so the shared pool's events name the summoner.
         foreach (var link in _eidolons) _runner.Watch(link.Eidolon);
-        WayfarerFeature.PrepareEncounter(_team1);
         FeatEncounter.Prepare(_team1);
         StartTutorialWatch();
 
@@ -412,6 +411,7 @@ public sealed partial class CombatSession
             if (_fixedInitiative) EncounterCompanions.StartEncounterWithFixedOrder(_turnManager, all, companions);
             else
             {
+                await WayfarerFeature.WarnAsync(_runtime!, _team1);
                 var warnings = await PF2e.Utilities.ScoutWarningRules.ChooseAsync(all);
                 await PF2e.Utilities.RageEntryRules.PrepareQuickTemperedAsync(all);
                 cancellationToken.ThrowIfCancellationRequested();

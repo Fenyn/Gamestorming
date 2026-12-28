@@ -22,7 +22,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/tree_bush.tscn" id="17_tree_bush"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_dead.tscn" id="18_tree_dead"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_giant.tscn" id="19_tree_giant"]
-[ext_resource type="PackedScene" path="res://scenes/ui/dice_roll_panel.tscn" id="dice_roll"]
+[ext_resource type="PackedScene" path="res://scenes/ui/roll_tray.tscn" id="dice_roll"]
 [ext_resource type="Shader" uid="uid://brto6821irko8" path="res://assets/shaders/combat_outskirts_mist.gdshader" id="outskirts_mist"]
 
 [ext_resource type="PackedScene" path="res://scenes/combat/destination_preview.tscn" id="destination"]
@@ -31,6 +31,11 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/autobattle_panel.tscn" id="autobattle"]
 [ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="look_forest"]
 [ext_resource type="PackedScene" path="res://scenes/looks/meadow_day.tscn" id="look_meadow_day"]
+[ext_resource type="PackedScene" path="res://scenes/looks/farm.tscn" id="look_farm"]
+[ext_resource type="PackedScene" path="res://scenes/looks/barn.tscn" id="look_barn"]
+[ext_resource type="PackedScene" path="res://scenes/looks/cellar.tscn" id="look_cellar"]
+[ext_resource type="PackedScene" path="res://scenes/looks/old_orchard.tscn" id="look_old_orchard"]
+[ext_resource type="PackedScene" path="res://scenes/looks/mill_stream.tscn" id="look_mill_stream"]
 [ext_resource type="PackedScene" path="res://scenes/looks/swing_night.tscn" id="look_swing_night"]
 [ext_resource type="PackedScene" path="res://scenes/looks/sewer.tscn" id="look_sewer"]
 [ext_resource type="PackedScene" path="res://scenes/looks/cave.tscn" id="look_cave"]
@@ -65,6 +70,13 @@
 [ext_resource type="Script" uid="uid://bbo7tkom75ksf" path="res://scripts/combat/ReactionPromptPlacement.cs" id="c_placement"]
 [ext_resource type="Script" uid="uid://tbcked37ltli" path="res://scripts/combat/TargetingPresenter.cs" id="c_targeting"]
 [ext_resource type="Script" path="res://scripts/combat/ForecastPresenter.cs" id="c_forecast"]
+[ext_resource type="Script" path="res://scripts/combat/BoardCardPresenter.cs" id="c_boardcards"]
+[ext_resource type="PackedScene" path="res://scenes/combat/knowledge_study.tscn" id="knowledge_study"]
+[ext_resource type="PackedScene" path="res://scenes/ui/board/board_target_card.tscn" id="board_card"]
+[ext_resource type="PackedScene" path="res://scenes/ui/board/board_tag.tscn" id="board_tag"]
+[ext_resource type="PackedScene" path="res://scenes/ui/board/chance_chip.tscn" id="board_chip"]
+[ext_resource type="PackedScene" path="res://scenes/ui/board/area_action_panel.tscn" id="board_action"]
+[ext_resource type="Script" path="res://scripts/ui/board/AimLines.cs" id="board_lines"]
 [ext_resource type="Script" uid="uid://cixjt7oknsuw0" path="res://scripts/combat/TutorialBridge.cs" id="c_tutorial"]
 [ext_resource type="Script" uid="uid://dcleh53tkejhu" path="res://scripts/combat/TutorialFocusResolver.cs" id="c_focus"]
 
@@ -136,6 +148,11 @@ OutskirtsMistShader = ExtResource("outskirts_mist")
 Looks = Dictionary[String, PackedScene]({
 "forest": ExtResource("look_forest"),
 "meadow_day": ExtResource("look_meadow_day"),
+"farm": ExtResource("look_farm"),
+"barn": ExtResource("look_barn"),
+"cellar": ExtResource("look_cellar"),
+"old_orchard": ExtResource("look_old_orchard"),
+"mill_stream": ExtResource("look_mill_stream"),
 "swing_night": ExtResource("look_swing_night"),
 "sewer": ExtResource("look_sewer"),
 "cave": ExtResource("look_cave"),
@@ -229,7 +246,18 @@ mouse_filter = 2
 script = ExtResource("13_hudroot")
 LogPath = NodePath("CombatLog")
 
-[node name="TurnOrderBar" parent="HUD/HudRoot" unique_id=1094648664 node_paths=PackedStringArray("CardsBelow") instance=ExtResource("5_turn")]
+[node name="AimLines" type="Control" parent="HUD/HudRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("board_lines")
+
+[node name="TurnOrderBar" parent="HUD/HudRoot"unique_id=1094648664 node_paths=PackedStringArray("CardsBelow") instance=ExtResource("5_turn")]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 9
@@ -260,7 +288,7 @@ anchor_bottom = 1.0
 offset_left = -528.0
 offset_top = 134.0
 offset_right = -16.0
-offset_bottom = -252.0
+offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 2
 
@@ -275,9 +303,10 @@ offset_top = 108.0
 offset_right = -560.0
 grow_horizontal = 0
 
-[node name="DiceRoll" parent="HUD/HudRoot" unique_id=2036442695 instance=ExtResource("dice_roll")]
+[node name="DiceRoll" parent="HUD/HudRoot" unique_id=2036442695 node_paths=PackedStringArray("Log") instance=ExtResource("dice_roll")]
 unique_name_in_owner = true
-layout_mode = 1
+layout_mode = 0
+Log = NodePath("../CombatLog")
 
 [node name="UnitInspect" parent="HUD/HudRoot" unique_id=1867311933 instance=ExtResource("11_inspect")]
 unique_name_in_owner = true
@@ -303,20 +332,24 @@ offset_right = 536.0
 offset_bottom = -16.0
 grow_vertical = 0
 
-[node name="TargetCard" parent="HUD/HudRoot" instance=ExtResource("11_inspect")]
+[node name="TargetCard" parent="HUD/HudRoot" instance=ExtResource("board_card")]
+unique_name_in_owner = true
+layout_mode = 0
+
+[node name="BoardTags" type="Control" parent="HUD/HudRoot"]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -536.0
-offset_top = -56.0
-offset_right = -16.0
-offset_bottom = -56.0
-grow_horizontal = 0
-grow_vertical = 0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AreaActionPanel" parent="HUD/HudRoot" instance=ExtResource("board_action")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
 
 [node name="CommandPrompt" parent="HUD/HudRoot" instance=ExtResource("command_prompt")]
 unique_name_in_owner = true
@@ -329,6 +362,9 @@ layout_mode = 1
 anchors_preset = 15
 DockCard = NodePath("../UnitInspect")
 KeyHints = NodePath("../CommandPrompt")
+SlotCentre = -852.0
+SlotBottom = -88.0
+RightMargin = 552.0
 
 [node name="AutobattlePanel" parent="HUD/HudRoot" node_paths=PackedStringArray("DockCard") instance=ExtResource("autobattle")]
 unique_name_in_owner = true
@@ -483,9 +519,11 @@ Log = NodePath("../HUD/HudRoot/CombatLog")
 Encounter = NodePath("../EncounterOwner")
 Board = NodePath("../CombatBoard")
 
-[node name="ForecastPresenter" type="Node" parent="." node_paths=PackedStringArray("ActionBar", "HeroCard", "TargetCard", "TurnBar", "Cards", "Geometry", "Encounter", "Board")]
+[node name="ForecastPresenter" type="Node" parent="." node_paths=PackedStringArray("ActionBar", "HeroCard", "TargetCard", "TurnBar", "Cards", "BoardCards", "Selection", "Geometry", "Encounter", "Board")]
 unique_name_in_owner = true
 script = ExtResource("c_forecast")
+BoardCards = NodePath("../BoardCardPresenter")
+Selection = NodePath("../HudSelection")
 ActionBar = NodePath("../HUD/HudRoot/ActionBar")
 HeroCard = NodePath("../HUD/HudRoot/UnitInspect")
 TargetCard = NodePath("../HUD/HudRoot/TargetCard")
@@ -511,9 +549,38 @@ Encounter = NodePath("../EncounterOwner")
 Board = NodePath("../CombatBoard")
 Forecasts = NodePath("../ForecastPresenter")
 
-[node name="TutorialFocusResolver" type="Node" parent="." node_paths=PackedStringArray("ActionBar", "Dice", "TurnBar", "HeroCard", "HeroFaces", "Cards", "Targeting", "Geometry", "Selection", "CameraRig", "Encounter", "Board")]
+[node name="BoardCardPresenter" type="Node" parent="." node_paths=PackedStringArray("Cards", "Forecasts", "Geometry", "Selection", "Encounter", "Board", "Hud", "HeroFaces", "TileReadout", "Prompt", "Dice", "Lines", "Tags", "ActionPanel")]
+unique_name_in_owner = true
+process_priority = 2
+script = ExtResource("c_boardcards")
+Cards = NodePath("../UnitCardProjector")
+Forecasts = NodePath("../ForecastPresenter")
+Geometry = NodePath("../HudGeometry")
+Selection = NodePath("../HudSelection")
+Encounter = NodePath("../EncounterOwner")
+Board = NodePath("../CombatBoard")
+Hud = NodePath("../HUD/HudRoot")
+HeroFaces = NodePath("../HUD/HudRoot/HeroFaces")
+TileReadout = NodePath("../HUD/HudRoot/TileReadout")
+Prompt = NodePath("../HUD/HudRoot/ReactionPrompt")
+Dice = NodePath("../HUD/HudRoot/DiceRoll")
+Lines = NodePath("../HUD/HudRoot/AimLines")
+Tags = NodePath("../HUD/HudRoot/BoardTags")
+ActionPanel = NodePath("../HUD/HudRoot/AreaActionPanel")
+TagScene = ExtResource("board_tag")
+ChipScene = ExtResource("board_chip")
+
+[node name="KnowledgeStudy" parent="." node_paths=PackedStringArray("CameraRig", "Geometry", "HeroFaces", "Cards") instance=ExtResource("knowledge_study")]
+unique_name_in_owner = true
+CameraRig = NodePath("../CameraRig")
+Geometry = NodePath("../HudGeometry")
+HeroFaces = NodePath("../HUD/HudRoot/HeroFaces")
+Cards = NodePath("../BoardCardPresenter")
+
+[node name="TutorialFocusResolver" type="Node" parent="." node_paths=PackedStringArray("ActionBar", "Dice", "TurnBar", "HeroCard", "HeroFaces", "Cards", "BoardCards", "Targeting", "Geometry", "Selection", "CameraRig", "Encounter", "Board")]
 unique_name_in_owner = true
 script = ExtResource("c_focus")
+BoardCards = NodePath("../BoardCardPresenter")
 ActionBar = NodePath("../HUD/HudRoot/ActionBar")
 Dice = NodePath("../HUD/HudRoot/DiceRoll")
 TurnBar = NodePath("../HUD/HudRoot/TurnOrderBar")

@@ -251,6 +251,9 @@ public static class MapThemes
         },
     };
 
+    /// <summary>Fields nobody has worked for years: the woodland's ground with field stone in place of its grey blocks.</summary>
+    public static readonly MapThemeDefinition Farm = Forest with { BiomeId = "farm", DisplayName = "Overgrown farm", LandmarkStoneColor = new(0.45f, 0.42f, 0.36f) };
+
     /// <summary>Undercity drains: wet stone flags, brick walls, murky water, glossy sludge.</summary>
     public static readonly MapThemeDefinition Sewer = new()
     {
@@ -316,6 +319,9 @@ public static class MapThemes
         {
             [Forest.BiomeId] = Forest,
             [Sewer.BiomeId] = Sewer,
+            [Farm.BiomeId] = Farm,
+            [FarmThemes.Barn.BiomeId] = FarmThemes.Barn,
+            [FarmThemes.Cellar.BiomeId] = FarmThemes.Cellar,
             [RoomThemes.Cave.BiomeId] = RoomThemes.Cave,
             [RoomThemes.Snow.BiomeId] = RoomThemes.Snow,
             [RoomThemes.Crypt.BiomeId] = RoomThemes.Crypt,

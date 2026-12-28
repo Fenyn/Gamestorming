@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+; The farm's look with the trees that grow by water.
+
+[ext_resource type="PackedScene" path="res://scenes/looks/farm.tscn" id="farm"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_birch.tscn" id="birch"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_willow.tscn" id="willow"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_canopy.tscn" id="canopy"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_bush.tscn" id="bush"]
+
+[node name="MillStreamLook" instance=ExtResource("farm")]
+HaloTreeScenes = [ExtResource("birch"), ExtResource("willow"), ExtResource("canopy"), ExtResource("bush")]
+HaloTreeWeights = PackedFloat32Array(4, 3, 1, 3)
+BoardTreeScenes = [ExtResource("willow"), ExtResource("birch")]

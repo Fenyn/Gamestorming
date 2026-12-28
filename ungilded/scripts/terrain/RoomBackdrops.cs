@@ -461,6 +461,7 @@ public static class RoomBackdrops
         "squeeze" => (0, 5),
         "dig_site" => (0, 3),
         "mine" => (0, 4),
+        "root_cellar" => (2, 0),
         "rope_bridge" => (0, 3),
         _ => null,
     };
@@ -487,7 +488,8 @@ public static class RoomBackdrops
     public static bool IsOpenWest(string? roomId) => roomId is "cave_mouth" or "pyramid_gate";
 
     /// <summary>The halo of one room: its theme's, changed where the room asks for it.</summary>
-    public static SkirtStyle SkirtFor(SkirtStyle theme, string? roomId) => IsOpenWest(roomId) ? theme with { OpenWest = true } : theme;
+    public static SkirtStyle SkirtFor(SkirtStyle theme, string? roomId) => roomId != null && FarmBackdrops.Rings.TryGetValue(roomId, out var ring) ? ring(theme)
+        : IsOpenWest(roomId) ? theme with { OpenWest = true } : theme;
 
     /// <summary>The looks of a room's features: its own where it has them, otherwise <paramref name="theme"/>.</summary>
     public static IReadOnlyDictionary<SquareFeature, FeatureLook> LooksFor(IReadOnlyDictionary<SquareFeature, FeatureLook> theme, string? roomId)

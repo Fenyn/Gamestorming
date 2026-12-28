@@ -1,0 +1,24 @@
+[gd_scene format=3]
+
+; The overgrown farms by day: the homestead's light with farm trees.
+
+[ext_resource type="PackedScene" path="res://scenes/looks/homestead_day.tscn" id="day"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_thorn.tscn" id="thorn"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_birch.tscn" id="birch"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_canopy.tscn" id="canopy"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_bush.tscn" id="bush"]
+
+[node name="FarmLook" instance=ExtResource("day")]
+FogScaleMin = 0.25
+FogReferenceBoardTiles = 8.0
+HaloTreeScenes = [ExtResource("canopy"), ExtResource("birch"), ExtResource("thorn"), ExtResource("bush")]
+HaloTreeWeights = PackedFloat32Array(4, 1.5, 2, 4)
+BoardTreeScenes = [ExtResource("canopy"), ExtResource("thorn"), ExtResource("birch")]
+
+; The sun of the homestead at three in the afternoon (scenes/homestead/day_light.tscn).
+[node name="KeyLight" parent="." index="1"]
+rotation_degrees = Vector3(-48, -32, 0)
+light_color = Color(1, 0.93, 0.78, 1)
+; The whole room is in view from above, so the shadows reach that far.
+directional_shadow_mode = 2
+directional_shadow_max_distance = 140.0

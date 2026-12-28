@@ -89,6 +89,9 @@ public sealed record BackdropThemeDefinition
     /// <summary>Open-ground decor chance as a multiple of <see cref="TileDecor"/>'s base scatter.</summary>
     public float DecorDensity { get; init; } = 1f;
 
+    /// <summary>The decor grows in clumps of one or two kinds with bare ground between, not evenly.</summary>
+    public bool DecorInClumps { get; init; }
+
     /// <summary>Scatter <see cref="Decor"/> on bare stone too, for a biome whose ground is rock.</summary>
     public bool DecorOnStone { get; init; }
 
@@ -219,6 +222,18 @@ public static class BackdropThemes
         },
     };
 
+    /// <summary>Open farmland under a clear sky: long grass, few trees near the board, hedges and copses past it.</summary>
+    public static readonly BackdropThemeDefinition Farm = Forest with
+    {
+        BiomeId = "farm",
+        GroundPlaneColor = Shade(MapThemes.Farm, SurfaceType.Grass, 0.7f),
+        MoteColor = new(1f, 0.96f, 0.76f, 0.22f),
+        MoteCount = 22,
+        DecorDensity = 2.2f,
+        DecorInClumps = true,
+        Skirt = Forest.Skirt with { HillAmplitudeElevations = 2f, DifficultPatchChance = 0.2f, TreeDensityNear = 0.05f, TreeDensityFar = 0.09f, ThicketTiles = 5f, TreeLineRing = 8, LevelRings = 4, WallSurface = SurfaceType.Grass },
+    };
+
     /// <summary>
     /// Undercity drain: no sky to see. A generated board gets one uniform mass of masonry two tiles
     /// back from it, cut only by culverts where a channel leaves; an authored board brings its own
@@ -264,6 +279,9 @@ public static class BackdropThemes
         {
             [Forest.BiomeId] = Forest,
             [Sewer.BiomeId] = Sewer,
+            [Farm.BiomeId] = Farm,
+            [FarmBackdrops.Barn.BiomeId] = FarmBackdrops.Barn,
+            [FarmBackdrops.Cellar.BiomeId] = FarmBackdrops.Cellar,
             [RoomBackdrops.Cave.BiomeId] = RoomBackdrops.Cave,
             [RoomBackdrops.Snow.BiomeId] = RoomBackdrops.Snow,
             [RoomBackdrops.Crypt.BiomeId] = RoomBackdrops.Crypt,

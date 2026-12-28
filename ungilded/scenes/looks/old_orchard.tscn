@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+; The farm's look with apple trees on the board and gone wild round it.
+
+[ext_resource type="PackedScene" path="res://scenes/looks/farm.tscn" id="farm"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_apple.tscn" id="apple"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_thorn.tscn" id="thorn"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_oak_dead.tscn" id="oak_dead"]
+[ext_resource type="PackedScene" path="res://scenes/props/tree_bush.tscn" id="bush"]
+
+[node name="OldOrchardLook" instance=ExtResource("farm")]
+HaloTreeScenes = [ExtResource("apple"), ExtResource("thorn"), ExtResource("oak_dead"), ExtResource("bush")]
+HaloTreeWeights = PackedFloat32Array(4, 3, 0.7, 2)
+BoardTreeScenes = [ExtResource("apple")]

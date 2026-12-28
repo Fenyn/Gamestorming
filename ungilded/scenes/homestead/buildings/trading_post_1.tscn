@@ -1,0 +1,238 @@
+[gd_scene format=3]
+
+; The trading post. Written by tools/world/homestead/draw_buildings.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/trading_post.res" id="homestead_trading_post"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/trading_post_lit.res" id="homestead_trading_post_lit"]
+[ext_resource type="PackedScene" path="res://scenes/props/ward_smoke.tscn" id="ward_smoke"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_a.res" id="ward_sack_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/jar_a.res" id="ward_jar_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/basket_a.res" id="ward_basket_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/jar_b.res" id="ward_jar_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_b.res" id="ward_crate_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/apple.res" id="homestead_apple"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/shelf_goods_b.res" id="ward_shelf_goods_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/shelf_goods_a.res" id="ward_shelf_goods_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/post_sack.res" id="ward_post_sack"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_a.res" id="ward_crate_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_b.res" id="ward_sack_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/barrel_b.res" id="ward_barrel_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/handcart.res" id="ward_handcart"]
+[ext_resource type="Script" path="res://scripts/homestead/FarmPlace.cs" id="place"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/flowers_mixed.res" id="flowers_mixed"]
+
+[sub_resource type="BoxShape3D" id="box_77_30_45"]
+size = Vector3(7.7, 3.0, 4.5)
+
+[sub_resource type="BoxShape3D" id="box_34_11_07"]
+size = Vector3(3.4, 1.1, 0.7)
+
+[sub_resource type="CylinderShape3D" id="post_01_20"]
+radius = 0.1
+height = 2.0
+
+[sub_resource type="CylinderShape3D" id="post_014_20"]
+radius = 0.14
+height = 2.0
+
+[sub_resource type="BoxShape3D" id="box_07_06_10"]
+size = Vector3(0.7, 0.6, 1.0)
+
+[sub_resource type="CylinderShape3D" id="post_036_09"]
+radius = 0.36
+height = 0.9
+
+[sub_resource type="BoxShape3D" id="box_15_10_10"]
+size = Vector3(1.5, 1.0, 1.0)
+
+[node name="TradingPost1" type="Node3D" node_paths=PackedStringArray("Places", "Night")]
+script = ExtResource("stage")
+Places = [NodePath("Counter")]
+Night = [NodePath("TradingPostLit1"), NodePath("Glow1"), NodePath("Glow2")]
+
+[node name="TradingPost1" type="MeshInstance3D" parent="." groups=["overhead_part"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 5.70, 0.000, 18.40)
+mesh = ExtResource("homestead_trading_post")
+
+[node name="TradingPostLit1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 5.70, 0.000, 18.40)
+mesh = ExtResource("homestead_trading_post_lit")
+
+[node name="BlockHouse1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 9.50, 1.400, 20.60)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockHouse1"]
+shape = SubResource("box_77_30_45")
+
+[node name="BlockCounter1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 8.55, 0.450, 23.15)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockCounter1"]
+shape = SubResource("box_34_11_07")
+
+[node name="BlockAwning1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 6.76, 0.900, 24.10)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockAwning1"]
+shape = SubResource("post_01_20")
+
+[node name="BlockAwning2" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 10.34, 0.900, 24.10)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockAwning2"]
+shape = SubResource("post_01_20")
+
+[node name="Smoke1" parent="." instance=ExtResource("ward_smoke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.30, 7.100, 19.90)
+
+[node name="SackA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6447, 0.0000, 0.2726, 0.0000, 0.7000, 0.0000, -0.2726, 0.0000, 0.6447, 7.35, 0.950, 23.15)
+mesh = ExtResource("ward_sack_a")
+
+[node name="JarA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 7.90, 0.950, 23.15)
+mesh = ExtResource("ward_jar_a")
+
+[node name="BasketA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8598, 0.0000, 0.2660, 0.0000, 0.9000, 0.0000, -0.2660, 0.0000, 0.8598, 8.50, 0.950, 23.15)
+mesh = ExtResource("ward_basket_a")
+
+[node name="JarB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6216, 0.0000, 0.7833, 0.0000, 1.0000, 0.0000, -0.7833, 0.0000, 0.6216, 9.05, 0.950, 23.15)
+mesh = ExtResource("ward_jar_b")
+
+[node name="CrateB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8955, 0.0000, 0.0899, 0.0000, 0.9000, 0.0000, -0.0899, 0.0000, 0.8955, 9.65, 0.950, 23.15)
+mesh = ExtResource("ward_crate_b")
+
+[node name="Apple1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 8.42, 1.150, 23.10)
+mesh = ExtResource("homestead_apple")
+
+[node name="Apple2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7648, 0.0000, 0.6442, 0.0000, 1.0000, 0.0000, -0.6442, 0.0000, 0.7648, 8.54, 1.150, 23.10)
+mesh = ExtResource("homestead_apple")
+
+[node name="Apple3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1700, 0.0000, 0.9854, 0.0000, 1.0000, 0.0000, -0.9854, 0.0000, 0.1700, 8.42, 1.150, 23.22)
+mesh = ExtResource("homestead_apple")
+
+[node name="Apple4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5048, 0.0000, 0.8632, 0.0000, 1.0000, 0.0000, -0.8632, 0.0000, -0.5048, 8.54, 1.150, 23.22)
+mesh = ExtResource("homestead_apple")
+
+[node name="ShelfGoodsB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 7.75, 1.410, 22.90)
+mesh = ExtResource("ward_shelf_goods_b")
+
+[node name="ShelfGoodsA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 9.25, 1.410, 22.90)
+mesh = ExtResource("ward_shelf_goods_a")
+
+[node name="ShelfGoodsB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 8.50, 1.790, 22.90)
+mesh = ExtResource("ward_shelf_goods_b")
+
+[node name="PostSack1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 13.60, 0.000, 23.60)
+mesh = ExtResource("ward_post_sack")
+
+[node name="BlockSign1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 13.60, 0.900, 23.60)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockSign1"]
+shape = SubResource("post_014_20")
+
+[node name="CrateA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9801, 0.0000, 0.1987, 0.0000, 1.0000, 0.0000, -0.1987, 0.0000, 0.9801, 6.05, 0.000, 23.30)
+mesh = ExtResource("ward_crate_a")
+
+[node name="SackB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5403, 0.0000, 0.8415, 0.0000, 1.0000, 0.0000, -0.8415, 0.0000, 0.5403, 6.05, 0.000, 23.85)
+mesh = ExtResource("ward_sack_b")
+
+[node name="SackA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5885, 0.0000, 0.8085, 0.0000, 1.0000, 0.0000, -0.8085, 0.0000, -0.5885, 12.45, 0.000, 23.25)
+mesh = ExtResource("ward_sack_a")
+
+[node name="BlockGoods1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 6.05, 0.200, 23.50)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockGoods1"]
+shape = SubResource("box_07_06_10")
+
+[node name="BarrelB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.3624, 0.0000, 0.9320, 0.0000, 1.0000, 0.0000, -0.9320, 0.0000, 0.3624, 12.95, 0.000, 23.25)
+mesh = ExtResource("ward_barrel_b")
+
+[node name="BlockBarrel1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 12.95, 0.350, 23.25)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBarrel1"]
+shape = SubResource("post_036_09")
+
+[node name="Handcart1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 15.30, 0.000, 21.60)
+mesh = ExtResource("ward_handcart")
+
+[node name="BlockHandcart1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9211, 0, 0.3894, 0, 1, 0, -0.3894, 0, 0.9211, 15.30, 0.400, 21.60)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockHandcart1"]
+shape = SubResource("box_15_10_10")
+
+[node name="Glow1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 1.6, 24.0)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 1.4
+omni_range = 4.5
+omni_attenuation = 1.4
+
+[node name="Glow2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.15, 1.6, 23.7)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 0.8
+omni_range = 3.0
+omni_attenuation = 1.4
+
+[node name="Counter" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.55, 0, 23.9)
+script = ExtResource("place")
+Use = 4
+Verb = "Trade"
+Reach = 1.5
+WordHeight = 2.2
+
+[node name="FlowersMixed1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.4251, 0.0000, -0.8561, 0.0000, 0.9558, 0.0000, 0.8561, 0.0000, -0.4251, 5.31, 0.000, 21.18)
+mesh = ExtResource("flowers_mixed")
+instance_shader_parameters/sway = 0.1
+
+[node name="FlowersMixed2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9214, 0.0000, -0.3892, 0.0000, 1.0002, 0.0000, 0.3892, 0.0000, 0.9214, 5.34, 0.000, 21.76)
+mesh = ExtResource("flowers_mixed")
+instance_shader_parameters/sway = 0.1
+
+[node name="FlowersMixed3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.0609, 0.0000, 0.3299, 0.0000, 1.1110, 0.0000, -0.3299, 0.0000, -1.0609, 5.35, 0.000, 19.77)
+mesh = ExtResource("flowers_mixed")
+instance_shader_parameters/sway = 0.1
+
+[node name="FlowersMixed4" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6164, 0.0000, 0.6768, 0.0000, 0.9154, 0.0000, -0.6768, 0.0000, 0.6164, 5.39, 0.000, 20.54)
+mesh = ExtResource("flowers_mixed")
+instance_shader_parameters/sway = 0.1
+
+[node name="FlowersMixed5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.8430, 0.0000, 0.7559, 0.0000, 1.1323, 0.0000, -0.7559, 0.0000, -0.8430, 5.61, 0.000, 19.23)
+mesh = ExtResource("flowers_mixed")
+instance_shader_parameters/sway = 0.1

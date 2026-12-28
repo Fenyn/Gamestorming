@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+; The orchard once it is pruned. Written by tools/world/homestead/draw_buildings.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/ladder.res" id="ward_ladder"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_log_pile.res" id="log_pile"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_b.res" id="ward_crate_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/basket_a.res" id="ward_basket_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/apple.res" id="homestead_apple"]
+[ext_resource type="Script" path="res://scripts/homestead/FarmPlace.cs" id="place"]
+
+[sub_resource type="BoxShape3D" id="box_11_07_10"]
+size = Vector3(1.1, 0.7, 1.0)
+
+[sub_resource type="BoxShape3D" id="box_08_07_06"]
+size = Vector3(0.8, 0.7, 0.6)
+
+[node name="Orchard1" type="Node3D" node_paths=PackedStringArray("Places", "Ready")]
+script = ExtResource("stage")
+Places = [NodePath("Basket")]
+Ready = [NodePath("BasketA1"), NodePath("Apple1"), NodePath("Apple2"), NodePath("Apple3"), NodePath("Apple4"), NodePath("Apple5")]
+
+[node name="Ladder1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0531, 0.0000, -0.5753, 0.0000, 1.2000, 0.0000, 0.5753, 0.0000, 1.0531, 10.35, 0.000, 34.55)
+mesh = ExtResource("ward_ladder")
+
+[node name="LogPile1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0000, 0.0000, 0.6000, 0.0000, 0.6000, 0.0000, -0.6000, 0.0000, 0.0000, 17.90, 0.000, 34.90)
+mesh = ExtResource("log_pile")
+
+[node name="BlockLogs1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 17.90, 0.250, 34.90)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockLogs1"]
+shape = SubResource("box_11_07_10")
+
+[node name="CrateB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9801, 0.0000, 0.1987, 0.0000, 1.0000, 0.0000, -0.1987, 0.0000, 0.9801, 12.00, 0.000, 35.90)
+mesh = ExtResource("ward_crate_b")
+
+[node name="BlockCrate1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9801, 0, 0.1987, 0, 1, 0, -0.1987, 0, 0.9801, 12.00, 0.250, 35.90)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockCrate1"]
+shape = SubResource("box_08_07_06")
+
+[node name="BasketA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9904, 0.0000, 0.6776, 0.0000, 1.2000, 0.0000, -0.6776, 0.0000, 0.9904, 11.20, 0.000, 36.20)
+mesh = ExtResource("ward_basket_a")
+
+[node name="Apple1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 11.08, 0.240, 36.22)
+mesh = ExtResource("homestead_apple")
+
+[node name="Apple2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7648, 0.0000, 0.6442, 0.0000, 1.0000, 0.0000, -0.6442, 0.0000, 0.7648, 11.30, 0.240, 36.26)
+mesh = ExtResource("homestead_apple")
+
+[node name="Apple3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1700, 0.0000, 0.9854, 0.0000, 1.0000, 0.0000, -0.9854, 0.0000, 0.1700, 11.20, 0.250, 36.10)
+mesh = ExtResource("homestead_apple")
+
+[node name="Apple4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.5048, 0.0000, 0.8632, 0.0000, 1.0000, 0.0000, -0.8632, 0.0000, -0.5048, 11.22, 0.330, 36.23)
+mesh = ExtResource("homestead_apple")
+
+[node name="Apple5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.9422, 0.0000, 0.3350, 0.0000, 1.0000, 0.0000, -0.3350, 0.0000, -0.9422, 11.17, 0.240, 36.34)
+mesh = ExtResource("homestead_apple")
+
+[node name="Basket" type="Node3D" parent="." node_paths=PackedStringArray("Things")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, 36.3)
+script = ExtResource("place")
+Use = 5
+Verb = "Take apples"
+Reach = 1.4
+WordHeight = 0.9
+Project = "orchard"
+Things = [NodePath("../BasketA1")]

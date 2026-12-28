@@ -1,0 +1,41 @@
+[gd_scene format=3]
+
+; The orchard while it is being pruned. Written by tools/world/homestead/draw_buildings.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/ladder.res" id="ward_ladder"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_driftwood.res" id="driftwood"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_b.res" id="ward_crate_b"]
+
+[sub_resource type="BoxShape3D" id="box_08_07_06"]
+size = Vector3(0.8, 0.7, 0.6)
+
+[node name="OrchardWorks" type="Node3D"]
+script = ExtResource("stage")
+
+[node name="Ladder1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0531, 0.0000, -0.5753, 0.0000, 1.2000, 0.0000, 0.5753, 0.0000, 1.0531, 10.35, 0.000, 34.55)
+mesh = ExtResource("ward_ladder")
+
+[node name="Driftwood1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6447, 0.0000, 0.2726, 0.0000, 0.7000, 0.0000, -0.2726, 0.0000, 0.6447, 11.60, 0.000, 35.40)
+mesh = ExtResource("driftwood")
+
+[node name="Driftwood2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1940, 0.0000, 0.5678, 0.0000, 0.6000, 0.0000, -0.5678, 0.0000, -0.1940, 8.60, 0.000, 36.00)
+mesh = ExtResource("driftwood")
+
+[node name="Driftwood3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.6596, 0.0000, 0.2345, 0.0000, 0.7000, 0.0000, -0.2345, 0.0000, -0.6596, 14.40, 0.000, 34.40)
+mesh = ExtResource("driftwood")
+
+[node name="CrateB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9801, 0.0000, 0.1987, 0.0000, 1.0000, 0.0000, -0.1987, 0.0000, 0.9801, 12.00, 0.000, 36.10)
+mesh = ExtResource("ward_crate_b")
+
+[node name="BlockCrate1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9801, 0, 0.1987, 0, 1, 0, -0.1987, 0, 0.9801, 12.00, 0.250, 36.10)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockCrate1"]
+shape = SubResource("box_08_07_06")

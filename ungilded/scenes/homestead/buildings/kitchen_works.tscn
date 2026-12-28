@@ -1,0 +1,95 @@
+[gd_scene format=3]
+
+; The kitchen half built. Written by tools/world/homestead/draw_buildings.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/frame_kitchen.res" id="homestead_frame_kitchen"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/lumber.res" id="homestead_lumber"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/cut_stones.res" id="homestead_cut_stones"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/ladder.res" id="ward_ladder"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bucket.res" id="ward_bucket"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_yard_straw_a.res" id="yard_straw_a"]
+
+[sub_resource type="BoxShape3D" id="box_62_14_04"]
+size = Vector3(6.2, 1.4, 0.4)
+
+[sub_resource type="BoxShape3D" id="box_04_14_54"]
+size = Vector3(0.4, 1.4, 5.4)
+
+[sub_resource type="BoxShape3D" id="box_68_14_13"]
+size = Vector3(6.8, 1.4, 1.3)
+
+[sub_resource type="BoxShape3D" id="box_27_08_11"]
+size = Vector3(2.7, 0.8, 1.1)
+
+[sub_resource type="BoxShape3D" id="box_20_09_09"]
+size = Vector3(2.0, 0.9, 0.9)
+
+[node name="KitchenWorks" type="Node3D"]
+script = ExtResource("stage")
+
+[node name="FrameKitchen1" type="MeshInstance3D" parent="." groups=["overhead_part"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 36.40, 0.000, 8.30)
+mesh = ExtResource("homestead_frame_kitchen")
+
+[node name="BlockNorth1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 39.50, 0.600, 8.30)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockNorth1"]
+shape = SubResource("box_62_14_04")
+
+[node name="BlockWest1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 36.40, 0.600, 11.00)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockWest1"]
+shape = SubResource("box_04_14_54")
+
+[node name="BlockEast1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 42.60, 0.600, 11.00)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockEast1"]
+shape = SubResource("box_04_14_54")
+
+[node name="BlockSouth1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 39.50, 0.600, 14.20)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockSouth1"]
+shape = SubResource("box_68_14_13")
+
+[node name="Lumber1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9928, 0.0000, 0.1197, 0.0000, 1.0000, 0.0000, -0.1197, 0.0000, 0.9928, 37.60, 0.000, 15.90)
+mesh = ExtResource("homestead_lumber")
+
+[node name="BlockLumber1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9928, 0, 0.1197, 0, 1, 0, -0.1197, 0, 0.9928, 38.90, 0.300, 16.40)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockLumber1"]
+shape = SubResource("box_27_08_11")
+
+[node name="CutStones1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9801, 0.0000, -0.1987, 0.0000, 1.0000, 0.0000, 0.1987, 0.0000, 0.9801, 40.80, 0.000, 16.20)
+mesh = ExtResource("homestead_cut_stones")
+
+[node name="BlockStones1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9801, 0, -0.1987, 0, 1, 0, 0.1987, 0, 0.9801, 41.70, 0.350, 16.50)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockStones1"]
+shape = SubResource("box_20_09_09")
+
+[node name="Ladder1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1.1500, 0.0000, 0.0000, 0.0000, 1.1500, 0.0000, -0.0000, 0.0000, -1.1500, 41.73, 0.000, 14.95)
+mesh = ExtResource("ward_ladder")
+
+[node name="Bucket1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 40.50, 0.000, 17.10)
+mesh = ExtResource("ward_bucket")
+
+[node name="YardStrawA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 39.20, 0.000, 17.40)
+mesh = ExtResource("yard_straw_a")

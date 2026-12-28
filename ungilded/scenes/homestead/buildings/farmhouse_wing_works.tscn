@@ -1,0 +1,38 @@
+[gd_scene format=3]
+
+; The poles for the farmhouse's wing. Written by tools/world/homestead/draw_buildings.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/scaffold.res" id="homestead_scaffold"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/lumber.res" id="homestead_lumber"]
+
+[sub_resource type="BoxShape3D" id="box_30_14_19"]
+size = Vector3(3.0, 1.4, 1.9)
+
+[sub_resource type="BoxShape3D" id="box_22_07_09"]
+size = Vector3(2.2, 0.7, 0.9)
+
+[node name="FarmhouseWingWorks" type="Node3D"]
+script = ExtResource("stage")
+
+[node name="Scaffold1" type="MeshInstance3D" parent="." groups=["overhead_part"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 19.50, 0.000, 11.90)
+mesh = ExtResource("homestead_scaffold")
+
+[node name="BlockPoles1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 20.80, 0.600, 12.80)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockPoles1"]
+shape = SubResource("box_30_14_19")
+
+[node name="Lumber1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7960, 0.0000, 0.0799, 0.0000, 0.8000, 0.0000, -0.0799, 0.0000, 0.7960, 19.30, 0.000, 14.10)
+mesh = ExtResource("homestead_lumber")
+
+[node name="BlockLumber1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9950, 0, 0.0998, 0, 1, 0, -0.0998, 0, 0.9950, 20.40, 0.250, 14.50)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockLumber1"]
+shape = SubResource("box_22_07_09")

@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+; Where each building stands and what each of its steps looks like. tools/world/homestead/draw_buildings.py writes the steps.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingSites.cs" id="sites"]
+[ext_resource type="Script" path="res://scripts/homestead/BuildingSite.cs" id="site"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/farmhouse_works.tscn" id="farmhouse_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/farmhouse_wing_works.tscn" id="farmhouse_wing_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/farmhouse_1.tscn" id="farmhouse_1"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/farmhouse_2.tscn" id="farmhouse_2"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/kitchen_works.tscn" id="kitchen_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/kitchen_oven_works.tscn" id="kitchen_oven_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/kitchen_1.tscn" id="kitchen_1"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/kitchen_2.tscn" id="kitchen_2"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/field_2_works.tscn" id="field_2_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/field_2_1.tscn" id="field_2_1"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/orchard_works.tscn" id="orchard_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/orchard_1.tscn" id="orchard_1"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/barn_works.tscn" id="barn_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/barn_1.tscn" id="barn_1"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/trading_post_works.tscn" id="trading_post_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/trading_post_1.tscn" id="trading_post_1"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/smithy_works.tscn" id="smithy_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/smithy_1.tscn" id="smithy_1"]
+
+[sub_resource type="Resource" id="farmhouse"]
+script = ExtResource("site")
+Project = "farmhouse"
+Clears = PackedStringArray("FarmhouseRuin")
+ClearsWhenDone = PackedStringArray("CampGear", "FarmhouseSlates")
+Ground = Rect2(21, 7.6, 11.2, 8.2)
+Works = [ExtResource("farmhouse_works"), ExtResource("farmhouse_wing_works")]
+Stages = [ExtResource("farmhouse_1"), ExtResource("farmhouse_2")]
+
+[sub_resource type="Resource" id="kitchen"]
+script = ExtResource("site")
+Project = "kitchen"
+Clears = PackedStringArray("KitchenRuin")
+ClearsWhenDone = PackedStringArray("KitchenSlates")
+Ground = Rect2(35.4, 7.6, 10.6, 7.8)
+Works = [ExtResource("kitchen_works"), ExtResource("kitchen_oven_works")]
+Stages = [ExtResource("kitchen_1"), ExtResource("kitchen_2")]
+
+[sub_resource type="Resource" id="field_2"]
+script = ExtResource("site")
+Project = "field_2"
+Clears = PackedStringArray("Field2Growth", "Field2Relics")
+Ground = Rect2(31.6, 29.8, 10.8, 6.4)
+Works = [ExtResource("field_2_works")]
+Stages = [ExtResource("field_2_1")]
+
+[sub_resource type="Resource" id="orchard"]
+script = ExtResource("site")
+Project = "orchard"
+Ground = Rect2(4, 29.5, 15.2, 10)
+Works = [ExtResource("orchard_works")]
+Stages = [ExtResource("orchard_1")]
+
+[sub_resource type="Resource" id="barn"]
+script = ExtResource("site")
+Project = "barn"
+Ground = Rect2(43.6, 27.6, 8, 10)
+Works = [ExtResource("barn_works")]
+Stages = [ExtResource("barn_1")]
+
+[sub_resource type="Resource" id="trading_post"]
+script = ExtResource("site")
+Project = "trading_post"
+Clears = PackedStringArray("TradingPostFootings")
+Ground = Rect2(4.8, 17.6, 14.4, 7.2)
+Works = [ExtResource("trading_post_works")]
+Stages = [ExtResource("trading_post_1")]
+
+[sub_resource type="Resource" id="smithy"]
+script = ExtResource("site")
+Project = "smithy"
+Clears = PackedStringArray("SmithyFootings")
+Ground = Rect2(43, 15.8, 8.4, 7.4)
+Works = [ExtResource("smithy_works")]
+Stages = [ExtResource("smithy_1")]
+
+[node name="Sites" type="Node"]
+script = ExtResource("sites")
+YardPart = &"yard_part"
+Plants = PackedStringArray("Meadow", "Orchard")
+Sites = [SubResource("farmhouse"), SubResource("kitchen"), SubResource("field_2"), SubResource("orchard"), SubResource("barn"), SubResource("trading_post"), SubResource("smithy")]

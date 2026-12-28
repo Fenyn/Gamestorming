@@ -1,0 +1,60 @@
+{
+  "projects": [
+    {
+      "id": "farmhouse", "name": "Farmhouse",
+      "stages": [
+        { "does": "Beds for six. Fields 1 and 2 water themselves.", "cost": { "timber": 8, "stone": 6 }, "beds": 6, "waters": ["field_1", "field_2"] },
+        { "does": "Beds for eight. Fields 3 and 4 water themselves.", "cost": { "stone": 10, "iron": 4 }, "gold": 80, "beds": 8, "waters": ["field_3", "field_4"] }
+      ]
+    },
+    {
+      "id": "kitchen", "name": "Kitchen",
+      "stages": [
+        { "does": "One meal a day for the next expedition.", "cost": { "timber": 6, "stone": 6 }, "gold": 20 },
+        { "does": "An oven: two more meals.", "cost": { "stone": 8 }, "gold": 60 }
+      ]
+    },
+    {
+      "id": "field_2", "name": "Field 2",
+      "stages": [{ "does": "60 squares to farm.", "cost": { "timber": 4 }, "gold": 40, "opens": ["field_2"] }]
+    },
+    {
+      "id": "orchard", "name": "Orchard",
+      "stages": [{ "does": "4 apples every 2 days.", "cost": { "timber": 2 }, "yield": { "item": "apple", "count": 4, "days": 2, "most": 8 } }]
+    },
+    {
+      "id": "barn", "name": "Barn and coop",
+      "stages": [{ "does": "Chickens: 2 eggs a day.", "cost": { "timber": 8, "stone": 4 }, "gold": 60, "yield": { "item": "egg", "count": 2, "days": 1, "most": 6 } }]
+    },
+    {
+      "id": "trading_post", "name": "Trading post", "story": "old_mine_won",
+      "stages": [{ "does": "Sells seeds and buys crops every day, at twice the cart's price.", "cost": { "timber": 8, "stone": 6 }, "gold": 100 }]
+    },
+    {
+      "id": "smithy", "name": "Smithy", "story": "hero_arkus_mine",
+      "stages": [{ "does": "Arkus makes iron tools.", "cost": { "timber": 4, "stone": 8, "iron": 4 }, "gold": 100 }]
+    }
+  ],
+  "kitchen": "kitchen",
+  "meals": [
+    { "id": "turnip_soup", "name": "Turnip soup", "stage": 1, "needs": { "turnip": 3 }, "tempHp": 3 },
+    { "id": "carrot_stew", "name": "Carrot stew", "stage": 1, "needs": { "carrot": 3, "herbs": 1 }, "heal": 3 },
+    { "id": "farm_breakfast", "name": "Farm breakfast", "stage": 2, "needs": { "egg": 2, "potato": 3 }, "tempHp": 6 },
+    { "id": "apple_pie", "name": "Apple pie", "stage": 2, "needs": { "apple": 4, "egg": 1 }, "heal": 6 }
+  ],
+  "cart": {
+    "firstDay": 2, "everyDays": 2, "from": 480, "to": 1080,
+    "buys": { "turnip": 4, "carrot": 5, "potato": 3, "apple": 3, "egg": 4, "grave_goods": 12 },
+    "sells": { "turnip_seed": 2, "carrot_seed": 2, "potato_seed": 3 }
+  },
+  "shop": {
+    "project": "trading_post",
+    "buys": { "turnip": 8, "carrot": 10, "potato": 6, "apple": 6, "egg": 8, "grave_goods": 24 },
+    "sells": { "turnip_seed": 2, "carrot_seed": 2, "potato_seed": 3 }
+  },
+  "forge": "smithy",
+  "crafts": [
+    { "id": "iron_axe", "does": "Fells hardwoods. Clears stumps.", "stage": 1, "cost": { "timber": 2, "iron": 3 }, "gold": 20, "replaces": "axe" }
+  ],
+  "hardwoods": { "trees": ["NorthHardwood1", "NorthHardwood2", "NorthHardwood3"], "item": "timber", "gives": 2, "story": "forest_path" }
+}

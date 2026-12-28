@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/models/scenery/homestead/atlas_houses.res" id="1_7j0a2"]
+
+[resource]
+shading_mode = 0
+albedo_texture = ExtResource("1_7j0a2")
+texture_filter = 0

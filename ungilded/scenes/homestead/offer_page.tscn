@@ -1,0 +1,101 @@
+[gd_scene format=3]
+
+; A list of offers: the planning board, the kitchen, the cart.
+
+[ext_resource type="Script" path="res://scripts/homestead/OfferPage.cs" id="page"]
+[ext_resource type="Script" path="res://scripts/ui/party/KeyHintBar.cs" id="hints"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/offer_row.tscn" id="row"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+[ext_resource type="Shader" path="res://assets/shaders/party_menu_backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="backdrop_mat"]
+shader = ExtResource("backdrop")
+shader_parameter/blur_level = 3.0
+shader_parameter/keep = 0.13
+
+[node name="OfferPage" type="CanvasLayer"]
+process_mode = 3
+layer = 24
+visible = false
+script = ExtResource("page")
+RowScene = ExtResource("row")
+PickCaption = "Pick"
+CloseCaption = "Close"
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+material = SubResource("backdrop_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Middle" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Page" type="VBoxContainer" parent="Root/Middle"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Head" type="HBoxContainer" parent="Root/Middle/Page"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Root/Middle/Page/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PartyTitle"
+text = "Planning board"
+
+[node name="Fact" type="Label" parent="Root/Middle/Page/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 8
+theme_type_variation = &"SetupText"
+
+[node name="Panel" type="PanelContainer" parent="Root/Middle/Page"]
+custom_minimum_size = Vector2(1240, 0)
+layout_mode = 2
+theme_type_variation = &"PartyPanel"
+
+[node name="Margin" type="MarginContainer" parent="Root/Middle/Page/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Rows" type="VBoxContainer" parent="Root/Middle/Page/Panel/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Foot" type="HBoxContainer" parent="Root/Middle/Page"]
+layout_mode = 2
+
+[node name="Keys" type="PanelContainer" parent="Root/Middle/Page/Foot"]
+layout_mode = 2
+theme_type_variation = &"PartyHints"
+
+[node name="Hints" type="HBoxContainer" parent="Root/Middle/Page/Foot/Keys"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 28
+script = ExtResource("hints")
+HintScene = ExtResource("key")

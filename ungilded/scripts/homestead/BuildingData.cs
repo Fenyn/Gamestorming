@@ -1,0 +1,68 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.Json;
+
+namespace Ungilded.Homestead;
+
+/// <summary>Items that gather at a building until someone takes them.</summary>
+/// <param name="Days">Days between two lots.</param>
+/// <param name="Most">No more than this many wait.</param>
+public sealed record YieldData(string Item, int Count, int Days, int Most);
+
+/// <summary>One step of a building.</summary>
+/// <param name="Cost">Items by id.</param>
+/// <param name="Beds">Heroes who have a bed once it stands. 0 changes nothing.</param>
+/// <param name="Waters">Fields that water themselves from then on.</param>
+/// <param name="Opens">Fields it opens.</param>
+public sealed record StageData(string Does, IReadOnlyDictionary<string, int> Cost, int Gold = 0, int Beds = 0, string[]? Waters = null, string[]? Opens = null,
+    YieldData? Yield = null);
+
+/// <param name="Story">The story id that puts it on the planning board, or null for one that is there from the start.</param>
+public sealed record ProjectData(string Id, string Name, IReadOnlyList<StageData> Stages, string? Story = null);
+
+/// <summary>A dish for the next trip.</summary>
+/// <param name="Stage">The step of the kitchen it needs.</param>
+/// <param name="TempHp">Temporary Hit Points of each hero at the start of every fight.</param>
+/// <param name="Heal">Hit Points each hero gets back after every fight won.</param>
+public sealed record MealData(string Id, string Name, int Stage, IReadOnlyDictionary<string, int> Needs, int TempHp = 0, int Heal = 0);
+
+/// <summary>What a trader pays for an item, and what one of theirs costs.</summary>
+public interface IPrices
+{
+    IReadOnlyDictionary<string, int> Buys { get; }
+    IReadOnlyDictionary<string, int> Sells { get; }
+}
+
+/// <summary>A trader with a building of their own. The cart stays away once it stands.</summary>
+public sealed record ShopData(string Project, IReadOnlyDictionary<string, int> Buys, IReadOnlyDictionary<string, int> Sells) : IPrices;
+
+/// <summary>A tool made once at the smithy.</summary>
+/// <param name="Id">The tool.</param>
+/// <param name="Replaces">The tool whose slot it takes, or null.</param>
+public sealed record CraftData(string Id, string Does, int Stage, IReadOnlyDictionary<string, int> Cost, int Gold = 0, string? Replaces = null);
+
+/// <summary>The trees over the north path.</summary>
+/// <param name="Trees">Their ids, which are the names of their groups on the map.</param>
+/// <param name="Gives">What one tree leaves.</param>
+/// <param name="Story">The story id that opens once all are down.</param>
+public sealed record HardwoodData(IReadOnlyList<string> Trees, string Item, int Gives, string Story);
+
+/// <summary>The cart that stops on the road, its days, hours and prices.</summary>
+public sealed record CartData(int FirstDay, int EveryDays, int From, int To, IReadOnlyDictionary<string, int> Buys, IReadOnlyDictionary<string, int> Sells) : IPrices
+{
+    public bool IsHere(int day, int minute) => day >= FirstDay && (day - FirstDay) % EveryDays == 0 && minute >= From && minute < To;
+}
+
+/// <summary>What can be built, what it costs and what it does. Read from one JSON file.</summary>
+/// <param name="Kitchen">The project whose steps the meals need.</param>
+/// <param name="Forge">The project whose steps the crafts need.</param>
+public sealed record BuildingData(IReadOnlyList<ProjectData> Projects, string Kitchen, IReadOnlyList<MealData> Meals, CartData Cart, ShopData Shop,
+    string Forge, IReadOnlyList<CraftData> Crafts, HardwoodData Hardwoods)
+{
+    private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
+
+    public static BuildingData Parse(string json) => JsonSerializer.Deserialize<BuildingData>(json, Json) ?? throw new JsonException("The building data is empty.");
+
+    public ProjectData Project(string id) => Projects.First(p => p.Id == id);
+}

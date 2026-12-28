@@ -41,9 +41,29 @@ public sealed class BoardSpace
         return box.GrowIndividual(-box.Size.X * (1 - BodyShare) / 2, 0, -box.Size.X * (1 - BodyShare) / 2, 0);
     }
 
-    /// <summary>The creatures that stand in front of <paramref name="id"/> and overlap it on screen.</summary>
+    /// <summary>The least share of a body's figure another one must cover to hide it. A foot or the edge of a box does not count.</summary>
+    private const float HidingShare = 0.12f;
+
+    /// <summary>The creatures that stand in front of <paramref name="id"/> and hide a part of it on screen.</summary>
     public IEnumerable<int> InFront(int id)
-        => Bodies.Keys.Where(other => other != id && Bodies[other].End.Y > Bodies[id].End.Y && Figure(other).Intersects(Bodies[id]));
+    {
+        var body = Core(id);
+        return Bodies.Keys.Where(other => other != id && Bodies[other].End.Y > Bodies[id].End.Y
+            && Figure(other).Intersection(body).Area >= body.Area * HidingShare);
+    }
+
+    /// <summary>A body's box without the empty strips at its sides.</summary>
+    private Rect2 Core(int id)
+    {
+        var box = Bodies[id];
+        return box.GrowIndividual(-box.Size.X * CoreInset, 0, -box.Size.X * CoreInset, 0);
+    }
+
+    private const float CoreInset = 0.14f;
+
+    /// <summary>The creatures whose number or HP bar lies on <paramref name="id"/>'s body.</summary>
+    public IEnumerable<int> PlatesOver(int id)
+        => Plates.Where(plate => plate.Key != id && plate.Value.Intersects(Core(id))).Select(plate => plate.Key);
 
     /// <summary>Where a line to <paramref name="id"/> ends: on its body, where nothing in front covers it, or else on its square. A body in full view is one big spot, so a line stops at its near side.</summary>
     public Rect2 Seat(int id)

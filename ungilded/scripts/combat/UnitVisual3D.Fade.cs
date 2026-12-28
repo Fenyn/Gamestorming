@@ -14,20 +14,24 @@ public partial class UnitVisual3D
     [Export(PropertyHint.Range, "0,1,0.05")] public float AsideOutline { get; set; } = 0.6f;
     [Export(PropertyHint.Range, "0,1,0.05")] public float AsideActiveOutline { get; set; } = 0.9f;
 
-    private bool _aside;
-    private float _asideShare;
+    private bool _aside, _plateAside;
+    private float _asideShare, _plateShare;
 
     /// <summary>Go see-through, or come back. The dead, the walking and the hidden stay as they are.</summary>
     public void SetAside(bool aside) => _aside = aside;
+
+    /// <summary>Make only the number and the HP bar see-through, or bring them back.</summary>
+    public void SetPlateAside(bool aside) => _plateAside = aside;
 
     /// <summary>True when <see cref="SetAside"/> can show on this creature now.</summary>
     public bool CanStandAside => !_dead && !_walking && Presence is TokenPresence.Shown or TokenPresence.Translucent;
 
     private void StepAside(float delta)
     {
-        float goal = _aside && !_dead && !_walking ? 1f : 0f;
-        if (_asideShare == goal) return;
-        _asideShare = _dead ? 0f : Mathf.MoveToward(_asideShare, goal, delta / AsideSeconds);
+        float body = _aside && !_dead && !_walking ? 1f : 0f, plate = _plateAside && !_dead ? 1f : 0f;
+        if (_asideShare == body && _plateShare == plate) return;
+        _asideShare = _dead ? 0f : Mathf.MoveToward(_asideShare, body, delta / AsideSeconds);
+        _plateShare = _dead ? 0f : Mathf.MoveToward(_plateShare, plate, delta / AsideSeconds);
         ShowSeeThrough();
     }
 
@@ -38,7 +42,7 @@ public partial class UnitVisual3D
         float own = Presence == TokenPresence.Translucent ? InvisibleTransparency : 0f;
         _sprite.SetSeeThrough(1f - (1f - own) * (1f - aside));
         DrawBody(Presence != TokenPresence.Swallowed);
-        _hpBar.SetTransparency(aside);
+        _hpBar.SetTransparency(Mathf.Max(_asideShare, _plateShare) * AsideTransparency);
         RefreshSelection();
     }
 

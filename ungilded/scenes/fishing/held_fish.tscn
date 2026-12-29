@@ -1,0 +1,39 @@
+[gd_scene format=3]
+
+; The caught fish in the leader's hand.
+
+[ext_resource type="Script" path="res://scripts/fishing/HeldFish.cs" id="held"]
+[ext_resource type="Shader" path="res://assets/shaders/lit_sprite.gdshader" id="lit"]
+[ext_resource type="Texture2D" path="res://assets/fishing/hanging/fish_roach.png" id="roach"]
+[ext_resource type="Texture2D" path="res://assets/fishing/hanging/fish_perch.png" id="perch"]
+[ext_resource type="Texture2D" path="res://assets/fishing/hanging/fish_trout.png" id="trout"]
+[ext_resource type="Texture2D" path="res://assets/fishing/hanging/fish_carp.png" id="carp"]
+[ext_resource type="Texture2D" path="res://assets/fishing/hanging/fish_eel.png" id="eel"]
+[ext_resource type="Texture2D" path="res://assets/fishing/hanging/fish_pike.png" id="pike"]
+
+[sub_resource type="ShaderMaterial" id="Lit"]
+resource_local_to_scene = true
+shader = ExtResource("lit")
+shader_parameter/bend = 0.0
+shader_parameter/body_half_width = 0.4
+shader_parameter/toward_camera = 0.04
+
+[node name="HeldFish" type="Sprite3D"]
+visible = false
+layers = 2
+material_override = SubResource("Lit")
+cast_shadow = 0
+pixel_size = 0.02
+billboard = 1
+texture_filter = 0
+script = ExtResource("held")
+Pictures = Dictionary[String, Texture2D]({
+"fish_roach": ExtResource("roach"),
+"fish_perch": ExtResource("perch"),
+"fish_trout": ExtResource("trout"),
+"fish_carp": ExtResource("carp"),
+"fish_eel": ExtResource("eel"),
+"fish_pike": ExtResource("pike")
+})
+HandFile = "res://assets/sprites/heroes/player_farm/hand_points.json"
+MouthFile = "res://assets/fishing/hanging/hang_points.json"

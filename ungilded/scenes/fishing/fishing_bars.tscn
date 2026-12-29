@@ -1,0 +1,207 @@
+[gd_scene format=3]
+
+; The lure with the power of the cast, and the bars of the fight. They stand over the toolbar.
+
+[ext_resource type="Script" path="res://scripts/fishing/FishingBars.cs" id="bars"]
+[ext_resource type="Resource" path="res://assets/ui/farm_icons.tres" id="icons"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/ui/party/KeyHintBar.cs" id="hints"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
+
+[node name="FishingBars" type="CanvasLayer"]
+script = ExtResource("bars")
+Icons = ExtResource("icons")
+OverColor = Color(0.4, 0.74, 0.42, 1)
+OffColor = Color(0.88, 0.46, 0.2, 1)
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="Stack" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -124.0
+offset_bottom = -124.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Cast" type="PanelContainer" parent="Root/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"PartyPlate"
+
+[node name="Margin" type="MarginContainer" parent="Root/Stack/Cast"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 8
+
+[node name="Line" type="HBoxContainer" parent="Root/Stack/Cast/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="LureIcon" type="TextureRect" parent="Root/Stack/Cast/Margin/Line"]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="LureName" type="Label" parent="Root/Stack/Cast/Margin/Line"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(130, 0)
+layout_mode = 2
+theme_type_variation = &"SetupText"
+
+[node name="Power" type="Control" parent="Root/Stack/Cast/Margin/Line"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(420, 22)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="Track" type="ColorRect" parent="Root/Stack/Cast/Margin/Line/Power"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.07, 0.09, 0.12, 0.85)
+
+[node name="PowerFill" type="ColorRect" parent="Root/Stack/Cast/Margin/Line/Power"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.9, 0.94, 0.97, 1)
+
+[node name="Keys" type="PanelContainer" parent="Root/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"PartyHints"
+
+[node name="Hints" type="HBoxContainer" parent="Root/Stack/Keys"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 28
+script = ExtResource("hints")
+HintScene = ExtResource("key")
+
+[node name="Fight" type="PanelContainer" parent="Root/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_type_variation = &"PartyPlate"
+
+[node name="Margin" type="MarginContainer" parent="Root/Stack/Fight"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 18
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 18
+theme_override_constants/margin_bottom = 14
+
+[node name="Line" type="HBoxContainer" parent="Root/Stack/Fight/Margin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 18
+
+[node name="Bars" type="VBoxContainer" parent="Root/Stack/Fight/Margin/Line"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Track" type="Control" parent="Root/Stack/Fight/Margin/Line/Bars"]
+custom_minimum_size = Vector2(760, 40)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Water" type="ColorRect" parent="Root/Stack/Fight/Margin/Line/Bars/Track"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.07, 0.09, 0.12, 0.85)
+
+[node name="FightBar" type="ColorRect" parent="Root/Stack/Fight/Margin/Line/Bars/Track"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.4, 0.74, 0.42, 1)
+
+[node name="Fish" type="Control" parent="Root/Stack/Fight/Margin/Line/Bars/Track"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="FishIcon" type="TextureRect" parent="Root/Stack/Fight/Margin/Line/Bars/Track/Fish"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+mouse_filter = 2
+
+[node name="Tired" type="Control" parent="Root/Stack/Fight/Margin/Line/Bars"]
+custom_minimum_size = Vector2(0, 8)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Track" type="ColorRect" parent="Root/Stack/Fight/Margin/Line/Bars/Tired"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.07, 0.09, 0.12, 0.85)
+
+[node name="Stamina" type="ColorRect" parent="Root/Stack/Fight/Margin/Line/Bars/Tired"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.84, 0.22, 0.18, 1)
+
+[node name="Metres" type="Label" parent="Root/Stack/Fight/Margin/Line"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_type_variation = &"PartyNumber"
+horizontal_alignment = 2

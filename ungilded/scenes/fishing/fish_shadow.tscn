@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+; The shadow of one fish. Its size and beat are set in code.
+
+[ext_resource type="Script" path="res://scripts/fishing/FishShadow.cs" id="shadow"]
+[ext_resource type="Shader" path="res://assets/shaders/fish_shadow.gdshader" id="shader"]
+
+[sub_resource type="ShaderMaterial" id="dark"]
+render_priority = 2
+shader = ExtResource("shader")
+
+[sub_resource type="PlaneMesh" id="plane"]
+material = SubResource("dark")
+size = Vector2(1, 1)
+
+[node name="FishShadow" type="MeshInstance3D"]
+cast_shadow = 0
+mesh = SubResource("plane")
+script = ExtResource("shadow")

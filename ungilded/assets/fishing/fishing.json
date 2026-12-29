@@ -1,0 +1,40 @@
+{
+  "rods": [
+    { "id": "fishing_rod", "reach": 8, "barWidth": 0.3, "barSpeed": 0.75, "strength": 1 }
+  ],
+  "lures": [
+    { "id": "lure_worm", "name": "Worm", "endless": true, "idle": 0.35, "reeled": -0.5, "likedBy": ["fish_roach", "fish_trout", "fish_carp", "fish_eel"] },
+    { "id": "lure_popper", "name": "Popper", "idle": -1, "reeled": 0, "likedBy": ["fish_perch", "fish_trout", "fish_pike"] },
+    { "id": "lure_minnow", "name": "Minnow", "idle": -0.3, "reeled": 0.5, "likedBy": ["fish_roach", "fish_perch", "fish_trout", "fish_pike"] }
+  ],
+  "cast": { "bankReach": 1.7, "nearest": 1.2, "barSeconds": 0.9, "flySeconds": 0.7, "steer": 2.2 },
+  "lureMove": { "speed": 1.4, "steer": 1.3, "bank": 0.7 },
+  "shoal": { "count": 5, "near": 9, "gone": 12, "everySeconds": 1.5, "emptySeconds": 90, "stays": [50, 120], "swim": 0.4, "comes": 1.1, "takes": 0.35, "flee": 3.5, "fleeSeconds": 0.9, "turn": 2.4, "bodyLength": 0.45, "bodyPerMetre": 0.9 },
+  "fight": {
+    "lineShare": 0.25, "slack": 4, "offSeconds": 3, "runOut": 0.55, "drift": 0.25, "lean": 0.12, "tiredReel": 1.5, "tiredSpeed": 0.4, "rest": 0.08,
+    "pulls": [
+      { "line": 4.5, "reel": 1.2, "speed": 0.3, "calm": [0.5, 1.1], "stamina": 3.5 },
+      { "line": 5, "reel": 1.15, "speed": 0.38, "calm": [0.45, 0.95], "stamina": 4.5 },
+      { "line": 6, "reel": 1.1, "speed": 0.44, "calm": [0.4, 0.8], "stamina": 6 },
+      { "line": 8, "reel": 1.05, "speed": 0.46, "calm": [0.4, 0.75], "stamina": 7 }
+    ]
+  },
+  "deepFrom": 4,
+  "waters": {
+    "f2_lake": { "river": [[18, 0, 5, 14]], "closed": [[17, 17, 5, 2]], "homes": [
+      { "near": "dock", "x": 22.5, "y": 16, "reach": 2.2 }, { "near": "dock", "x": 20, "y": 20.5, "reach": 2 },
+      { "near": "mouth", "x": 20.3, "y": 12.4, "reach": 1.8 }, { "near": "reeds", "x": 18.5, "y": 22.5, "reach": 2.4 },
+      { "near": "lilies", "x": 27, "y": 13.5, "reach": 2.2 }, { "near": "deep", "x": 26.5, "y": 17.5, "reach": 3 },
+      { "near": "deep", "x": 33, "y": 17, "reach": 4 }, { "near": "reeds", "x": 40, "y": 14, "reach": 2.5 }] },
+    "r1_riverside": { "river": [[0, 0, 99, 99]] },
+    "h1_homestead": { "river": [[0, 0, 99, 99]] }
+  },
+  "fish": [
+    { "id": "fish_roach", "name": "Roach", "where": ["shallow", "deep", "river"], "hours": [[360, 1440]], "common": 10, "pull": 1, "length": [12, 28], "notice": 2.4, "bite": 1.0, "near": ["reeds", "lilies", "dock"], "shade": 0.85, "girth": 0.1 },
+    { "id": "fish_perch", "name": "Perch", "where": ["shallow", "river"], "hours": [[360, 1200]], "common": 7, "pull": 1, "length": [15, 40], "notice": 2.4, "bite": 1.0, "near": ["dock", "reeds"], "shade": 0.85, "girth": 0.13 },
+    { "id": "fish_trout", "name": "Trout", "where": ["river"], "hours": [[360, 660], [1020, 1440]], "common": 6, "pull": 2, "length": [25, 60], "notice": 2.8, "bite": 1.2, "near": ["mouth"], "shade": 0.85, "girth": 0.105 },
+    { "id": "fish_carp", "name": "Carp", "where": ["deep"], "hours": [[600, 1200]], "common": 6, "pull": 3, "length": [40, 85], "notice": 2.0, "bite": 1.9, "near": ["deep", "lilies"], "shade": 0.6, "girth": 0.15 },
+    { "id": "fish_eel", "name": "Eel", "where": ["shallow", "deep", "river"], "hours": [[1080, 1440]], "common": 1, "pull": 3, "length": [45, 95], "notice": 2.0, "bite": 1.8, "near": ["dock", "reeds"], "shade": 0.6, "girth": 0.045 },
+    { "id": "fish_pike", "name": "Pike", "where": ["deep"], "hours": [[360, 600], [1020, 1260]], "common": 1, "pull": 4, "length": [50, 110], "notice": 3.0, "bite": 1.5, "near": ["deep"], "shade": 0.85, "girth": 0.085 }
+  ]
+}

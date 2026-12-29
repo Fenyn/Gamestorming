@@ -71,6 +71,7 @@ __pycache__/
 # --- ungilded ---
 # Art is closed by default. ungilded/assets/.gitignore lets our own and openly licensed files through.
 /ungilded/assets/*
+!/ungilded/assets/fishing/
 /ungilded/design
 /ungilded/dev_shots
 # Test scripts stay local, apart from those already tracked and the ones named here, which tracked scenes or code need.

@@ -1,0 +1,157 @@
+[gd_scene format=3]
+
+; Fishing with the rod in hand. Every number of it is in assets/fishing/fishing.json.
+
+[ext_resource type="Script" path="res://scripts/fishing/Angler.cs" id="angler"]
+[ext_resource type="Script" path="res://scripts/fishing/Tackle.cs" id="tackle"]
+[ext_resource type="Script" path="res://scripts/fishing/Cord.cs" id="cord"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/water_ring.tscn" id="ring"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fishing_bars.tscn" id="bars"]
+[ext_resource type="Script" path="res://scripts/fishing/Shoal.cs" id="shoal"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/fish_shadow.tscn" id="shadow"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/held_fish.tscn" id="held"]
+[ext_resource type="Texture2D" path="res://assets/fishing/bite_mark.png" id="mark"]
+
+[sub_resource type="StandardMaterial3D" id="line"]
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.86, 0.91, 0.95, 1)
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.36, 0.2, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="red"]
+albedo_color = Color(0.8, 0.16, 0.13, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="white"]
+albedo_color = Color(0.93, 0.92, 0.86, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="pink"]
+albedo_color = Color(0.86, 0.42, 0.45, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="silver"]
+albedo_color = Color(0.74, 0.86, 0.84, 1)
+roughness = 0.35
+
+[sub_resource type="CapsuleMesh" id="worm"]
+material = SubResource("pink")
+radius = 0.03
+height = 0.2
+radial_segments = 8
+rings = 3
+
+[sub_resource type="SphereMesh" id="fish"]
+material = SubResource("silver")
+radius = 0.05
+height = 0.1
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="spoon"]
+material = SubResource("white")
+radius = 0.05
+height = 0.1
+radial_segments = 10
+rings = 5
+
+[sub_resource type="SphereMesh" id="tuft"]
+material = SubResource("red")
+radius = 0.045
+height = 0.09
+radial_segments = 8
+rings = 4
+
+[node name="Angler" type="Node3D"]
+script = ExtResource("angler")
+DataFile = "res://assets/fishing/fishing.json"
+Sounds = Dictionary[int, String]({
+0: "swing",
+1: "step_water",
+2: "spell_water",
+3: "buckle_break",
+4: "pickup"
+})
+
+[node name="Tackle" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("tackle")
+Clips = Dictionary[int, StringName]({
+0: &"fish_ready",
+1: &"fish_cast",
+2: &"fish_wait",
+3: &"fish_reel",
+4: &"fish_show"
+})
+StandIns = Dictionary[int, StringName]({
+1: &"sow"
+})
+TipFile = "res://assets/sprites/heroes/player_farm/rod_tips.json"
+Ring = ExtResource("ring")
+
+[node name="Line" type="MeshInstance3D" parent="Tackle"]
+unique_name_in_owner = true
+cast_shadow = 0
+material_override = SubResource("line")
+script = ExtResource("cord")
+
+[node name="Rod" type="MeshInstance3D" parent="Tackle"]
+unique_name_in_owner = true
+cast_shadow = 0
+material_override = SubResource("wood")
+script = ExtResource("cord")
+Width = 4.0
+EndWidth = 1.5
+
+[node name="Lure" type="Node3D" parent="Tackle"]
+unique_name_in_owner = true
+
+[node name="lure_worm" type="MeshInstance3D" parent="Tackle/Lure"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("worm")
+
+[node name="lure_popper" type="MeshInstance3D" parent="Tackle/Lure"]
+transform = Transform3D(1.7, 0, 0, 0, 1, 0, 0, 0, 1.1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("spoon")
+
+[node name="Tuft" type="MeshInstance3D" parent="Tackle/Lure/lure_popper"]
+transform = Transform3D(0.8, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0.03, 0, 0)
+cast_shadow = 0
+mesh = SubResource("tuft")
+
+[node name="lure_minnow" type="MeshInstance3D" parent="Tackle/Lure"]
+transform = Transform3D(2.1, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("fish")
+
+[node name="Tail" type="MeshInstance3D" parent="Tackle/Lure/lure_minnow"]
+transform = Transform3D(0.4, 0, 0, 0, 0.9, 0, 0, 0, 0.3, 0.055, 0, 0)
+cast_shadow = 0
+mesh = SubResource("tuft")
+
+[node name="Held" parent="Tackle" instance=ExtResource("held")]
+unique_name_in_owner = true
+
+[node name="Shoal" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("shoal")
+ShadowScene = ExtResource("shadow")
+
+[node name="Mark" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+cast_shadow = 0
+pixel_size = 0.03
+billboard = 1
+no_depth_test = true
+render_priority = 3
+texture_filter = 0
+texture = ExtResource("mark")
+
+[node name="Bars" parent="." instance=ExtResource("bars")]
+unique_name_in_owner = true

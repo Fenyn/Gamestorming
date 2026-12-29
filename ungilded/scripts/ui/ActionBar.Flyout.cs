@@ -19,6 +19,7 @@ public partial class ActionBar
     {
         _openGroup = group;
         _spellFilter = spellFilter;
+        _padEnters = group != null;
         // Rebuilt rows never report their pointer leaving, so a stale cost preview clears here.
         PreviewAbility(0);
         HideHover();

@@ -44,7 +44,7 @@ unique_name_in_owner = true
 visible = false
 layout_mode = 2
 ActionText = "Cast"
-InputAction = &"combat_confirm"
+InputAction = &"combat_confirm_set"
 
 [node name="ConfirmOrder" type="Button" parent="HintRow"]
 unique_name_in_owner = true

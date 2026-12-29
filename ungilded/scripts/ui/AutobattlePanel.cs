@@ -30,6 +30,7 @@ public partial class AutobattlePanel : PanelContainer
         _stop = GetNode<CaptionButton>("%StopButton");
         _stop.SetMinHeight(RowHeight);
         _stop.Pressed += Stop;
+        Settings.KeyBindings.Watch(this, () => _stop.SetKeyText(InputNames.KeyLabelFor(StopAction)));
         _hud = HudRoot.Find(this);
         Visible = false;
         MinimumSizeChanged += Redock;
@@ -46,10 +47,14 @@ public partial class AutobattlePanel : PanelContainer
 
     public override void _UnhandledInput(InputEvent @event)
     {
-        if (!IsVisibleInTree() || _stop.Disabled || !@event.IsActionPressed(InputNames.Autobattle)) return;
+        if (!IsVisibleInTree() || _stop.Disabled || !@event.IsActionPressed(StopAction)) return;
         Stop();
         GetViewport().SetInputAsHandled();
     }
+
+    /// <summary>The menu row has no button on the controller, so the panel borrows the one that switches
+    /// creatures while a hero aims.</summary>
+    private static StringName StopAction => Devices.InputDevice.PadActive ? InputNames.SwitchCreature : InputNames.Autobattle;
 
     private void Stop()
     {

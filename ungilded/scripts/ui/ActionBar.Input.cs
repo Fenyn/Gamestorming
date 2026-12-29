@@ -29,7 +29,7 @@ public partial class ActionBar
 
         if (!_interactable) return false;
 
-        if (@event.IsActionPressed(InputNames.Confirm) && Decision.CanConfirmTargets)
+        if (@event.IsActionPressed(InputNames.ConfirmSet) && Decision.CanConfirmTargets)
             return Activate(Decision.ConfirmTargetsButton, () => ConfirmTargetsPressed?.Invoke());
         // Move also puts its own bands away, so it works while the menu is closed for them.
         if (@event.IsActionPressed(InputNames.Move))

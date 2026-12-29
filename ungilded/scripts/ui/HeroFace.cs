@@ -28,6 +28,10 @@ public partial class HeroFace : Button
         AutobattleToggled?.Invoke(_id, on);
     };
 
+    /// <summary>The controller presses a button where the mouse clicks.</summary>
+    public override string _GetTooltip(Vector2 atPosition)
+        => Devices.InputDevice.PadActive ? TooltipText.Replace("Click to", $"{InputNames.KeyLabelFor(InputNames.UiAccept)}  to") : TooltipText;
+
     public void Render(HeroFaceView hero, bool locked)
     {
         _id = hero.Id;

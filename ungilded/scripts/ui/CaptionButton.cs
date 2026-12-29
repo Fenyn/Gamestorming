@@ -82,7 +82,7 @@ public partial class CaptionButton : Button
         if (ActionLabel != null && !string.IsNullOrEmpty(ActionText))
             ActionLabel.Text = ActionText;
         if (KeyLabel != null && !InputAction.IsEmpty)
-            Settings.KeyBindings.Watch(this, () => KeyLabel.Text = InputNames.KeyLabelFor(InputAction));
+            Settings.KeyBindings.Watch(this, () => SetKeyText(InputNames.KeyLabelFor(InputAction)));
         if (CaptionIcon != null && _content != null)
         {
             _icon = new TextureRect

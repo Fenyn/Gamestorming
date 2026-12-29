@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using Ungilded.Devices;
 using Ungilded.UI;
 
 namespace Ungilded.Freeplay.Setup;
@@ -15,7 +16,7 @@ public partial class PartySetup
     [
         InputNames.MenuPrev, InputNames.MenuNext, InputNames.MenuTab1, InputNames.MenuTab2, InputNames.MenuTab3, InputNames.MenuTab4,
         InputNames.SetupSuggest, InputNames.SetupConfirm, InputNames.SetupDepart, InputNames.SetupBlueprints, InputNames.SetupBestiary,
-        InputNames.SetupAchievements, InputNames.SetupTitle,
+        InputNames.SetupAchievements, InputNames.SetupTitle, InputNames.HeroPrev, InputNames.HeroNext,
     ];
 
     private Control? _focusBefore;
@@ -25,6 +26,7 @@ public partial class PartySetup
     public override void _Process(double delta)
     {
         bool open = GetNodeOrNull(ReporterPath)?.Call(ReporterIsOpen).AsBool() == true;
+        if (Visible && !open) ScrollByStick(delta);
         if (!Visible || open == _aside) return;
         _aside = open;
         if (_aside) _focusBefore = GetViewport().GuiGetFocusOwner();
@@ -32,10 +34,24 @@ public partial class PartySetup
         if (!_aside && IsInstanceValid(_focusBefore) && _focusBefore!.IsVisibleInTree()) _focusBefore.GrabFocus();
     }
 
+    private double _untilScroll;
+
+    /// <summary>The right stick scrolls the text of the lit choice, as Page Up and Page Down do.</summary>
+    private void ScrollByStick(double delta)
+    {
+        _untilScroll -= delta;
+        float tilt = InputDevice.PadActive ? Input.GetJoyAxis(InputDevice.PadId, JoyAxis.RightY) : 0f;
+        if (Mathf.Abs(tilt) < 0.5f || _untilScroll > 0) return;
+        _untilScroll = ScrollEverySeconds;
+        _middle.ScrollText(Mathf.Sign(tilt));
+    }
+
+    private const double ScrollEverySeconds = 0.18;
+
     public override void _Input(InputEvent e)
     {
         if (e is InputEventMouseButton) _middle.InputIsMouse = true;
-        else if (e is InputEventKey) _middle.InputIsMouse = false;
+        else if (e is InputEventKey or InputEventJoypadButton or InputEventAction) _middle.InputIsMouse = false;
     }
 
     public override void _UnhandledInput(InputEvent e)
@@ -43,22 +59,35 @@ public partial class PartySetup
         if (!IsVisibleInTree() || _aside || _state == null || e.IsEcho() || !e.IsPressed()) return;
         if (e.IsActionPressed(InputNames.UiCancel))
         {
+            // Back can leave for the title, which takes this page out of the tree.
+            var viewport = GetViewport();
             if (!StepBack()) return;
-            GetViewport().SetInputAsHandled();
+            viewport.SetInputAsHandled();
             return;
         }
         if (_prompt.Visible) return;
         if (e is InputEventKey { Keycode: Key.Pagedown or Key.Pageup } page) { _middle.ScrollText(page.Keycode == Key.Pagedown ? 1 : -1); return; }
-        if (Actions.FirstOrDefault(action => e.IsActionPressed(action)) is not { } pressed) return;
+        if (Actions.FirstOrDefault(action => OnThisPage(action) && e.IsActionPressed(action)) is not { } pressed) return;
         GetViewport().SetInputAsHandled();
         OnAction(pressed);
     }
+
+    /// <summary>One controller button is Suggested or Confirm on a hero's pages and a screen of the camp on the roster.</summary>
+    private bool OnThisPage(StringName action)
+        => action == InputNames.SetupSuggest || action == InputNames.SetupConfirm ? _tab != SetupTab.Roster
+            : action != InputNames.SetupBlueprints && action != InputNames.SetupBestiary && action != InputNames.SetupAchievements || _tab == SetupTab.Roster;
 
     /// <summary>Back out of the prompt, the details, the options, then the page. False on the roster, where Esc opens the pause menu.</summary>
     private bool StepBack()
     {
         if (_prompt.Visible) { _prompt.Close(); return true; }
-        if (_tab == SetupTab.Roster) return false;
+        if (_tab == SetupTab.Roster)
+        {
+            if (!InputDevice.PadActive) return false;
+            if (AsksToLeave) _prompt.Ask("Leave for the title?", [], "Leave", () => TitleRequested?.Invoke());
+            else TitleRequested?.Invoke();
+            return true;
+        }
         if (_middle.StepBack()) return true;
         if (_middle.HoldsFocus) FocusLeft(); else ShowTab(SetupTab.Roster);
         return true;
@@ -73,6 +102,8 @@ public partial class PartySetup
         else if (action == InputNames.MenuTab2) ShowPlace(1);
         else if (action == InputNames.MenuTab3) ShowPlace(2);
         else if (action == InputNames.MenuTab4) ShowPlace(3);
+        else if (action == InputNames.HeroPrev) StepPlace(-1);
+        else if (action == InputNames.HeroNext) StepPlace(1);
         else if (action == InputNames.SetupSuggest) Suggest();
         else if (action == InputNames.SetupConfirm) AskConfirm();
         else if (action == InputNames.SetupDepart) AskDepart();
@@ -82,6 +113,11 @@ public partial class PartySetup
         else if (action == InputNames.SetupBestiary) BestiaryRequested?.Invoke();
         else if (action == InputNames.SetupAchievements) AchievementsRequested?.Invoke();
         else if (action == InputNames.SetupTitle) TitleRequested?.Invoke();
+    }
+
+    private void StepPlace(int step)
+    {
+        if (_state is { Progress.Party.Count: > 0 } state) ShowPlace(Mathf.PosMod(_place + step, state.Progress.Party.Count));
     }
 
     private void Turn(int step)

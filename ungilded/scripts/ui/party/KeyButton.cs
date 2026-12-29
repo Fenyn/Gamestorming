@@ -17,7 +17,11 @@ public partial class KeyButton : HBoxContainer
         var caption = GetNode<Label>("%Caption");
         caption.Text = Caption;
         caption.Visible = Caption.Length > 0;
-        Settings.KeyBindings.Watch(this, () => key.Text = InputNames.KeyLabelFor(Action));
+        Settings.KeyBindings.Watch(this, () =>
+        {
+            key.Text = InputNames.KeyLabelFor(Action);
+            Visible = key.Text.Length > 0;
+        });
     }
 
     public override void _GuiInput(InputEvent e)

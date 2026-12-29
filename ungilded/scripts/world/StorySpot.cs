@@ -76,7 +76,7 @@ public partial class StorySpot : Area3D
     public override void _Process(double delta)
     {
         if (!_leaderInside || !InputMap.HasAction(InteractAction)) return;
-        if (Input.IsActionJustPressed(InteractAction)) Raise();
+        if (Devices.InputDevice.InteractPressed) Raise();
     }
 
     private void OnBodyEntered(Node3D body)

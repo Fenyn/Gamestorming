@@ -13,6 +13,9 @@ public partial class KeyLegend : GridContainer
     /// token that is not an input action (mouse and camera bindings) renders as written.</summary>
     [Export] public string[] Rows { get; set; } = System.Array.Empty<string>();
 
+    /// <summary>The rows shown while the controller is in use, written the same way.</summary>
+    [Export] public string[] PadRows { get; set; } = System.Array.Empty<string>();
+
     public override void _Ready() => Settings.KeyBindings.Watch(this, Build);
 
     private void Build()
@@ -20,7 +23,7 @@ public partial class KeyLegend : GridContainer
         foreach (var child in GetChildren())
             child.QueueFree();
 
-        foreach (string row in Rows)
+        foreach (string row in Devices.InputDevice.PadActive ? PadRows : Rows)
         {
             int split = row.IndexOf('|');
             if (split < 0)

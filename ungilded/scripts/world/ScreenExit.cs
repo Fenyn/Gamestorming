@@ -87,7 +87,7 @@ public partial class ScreenExit : Area3D
     public override void _Process(double delta)
     {
         if (Trigger != ExitTrigger.Interact || !_leaderInside || !InputMap.HasAction(InputNames.Interact)) return;
-        if (Input.IsActionJustPressed(InputNames.Interact)) Used?.Invoke(this);
+        if (Devices.InputDevice.InteractPressed) Used?.Invoke(this);
     }
 
     private void OnBodyEntered(Node3D body)

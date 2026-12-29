@@ -102,7 +102,11 @@ public partial class GridInput3D : Node3D
 
     /// <summary>Idle until an encounter wires this node up: no camera means every per-tick cast
     /// would be a null check and nothing else.</summary>
-    public override void _Ready() => SetPhysicsProcess(false);
+    public override void _Ready()
+    {
+        SetPhysicsProcess(false);
+        WatchDevice();
+    }
 
     public void Setup(Camera3D camera, int gridWidth, int gridHeight, TerrainHeightMap heightMap, TerrainCutaway? cutaway)
     {
@@ -110,6 +114,8 @@ public partial class GridInput3D : Node3D
         _gridWidth = gridWidth;
         _gridHeight = gridHeight;
         _terrain = heightMap.HasTerrain;
+        _heights = heightMap;
+        Looking = false;
         _cutaway = cutaway;
         _clicks.Clear();
         _lastHover = null;
@@ -125,10 +131,19 @@ public partial class GridInput3D : Node3D
     public override void _Input(InputEvent @event)
     {
         if (@event is InputEventMouseMotion motion) _pointer = motion.Position;
+        else PadInput(@event);
     }
 
     public override void _PhysicsProcess(double delta)
     {
+        if (Devices.InputDevice.PadActive)
+        {
+            _clicks.Clear();
+            PadTick(delta);
+            return;
+        }
+        _aiming = null;
+        _fromMouse = true;
         PF2eVec? cell = PickTile(_pointer, out var ground, out var creature);
         ReportGround(ground);
         ReportHover(cell, creature);
@@ -193,6 +208,13 @@ public partial class GridInput3D : Node3D
         {
             OverviewRequested?.Invoke();
             GetViewport().SetInputAsHandled();
+            return;
+        }
+
+        // The cursor takes the controller's own buttons for these before this runs.
+        if (@event is InputEventJoypadButton)
+        {
+            if (BeginLook(@event)) GetViewport().SetInputAsHandled();
             return;
         }
 

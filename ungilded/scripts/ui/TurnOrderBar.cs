@@ -260,10 +260,12 @@ public partial class TurnOrderBar : VBoxContainer
             int id = unit.Id;
             chip.GuiInput += @event =>
             {
-                if (@event is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) return;
+                if (@event is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }
+                    && !@event.IsActionPressed(InputNames.UiAccept)) return;
                 chip.AcceptEvent();
                 ChipPressed?.Invoke(id);
             };
+            WirePick(chip);
         }
         else
         {

@@ -4,8 +4,9 @@ namespace Ungilded.Combat;
 
 /// <summary>One button hint along the bottom edge: the key (an input action, several joined by
 /// "+" to share one keycap, or a literal such as "LMB" when <see cref="IsAction"/> is false) and
-/// what it does. <see cref="MouseButton"/> shares the keycap ahead of the key ("RMB Esc").</summary>
-public readonly record struct KeyHint(string Key, string Label, bool IsAction = true, string MouseButton = "");
+/// what it does. <see cref="MouseButton"/> shares the keycap ahead of the key ("RMB Esc").
+/// <see cref="PadOnly"/> hints show while the controller is in use.</summary>
+public readonly record struct KeyHint(string Key, string Label, bool IsAction = true, string MouseButton = "", bool PadOnly = false);
 
 /// <summary>What the FFT-style prompts say in one turn mode: the instruction pill at the top
 /// centre (empty hides it) and the button hints along the bottom.</summary>
@@ -27,9 +28,13 @@ public static class CommandPrompts
     /// <summary>Held while a forecast shows: every ledger at once.</summary>
     private static readonly KeyHint Details = new(Ungilded.UI.InputNames.ForecastDetails, "Details");
 
+    private static readonly KeyHint NextTarget = new(Ungilded.UI.InputNames.NextTarget, "Next target", PadOnly: true);
+
     private static readonly CommandPrompt Idle = new("", new[]
     {
         new KeyHint(Ungilded.UI.InputNames.Move, "Move"),
+        new KeyHint(Ungilded.UI.InputNames.Look, "Look", PadOnly: true),
+        new KeyHint(Ungilded.UI.InputNames.NextTarget, "Panels", PadOnly: true),
         Rotate, Zoom,
         new KeyHint(Ungilded.UI.InputNames.Focus, "Centre"),
         new KeyHint(Ungilded.UI.InputNames.Overview, "Overview"),
@@ -42,16 +47,16 @@ public static class CommandPrompts
             [PlayerTurnMode.Idle] = Idle,
             [PlayerTurnMode.Moving] = new("Move", new[] { new KeyHint(Click, "Move here", false), Cancel, Rotate }),
             [PlayerTurnMode.SelectingMove] = new("Move", new[] { new KeyHint(Click, "Move here", false), Cancel, Rotate }),
-            [PlayerTurnMode.SelectingStrike] = new("Strike", new[] { Details, new KeyHint(Click, "Strike", false), Cancel, Rotate }),
-            [PlayerTurnMode.SelectingSpellTarget] = new("Cast", new[] { Details, new KeyHint(Click, "Cast", false), Cancel, Rotate }),
-            [PlayerTurnMode.SelectingSpellTargets] = new("Cast", new[] { Details, new KeyHint(Click, "Add target", false), new KeyHint(Ungilded.UI.InputNames.Confirm, "Cast"), Cancel }),
-            [PlayerTurnMode.SelectingAreaOrigin] = new("Cast", new[] { Details, new KeyHint(Click, "Cast", false), Cancel, Rotate }),
-            [PlayerTurnMode.SelectingAreaSquares] = new("Cast", new[] { Details, new KeyHint(Click, "Add or remove square", false), new KeyHint(Ungilded.UI.InputNames.Confirm, "Cast"), Cancel, Rotate }),
-            [PlayerTurnMode.SelectingSkillTarget] = new("Skill", new[] { Details, new KeyHint(Click, "Use", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingStrike] = new("Strike", new[] { Details, NextTarget, new KeyHint(Click, "Strike", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingSpellTarget] = new("Cast", new[] { Details, NextTarget, new KeyHint(Click, "Cast", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingSpellTargets] = new("Cast", new[] { Details, NextTarget, new KeyHint(Click, "Add target", false), new KeyHint(Ungilded.UI.InputNames.ConfirmSet, "Cast"), Cancel }),
+            [PlayerTurnMode.SelectingAreaOrigin] = new("Cast", new[] { Details, NextTarget, new KeyHint(Click, "Cast", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingAreaSquares] = new("Cast", new[] { Details, NextTarget, new KeyHint(Click, "Add or remove square", false), new KeyHint(Ungilded.UI.InputNames.ConfirmSet, "Cast"), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingSkillTarget] = new("Skill", new[] { Details, NextTarget, new KeyHint(Click, "Use", false), Cancel, Rotate }),
             [PlayerTurnMode.SelectingDelaySlot] = new("Delay", new[] { new KeyHint(Click, "Act after", false), Cancel }),
-            [PlayerTurnMode.SelectingBombTarget] = new("Throw", new[] { Details, new KeyHint(Click, "Throw", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingBombTarget] = new("Throw", new[] { Details, NextTarget, new KeyHint(Click, "Throw", false), Cancel, Rotate }),
             [PlayerTurnMode.SelectingFeatDestination] = new("Destination", new[] { Details, new KeyHint(Click, "Choose", false), Cancel, Rotate }),
-            [PlayerTurnMode.SelectingFeatTarget] = new("Target", new[] { Details, new KeyHint(Click, "Choose", false), Cancel, Rotate }),
+            [PlayerTurnMode.SelectingFeatTarget] = new("Target", new[] { Details, NextTarget, new KeyHint(Click, "Choose", false), Cancel, Rotate }),
         };
 
     public static CommandPrompt For(PlayerTurnMode mode) => Table.TryGetValue(mode, out var prompt) ? prompt : Idle;

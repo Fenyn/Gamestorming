@@ -69,6 +69,7 @@ public partial class CombatScene
 
     private void WireInput()
     {
+        WirePad();
         _input.TileClicked += ClickTile;
         _input.TileHovered += OnTileHovered;
         // A staged order keeps the creature it was staged on.

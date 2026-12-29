@@ -76,7 +76,7 @@ public partial class ActionBar
             PresentCard(card);
         }
         else if (spec != null) HideHover();
-        else if (_hover.Visible) _hoverGrace.Start();
+        else if (_hover.Visible && _hoverGrace.IsInsideTree()) _hoverGrace.Start();
     }
 
     private void PresentCard(Ungilded.Data.ActionDetail card)
@@ -95,6 +95,7 @@ public partial class ActionBar
     /// <summary>The Details key switches the card under the pointer between short and full.</summary>
     public override void _Process(double delta)
     {
+        PadStep();
         if (!_hover.Visible || _hoverCard.Detail is not { } card) return;
         if (Input.IsActionPressed(InputNames.ForecastDetails) != _detailsHeld) PresentCard(card);
     }
@@ -102,7 +103,7 @@ public partial class ActionBar
     private void OnHoverGraceEnded()
     {
         if (_hoveredChip != null || !_hover.Visible) return;
-        if (_hover.GetGlobalRect().HasPoint(_hover.GetGlobalMousePosition())) _hoverGrace.Start();
+        if (!Devices.InputDevice.PadActive && _hover.GetGlobalRect().HasPoint(_hover.GetGlobalMousePosition())) _hoverGrace.Start();
         else HideHover();
     }
 

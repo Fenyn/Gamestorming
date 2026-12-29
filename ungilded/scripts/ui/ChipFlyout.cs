@@ -157,6 +157,9 @@ public partial class ChipFlyout : PanelContainer
         return height;
     }
 
+    /// <summary>The chips shown now, in menu order.</summary>
+    public IReadOnlyList<(Button Chip, ChipSpec Spec)> Chips => _chips;
+
     /// <summary>The spec of the shown chip under a global point, or null.</summary>
     public ChipSpec? SpecAt(Vector2 globalPoint)
     {
@@ -401,14 +404,23 @@ public partial class ChipFlyout : PanelContainer
         badgeLabel.Text = spec.BadgeText ?? "";
         if (!spec.Enabled) badgeLabel.ThemeTypeVariation = DisabledVariation;
 
-        chip.GetNode<Control>("%ChipKeycap").Visible = spec.KeyText.Length > 0;
+        // The controller lights a chip by focus. The mouse never leaves one focused.
+        Settings.KeyBindings.Watch(chip, () =>
+        {
+            bool pad = Devices.InputDevice.PadActive;
+            chip.FocusMode = pad ? FocusModeEnum.All : FocusModeEnum.None;
+            chip.GetNode<Control>("%ChipKeycap").Visible = spec.KeyText.Length > 0 && !pad;
+        });
         chip.GetNode<Label>("%ChipKeyLabel").Text = spec.KeyText;
 
         chip.Pressed += () => ChipPressed?.Invoke(spec);
         chip.MouseEntered += () => ChipHovered?.Invoke(spec);
         chip.MouseExited += () => ChipHovered?.Invoke(null);
+        chip.FocusEntered += () => ChipHovered?.Invoke(spec);
+        chip.FocusExited += () => ChipHovered?.Invoke(null);
         if (spec.Card != null) chip.GuiInput += @event => OnChipWheel(chip, @event);
         parent.AddChild(chip);
+        chip.AddThemeStyleboxOverride("focus", chip.GetThemeStylebox("hover"));
         _chips.Add((chip, spec));
         return chip;
     }

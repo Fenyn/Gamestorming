@@ -72,8 +72,11 @@ public partial class OptionsPanel : VBoxContainer
         restore.Pressed += RestoreDefaults;
         back.Pressed += () => BackPressed?.Invoke();
         foreach (var button in new[] { restore, back }) button.FocusEntered += () => _hint.Text = "";
-        GetNode<Label>("%PreviousKey").Text = InputNames.KeyLabelFor(InputNames.MenuPrev);
-        GetNode<Label>("%NextKey").Text = InputNames.KeyLabelFor(InputNames.MenuNext);
+        KeyBindings.Watch(this, () =>
+        {
+            GetNode<Label>("%PreviousKey").Text = InputNames.KeyLabelFor(InputNames.MenuPrev);
+            GetNode<Label>("%NextKey").Text = InputNames.KeyLabelFor(InputNames.MenuNext);
+        });
         Refresh();
         ShowTab(0);
     }

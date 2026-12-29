@@ -57,6 +57,7 @@ public partial class OrbitCameraRig
     /// <summary>Handle the rotate actions. Returns true when the event was a rotate press.</summary>
     private bool HandleSnapInput(InputEvent @event)
     {
+        if (!ShouldersTurn && @event is InputEventJoypadButton) return false;
         int direction = @event.IsActionPressed(InputNames.RotateLeft) ? -1
             : @event.IsActionPressed(InputNames.RotateRight) ? 1 : 0;
         if (direction == 0) return false;

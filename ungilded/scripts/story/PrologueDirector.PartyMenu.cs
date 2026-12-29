@@ -44,7 +44,7 @@ public partial class PrologueDirector
             WardMap!.Open(field);
             return;
         }
-        if (!e.IsActionPressed(InputNames.UiCancel) || !CanOpenPartyMenu) return;
+        if (!e.IsActionPressed(InputNames.PartyMenu) || !CanOpenPartyMenu) return;
         GetViewport().SetInputAsHandled();
         OpenPartyMenu();
     }

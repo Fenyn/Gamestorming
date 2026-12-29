@@ -20,6 +20,9 @@ public partial class ModalStack : Node
     public bool IsOpen => _owners.Count > 0;
     public int Count => _owners.Count;
 
+    /// <summary>The owner that opened last, or null.</summary>
+    public Node? Top => _owners.Count > 0 ? _owners[^1].Owner : null;
+
     public override void _EnterTree() => Instance = this;
 
     public override void _ExitTree()

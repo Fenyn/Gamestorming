@@ -29,6 +29,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/combat_journal_panel.tscn" id="journal"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hero_face_strip.tscn" id="hero_faces"]
 [ext_resource type="PackedScene" path="res://scenes/ui/autobattle_panel.tscn" id="autobattle"]
+[ext_resource type="Script" path="res://scripts/ui/PadPanels.cs" id="pad_panels"]
 [ext_resource type="PackedScene" path="res://scenes/looks/forest.tscn" id="look_forest"]
 [ext_resource type="PackedScene" path="res://scenes/looks/meadow_day.tscn" id="look_meadow_day"]
 [ext_resource type="PackedScene" path="res://scenes/looks/farm.tscn" id="look_farm"]
@@ -115,7 +116,7 @@ shader_parameter/color_a = Color(0.17, 0.18, 0.22, 1)
 shader_parameter/color_b = Color(0.12, 0.13, 0.16, 1)
 shader_parameter/line_color = Color(0.3, 0.32, 0.38, 1)
 
-[node name="Combat" type="Node3D" unique_id=101358353 node_paths=PackedStringArray("HeroFaces", "_encounter", "_board", "_selection", "_projector", "_cards", "_plates", "_strip", "_hidden", "_targeting", "_tutorial", "_focus", "_geometry", "_placement")]
+[node name="Combat" type="Node3D" unique_id=101358353 node_paths=PackedStringArray("HeroFaces", "PadPanels", "_encounter", "_board", "_selection", "_projector", "_cards", "_plates", "_strip", "_hidden", "_targeting", "_tutorial", "_focus", "_geometry", "_placement")]
 process_priority = 1
 script = ExtResource("1_scene")
 SpellEffects = ExtResource("spell_effects")
@@ -127,6 +128,7 @@ LobMinApexMetres = 1.4
 LobMinFlightSeconds = 0.6
 LobHandForwardMetres = 0.3
 HeroFaces = NodePath("HUD/HudRoot/HeroFaces")
+PadPanels = NodePath("HUD/HudRoot/PadPanels")
 _encounter = NodePath("EncounterOwner")
 _board = NodePath("CombatBoard")
 _selection = NodePath("HudSelection")
@@ -211,6 +213,7 @@ unique_name_in_owner = true
 [node name="CameraRig" type="Node3D" parent="." unique_id=1598345121]
 unique_name_in_owner = true
 script = ExtResource("3_camera")
+ShouldersTurn = false
 PitchMinDegrees = 28.0
 PitchMaxDegrees = 50.0
 ZoomMin = 12.0
@@ -370,6 +373,16 @@ RightMargin = 552.0
 unique_name_in_owner = true
 layout_mode = 0
 DockCard = NodePath("../UnitInspect")
+
+[node name="PadPanels" type="Control" parent="HUD/HudRoot" node_paths=PackedStringArray("Faces", "Timeline", "HeroCard", "Log")]
+visible = false
+layout_mode = 0
+mouse_filter = 2
+script = ExtResource("pad_panels")
+Faces = NodePath("../HeroFaces")
+Timeline = NodePath("../TurnOrderBar")
+HeroCard = NodePath("../UnitInspect")
+Log = NodePath("../CombatLog")
 
 [node name="CombatJournal" parent="HUD/HudRoot" instance=ExtResource("journal")]
 unique_name_in_owner = true

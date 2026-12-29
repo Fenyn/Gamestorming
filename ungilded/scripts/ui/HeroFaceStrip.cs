@@ -32,6 +32,9 @@ public partial class HeroFaceStrip : HBoxContainer
 
     public HeroFace? FaceFor(int heroId) => _faces.FirstOrDefault(face => face.HeroId == heroId);
 
+    /// <summary>The faces and the buttons beside them, in reading order.</summary>
+    public IEnumerable<Button> Buttons => _faces.Cast<Button>().Append(AutobattleAll).Append(Journal);
+
     public override void _Ready()
     {
         AutobattleAll.Toggled += on => AllToggled?.Invoke(on);

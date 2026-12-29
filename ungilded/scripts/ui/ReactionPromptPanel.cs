@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Ungilded.Combat;
 using Godot;
@@ -104,7 +105,22 @@ public partial class ReactionPromptPanel : Control
         _skipButton.Pressed += () => Resolve(false);
 
         Visible = false;
+        Devices.InputDevice.Watch(this, FocusOption);
     }
+
+    /// <summary>Light the first option of a list for the controller.</summary>
+    private void FocusOption()
+    {
+        if (!Visible || _choice == null) return;
+        bool pad = Devices.InputDevice.PadActive;
+        foreach (var option in _options.GetChildren().OfType<CaptionButton>())
+            option.FocusMode = pad ? FocusModeEnum.All : FocusModeEnum.None;
+        if (pad && FocusedOption() == 0) _options.GetChildOrNull<Control>(0)?.GrabFocus();
+    }
+
+    /// <summary>The lit option, or the first.</summary>
+    private int FocusedOption()
+        => Mathf.Max(0, _options.GetChildren().ToList().FindIndex(option => option is Control control && control.HasFocus()));
 
     /// <summary>Show the prompt and await the player's choice. True = accept, false = Skip.</summary>
     public Task<bool> ShowAsync(ReactionPromptView view)
@@ -113,6 +129,7 @@ public partial class ReactionPromptPanel : Control
         _choiceTcs = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         Visible = true;
         HoldModal();
+        FocusOption();
         return _choiceTcs.Task;
     }
 
@@ -162,6 +179,7 @@ public partial class ReactionPromptPanel : Control
             option.FillRow = true;
             if (!OptionVariation.IsEmpty) option.ThemeTypeVariation = OptionVariation;
             _options.AddChild(option);
+            option.AddThemeStyleboxOverride("focus", option.GetThemeStylebox("hover"));
             option.SetActionText(view.Options[i]);
             option.SetKeyText("");
             option.Pressed += () => Pick(index);
@@ -221,7 +239,7 @@ public partial class ReactionPromptPanel : Control
 
         if (@event.IsActionPressed(InputNames.Confirm))
         {
-            if (_choice != null) Pick(0);
+            if (_choice != null) Pick(FocusedOption());
             else Resolve(true);
             GetViewport().SetInputAsHandled();
         }

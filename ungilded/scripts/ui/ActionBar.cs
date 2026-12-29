@@ -136,6 +136,7 @@ public partial class ActionBar : Control
         WireTracks();
         WireHover();
         WireDock();
+        WirePad();
     }
 
     /// <summary>
@@ -223,6 +224,7 @@ public partial class ActionBar : Control
         _endBtn.TooltipText = "";
 
         bool actorChanged = state.ActorName != _lastActorName;
+        if (actorChanged) _padRow = null;
         _lastActorName = state.ActorName;
         if (actorChanged)
         {

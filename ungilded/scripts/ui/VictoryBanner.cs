@@ -68,7 +68,8 @@ public partial class VictoryBanner : Control
         if (!IsVisibleInTree()) return;
         if (Flashing)
         {
-            if (@event is not (InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } or InputEventScreenTouch { Pressed: true })) return;
+            if (@event is not (InputEventMouseButton { ButtonIndex: MouseButton.Left, Pressed: true } or InputEventScreenTouch { Pressed: true })
+                && !(@event is InputEventJoypadButton && @event.IsActionPressed(InputNames.UiAccept))) return;
             GetViewport().SetInputAsHandled();
             HideResult();
             return;

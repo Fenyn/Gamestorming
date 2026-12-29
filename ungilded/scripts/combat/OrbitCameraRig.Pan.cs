@@ -12,7 +12,7 @@ public partial class OrbitCameraRig
     /// <summary>The walk keys pan the pivot across the ground plane, camera-relative (up = screen-up).</summary>
     private void PanStep(double delta)
     {
-        if (!_camera.Current) return;
+        if (!_camera.Current || Devices.InputDevice.PadActive) return;
         var pan = Input.GetVector(InputNames.WalkLeft, InputNames.WalkRight, InputNames.WalkUp, InputNames.WalkDown);
         if (pan == Vector2.Zero) return;
 

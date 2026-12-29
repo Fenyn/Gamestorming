@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/devices/InputDevice.cs" id="1_device"]
+[ext_resource type="Script" path="res://scripts/devices/PadCaps.cs" id="2_caps"]
+[ext_resource type="Script" path="res://scripts/devices/PadNavigator.cs" id="3_nav"]
+[ext_resource type="Script" path="res://scripts/devices/PadFocus.cs" id="4_focus"]
+[ext_resource type="Theme" path="res://assets/ui/ui_theme.tres" id="5_theme"]
+[ext_resource type="FontFile" path="res://assets/fonts/input_prompts/InputPrompts.ttf" id="6_glyphs"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans.ttf" id="7_body"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="8_bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/alagard/alagard.ttf" id="9_title"]
+
+[node name="InputDevice" type="Node"]
+process_mode = 3
+script = ExtResource("1_device")
+
+[node name="Caps" type="Node" parent="."]
+script = ExtResource("2_caps")
+Theme = ExtResource("5_theme")
+Glyphs = ExtResource("6_glyphs")
+TextFonts = [ExtResource("7_body"), ExtResource("8_bold"), ExtResource("9_title")]
+CapTypes = PackedStringArray("Keycap", "HintKeycap", "CommandKeycap")
+DarkLabelType = "HintKeycapLabel"
+PadLabelColor = Color(1, 0.980392, 0.921569, 1)
+
+[node name="Navigator" type="Node" parent="."]
+script = ExtResource("3_nav")
+
+[node name="Focus" type="CanvasLayer" parent="."]
+layer = 50
+script = ExtResource("4_focus")
+
+[node name="Tip" type="PanelContainer" parent="Focus"]
+unique_name_in_owner = true
+visible = false
+mouse_filter = 2
+theme_type_variation = &"TooltipPanel"
+
+[node name="TipText" type="Label" parent="Focus/Tip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"TooltipLabel"

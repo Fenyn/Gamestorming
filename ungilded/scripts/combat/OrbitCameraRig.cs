@@ -187,6 +187,7 @@ public partial class OrbitCameraRig : Node3D, ICameraFocus, Terrain.ITurningCame
     public override void _Process(double delta)
     {
         UpdateDof(delta);
+        if (!IntroPlaying && !Flying) PadStep(delta);
         if (IntroPlaying || FlyStep(delta) || TalkStep(delta) || HoldStep(delta) || FollowStep(delta)) return;
         PanStep(delta);
     }

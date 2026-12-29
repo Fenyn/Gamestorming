@@ -1,0 +1,17 @@
+[gd_scene format=3]
+
+; A fallen branch.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_driftwood.res" id="life_driftwood"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/grass_low_a.res" id="grass_low_a"]
+
+[node name="BranchA" type="Node3D"]
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.353, 0, 0.072, 0, 0.360, 0, -0.072, 0, 0.353, 0, 0, 0)
+mesh = ExtResource("life_driftwood")
+
+[node name="Part2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.378, 0, 0.589, 0, 0.700, 0, -0.589, 0, 0.378, -0.3, 0, 0.18)
+mesh = ExtResource("grass_low_a")
+instance_shader_parameters/sway = 0.12

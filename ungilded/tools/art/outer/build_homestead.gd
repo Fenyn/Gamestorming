@@ -1,7 +1,7 @@
 extends "res://tools/art/outer/build_life.gd"
 ## Builds the homestead's own day one props (life_yard_*): the planning board, a stump, old footings, the broken bridge, a
 ## chopping block, straw, old furrows, a plough and a fallen scarecrow.
-##   Godot --headless --path . -s tools/art/outer/build_homestead.gd
+##   Godot --headless --path . -s tools/art/outer/build_homestead.gd [-- yard_plough ...]   Names build only those.
 
 const YARD_LOOKS := {
 	# The planning board: brown wood (bark row) and paper (petal_b row).
@@ -14,10 +14,15 @@ const YARD_LOOKS := {
 	"life_yard_dry": {4: "5a4424 6e5630 86693a 9e8048 b69858 c8ac6a d8c084 e8d4a0", 2: "2a2320 3d322b 52443a 675749 7d6b5a 93806c a99680 beac96", 3: "241c1c 382a28 503a34 6a4c40 80604e 967660 aa8c74 bea48c", 5: "2a3040 38425a 48566e 5a6a82 6e7e94 8492a4 9ca8b4 b8c0c6", 6: "5e5444 7a6e5a 958871 aa9d84 bcaf95 ccc0a6 dad0b8 e8e0cc"},
 }
 
+var only := OS.get_cmdline_user_args()
+## True: every face is wound to the side its normal points to. The target outline (ShellMesh) grows a model by its winding.
+var wound_out := false
+
 
 func _initialize() -> void:
 	for name: String in YARD_LOOKS:
-		dress(name, YARD_LOOKS[name])
+		if only.is_empty():
+			dress(name, YARD_LOOKS[name])
 	look = "life_yard_board"
 	keep("yard_board", yard_board.bind(901))
 	look = "life_thicket"
@@ -44,6 +49,18 @@ func _initialize() -> void:
 	keep("yard_plough", plough.bind(917))
 	keep("yard_scarecrow", scarecrow.bind(918))
 	quit()
+
+
+func keep(name: String, build: Callable) -> void:
+	if only.is_empty() or name in only:
+		super(name, build)
+
+
+func tri(p: Array, n: Array, region: String, uv: Array, shade: Array) -> void:
+	if wound_out and (p[0] - p[2]).cross(p[0] - p[1]).dot(n[0] + n[1] + n[2]) < 0:
+		for corners: Array in [p, n, uv, shade]:
+			corners.reverse()
+	super(p, n, region, uv, shade)
 
 
 ## Two posts, four broad boards between them, a narrow roof and three pinned sheets. It faces south.
@@ -181,10 +198,21 @@ func plough(seed: int) -> void:
 	timber(Vector3(-0.72, 0.56, -0.2), Vector3(-0.72, 0.56, 0.2), Vector3.UP, 0.05, 0.05, 0.25)
 	timber(Vector3(-0.05, 0.02, 0), Vector3(-0.02, 0.46, 0), Vector3.RIGHT, 0.09, 0.09, 0.1)
 	timber(Vector3(0.55, 0.05, 0), Vector3(0.6, 0.48, 0), Vector3.RIGHT, 0.045, 0.05, 0.2)
+	wound_out = true
+	# The share is a closed wedge, blunt at its point so that the outline goes round it.
 	var tip := Vector3(0.52, -0.03, 0.02)
-	for face in [[tip, Vector3(-0.12, 0.02, -0.03), Vector3(-0.1, 0.36, 0.02)], [tip, Vector3(-0.1, 0.36, 0.02), Vector3(-0.34, 0.34, 0.26)], [tip, Vector3(-0.34, 0.34, 0.26), Vector3(-0.22, 0.02, 0.22)]]:
-		facet(face[0], face[1], face[2], "stone", Vector3(0.1, 0.2, -1), 0.15)
+	var back := [Vector3(-0.12, 0.02, -0.03), Vector3(-0.1, 0.36, 0.02), Vector3(-0.34, 0.34, 0.26), Vector3(-0.22, 0.02, 0.22)]
+	var point := back.map(func(corner: Vector3): return tip.lerp(corner, 0.09))
+	var middle: Vector3 = (tip + back[0] + back[1] + back[2] + back[3]) / 5.0
+	for i in 4:
+		var next := (i + 1) % 4
+		facet(point[i], back[i], back[next], "stone", middle, 0.15)
+		facet(point[i], back[next], point[next], "stone", middle, 0.15)
+	for end: Array in [point, back]:
+		facet(end[0], end[1], end[2], "stone", middle, 0.15)
+		facet(end[0], end[2], end[3], "stone", middle, 0.15)
 	limb([Vector3(1.08, 0.5, 0), Vector3(1.24, 0.42, 0.03), Vector3(1.3, 0.24, 0.02)], 0.028, 0.022, 5, 0.3, "stone")
+	wound_out = false
 
 
 ## A scarecrow that fell on its back: the pole along X, a crossbar in a faded shirt, straw coming out at the neck and cuffs.

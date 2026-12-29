@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+; A second old tree of the thicket.
+
+[ext_resource type="PackedScene" path="res://scenes/props/tree_yew.tscn" id="tree"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_fern_a.res" id="fern"]
+
+[sub_resource type="CylinderShape3D" id="post"]
+radius = 0.55
+height = 2.0
+
+[node name="OldTreeB" type="Node3D"]
+
+[node name="Tree" parent="." instance=ExtResource("tree")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 0, 0)
+Variant = 0
+
+[node name="Fern" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0.7, 0, 0.55)
+mesh = ExtResource("fern")
+instance_shader_parameters/sway = 0.07
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("post")

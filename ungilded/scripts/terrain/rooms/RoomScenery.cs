@@ -15,7 +15,7 @@ public partial class RoomScenery : Node3D
     /// <summary>Metres behind a hung piece at which its wall is looked for.</summary>
     private const float WallReach = 0.3f;
 
-    private readonly List<(RoomPieces Pieces, Node3D Drawn)> _changing = new();
+    private readonly List<(RoomPieces Pieces, Node3D Drawn, IReadOnlyList<Transform3D> Places)> _changing = new();
 
     /// <param name="layout">The skirt, its board <paramref name="margin"/> tiles in.</param>
     /// <param name="used">The finds that are used up.</param>
@@ -31,10 +31,11 @@ public partial class RoomScenery : Node3D
                 if (WallBehind(pieces.Mesh, place, layout, margin) is { } wall && cutaway != null) root.Hang(pieces, place with { Origin = Grounded(place.Origin, heights, margin) }, wall, cutaway, used);
                 else places.Add(place);
             if (places.Count == 0) continue;
-            var drawn = pieces.Draw(places.Select(place => place with { Origin = Grounded(place.Origin, heights, margin) }).ToList());
+            var grounded = places.Select(place => place with { Origin = Grounded(place.Origin, heights, margin) }).ToList();
+            var drawn = pieces.Draw(grounded);
             root.AddChild(drawn);
             if (pieces.Find.Length == 0) continue;
-            root._changing.Add((pieces, drawn));
+            root._changing.Add((pieces, drawn, grounded));
             drawn.Visible = used.Contains(pieces.Find) == pieces.After;
         }
         foreach (var lamp in dressing.Lamps)
@@ -65,14 +66,26 @@ public partial class RoomScenery : Node3D
         AddChild(holder);
         cutaway.Track(holder, wall.x, wall.y);
         if (pieces.Find.Length == 0) return;
-        _changing.Add((pieces, drawn));
+        _changing.Add((pieces, drawn, new[] { at }));
         drawn.Visible = used.Contains(pieces.Find) == pieces.After;
     }
 
     /// <summary>Show a find as used up.</summary>
     public void Use(string find)
     {
-        foreach (var (pieces, drawn) in _changing.Where(c => c.Pieces.Find == find)) drawn.Visible = pieces.After;
+        foreach (var (pieces, drawn, _) in _changing.Where(c => c.Pieces.Find == find)) drawn.Visible = pieces.After;
+    }
+
+    /// <summary>Stop drawing a find that is not used up, and give its pieces and where each stands, for something that draws them itself.</summary>
+    public IReadOnlyList<(RoomPieces Pieces, Transform3D At)> Lift(string find)
+    {
+        var lifted = new List<(RoomPieces, Transform3D)>();
+        foreach (var (pieces, drawn, places) in _changing.Where(c => c.Pieces.Find == find && !c.Pieces.After && c.Drawn.Visible))
+        {
+            drawn.Visible = false;
+            lifted.AddRange(places.Select(place => (pieces, GlobalTransform * place)));
+        }
+        return lifted;
     }
 
     public GeometryInstance3D? Shown(string find) =>

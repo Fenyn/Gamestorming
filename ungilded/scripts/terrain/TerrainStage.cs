@@ -114,6 +114,10 @@ public partial class TerrainStage : Node3D
     /// <summary>Show a find of the room that stands now as used up.</summary>
     public void UseFind(string find) => _backdrop?.Scenery?.Use(find);
 
+    /// <inheritdoc cref="RoomScenery.Lift"/>
+    public IReadOnlyList<(RoomPieces Pieces, Transform3D At)> LiftFind(string find) =>
+        _backdrop?.Scenery?.Lift(find) ?? System.Array.Empty<(RoomPieces, Transform3D)>();
+
     /// <summary>What shows of a find of the room that stands now, or null.</summary>
     public GeometryInstance3D? FindDrawn(string find) => _backdrop?.Scenery?.Shown(find);
 

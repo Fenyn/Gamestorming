@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+; A mossy log.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_log_old.res" id="log"]
+
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(1.9, 1.4, 0.45)
+
+[node name="LogA" type="Node3D"]
+
+[node name="Part1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.756, 0, 0.193, 0, 0.78, 0, -0.193, 0, 0.756, 0, -0.04, 0)
+mesh = ExtResource("log")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(0.969, 0, 0.247, 0, 1, 0, -0.247, 0, 0.969, 0, 0.7, 0)
+shape = SubResource("box")

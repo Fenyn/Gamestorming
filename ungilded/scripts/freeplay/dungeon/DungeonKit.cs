@@ -29,6 +29,11 @@ public partial class DungeonKit : Resource
     /// <summary>Winks over a hidden find once the party has noticed it.</summary>
     [Export] public PackedScene GlintScene { get; set; } = null!;
 
+    /// <summary>A <see cref="Ungilded.Gathering.GatherSpot"/>, which takes its model from the room.</summary>
+    [Export] public PackedScene GatherScene { get; set; } = null!;
+    /// <summary>The kind of spot in assets/gathering/spots.json that each material of a room is.</summary>
+    [Export] public Godot.Collections.Dictionary<string, string> GatherKinds { get; set; } = new();
+
     /// <summary>A <see cref="HazardSpot"/>.</summary>
     [Export] public PackedScene HazardSpotScene { get; set; } = null!;
     [Export] public Ungilded.Hazards.HazardLibrary Hazards { get; set; } = null!;

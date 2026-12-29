@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+; A clump of wild leeks.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_wild_leek.res" id="mesh"]
+
+[node name="WildLeek" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+instance_shader_parameters/sway = 0.07

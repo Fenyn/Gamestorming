@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+; A rock at the quarry's face.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_quarry_rock_c.res" id="mesh"]
+
+[sub_resource type="CylinderShape3D" id="post"]
+radius = 0.5
+height = 0.8
+
+[node name="QuarryRockC" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.30, 0)
+shape = SubResource("post")

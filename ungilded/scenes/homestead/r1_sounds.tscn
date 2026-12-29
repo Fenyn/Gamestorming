@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+; The sounds of the riverside wood, in its own metres: +X east, +Z south. r1_day_one.tscn holds this scene.
+
+[ext_resource type="Script" path="res://scripts/audio/PlacedSound.cs" id="sound"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/amb_stream.ogg" id="stream"]
+
+[node name="Sounds" type="Node3D"]
+
+[node name="River" type="Node3D" parent="."]
+script = ExtResource("sound")
+Loop = ExtResource("stream")
+Along = Array[Vector3]([Vector3(27.5, 0, 0), Vector3(27.5, 0, 12), Vector3(27.5, 0, 22), Vector3(28.5, 0, 34)])
+NearMetres = 2.0
+FarMetres = 13.0
+VolumeDb = -4.0

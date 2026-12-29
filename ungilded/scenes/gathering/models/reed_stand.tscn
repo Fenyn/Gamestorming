@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+; A thick stand of reeds to cut. The map keeps short stubble under it.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_reed_stand.res" id="mesh"]
+
+[node name="ReedStand" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+instance_shader_parameters/sway = 0.06

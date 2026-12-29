@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+; The lake on its own, walked by Aldric. f2_day_one.tscn holds what stands on it.
+
+[ext_resource type="Script" path="res://scripts/world/FieldSegment.cs" id="segment"]
+[ext_resource type="Script" path="res://scripts/audio/FieldSounds.cs" id="field_sounds"]
+[ext_resource type="PackedScene" path="res://scenes/world/screens/f2_lake.tscn" id="f2"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/f2_day_one.tscn" id="day_one"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/f2_map.tscn" id="spots"]
+[ext_resource type="PackedScene" path="res://scenes/world/outer_stage.tscn" id="stage"]
+[ext_resource type="Script" path="res://scripts/combat/OrbitCameraRig.cs" id="camera"]
+[ext_resource type="Script" path="res://scripts/combat/ShakePivot.cs" id="shake"]
+[ext_resource type="PackedScene" path="res://scenes/story/fade_overlay.tscn" id="fade"]
+[ext_resource type="PackedScene" path="res://scenes/world/party_walker.tscn" id="walker"]
+[ext_resource type="PackedScene" path="res://scenes/world/interact_cue.tscn" id="cue"]
+[ext_resource type="PackedScene" path="res://scenes/looks/homestead_day.tscn" id="day"]
+[ext_resource type="Script" path="res://scripts/homestead/FieldWind.cs" id="wind"]
+[ext_resource type="Shader" path="res://assets/shaders/overhead_fade.gdshader" id="overhead"]
+[ext_resource type="Shader" path="res://assets/shaders/overhead_fade_glow.gdshader" id="overhead_glow"]
+
+[node name="LakeField" type="Node3D"]
+script = ExtResource("segment")
+Screens = [ExtResource("f2")]
+Offsets = Array[Vector2i]([Vector2i(0, 0)])
+Details = Dictionary[String, PackedScene]({
+"f2_lake": ExtResource("day_one")
+})
+Landmarks = Dictionary[String, PackedScene]({
+"f2_lake": ExtResource("spots")
+})
+OverheadShader = ExtResource("overhead")
+OverheadGlowShader = ExtResource("overhead_glow")
+StartScreen = "f2_lake"
+StartExit = "A"
+PartyLayers = 2
+WalkerScene = ExtResource("walker")
+CueScene = ExtResource("cue")
+RoomDarken = 0.0
+RoomDesaturate = 0.0
+LanternLit = false
+UnderOpenSky = true
+
+[node name="Stage" parent="." instance=ExtResource("stage")]
+unique_name_in_owner = true
+HazeShare = 0.35
+Looks = Dictionary[String, PackedScene]({
+"forest": ExtResource("day")
+})
+
+[node name="Rooms" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Party" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Roamers" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Packs" type="Node3D" parent="."]
+unique_name_in_owner = true
+
+[node name="Camera" type="Node3D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("camera")
+ShouldersTurn = false
+PitchMinDegrees = 24.0
+PitchMaxDegrees = 55.0
+ZoomMin = 14.0
+ZoomMax = 44.0
+InitialPitchDegrees = 36.0
+ZoomSlot = 2
+FollowSlot = 2
+FollowDistance = 26.0
+FollowPitchDegrees = 36.0
+FollowLead = 1.6
+FramingDistancePerTile = 2.4
+GroupDistancePerMetre = 3.0
+GroupDropPerMetre = 0.038
+
+[node name="ShakePivot" type="Node3D" parent="Camera"]
+unique_name_in_owner = true
+script = ExtResource("shake")
+
+[node name="Camera3D" type="Camera3D" parent="Camera/ShakePivot"]
+fov = 22.0
+
+[node name="Fade" parent="." instance=ExtResource("fade")]
+unique_name_in_owner = true
+StartOpaque = false
+
+[node name="Sounds" type="Node" parent="." node_paths=PackedStringArray("Field")]
+script = ExtResource("field_sounds")
+Field = NodePath("..")
+AmbienceOf = Dictionary[String, String]({
+"f2_lake": "room:o2_meadows"
+})
+
+[node name="Wind" type="Node" parent="." node_paths=PackedStringArray("Field")]
+script = ExtResource("wind")
+Field = NodePath("..")

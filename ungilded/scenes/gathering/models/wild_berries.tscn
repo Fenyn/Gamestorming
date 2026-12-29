@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+; A bush full of berries. The map keeps a bare bush under it.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_wild_berries.res" id="mesh"]
+
+[node name="WildBerries" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")
+instance_shader_parameters/sway = 0.03

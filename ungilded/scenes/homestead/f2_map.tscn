@@ -1,0 +1,100 @@
+[gd_scene format=3]
+
+; What can be gathered at the lake. Written by tools/world/homestead/draw_lake.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/HomesteadMap.cs" id="map"]
+[ext_resource type="Script" path="res://scripts/gathering/GatherSpots.cs" id="spots"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/gather_spot.tscn" id="spot"]
+
+[node name="Lake" type="Node3D" node_paths=PackedStringArray("Spots")]
+script = ExtResource("map")
+Screen = "f2_lake"
+Spots = NodePath("Spots")
+
+[node name="Spots" type="Node3D" parent="."]
+script = ExtResource("spots")
+Map = "f2_lake"
+
+[node name="lake_reeds_13_21" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, -0.12, 21.5)
+Kind = "lake_reeds"
+
+[node name="lake_reeds_14_23" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, -0.12, 23.5)
+Kind = "lake_reeds"
+
+[node name="lake_reeds_13_25" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, -0.12, 25.5)
+Kind = "lake_reeds"
+
+[node name="lake_reeds_16_27" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, -0.12, 27.5)
+Kind = "lake_reeds"
+
+[node name="lake_reeds_19_27" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, -0.12, 27.5)
+Kind = "lake_reeds"
+
+[node name="lake_reeds_40_11" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.5, -0.12, 11.5)
+Kind = "lake_reeds"
+
+[node name="lake_reeds_47_21" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.5, -0.12, 21.5)
+Kind = "lake_reeds"
+
+[node name="lake_reeds_28_9" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.5, -0.12, 9.5)
+Kind = "lake_reeds"
+
+[node name="lake_berries_23_5" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, 5.5)
+Kind = "lake_berries"
+
+[node name="lake_berries_43_5" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.5, 0, 5.5)
+Kind = "lake_berries"
+
+[node name="lake_berries_50_24" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.5, 0, 24.5)
+Kind = "lake_berries"
+
+[node name="lake_berries_10_27" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 27.5)
+Kind = "lake_berries"
+
+[node name="field_mushroom_4_13" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 13.5)
+Kind = "field_mushroom"
+
+[node name="field_mushroom_26_4" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.5, 0, 4.5)
+Kind = "field_mushroom"
+
+[node name="field_mushroom_51_17" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.5, 0, 17.5)
+Kind = "field_mushroom"
+
+[node name="wild_leek_8_4" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 4.5)
+Kind = "wild_leek"
+
+[node name="wild_leek_22_29" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, 29.5)
+Kind = "wild_leek"
+
+[node name="wild_leek_38_29" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.5, 0, 29.5)
+Kind = "wild_leek"
+
+[node name="duck_nest_14_26" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, -0.1, 26.5)
+Kind = "duck_nest"
+
+[node name="duck_nest_15_20" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, -0.1, 20.5)
+Kind = "duck_nest"
+
+[node name="duck_nest_46_23" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, -0.1, 23.5)
+Kind = "duck_nest"

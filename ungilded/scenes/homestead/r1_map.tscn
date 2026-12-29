@@ -1,0 +1,180 @@
+[gd_scene format=3]
+
+; What can be gathered in the riverside wood. Written by tools/world/homestead/draw_riverside.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/HomesteadMap.cs" id="map"]
+[ext_resource type="Script" path="res://scripts/gathering/GatherSpots.cs" id="spots"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/gather_spot.tscn" id="spot"]
+
+[node name="Riverside" type="Node3D" node_paths=PackedStringArray("Spots")]
+script = ExtResource("map")
+Screen = "r1_riverside"
+Spots = NodePath("Spots")
+
+[node name="Spots" type="Node3D" parent="."]
+script = ExtResource("spots")
+Map = "r1_riverside"
+
+[node name="tree_5_5" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 5.5)
+Kind = "wood_tree"
+
+[node name="tree_8_4" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 4.5)
+Kind = "wood_tree"
+
+[node name="tree_6_8" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 8.5)
+Kind = "wood_tree"
+
+[node name="tree_10_9" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 9.5)
+Kind = "wood_tree"
+
+[node name="tree_13_10" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, 10.5)
+Kind = "wood_tree"
+
+[node name="tree_9_12" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 12.5)
+Kind = "wood_tree"
+
+[node name="tree_12_4" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 4.5)
+Kind = "wood_tree"
+
+[node name="tree_15_4" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 4.5)
+Kind = "wood_tree"
+
+[node name="tree_18_8" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0, 8.5)
+Kind = "wood_tree"
+
+[node name="tree_20_6" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0, 6.5)
+Kind = "wood_tree"
+
+[node name="tree_18_11" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0, 11.5)
+Kind = "wood_tree"
+
+[node name="tree_22_4" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, 4.5)
+Kind = "wood_tree"
+
+[node name="tree_22_9" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, 9.5)
+Kind = "wood_tree"
+
+[node name="tree_15_12" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 12.5)
+Kind = "wood_tree"
+
+[node name="wild_berries_4_22" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 22.5)
+Kind = "wild_berries"
+
+[node name="wild_berries_8_22" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 22.5)
+Kind = "wild_berries"
+
+[node name="wild_berries_13_23" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, 23.5)
+Kind = "wild_berries"
+
+[node name="wild_berries_17_22" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0, 22.5)
+Kind = "wild_berries"
+
+[node name="wild_berries_5_28" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 28.5)
+Kind = "wild_berries"
+
+[node name="field_mushroom_7_29" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 29.5)
+Kind = "field_mushroom"
+
+[node name="field_mushroom_12_29" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 29.5)
+Kind = "field_mushroom"
+
+[node name="field_mushroom_16_6" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 6.5)
+Kind = "field_mushroom"
+
+[node name="field_mushroom_3_25" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 25.5)
+Kind = "field_mushroom"
+
+[node name="field_mushroom_31_30" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 0, 30.5)
+Kind = "field_mushroom"
+
+[node name="wild_leek_20_21" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.5, 0, 21.5)
+Kind = "wild_leek"
+
+[node name="wild_leek_25_20" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, 20.5)
+Kind = "wild_leek"
+
+[node name="wild_leek_19_27" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, 27.5)
+Kind = "wild_leek"
+
+[node name="wild_leek_25_11" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, 11.5)
+Kind = "wild_leek"
+
+[node name="wild_leek_30_22" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 0, 22.5)
+Kind = "wild_leek"
+
+[node name="wild_herb_10_26" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 26.5)
+Kind = "herbs"
+
+[node name="wild_herb_15_26" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 26.5)
+Kind = "herbs"
+
+[node name="wild_herb_18_30" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 0, 30.5)
+Kind = "herbs"
+
+[node name="wild_herb_35_28" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5, 0, 28.5)
+Kind = "herbs"
+
+[node name="wild_herb_39_28" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.5, 0, 28.5)
+Kind = "herbs"
+
+[node name="rockfall_1" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.9, 0, 4.1)
+Kind = "rockfall"
+
+[node name="rockfall_2" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.1, 0, 4.1)
+Kind = "rockfall"
+
+[node name="rockfall_3" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.5, 0, 2.4)
+Kind = "rockfall"
+
+[node name="brambles_1" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.9, 0, 30.1)
+Kind = "path_bramble"
+
+[node name="brambles_2" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.1, 0, 30.1)
+Kind = "path_bramble"
+
+[node name="brambles_3" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.3, 0, 30.1)
+Kind = "path_bramble"
+
+[node name="brambles_4" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, 30.1)
+Kind = "path_bramble"

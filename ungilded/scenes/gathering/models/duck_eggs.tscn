@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+; Eggs in a nest. The map keeps the nest under them.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_duck_eggs.res" id="mesh"]
+
+[node name="DuckEggs" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")

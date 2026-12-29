@@ -1,0 +1,138 @@
+[gd_scene format=3]
+
+; One thing that gives a material. The kinds are in assets/gathering/spots.json, their models in Looks here.
+
+[ext_resource type="Script" path="res://scripts/gathering/GatherSpot.cs" id="spot"]
+[ext_resource type="Script" path="res://scripts/gathering/GatherLook.cs" id="look"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/plots/weeds_a.tscn" id="weeds_a"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/plots/weeds_b.tscn" id="weeds_b"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/plots/weeds_c.tscn" id="weeds_c"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/plots/weeds_d.tscn" id="weeds_d"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/branch_a.tscn" id="branch_a"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/branch_b.tscn" id="branch_b"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/plots/stone_a.tscn" id="stone_a"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/plots/stone_b.tscn" id="stone_b"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/tree_a.tscn" id="tree_a"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/tree_b.tscn" id="tree_b"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/tree_c.tscn" id="tree_c"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/old_tree_a.tscn" id="old_tree_a"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/old_tree_b.tscn" id="old_tree_b"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/old_bramble_a.tscn" id="old_bramble_a"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/old_bramble_b.tscn" id="old_bramble_b"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/wild_berries.tscn" id="wild_berries"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/field_mushroom.tscn" id="field_mushroom"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/wild_leek.tscn" id="wild_leek"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/wild_herb.tscn" id="wild_herb"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/quarry_rock_a.tscn" id="quarry_rock_a"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/quarry_rock_b.tscn" id="quarry_rock_b"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/quarry_rock_c.tscn" id="quarry_rock_c"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/clay_lump.tscn" id="clay_lump"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/rockfall.tscn" id="rockfall"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/reed_stand.tscn" id="reed_stand"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/duck_eggs.tscn" id="duck_eggs"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/path_bramble.tscn" id="path_bramble"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/log_a.tscn" id="log_a"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/log_b.tscn" id="log_b"]
+
+[sub_resource type="Resource" id="look_weeds"]
+script = ExtResource("look")
+Kind = "weeds"
+Small = Array[PackedScene]([ExtResource("weeds_a"), ExtResource("weeds_b"), ExtResource("weeds_c"), ExtResource("weeds_d")])
+
+[sub_resource type="Resource" id="look_branch"]
+script = ExtResource("look")
+Kind = "branch"
+Small = Array[PackedScene]([ExtResource("branch_a"), ExtResource("branch_b")])
+
+[sub_resource type="Resource" id="look_log"]
+script = ExtResource("look")
+Kind = "log"
+Small = Array[PackedScene]([ExtResource("log_a"), ExtResource("log_b")])
+
+[sub_resource type="Resource" id="look_rock"]
+script = ExtResource("look")
+Kind = "rock"
+Small = Array[PackedScene]([ExtResource("stone_a"), ExtResource("stone_b")])
+
+[sub_resource type="Resource" id="look_tree"]
+script = ExtResource("look")
+Kind = "tree"
+Small = Array[PackedScene]([ExtResource("tree_a"), ExtResource("tree_b"), ExtResource("tree_c")])
+Falls = true
+
+[sub_resource type="Resource" id="look_old_tree"]
+script = ExtResource("look")
+Kind = "old_tree"
+Small = Array[PackedScene]([ExtResource("old_tree_a"), ExtResource("old_tree_b")])
+Falls = true
+
+[sub_resource type="Resource" id="look_old_bramble"]
+script = ExtResource("look")
+Kind = "old_bramble"
+Small = Array[PackedScene]([ExtResource("old_bramble_a"), ExtResource("old_bramble_b")])
+
+[sub_resource type="Resource" id="look_wood_tree"]
+script = ExtResource("look")
+Kind = "wood_tree"
+Small = Array[PackedScene]([ExtResource("tree_a"), ExtResource("tree_b"), ExtResource("tree_c")])
+Falls = true
+
+[sub_resource type="Resource" id="look_wild_berries"]
+script = ExtResource("look")
+Kind = "wild_berries"
+Small = Array[PackedScene]([ExtResource("wild_berries")])
+
+[sub_resource type="Resource" id="look_field_mushroom"]
+script = ExtResource("look")
+Kind = "field_mushroom"
+Small = Array[PackedScene]([ExtResource("field_mushroom")])
+
+[sub_resource type="Resource" id="look_wild_leek"]
+script = ExtResource("look")
+Kind = "wild_leek"
+Small = Array[PackedScene]([ExtResource("wild_leek")])
+
+[sub_resource type="Resource" id="look_herbs"]
+script = ExtResource("look")
+Kind = "herbs"
+Small = Array[PackedScene]([ExtResource("wild_herb")])
+
+[sub_resource type="Resource" id="look_quarry_rock"]
+script = ExtResource("look")
+Kind = "quarry_rock"
+Small = Array[PackedScene]([ExtResource("quarry_rock_a"), ExtResource("quarry_rock_b"), ExtResource("quarry_rock_c")])
+
+[sub_resource type="Resource" id="look_clay"]
+script = ExtResource("look")
+Kind = "clay"
+Small = Array[PackedScene]([ExtResource("clay_lump")])
+
+[sub_resource type="Resource" id="look_rockfall"]
+script = ExtResource("look")
+Kind = "rockfall"
+Small = Array[PackedScene]([ExtResource("rockfall")])
+
+[sub_resource type="Resource" id="look_lake_reeds"]
+script = ExtResource("look")
+Kind = "lake_reeds"
+Small = Array[PackedScene]([ExtResource("reed_stand")])
+
+[sub_resource type="Resource" id="look_lake_berries"]
+script = ExtResource("look")
+Kind = "lake_berries"
+Small = Array[PackedScene]([ExtResource("wild_berries")])
+
+[sub_resource type="Resource" id="look_duck_nest"]
+script = ExtResource("look")
+Kind = "duck_nest"
+Small = Array[PackedScene]([ExtResource("duck_eggs")])
+
+[sub_resource type="Resource" id="look_path_bramble"]
+script = ExtResource("look")
+Kind = "path_bramble"
+Small = Array[PackedScene]([ExtResource("path_bramble")])
+
+[node name="GatherSpot" type="Node3D"]
+script = ExtResource("spot")
+DataFile = "res://assets/gathering/spots.json"
+Looks = Array[ExtResource("look")]([SubResource("look_weeds"), SubResource("look_branch"), SubResource("look_log"), SubResource("look_rock"), SubResource("look_tree"), SubResource("look_old_tree"), SubResource("look_old_bramble"), SubResource("look_wood_tree"), SubResource("look_wild_berries"), SubResource("look_field_mushroom"), SubResource("look_wild_leek"), SubResource("look_herbs"), SubResource("look_quarry_rock"), SubResource("look_clay"), SubResource("look_rockfall"), SubResource("look_lake_reeds"), SubResource("look_lake_berries"), SubResource("look_duck_nest"), SubResource("look_path_bramble")])

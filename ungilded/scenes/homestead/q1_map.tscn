@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+; What can be gathered in the quarry. Written by tools/world/homestead/draw_quarry.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/HomesteadMap.cs" id="map"]
+[ext_resource type="Script" path="res://scripts/gathering/GatherSpots.cs" id="spots"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/gather_spot.tscn" id="spot"]
+
+[node name="Quarry" type="Node3D" node_paths=PackedStringArray("Spots")]
+script = ExtResource("map")
+Screen = "q1_quarry"
+Spots = NodePath("Spots")
+
+[node name="Spots" type="Node3D" parent="."]
+script = ExtResource("spots")
+Map = "q1_quarry"
+
+[node name="quarry_rock_5_8" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 8.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_7_7" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 7.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_6_10" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.5, 0, 10.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_9_9" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 9.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_11_12" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 12.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_12_7" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 0, 7.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_14_10" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, 10.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_15_12" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.5, 0, 12.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_17_8" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0, 8.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_19_7" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, 7.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_19_11" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.5, 0, 11.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_22_9" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.5, 0, 9.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_23_12" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, 12.5)
+Kind = "quarry_rock"
+
+[node name="quarry_rock_24_7" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 0, 7.5)
+Kind = "quarry_rock"
+
+[node name="clay_3_24" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 24.5)
+Kind = "clay"
+
+[node name="clay_5_23" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, 23.5)
+Kind = "clay"
+
+[node name="clay_8_23" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5, 0, 23.5)
+Kind = "clay"
+
+[node name="clay_10_25" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 25.5)
+Kind = "clay"
+
+[node name="clay_11_22" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.5, 0, 22.5)
+Kind = "clay"
+
+[node name="clay_9_27" parent="Spots" instance=ExtResource("spot")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 0, 27.5)
+Kind = "clay"

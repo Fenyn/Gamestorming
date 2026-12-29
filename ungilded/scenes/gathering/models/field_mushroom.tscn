@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+; A clump of field mushrooms.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_field_mushroom.res" id="mesh"]
+
+[node name="FieldMushroom" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("mesh")

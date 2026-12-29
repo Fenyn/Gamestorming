@@ -363,6 +363,7 @@ public partial class BillboardSpriteAnimator : Sprite3D
         Texture = _enemyAnimation.Texture;
         if (Texture == null || _enemyDefinition == null) return;
         float margin = _enemyDefinition.FootMarginPixels;
+        if (_enemyAnimation.Animation is { } clip && _enemyDefinition.LowerRows.TryGetValue(clip, out int lower)) margin += lower;
         Position = new Vector3(0, (Texture.GetHeight() * 0.5f - margin) * _enemyDefinition.PixelSize
             + _enemyDefinition.VisualElevationMetres, 0);
         ApplyGroundAnchor();

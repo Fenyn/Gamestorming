@@ -168,6 +168,9 @@ public partial class EnemySpriteDefinition : Resource
     [Export] public StringName RiseAnimation { get; set; } = "";
     [Export] public float PixelSize { get; set; } = 0.02f;
     [Export] public float FootMarginPixels { get; set; }
+    /// <summary>Clips whose pictures have more rows under the feet than <see cref="FootMarginPixels"/>, and how many more. Such
+    /// pictures are taller than those of the clips that are not named here.</summary>
+    [Export] public Godot.Collections.Dictionary<StringName, int> LowerRows { get; set; } = new();
     /// <summary>Static sprite lift above its ground marker and shadow, in world metres.</summary>
     [Export] public float VisualElevationMetres { get; set; }
     /// <summary>Horizontal ground anchor in the unflipped frame, measured from its left edge.

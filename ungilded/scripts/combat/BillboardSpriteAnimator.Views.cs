@@ -54,7 +54,7 @@ public partial class BillboardSpriteAnimator
         _enemyAnimation.Backwards = false;
         HeldPose = pose;
         _poseStays = stays || still;
-        if ((from <= 0 && !still) || DrawnClip != pose) return;
+        if ((from <= 0 && !still) || (DrawnClip != pose && DrawnClip != pose + DrawnView)) return;
         _enemyAnimation.SkipTo(from, still);
         Texture = _enemyAnimation.Texture;
         ApplyGroundAnchor();

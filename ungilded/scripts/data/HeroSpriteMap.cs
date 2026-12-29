@@ -43,15 +43,23 @@ public static class HeroSpriteMap
     /// <summary>The Player's homemade gear, before he owns any armour (design/player-tutorial-gear).</summary>
     private const string PrologueOutfit = Root + "player_prologue";
 
-    private static object? _prologue;
+    /// <summary>No shield and no sword, for the work on the homestead (design/farm-actions).</summary>
+    private const string FarmOutfit = Root + "player_farm";
+
+    private static (object Owner, string Folder)? _outfit;
 
     /// <summary>Dress the Player for the Prologue until <paramref name="owner"/> calls <see cref="EndPrologueOutfit"/>.</summary>
-    public static void BeginPrologueOutfit(object owner) => _prologue = owner;
+    public static void BeginPrologueOutfit(object owner) => _outfit = (owner, PrologueOutfit);
 
-    /// <summary>Give the Player his later look back. Does nothing once another Prologue has begun.</summary>
-    public static void EndPrologueOutfit(object owner)
+    /// <summary>Give the Player his later look back. Does nothing once another outfit has begun.</summary>
+    public static void EndPrologueOutfit(object owner) => EndOutfit(owner);
+
+    /// <summary>Dress the Player for the homestead until <paramref name="owner"/> calls <see cref="EndOutfit"/>.</summary>
+    public static void BeginFarmOutfit(object owner) => _outfit = (owner, FarmOutfit);
+
+    public static void EndOutfit(object owner)
     {
-        if (ReferenceEquals(_prologue, owner)) _prologue = null;
+        if (ReferenceEquals(_outfit?.Owner, owner)) _outfit = null;
     }
 
     /// <summary>True when the folder holds a <c>sprite.tres</c> instead of a Mana Seed sheet.</summary>
@@ -59,7 +67,7 @@ public static class HeroSpriteMap
 
     /// <summary>Resolve the sprite folder for a hero id, falling back to the default.</summary>
     public static string FolderFor(string characterId) =>
-        _prologue != null && characterId == PrologueCast.PlayerId ? PrologueOutfit
+        _outfit is { } outfit && characterId == PrologueCast.PlayerId ? outfit.Folder
             : ByCharacterId.TryGetValue(characterId, out var folder) ? folder
             : BulwarkWayfarers.Find(characterId) is { } spec ? Root + spec.Sprite : DefaultFolder;
 }

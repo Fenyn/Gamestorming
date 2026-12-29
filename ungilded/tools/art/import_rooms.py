@@ -486,10 +486,10 @@ def mouth_arch() -> tuple[Image.Image, Image.Image]:
     """The rock round the mouth of a cave, seen from inside: 15 m by 5 m, the outer edges fading into the dark, and the day beyond it."""
     width, height, middle = 720, 240, 345
     rng = random.Random(11)
-    wall = Image.open(DUNGEON / "Fantasy_Dungeon_A4.png").convert("RGBA").crop((24, 168, 72, 216))
+    wall = Image.open(TEXTURES / "cave/rock_face.png").convert("RGBA")
     rock = Image.new("RGBA", (width, height))
-    for x in range(0, width, 48):
-        for y in range(0, height, 48):
+    for x in range(0, width, wall.width):
+        for y in range(0, height, wall.height):
             rock.paste(wall, (x, y))
     pixels = np.array(rock)
     # The edge moves in steps, as broken rock does.

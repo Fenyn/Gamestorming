@@ -1,6 +1,6 @@
 // Cliff / wall faces of the battle map. The mesh supplies world-anchored UVs (see
 // TerrainMeshBuilder.AddWallQuad): U runs along the wall in world metres, V is depth below the top
-// lip in metres. One texture tile covers one metre on both axes, so nothing is stretched. The top
+// lip in metres. One texture tile covers tile_metres, one metre unless a theme says more. The top
 // drape_depth metres sample top_texture — the transition tile whose upper band is the overhanging
 // surface art (grass or earth draping over rock) — at that natural scale, clipped at the drape
 // depth, and everything deeper repeats body_texture from the seam down, so the painted
@@ -20,6 +20,9 @@ render_mode cull_back;
 uniform sampler2D top_texture : source_color, filter_nearest, repeat_enable;
 uniform sampler2D body_texture : source_color, filter_nearest, repeat_enable;
 uniform vec4 tint : source_color = vec4(1.0);
+
+// Metres one repeat of the textures covers, along the wall and down it.
+uniform vec2 tile_metres = vec2(1.0);
 
 // Depth below the lip, in metres, the surface art drapes over. MapMaterials.BuildWall sets it from
 // the theme's height scale; the default is that value for the shipped 0.125 scale.
@@ -65,8 +68,8 @@ void fragment() {
         }
     }
     vec3 c = UV.y < drape_depth
-        ? texture(top_texture, UV).rgb
-        : texture(body_texture, vec2(UV.x, UV.y - drape_depth)).rgb;
+        ? texture(top_texture, UV / tile_metres).rgb
+        : texture(body_texture, vec2(UV.x, UV.y - drape_depth) / tile_metres).rgb;
     float into_course = UV.y - course_depth;
     if (course_height > 0.0 && into_course >= 0.0 && into_course < course_height) {
         c = texture(course_texture, vec2(UV.x, into_course)).rgb * course_lift;

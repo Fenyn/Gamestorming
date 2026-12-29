@@ -25,6 +25,16 @@
 !/homestead/farm.json
 !/homestead/buildings.json
 !/homestead/trips.json
+!/homestead/farm_ground.txt
+!/gathering/
+!/icons/
+/icons/*
+!/icons/homestead/
+/icons/homestead/*
+!/icons/homestead/fiber.png*
+!/icons/homestead/ironwork.png*
+!/icons/homestead/grave_moss.png*
+!/icons/homestead/pale_mushroom.png*
 !/rooms/
 !/shaders/
 !/world/
@@ -33,6 +43,7 @@
 !/fonts/
 /fonts/*
 !/fonts/pixeloid/
+!/fonts/input_prompts/
 !/portraits/
 /portraits/*
 !/portraits/*.tres
@@ -53,6 +64,7 @@
 !/ui/hud_icons/
 !/ui/kenney/
 !/ui/map_icons/
+!/ui/dungeon_map/
 !/ui/party/
 !/ui/conditions/
 /ui/conditions/pixel/raven/
@@ -61,6 +73,46 @@
 !/textures/terrain/
 /textures/terrain/*
 !/textures/terrain/ward/
+# Drawn by our own scripts in tools/art. The other files in these folders are bought or made from bought art.
+!/textures/terrain/bank/
+/textures/terrain/bank/*
+!/textures/terrain/bank/earth.png*
+!/textures/terrain/bank/earth_top.png*
+!/textures/terrain/bank/earth_turf.png*
+!/textures/terrain/cave/
+/textures/terrain/cave/*
+!/textures/terrain/cave/rock_face.png*
+!/textures/terrain/cave/rock_face_top.png*
+!/textures/terrain/cave/rock_ground.png*
+!/textures/terrain/cave/rock_top.png*
+!/textures/terrain/crypt/
+/textures/terrain/crypt/*
+!/textures/terrain/crypt/rock_top.png*
+!/textures/terrain/desert/
+/textures/terrain/desert/*
+!/textures/terrain/desert/canyon.png*
+!/textures/terrain/desert/canyon_top.png*
+!/textures/terrain/farm/
+/textures/terrain/farm/*
+!/textures/terrain/farm/loft_boards.png*
+!/textures/terrain/sewer/
+/textures/terrain/sewer/*
+!/textures/terrain/sewer/rock_top.png*
+!/textures/terrain/snow/
+/textures/terrain/snow/*
+!/textures/terrain/snow/ice_sheet.png*
+!/textures/terrain/snow/ledge.png*
+!/textures/terrain/snow/ledge_top.png*
+!/textures/terrain/swamp/
+/textures/terrain/swamp/*
+!/textures/terrain/swamp/bank/
+/textures/terrain/swamp/bank/*
+!/textures/terrain/swamp/bank/earth.png*
+!/textures/terrain/swamp/bank/earth_top.png*
+!/textures/terrain/swamp/bank/earth_turf.png*
+!/textures/terrain/tomb/
+/textures/terrain/tomb/*
+!/textures/terrain/tomb/rock_top.png*
 
 # --- Sprites ---
 !/sprites/
@@ -93,6 +145,7 @@
 !/sprites/heroes/hilde/
 !/sprites/heroes/josen/
 !/sprites/heroes/oskar/
+!/sprites/heroes/player_farm/
 !/sprites/heroes/player_prologue/
 !/sprites/heroes/player_v2/
 !/sprites/heroes/player_v3/

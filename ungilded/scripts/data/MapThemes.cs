@@ -46,6 +46,9 @@ public sealed record MapSurfaceStyle
     /// anchored to the cliff lip; null falls back to <see cref="WallTexture"/> all the way up.</summary>
     public string? WallTopTexture { get; init; }
 
+    /// <summary>Metres one repeat of the wall textures covers, along the wall and down it.</summary>
+    public (float Across, float Down) WallTileMetres { get; init; } = (1f, 1f);
+
     /// <summary>Multiplied over <see cref="WallTexture"/>.</summary>
     public MapColor WallTint { get; init; } = new(1f, 1f, 1f);
 
@@ -57,6 +60,9 @@ public sealed record MapSurfaceStyle
     /// <summary>Top art for raised Wall tiles of this surface (pillar caps, the vault mass beyond
     /// the board), in place of <see cref="TopTextures"/>. Null or empty uses the floor art.</summary>
     public string[]? CapTextures { get; init; }
+
+    /// <summary>The stone of string courses, kerbs and cut wall tops. Null uses <see cref="CapTextures"/>.</summary>
+    public string? TrimTexture { get; init; }
 
     /// <summary>True when <see cref="CapTextures"/> names at least one variant.</summary>
     public bool HasCapTexture => CapTextures is { Length: > 0 };
@@ -175,6 +181,9 @@ public sealed record MapThemeDefinition
     /// <summary>Water of a walked field, thin at the shore and over deep ground; null uses the water style's own colour.</summary>
     public (MapColor Shallow, MapColor Deep)? FieldWater { get; init; }
 
+    /// <summary>Water of a Freeplay room's battle board, and the paler water along its shore. Null draws the surface's flat colour.</summary>
+    public (MapColor Water, MapColor Shore)? RoomWater { get; init; }
+
     /// <summary>The full style entry for a surface, or null when the theme has none (callers then
     /// fall back to <see cref="FallbackTop"/>/<see cref="FallbackWall"/> via the colour accessors).</summary>
     public MapSurfaceStyle? Style(SurfaceType surface) =>
@@ -204,6 +213,7 @@ public static class MapThemes
         DisplayName = "Woodland",
         TilePx = 64,
         FieldWater = (new(0.16f, 0.4f, 0.42f), new(0.07f, 0.24f, 0.33f)),
+        RoomWater = (new(0.13f, 0.36f, 0.42f, 0.94f), new(0.36f, 0.48f, 0.38f, 0.65f)),
         // FFT tiles carry no drawn lattice; a faint one keeps squares countable.
         TopGridLineColor = new(0f, 0f, 0f, 0.14f),
         // A faint warm lip on every ledge instead of a dark one, as on FFT's block tops. Stronger
@@ -219,13 +229,12 @@ public static class MapThemes
             {
                 // One field spanning 4x4 tiles, not per-tile variants: variants read as a patchwork.
                 TopTextures = Gs("grass_field"),
-                WallTexture = Gs1("earth_side"),
-                WallTopTexture = Gs1("grass_side"),
+                WallTexture = EarthBank, WallTopTexture = TurfBankTop, WallTileMetres = BankMetres,
             },
             [SurfaceType.Dirt] = Style(new(0.48f, 0.36f, 0.24f), new(0.30f, 0.22f, 0.15f)) with
             {
                 TopTextures = Gs("dirt_field"),
-                WallTexture = Gs1("earth_side"),
+                WallTexture = EarthBank, WallTopTexture = EarthBankTop, WallTileMetres = BankMetres,
             },
             [SurfaceType.Stone] = Style(new(0.36f, 0.37f, 0.40f), new(0.35f, 0.35f, 0.38f)) with
             {
@@ -243,7 +252,7 @@ public static class MapThemes
             [SurfaceType.Mud] = Style(new(0.32f, 0.25f, 0.18f), new(0.20f, 0.16f, 0.11f)) with
             {
                 TopTextures = Gs("mud_field"),
-                WallTexture = Gs1("earth_side"),
+                WallTexture = EarthBank, WallTopTexture = EarthBankTop, WallTileMetres = BankMetres,
             },
             [SurfaceType.Sand] = Style(new(0.80f, 0.72f, 0.50f), new(0.58f, 0.51f, 0.34f)),
             [SurfaceType.Snow] = Style(new(0.90f, 0.92f, 0.95f), new(0.68f, 0.72f, 0.78f)),
@@ -288,7 +297,8 @@ public static class MapThemes
             [SurfaceType.Stone] = Style(new(0.40f, 0.41f, 0.43f), new(0.24f, 0.25f, 0.27f)) with
             {
                 TopTextures = Sw("floor_a", "floor_b", "floor_c"),
-                CapTextures = Sw("cap"),
+                CapTextures = Sw("rock_top"),
+                TrimTexture = Sw1("cap"),
                 WallTexture = Gs1("stone_wall"),
                 WallTint = new(0.82f, 0.86f, 0.9f),
                 CourseDepth = 0.55f,
@@ -360,6 +370,14 @@ public static class MapThemes
         for (int i = 0; i < names.Length; i++) paths[i] = Tex1(names[i]);
         return paths;
     }
+
+    /// <summary>Whether raised ground shows the drawn earth bank with its turf lip. False brings back the older cobble one.</summary>
+    private static bool DrawnBanks => true;
+
+    internal static string EarthBank => DrawnBanks ? Tex1("bank/earth") : Gs1("earth_side");
+    internal static string? EarthBankTop => DrawnBanks ? Tex1("bank/earth_top") : null;
+    internal static string TurfBankTop => DrawnBanks ? Tex1("bank/earth_turf") : Gs1("grass_side");
+    internal static (float Across, float Down) BankMetres => DrawnBanks ? (8f, 3f) : (1f, 1f);
 
     private static string Gs1(string name) => Tex1($"gs/{name}");
 

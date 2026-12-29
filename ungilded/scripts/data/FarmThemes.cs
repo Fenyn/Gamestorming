@@ -9,13 +9,13 @@ public static class FarmThemes
     private static readonly MapSurfaceStyle Dirt = new()
     {
         Top = new(0.48f, 0.36f, 0.24f), Wall = new(0.3f, 0.22f, 0.15f),
-        TopTextures = [Tex("gs/dirt_field")], WallTexture = Tex("gs/earth_side"),
+        TopTextures = [Tex("gs/dirt_field")], WallTexture = MapThemes.EarthBank, WallTopTexture = MapThemes.EarthBankTop, WallTileMetres = MapThemes.BankMetres,
     };
 
     private static readonly MapSurfaceStyle Boards = new()
     {
         Top = new(0.46f, 0.35f, 0.22f), Wall = new(0.36f, 0.26f, 0.16f),
-        TopTextures = [Tex("gs/wood_deck")], CapTextures = [Tex("gs/wood_beam")], WallTexture = Tex("gs/wood_deck"),
+        TopTextures = [Tex("gs/wood_deck")], CapTextures = [Tex("farm/loft_boards")], WallTexture = Tex("gs/wood_deck"),
     };
 
     private static readonly MapSurfaceStyle FieldStone = new()
@@ -50,6 +50,7 @@ public static class FarmThemes
         VoidColor = new(0.014f, 0.012f, 0.012f),
         WallMassDarken = 0.65f,
         CutFloorColor = new(0.034f, 0.028f, 0.024f),
+        Surfaces = new Dictionary<SurfaceType, MapSurfaceStyle>(Barn.Surfaces) { [SurfaceType.Stone] = FieldStone with { CapTextures = [Tex("bank/soil_top")] } },
     };
 
     private static string Tex(string name) => $"res://assets/textures/terrain/{name}.png";

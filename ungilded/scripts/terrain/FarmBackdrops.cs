@@ -14,6 +14,13 @@ public static class FarmBackdrops
         ["farmyard"] = theme => theme with { ClearWays = true, TreeSalt = 101, TreeLineRing = 7, ThicketTiles = 6f, TreeDensityNear = 0.03f, TreeDensityFar = 0.07f },
         ["mill_stream"] = theme => theme with { ClearWays = true, TreeSalt = 211, TreeLineRing = 0, ThicketTiles = 4f, TreeDensityNear = 0.07f, TreeDensityFar = 0.13f },
         ["old_orchard"] = theme => theme with { ClearWays = true, TreeSalt = 307, TreeLineRing = 6, ThicketTiles = 9f, TreeDensityNear = 0.02f, TreeDensityFar = 0.06f },
+        ["farm_lane"] = theme => theme with { ClearWays = true, TreeSalt = 401, TreeLineRing = 6, ThicketTiles = 7f, TreeDensityNear = 0.03f, TreeDensityFar = 0.08f },
+        ["pigsty"] = theme => theme with { ClearWays = true, TreeSalt = 503, TreeLineRing = 5, ThicketTiles = 5f, TreeDensityNear = 0.04f, TreeDensityFar = 0.09f },
+        ["hay_meadow"] = theme => theme with { ClearWays = true, TreeSalt = 601, TreeLineRing = 7, ThicketTiles = 9f, TreeDensityNear = 0.02f, TreeDensityFar = 0.05f },
+        ["forest_path"] = theme => theme with { ClearWays = true, TreeSalt = 811 },
+        ["windfall"] = theme => theme with { ClearWays = true, TreeSalt = 907 },
+        ["hidden_glade"] = theme => theme with { ClearWays = true, TreeSalt = 1009 },
+        ["walled_garden"] = theme => theme with { ClearWays = true, TreeSalt = 709, TreeLineRing = 0, ThicketTiles = 3f, TreeDensityNear = 0.12f, TreeDensityFar = 0.16f },
     };
 
     /// <summary>A roofed hall by day, dust in the air and the walls cut where they would hide someone.</summary>

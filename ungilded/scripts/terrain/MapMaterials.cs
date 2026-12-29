@@ -81,6 +81,7 @@ public static class MapMaterials
         surface == SurfaceType.Water
             ? field && theme.FieldWater is { } water
                 ? Water(water.Shallow, theme.Style(surface)?.FlowTexture, waterFlow, true, water.Deep, waded)
+                : !field && waded && theme.RoomWater is { } room ? Water(room.Water, RippleTexture, waterFlow, shore: room.Shore)
                 : Water(theme.TopColor(surface), theme.Style(surface)?.FlowTexture, waterFlow, field, null, waded)
             : Build(theme.TopColor(surface), $"terrain_top_{surface}");
 
@@ -125,10 +126,11 @@ public static class MapMaterials
         material.SetShaderParameter("top_texture", top);
         material.SetShaderParameter("body_texture", body);
         material.SetShaderParameter("tint", ToGodot(style.WallTint));
+        material.SetShaderParameter("tile_metres", new Vector2(style.WallTileMetres.Across, style.WallTileMetres.Down));
         material.SetShaderParameter(
             DrapeDepthUniform, theme.HeightScale * TileCornerHeights.UnitsPerElevation);
         if (style.CourseHeight > 0f && style.HasCapTexture
-            && ResourceLoader.Load<Texture2D>(style.CapTextures![0]) is { } course)
+            && ResourceLoader.Load<Texture2D>(style.TrimTexture ?? style.CapTextures![0]) is { } course)
         {
             material.SetShaderParameter("course_texture", course);
             material.SetShaderParameter("course_depth", style.CourseDepth);
@@ -256,7 +258,7 @@ public static class MapMaterials
         if (Cache.TryGetValue(key, out var shared)) return shared;
 
         var style = theme.Style(SurfaceType.Stone);
-        string? art = style?.HasCapTexture == true ? style.CapTextures![0]
+        string? art = style?.HasCapTexture == true ? style.TrimTexture ?? style.CapTextures![0]
             : style?.TopTextures is { Length: > 0 } tops ? tops[0] : null;
         var shader = LoadShader(CutawayCapShaderPath);
         var texture = art == null ? null : ResourceLoader.Load<Texture2D>(art);
@@ -299,17 +301,22 @@ public static class MapMaterials
     /// missing, so a broken asset path costs the animation and not the map. <paramref name="flow"/>
     /// is the world XZ velocity the flow mask scrolls at; zero keeps the shader's default.
     /// </summary>
-    public static Material Water(MapColor color, string? flowTexture = null, Vector2 flow = default, bool field = false, MapColor? deep = null, bool waded = false)
+    public static Material Water(MapColor color, string? flowTexture = null, Vector2 flow = default, bool field = false, MapColor? deep = null, bool waded = false, MapColor? shore = null)
     {
         var shader = LoadShader(field ? DeepWaterShaderPath : WaterShaderPath);
         if (shader == null) return Build(color, "terrain_top_Water");
 
-        var key = new MaterialKey(field ? $"deep_water{deep}{waded}" : "water", flowTexture ?? "terrain_water", color, flow);
+        var key = new MaterialKey(field ? $"deep_water{deep}{waded}" : $"water{shore}", flowTexture ?? "terrain_water", color, flow);
         if (Cache.TryGetValue(key, out var shared)) return shared;
 
         var material = new ShaderMaterial { ResourceName = "terrain_water", Shader = shader };
         material.SetShaderParameter(WaterColorUniform, ToGodot(color));
         if (deep is { } floor) material.SetShaderParameter(DeepColorUniform, ToGodot(floor));
+        if (shore is { } edge)
+        {
+            material.SetShaderParameter(ShoreColorUniform, ToGodot(edge));
+            material.SetShaderParameter(ShoreMetresUniform, ShoreMetres);
+        }
         if (field && waded)
         {
             material.SetShaderParameter(DeepMetresUniform, WadedDeepMetres);
@@ -324,13 +331,18 @@ public static class MapMaterials
             else
             {
                 material.SetShaderParameter(FlowTextureUniform, mask);
-                material.SetShaderParameter(FlowStrengthUniform, FlowStrength);
+                material.SetShaderParameter(FlowStrengthUniform, shore == null ? FlowStrength : PondRippleStrength);
             }
         }
         Cache[key] = material;
         return material;
     }
 
+    private const string RippleTexture = "res://assets/textures/terrain/sewer/water_flow.png";
+    private const string ShoreColorUniform = "shore_color";
+    private const string ShoreMetresUniform = "shore_metres";
+    private const float ShoreMetres = 0.55f;
+    private const float PondRippleStrength = 0.3f;
     private const string DeepColorUniform = "deep_color";
     private const string DeepMetresUniform = "deep_metres";
     private const string ShallowAlphaUniform = "shallow_alpha";

@@ -45,7 +45,7 @@ zombie_farmwife zombie_shambler zombie_shepherd zombie_smith
 """.split())
 
 HEROES = set("""
-arkus elara fenwick flick friend_v2 friend_v3 garran grub hazel hilde josen oskar player_prologue player_v2
+arkus elara fenwick flick friend_v2 friend_v3 garran grub hazel hilde josen oskar player_farm player_prologue player_v2
 player_v3 raven sera slate_eidolon spore tharr thistle vasska wynn
 """.split())
 
@@ -85,15 +85,20 @@ life_crop_potato_2 life_crop_potato_3 life_crop_potato_4 life_crop_turnip_1 life
 life_crop_turnip_4 life_mill_house life_mill_stones life_mill_wheel life_soil_dry life_soil_wet life_tunnel_open
 life_tunnel_shut life_yard_board life_yard_bridge_east life_yard_bridge_west life_yard_chop life_yard_damp_a
 life_yard_damp_b life_yard_footing_a life_yard_footing_b life_yard_footing_c life_yard_furrow_a life_yard_furrow_b
-life_yard_furrow_c life_yard_leanto life_yard_plough life_yard_ruts life_yard_scarecrow life_yard_straw_a
+life_yard_furrow_c life_yard_gravel_[abc] life_yard_leanto life_yard_plough life_yard_ruts life_yard_scarecrow life_yard_straw_a
 life_yard_straw_b life_yard_stump life_yard_tent
+life_field_mushroom life_wild_berries life_wild_berries_bare life_wild_herb life_wild_leek life_wood_rail
+life_clay_bank life_clay_ground_[ab] life_clay_lump life_quarry_block life_quarry_blocks life_quarry_face_[abc]
+life_quarry_face_low life_quarry_frame life_quarry_ground_[ab] life_quarry_ladder life_quarry_props life_quarry_rock_[abc]
+life_quarry_rubble life_quarry_slab_[abc] life_rockfall
+life_duck_eggs life_duck_nest life_lake_boat life_lake_dock life_lake_sand life_reed_stand
 """,
-    # tools/art/homestead: build_houses.gd and houses.gd, textured by draw_house_atlas.py
+    # tools/art/homestead: build_houses.gd, houses.gd and build_farm_pieces.gd, textured by draw_house_atlas.py
     "homestead/": """
 apple atlas_houses barn barn_lit bread_oven coop coop_lit cut_stones egg farmhouse_1 farmhouse_1_lit farmhouse_2
 farmhouse_2_lit frame_barn frame_farmhouse frame_kitchen frame_smithy frame_trading_post hen_fence hen_gate hen_post
 houses_glow houses_solid kitchen kitchen_lit lumber market_cart scaffold smithy smithy_lit trading_post
-trading_post_lit
+trading_post_lit yard_gate yard_rail
 """,
     # tools/art/room_life
     "rooms/": """
@@ -185,13 +190,14 @@ OURS = (
     r"story/[^/]+\.tres",
     r"portraits/[^/]+\.tres",                       # frame tables, the pictures they name stay in assets
     r"ui/[^/]+\.tres",
-    r"ui/(hud_icons|map_icons)/.+",                 # Kenney, CC0
+    r"ui/(hud_icons|map_icons|dungeon_map)/.+",          # Kenney, CC0
     r"ui/conditions/((tiles/|pixel/own/)?[a-z]+\.png|[^/]+\.tres|SOURCES\.md)",  # tools/art/draw_condition_badges.py, draw_broken_armor.py, draw_pixel_badges.py, and the icon table
     r"ui/advance_mark\.png",
     r"ui/roll_die\.png",                            # tools/art/draw_roll_die.py, drawn from code
     r"ui/roll_icons\.png",                          # tools/art/draw_roll_icons.py, drawn from code
     r"ui/damage_dice\.png",                         # tools/art/draw_damage_dice.py, drawn from code
     r"fonts/pixeloid/.+",                           # SIL OFL 1.1
+    r"fonts/input_prompts/.+",                      # Kenney Input Prompts Pixel, CC0, made into a font by tools/input_prompts/build_font.py
     # design/story-characters: painted from our own briefs and sprites, or drawn by our scripts from our own sprites.
     r"sprites/npcs/(glowing_woman|one_armed|garrison_(captain|(falchion|halberd|axe)(_2)?))/.+",
     r"sprites/npcs/(father|father_dead|mother|magistrate|cleric|stranger|friend_captive|player_bound|player_chained)/.+",
@@ -209,12 +215,21 @@ OURS = (
     r"models/scenery/(palette_\w+\.res|scenery_\w+\.tres|NOTES\.md)",  # colours and materials of the same scripts
     r"models/scenery/ward/(house_[a-z]|outer_wall_[abc])(_far|_foot|_high|_low|_roof|_floor_\d)?\.(res|tscn)",
     r"homestead/(farm|buildings|trips)\.json",      # the homestead's own rules data, no art
+    r"homestead/farm_ground\.txt",                  # tools/world/homestead/draw_farm.py, text only
+    r"fishing/fishing\.json",                # the numbers of the rod and the fish, text only
+    r"fishing/bite_mark\.png",                     # tools/ui/bite_mark.py, drawn from code
+    r"fishing/hanging/(fish_(roach|perch|trout|carp|eel|pike)\.png|hang_points\.json)",  # tools/art/farm_tools/hanging_fish.py, drawn from code
+    r"gathering/spots\.json",                       # what can be gathered and with which tool, text only
+    r"icons/homestead/(fiber|ironwork|grave_moss|pale_mushroom)\.png",  # tools/ui/goods_icons.py, drawn from code
     r"rooms/[a-z_]+\.tres",                         # tools/world/room_life, text only
     r"story/outside/[^/]+\.tres",                   # the talks on the outside maps, text only
     r"audio/sfx/bees_hum\.res",                     # tools/art/outer/build_insects.gd, made by code
     r"story/ward/(steps/)?[^/]+\.tres",             # the ward's talks, text only
     # tools/art/lower_ward/ground/paint_ground.py, painted by code from the map
     r"textures/terrain/ward/(SOURCES\.md|(cobble_field|cut_planks|drain_scum|fill_stone|mud_field|smoke_puff|w1_dirt|w1_reach)\.png)",
+    # tools/art/ground_sides.py, ground_fields.py, cave_wall.py and cave_floor.py, drawn from code
+    r"textures/terrain/((swamp/)?bank/earth(_top|_turf)?|cave/rock_(face|face_top|ground|top)|(crypt|sewer|tomb)/rock_top)\.png",
+    r"textures/terrain/(desert/canyon(_top)?|farm/loft_boards|snow/(ice_sheet|ledge(_top)?))\.png",
     # design/ui/party-menu: pixel grids in status/icons.py and key_items/icons.py. key_dagger, key_key and key_letter are cut from the seeker's props
     # key_bread and ward_map: tools/art/lower_ward/key_bread.py and map/draw_ward_map.py, drawn from code
     r"ui/party/(ac_shield|fortitude|reflex|will|perception|key_(book|bread|dagger|key|lantern|letter|map|piece)|ward_map(_lit)?)\.png",

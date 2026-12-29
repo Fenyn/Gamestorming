@@ -872,24 +872,71 @@ func bridge_foot(seed: int) -> void:
 	block(Vector3(0.75, -0.1, 0.25), Vector3(0.36, 0.24, 0.3), Basis(Vector3(1, 0.4, 0).normalized(), 0.5), "stone")
 
 
-## A dry stone wall that has spread as it fell: rough courses, wider at the foot, gaps in the top.
+## A dry stone wall that has spread as it fell: field stones of every size laid as they fit, wider at the foot, the top broken
+## down in places and the stones that came off lying in the grass.
 func field_wall(long: float, high: float, seed: int) -> void:
 	rnd.seed = seed
-	var y := 0.0
-	while y < high:
-		var x := -long * 0.5
-		var course := rnd.randf_range(0.13, 0.19)
-		while x < long * 0.5:
-			var wide := rnd.randf_range(0.2, 0.42)
-			var end := 1.0 - pow(absf(x + wide * 0.5) / (long * 0.5), 3.0) * 0.6
-			if y < high * end * rnd.randf_range(0.75, 1.1):
-				for side in [-1.0, 1.0]:
-					block(Vector3(x + wide * 0.5, y + course * 0.5 - 0.03, side * (0.17 - 0.09 * y)), Vector3(wide - 0.015, course, 0.3), Basis(Vector3.UP, rnd.randf_range(-0.1, 0.1)), "moss" if y > high * 0.5 and rnd.randf() < 0.35 else "stone", -1.0, 0.045)
-			x += wide
-		y += course
-	for i in int(long * 4):
-		var size := rnd.randf_range(0.12, 0.26)
-		block(Vector3(rnd.randf_range(-0.55, 0.55) * long, size * 0.25, (0.45 + rnd.randf() * 0.45) * (1 if i % 2 else -1)), Vector3(size * 1.3, size * 0.8, size), Basis(ring(i), rnd.randf_range(-0.4, 0.4)) * Basis(Vector3.UP, i * 1.9), "moss" if i % 3 == 0 else "stone", -1.0, 0.05)
+	var gap := rnd.randf_range(-0.3, 0.3) * long
+	var top := func(x: float) -> float:
+		var end := 1.0 - pow(absf(x) / (long * 0.5), 4.0) * 0.55
+		return high * end * (1.0 - 0.42 * exp(-pow((x - gap) / 0.24, 2.0)) + 0.07 * sin(x * 7.0 + seed))
+	for side in [-1.0, 1.0]:
+		var y := -0.05
+		var row := 0
+		while y < high:
+			var tall := rnd.randf_range(0.11, 0.2) * (1.15 if row == 0 else 1.0)
+			var wave := rnd.randf_range(0.0, TAU)
+			var bed := func(x: float, up: float) -> float: return up + 0.03 * sin(x * 4.3 + wave)
+			var x := -long * 0.5 + rnd.randf_range(-0.04, 0.04)
+			while x < long * 0.5 - 0.06:
+				var wide := minf(rnd.randf_range(0.13, 0.27) if rnd.randf() < 0.55 else rnd.randf_range(0.27, 0.46), long * 0.5 - x + 0.03)
+				var mid := x + wide * 0.5
+				if y + tall * 0.6 < top.call(mid):
+					var lift := rnd.randf_range(-0.02, 0.035)
+					field_stone(Vector2(x, bed.call(x, y)), Vector2(x + wide, bed.call(x + wide, y) + tall + lift), side, 0.31 - 0.12 * y / high + rnd.randf_range(-0.03, 0.035), y > high * 0.45 and rnd.randf() < 0.4)
+				x += wide
+			y += tall
+			row += 1
+	var fallen := []
+	for i in int(long * 4.5):
+		var size := rnd.randf_range(0.06, 0.15)
+		fallen.append([Vector3(rnd.randf_range(-0.5, 0.5) * long, 0, (0.4 + rnd.randf() * 0.4) * (1 if i % 2 else -1)), Vector3(size * 1.25, size * 0.62, size), rnd.randf() * TAU])
+	for i in fallen.size():
+		at_place(Transform3D(Basis(Vector3.UP, fallen[i][2]), fallen[i][0]), rock.bind(fallen[i][1], seed * 40 + i, 1, 0.45 if i % 3 == 0 else 0.0))
+
+
+## One stone of a field wall, from the face at `out` metres back to the wall's middle. Low and high are its corners on the face.
+## Its outline has no square corner, and its face stands proud of its joints.
+func field_stone(low: Vector2, high: Vector2, side: float, out: float, mossy: bool) -> void:
+	var middle := (low + high) * 0.5
+	var half := (high - low) * 0.5
+	var cut := rnd.randf_range(0.42, 0.72)
+	var plan := []
+	for p in [Vector2(-1, -cut), Vector2(-cut, -1), Vector2(cut, -1), Vector2(1, -cut), Vector2(1, cut), Vector2(cut, 1), Vector2(-cut, 1), Vector2(-1, cut)]:
+		plan.append(p * (1.0 + rnd.randf_range(-0.16, 0.05)))
+	var dim := rnd.randf_range(0.0, 0.42)
+	var tilt := Vector2(rnd.randf_range(-0.03, 0.03), rnd.randf_range(-0.03, 0.03))
+	var face := []
+	var rim := []
+	var back := []
+	for p: Vector2 in plan:
+		var at := middle + p * half
+		var inner := middle + p * half * 0.72
+		face.append(Vector3(inner.x, inner.y, side * (out + p.dot(tilt))))
+		rim.append(Vector3(at.x, at.y, side * (out - 0.045)))
+		back.append(Vector3(middle.x + p.x * half.x * 1.08, middle.y + p.y * half.y * 1.1, -side * 0.09))
+	var core := Vector3(middle.x, middle.y, side * out * 0.5)
+	for i in 8:
+		var k := (i + 1) % 8
+		if i > 0 and i < 7:
+			facet(face[0], face[i], face[k], "stone", core, dim)
+			facet(back[0], back[i], back[k], "stone", core, dim + 0.12)
+		facet(face[i], rim[i], rim[k], "stone", core, dim)
+		facet(face[i], rim[k], face[k], "stone", core, dim)
+		facet(rim[i], back[i], back[k], "stone", core, dim + 0.12)
+		facet(rim[i], back[k], rim[k], "stone", core, dim + 0.12)
+		if mossy and i in [4, 5, 6]:
+			creep(rim[i], back[i], back[k], rim[k], core, 0.3)
 
 
 ## A worn pillar with a small roofed niche. Under the roof, cut in the stone: a half sun over an open palm.

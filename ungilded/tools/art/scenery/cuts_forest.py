@@ -183,7 +183,10 @@ def cottage(path, tall, theme, wall, peak, eave, tiles, deep, ledge, rise, thick
     reach = w + ledge
     low = top - reach * slope
     z0, z1 = front + ledge * 0.8, back - ledge * 0.6
-    if tiles:
+    if callable(tiles):
+        tones[R.WOOD], tones[R.BARK] = THATCH, THATCH_MOSS
+        skin, under, edge = tiles, R.inside, thatch_hem
+    elif tiles:
         skin, under, edge = Cut(path, *tiles, fit=True, gain=ROOF), Cut(path, *tiles, fit=True, gain=0.4), Cut(path, *tiles, fit=True, gain=0.6)
     else:
         tones[R.STONE] = SLATE
@@ -219,6 +222,29 @@ def slates(w, h, rng):
     return R.STONE, s
 
 
+THATCH = "1c190f 2b2616 3d3520 51472b 655937 786b45 8a7d54 9d9068"
+THATCH_MOSS = "18220f 233117 314221 41552b 516836 637b42 779050 8ea564"
+
+
+def thatch(w, h, rng):
+    """Old reed thatch: straws that run down the roof in ragged layers, with moss grown in patches."""
+    ys, xs = np.mgrid[0:h, 0:w]
+    straw = np.repeat(rng.normal(0, 0.75, (h // 7 + 2, w)), 7, 0)[:h]
+    s = 3.6 + straw + rng.normal(0, 0.25, (h, w))
+    ragged = np.repeat(rng.integers(0, 6, w // 2 + 1), 2)[:w]
+    down = (ys + ragged[None, :]) % 19
+    s = np.where(down < 2, s - 2.4, np.where(down > 15, s + 0.9, s))
+    moss = sum(np.exp(-(((xs - rng.uniform(0, w)) / rng.uniform(6, 15)) ** 2 + ((ys - rng.uniform(0, h)) / rng.uniform(4, 10)) ** 2)) for _ in range(max(2, w * h // 700)))
+    return np.where(moss + rng.normal(0, 0.12, (h, w)) > 0.62, R.BARK, R.WOOD), np.clip(s, 0, 7)
+
+
+def thatch_hem(w, h, rng):
+    """The cut end of the thatch, its straws hanging to uneven lengths."""
+    ramp, s = thatch(w, h, rng)
+    long = h - np.repeat(rng.integers(0, max(1, h // 2), w // 2 + 1), 2)[:w]
+    return ramp, np.where(np.arange(h)[:, None] >= long[None, :], -9, s - 0.8)
+
+
 def slope_quad(m, a, b, c, d, paint, n):
     """One slope of a roof: the picture's rows run down the slope from the ridge (a, d) to the eave (b, c)."""
     m.quad(d, a, b, c, paint, 0, n)
@@ -232,18 +258,17 @@ def buildings():
     for x in (75, 146):                 # the frame of the door stands out a little
         R.bar(m, P(x, 250, front + 0.03), P(x, 160, front + 0.03), 0.09, Cut(p, 74, 170, 78, 246, turned=1), 1)
     p = "swamp/house"
-    m, px, P, (top, low, reach, z0, z1, H, w, front, back) = cottage(p, 6.2, "swamp", (24, 164, 222, 336), 168, 262, (12, 110, 88, 180), 2.8, 0.42, 0.18, 0.16, gable_x=121, wood=(44, 268, 84, 312))
-    moss = Cut(p, 4, 238, 26, 262, holes=True, fit=True, gain=ROOF)
+    m, px, P, (top, low, reach, z0, z1, H, w, front, back) = cottage(p, 6.2, "swamp", (24, 164, 222, 336), 168, 262, thatch, 2.8, 0.42, 0.18, 0.16, gable_x=121, wood=(44, 268, 84, 312))
+    moss = thatch_hem
     drop = 0.42
     for s in (-1, 1):
         # The thatch hangs over the eaves and along both gables.
-        m.quad((s * reach, low + 0.02, z0), (s * reach, low + 0.02, z1), (s * (reach + 0.03), low - drop, z1), (s * (reach + 0.03), low - drop, z0), Cut(p, 4, 238, 26, 262, holes=True, fit=True, gain=ROOF), 0, (s, 0.6, 0))
+        m.quad((s * reach, low + 0.02, z0), (s * reach, low + 0.02, z1), (s * (reach + 0.03), low - drop, z1), (s * (reach + 0.03), low - drop, z0), thatch_hem, 0, (s, 0.6, 0))
         for z, n in ((z0 + 0.01, 1), (z1 - 0.01, -1)):
             m.quad((0, top, z), (s * reach, low, z), (s * reach, low - drop * 0.9, z), (0, top - drop * 0.9, z), moss, 0, (0, 0.6, n))
-    ridge = Cut(p, 112, 40, 128, 150, turned=1, fit=True, gain=ROOF)
     for k in range(9):
         z = z0 - 0.1 + (z1 - z0 + 0.2) * k / 8
-        ball(m, (0, top + 0.02, z), 0.3 + 0.04 * (k % 3), Cut(p, 112, 6, 128, 26, wrap=True, gain=ROOF), 8, 0.7)
+        ball(m, (0, top + 0.02, z), 0.26 + 0.03 * (k % 3), thatch, 8, 0.7)
     root = Cut("swamp/stump", 22, 40, 42, 80, wrap=True)
     for a, b, r in (((96, 292), (62, 338), 0.14), ((96, 300), (86, 342), 0.13), ((160, 292), (196, 338), 0.14), ((160, 300), (172, 342), 0.13)):
         stub(m, P(*a, front - 0.02), P(b[0], b[1] - 2, front + 0.34), r, r * 0.45, root, 6)

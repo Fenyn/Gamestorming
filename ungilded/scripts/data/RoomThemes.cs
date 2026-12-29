@@ -7,6 +7,12 @@ namespace Ungilded.Data;
 /// Their art comes from tools/art/import_rooms.py.</summary>
 public static class RoomThemes
 {
+    /// <summary>The caves have walls of broken natural rock (tools/art/cave_wall.py). False brings back the fitted stones.</summary>
+    private static readonly bool NaturalCaveWalls = true;
+
+    /// <summary>The caves have ground of worn natural rock (tools/art/cave_floor.py). False brings back the rounded stones.</summary>
+    private static readonly bool NaturalCaveFloors = true;
+
     /// <summary>Natural rock with loose earth and still, dark water.</summary>
     public static readonly MapThemeDefinition Cave = new()
     {
@@ -26,24 +32,26 @@ public static class RoomThemes
             [SurfaceType.Stone] = new()
             {
                 Top = new(0.36f, 0.33f, 0.29f), Wall = new(0.24f, 0.21f, 0.18f),
-                TopTextures = [Tex("cave/rock_field")], CapTextures = [Tex("cave/cap")], WallTexture = Tex("cave/rock_side"),
+                TopTextures = [Tex(NaturalCaveFloors ? "cave/rock_ground" : "cave/rock_field")], CapTextures = [Tex(NaturalCaveFloors ? "cave/rock_top" : "cave/cap")],
+                WallTexture = Tex(NaturalCaveWalls ? "cave/rock_face" : "cave/rock_side"), WallTopTexture = NaturalCaveWalls ? Tex("cave/rock_face_top") : null,
+                WallTileMetres = NaturalCaveWalls ? (8f, 3f) : (1f, 1f),
                 WallTint = new(1.15f, 1.12f, 1.1f),
             },
             [SurfaceType.Dirt] = new()
             {
                 Top = new(0.33f, 0.27f, 0.2f), Wall = new(0.22f, 0.18f, 0.13f),
-                TopTextures = [Tex("gs/dirt_field")], WallTexture = Tex("gs/earth_side"),
+                TopTextures = [Tex("gs/dirt_field")], WallTexture = MapThemes.EarthBank, WallTopTexture = MapThemes.EarthBankTop, WallTileMetres = MapThemes.BankMetres,
             },
             // Outside the cave mouth.
             [SurfaceType.Grass] = new()
             {
                 Top = new(0.3f, 0.42f, 0.2f), Wall = new(0.22f, 0.18f, 0.13f),
-                TopTextures = [Tex("gs/grass_field")], WallTexture = Tex("gs/earth_side"),
+                TopTextures = [Tex("gs/grass_field")], WallTexture = MapThemes.EarthBank, WallTopTexture = MapThemes.TurfBankTop, WallTileMetres = MapThemes.BankMetres,
             },
             [SurfaceType.Mud] = new()
             {
                 Top = new(0.25f, 0.21f, 0.16f), Wall = new(0.18f, 0.15f, 0.11f),
-                TopTextures = [Tex("gs/mud_field")], WallTexture = Tex("gs/earth_side"),
+                TopTextures = [Tex("gs/mud_field")], WallTexture = MapThemes.EarthBank, WallTopTexture = MapThemes.EarthBankTop, WallTileMetres = MapThemes.BankMetres,
             },
             [SurfaceType.Water] = new() { Top = new(0.14f, 0.33f, 0.4f, 0.82f), Wall = new(0.08f, 0.18f, 0.22f), FlowTexture = Tex("sewer/water_flow") },
             [SurfaceType.Wood] = new()
@@ -69,17 +77,17 @@ public static class RoomThemes
             [SurfaceType.Snow] = new()
             {
                 Top = new(0.77f, 0.82f, 0.86f), Wall = new(0.3f, 0.38f, 0.38f),
-                TopTextures = [Tex("snow/snow_field")], WallTexture = Tex("snow/cliff_side"), WallTopTexture = Tex("snow/cliff_side_top"),
+                TopTextures = [Tex("snow/snow_field")], WallTexture = Tex("snow/ledge"), WallTopTexture = Tex("snow/ledge_top"), WallTileMetres = (8f, 3f),
             },
             [SurfaceType.Ice] = new()
             {
                 Top = new(0.49f, 0.67f, 0.78f), Wall = new(0.3f, 0.5f, 0.6f),
-                TopTextures = [Tex("snow/ice_field")], WallTexture = Tex("snow/cliff_side"), Wetness = 0.45f,
+                TopTextures = [Tex("snow/ice_sheet")], WallTexture = Tex("snow/ledge"), WallTopTexture = Tex("snow/ledge_top"), WallTileMetres = (8f, 3f), Wetness = 0.45f,
             },
             [SurfaceType.Stone] = new()
             {
                 Top = new(0.36f, 0.37f, 0.40f), Wall = new(0.3f, 0.38f, 0.38f),
-                TopTextures = [Tex("gs/stone_path")], WallTexture = Tex("snow/cliff_side"),
+                TopTextures = [Tex("gs/stone_path")], WallTexture = Tex("snow/ledge"), WallTopTexture = Tex("snow/ledge_top"), WallTileMetres = (8f, 3f),
             },
             [SurfaceType.Wood] = new()
             {
@@ -109,7 +117,7 @@ public static class RoomThemes
             [SurfaceType.Stone] = new()
             {
                 Top = new(0.37f, 0.38f, 0.43f), Wall = new(0.24f, 0.25f, 0.29f),
-                TopTextures = [Tex("crypt/slab_field")], CapTextures = [Tex("crypt/cap")], WallTexture = Tex("crypt/brick_side"),
+                TopTextures = [Tex("crypt/slab_field")], CapTextures = [Tex("crypt/rock_top")], WallTexture = Tex("crypt/brick_side"),
             },
             [SurfaceType.Water] = new() { Top = new(0.12f, 0.24f, 0.3f, 0.8f), Wall = new(0.07f, 0.13f, 0.17f), FlowTexture = Tex("sewer/water_flow") },
         },
@@ -130,17 +138,17 @@ public static class RoomThemes
             [SurfaceType.Grass] = new()
             {
                 Top = new(0.27f, 0.38f, 0.2f), Wall = new(0.2f, 0.18f, 0.12f),
-                TopTextures = [Tex("swamp/grass_field")], WallTexture = Tex("swamp/bank_earth"), WallTopTexture = Tex("swamp/bank_earth_turf"),
+                TopTextures = [Tex("swamp/grass_field")], WallTexture = Tex("swamp/bank/earth"), WallTopTexture = Tex("swamp/bank/earth_turf"), WallTileMetres = (8f, 3f),
             },
             [SurfaceType.Dirt] = new()
             {
                 Top = new(0.32f, 0.27f, 0.18f), Wall = new(0.2f, 0.17f, 0.11f),
-                TopTextures = [Tex("swamp/earth_field")], WallTexture = Tex("swamp/bank_earth"), WallTopTexture = Tex("swamp/bank_earth_top"),
+                TopTextures = [Tex("swamp/wet_earth")], Wetness = 0.25f, WallTexture = Tex("swamp/bank/earth"), WallTopTexture = Tex("swamp/bank/earth_top"), WallTileMetres = (8f, 3f),
             },
             [SurfaceType.Mud] = new()
             {
                 Top = new(0.22f, 0.2f, 0.13f), Wall = new(0.16f, 0.14f, 0.09f),
-                TopTextures = [Tex("swamp/mud_field")], WallTexture = Tex("swamp/bank_earth"), WallTopTexture = Tex("swamp/bank_earth_top"), Wetness = 0.4f,
+                TopTextures = [Tex("swamp/wet_mud")], WallTexture = Tex("swamp/bank/earth"), WallTopTexture = Tex("swamp/bank/earth_top"), WallTileMetres = (8f, 3f), Wetness = 0.4f,
             },
             [SurfaceType.Stone] = new()
             {
@@ -166,17 +174,18 @@ public static class RoomThemes
         EdgeStripColor = new(1f, 0.95f, 0.8f, 0.14f),
         EnableCliffBands = false,
         LandmarkStoneColor = new(0.65f, 0.55f, 0.4f),
+        RoomWater = (new(0.11f, 0.43f, 0.48f, 0.97f), new(0.55f, 0.66f, 0.47f, 0.8f)),
         Surfaces = new Dictionary<SurfaceType, MapSurfaceStyle>
         {
             [SurfaceType.Sand] = new()
             {
                 Top = new(0.8f, 0.67f, 0.47f), Wall = new(0.42f, 0.34f, 0.22f),
-                TopTextures = [Tex("desert/sand_field")], WallTexture = Tex("desert/bank_rock"), WallTopTexture = Tex("desert/bank_rock_top"),
+                TopTextures = [Tex("desert/sand_field")], WallTexture = Tex("desert/canyon"), WallTopTexture = Tex("desert/canyon_top"), WallTileMetres = (8f, 3f),
             },
             [SurfaceType.Dirt] = new()
             {
                 Top = new(0.67f, 0.53f, 0.36f), Wall = new(0.42f, 0.34f, 0.22f),
-                TopTextures = [Tex("desert/road_field")], WallTexture = Tex("desert/bank_rock"), WallTopTexture = Tex("desert/bank_rock_top"),
+                TopTextures = [Tex("desert/packed_road")], WallTexture = Tex("desert/canyon"), WallTopTexture = Tex("desert/canyon_top"), WallTileMetres = (8f, 3f),
             },
             [SurfaceType.Stone] = new()
             {
@@ -196,6 +205,7 @@ public static class RoomThemes
     public static readonly MapThemeDefinition Tomb = new()
     {
         BiomeId = "tomb",
+        RoomWater = (new(0.1f, 0.36f, 0.4f, 0.95f), new(0.36f, 0.55f, 0.47f, 0.7f)),
         DisplayName = "Sand tomb",
         TilePx = 64,
         TopGridLineColor = new(0.2f, 0.1f, 0.03f, 0.2f),
@@ -211,7 +221,7 @@ public static class RoomThemes
             [SurfaceType.Stone] = new()
             {
                 Top = new(0.64f, 0.5f, 0.33f), Wall = new(0.6f, 0.47f, 0.3f),
-                TopTextures = [Tex("tomb/floor_field")], CapTextures = [Tex("tomb/cap")], WallTexture = Tex("tomb/block_side"), WallTopTexture = Tex("tomb/frieze"),
+                TopTextures = [Tex("tomb/floor_field")], CapTextures = [Tex("tomb/rock_top")], WallTexture = Tex("tomb/block_side"), WallTopTexture = Tex("tomb/frieze"),
             },
             [SurfaceType.Dirt] = new()
             {

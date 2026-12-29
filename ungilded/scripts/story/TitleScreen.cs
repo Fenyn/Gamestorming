@@ -122,5 +122,5 @@ public partial class TitleScreen : Control
         LoadingScreen.Change(LoadingScene, GetTree(), path, SceneFilePath);
     }
 
-    private void Quit() => GetTree().Quit();
+    private void Quit() => GameExit.Quit(GetTree());
 }

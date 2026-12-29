@@ -35,6 +35,12 @@ public partial class PauseMenu : CanvasLayer
 
     public override void _EnterTree() => Instance = this;
 
+    /// <summary>The window's own close button.</summary>
+    public override void _Notification(int what)
+    {
+        if (what == NotificationWMCloseRequest) GameExit.Settle();
+    }
+
     public override void _ExitTree()
     {
         if (!Visible) return;
@@ -64,7 +70,7 @@ public partial class PauseMenu : CanvasLayer
         GetNode<Button>("%ControlsBack").Pressed += Back;
         _optionsPanel.BackPressed += Back;
         GetNode<Button>("%QuitCancel").Pressed += Back;
-        GetNode<Button>("%QuitConfirm").Pressed += () => GetTree().Quit();
+        GetNode<Button>("%QuitConfirm").Pressed += () => GameExit.Quit(GetTree());
         _abandon.Pressed += () => ShowPage(_abandonConfirm, GetNode<Button>("%AbandonCancel"));
         GetNode<Button>("%AbandonCancel").Pressed += Back;
         GetNode<Button>("%AbandonConfirm").Pressed += () =>
@@ -120,15 +126,15 @@ public partial class PauseMenu : CanvasLayer
 
     public override void _Input(InputEvent e)
     {
-        if (!Visible || ReporterOpen || !e.IsActionPressed(InputNames.UiCancel)) return;
-        if (_main.Visible) Close();
+        if (!Visible || ReporterOpen || !e.IsActionPressed(InputNames.UiCancel) && !e.IsActionPressed(InputNames.PauseMenu)) return;
+        if (_main.Visible || e.IsActionPressed(InputNames.PauseMenu) && !e.IsActionPressed(InputNames.UiCancel)) Close();
         else Back();
         GetViewport().SetInputAsHandled();
     }
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (!e.IsActionPressed(InputNames.UiCancel) || !CanOpen()) return;
+        if (!e.IsActionPressed(InputNames.PauseMenu) || !CanOpen()) return;
         Open();
         GetViewport().SetInputAsHandled();
     }

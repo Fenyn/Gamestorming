@@ -36,7 +36,8 @@ public partial class BoardPlates : Node
 
     public void Refresh()
     {
-        if (Encounter.Session is not { } session) return;
+        // A fight that closes while the player picks a target ends the pick after the board has left the tree.
+        if (!IsInsideTree() || Encounter.Session is not { } session) return;
         int? actor = session.CurrentActor?.UniqueId;
         foreach (var (id, visual) in Board.Units)
         {

@@ -3,6 +3,8 @@ using System.Linq;
 using System.Threading.Tasks;
 using Godot;
 using Ungilded.Audio;
+using Ungilded.Data;
+using Ungilded.Gathering;
 using Ungilded.Story;
 using Ungilded.UI;
 using Ungilded.World;
@@ -19,10 +21,17 @@ public partial class HomesteadMode : Node
     [Export] public FieldSegment Field { get; set; } = null!;
     [Export] public FadeOverlay Fade { get; set; } = null!;
     [Export] public FarmPlots Plots { get; set; } = null!;
+    [Export] public FarmWild Wild { get; set; } = null!;
     [Export] public FarmHands Hands { get; set; } = null!;
     [Export] public DayLight Light { get; set; } = null!;
     [Export] public BuildingSites Sites { get; set; } = null!;
     [Export] public Hardwoods Woods { get; set; } = null!;
+
+    /// <summary>What can be used on each map.</summary>
+    [Export] public HomesteadMap[] Maps { get; set; } = Array.Empty<HomesteadMap>();
+    [Export] public HomesteadMap FarmMap { get; set; } = null!;
+    [Export] public HomesteadMap CampMap { get; set; } = null!;
+    [Export] public HomesteadMap QuarryMap { get; set; } = null!;
 
     /// <summary>The bed on the ground until a house has beds, and where it lies while its first place is built over.</summary>
     [Export] public FarmPlace Bedroll { get; set; } = null!;
@@ -39,7 +48,7 @@ public partial class HomesteadMode : Node
     /// <summary>Where the leader and those with them stand by the camp.</summary>
     [Export] public Node3D[] CampSpots { get; set; } = Array.Empty<Node3D>();
 
-    /// <summary>The end of the west road, in metres of the map. Walking onto it opens the setup screens.</summary>
+    /// <summary>The end of the camp's west road, in metres of the field. Walking onto it opens the setup screens.</summary>
     [Export] public Rect2 WestRoad { get; set; }
     [Export(PropertyHint.File, "*.tscn")] public string ExpeditionPath { get; set; } = "";
     [Export] public PackedScene LoadingScene { get; set; } = null!;
@@ -50,6 +59,19 @@ public partial class HomesteadMode : Node
 
     /// <summary>The settlers of the map who are there only once their hero has joined, by hero id.</summary>
     [Export] public string[] Latecomers { get; set; } = Array.Empty<string>();
+
+    /// <summary>The ways in the party has come by when a map opens: the farm's lane and the camp's west road.</summary>
+    [Export] public string FarmExit { get; set; } = "";
+    [Export] public string CampExit { get; set; } = "";
+
+    /// <summary>The camp as it is painted while its bridge is down and once the project that mends it is done.</summary>
+    [Export] public PackedScene BrokenCamp { get; set; } = null!;
+    [Export] public PackedScene WholeCamp { get; set; } = null!;
+    [Export] public string BridgeProject { get; set; } = "";
+
+    /// <summary>The project the smith moves to, and who the smith is.</summary>
+    [Export] public string SmithyProject { get; set; } = "";
+    [Export] public string Smith { get; set; } = "";
     [Export] public string CollectSound { get; set; } = "";
     [Export] public float FadeSeconds { get; set; } = 0.8f;
     [Export] public float NightSeconds { get; set; } = 0.6f;
@@ -59,9 +81,12 @@ public partial class HomesteadMode : Node
     public HomesteadState State => _store.State;
 
     private (int Day, int Minute) _shown;
+    private string _screen = "";
+    private HomesteadMap? _map;
     private bool _away;
     private bool _asleep;
     private bool _leaving;
+    private bool _bridged;
     private YardArrival _arrival;
     private HomesteadStore _store = null!;
     private BuildingStage? _cart;
@@ -73,9 +98,12 @@ public partial class HomesteadMode : Node
     /// <summary>The field builds in its own ready call, before this node's, so it learns here who walks.</summary>
     public override void _EnterTree()
     {
+        HeroSpriteMap.BeginFarmOutfit(this);
         if (_store != null) return;
         _store = new(DataFile, TripFile, BuildingFile, SaveFile);
         (_arrival, State.Arrival) = (State.Arrival, YardArrival.Camp);
+        (Field.StartScreen, Field.StartExit) = _arrival == YardArrival.Camp ? (FarmMap.Screen, FarmExit) : (CampMap.Screen, CampExit);
+        if (_bridged = BridgeStands) Field.Screens = Field.Screens.Select(scene => scene == BrokenCamp ? WholeCamp : scene).ToArray();
         if (_arrival != YardArrival.Party) return;
         Field.FollowerScene = FollowerScene;
         Field.HeroIds = State.Roster.Party.Select(id => new StringName(id)).ToArray();
@@ -86,7 +114,8 @@ public partial class HomesteadMode : Node
         _kept ??= ResourceLoader.Load<PackedScene>(SceneFilePath);
         State.DayEnded += _store.Save;
         Plots.Draw(State.Farm);
-        Woods.Clear(State.Felled);
+        Wild.Draw(State.Farm);
+        Wild.Taken += Gather;
         Hands.State = State;
         Hud.Open(State, _store.Rules.ItemName);
         Hud.Page.CanOpen = () => !Field.Blocked && !Field.Talking;
@@ -94,23 +123,36 @@ public partial class HomesteadMode : Node
         Hands.Worked += () => Hud.Show(State);
         Hands.CanDry += () => Hud.Toolbar.Alert(State.Pack.Place);
         Hands.Asked += Use;
+        Hands.Caught += fish => Take(fish, 1);
         Hud.Offers.Changed += Raise;
-        Raise();
-        if (_arrival != YardArrival.Road) Stand(CampSpots);
-        if (_arrival == YardArrival.Party)
-            foreach (string id in State.Roster.Party) Field.Leave(SettlerPrefix + id, 0f);
-        foreach (string id in Latecomers.Where(id => !State.Roster.Heroes.Contains(id))) Field.Leave(SettlerPrefix + id, 0f);
+        foreach (var map in Maps)
+            if (map.Spots is { } spots) spots.Taken += Gather;
+        WirePlacing();
+        Arrive();
+        if (_arrival == YardArrival.Party) Stand(CampSpots);
+        else if (_arrival == YardArrival.Camp) Stand(BedSpots);
         Refresh();
         if (State.Roster.Run != null) GoOut();
     }
 
     public override void _Process(double delta)
     {
+        if (Field.ActiveScreen != _screen) Arrive();
         if (_asleep || _away || _leaving || Field.Blocked) return;
         State.Clock.Tick(delta);
         Refresh();
+        if (LoadingScreen.Current == null && State.TakeNews() is { } news) Field.Say(news);
         if (State.Clock.DayOver) _ = Sleep();
         else if (Field.Walker is { } leader && WestRoad.HasPoint(new(leader.GlobalPosition.X, leader.GlobalPosition.Z))) GoOut();
+    }
+
+    /// <summary>A spot gave what it holds, which goes to the stash.</summary>
+    private void Gather(GatherSpot spot, string item, int count) => Take(item, count);
+
+    private void Take(string item, int count)
+    {
+        State.Add(item, count);
+        Field.Say($"{_store.Rules.ItemName(item)} +{count}");
     }
 
     private void Use(FarmPlace place)
@@ -122,10 +164,13 @@ public partial class HomesteadMode : Node
             case FarmPlaceUse.Cook: Hud.Offers.Open(Hud.Books.Kitchen); break;
             case FarmPlaceUse.Trade: Hud.Offers.Open(Hud.Books.Market); break;
             case FarmPlaceUse.Forge: Hud.Offers.Open(Hud.Books.Forge); break;
+            case FarmPlaceUse.Gate: Swing(place); break;
+            case FarmPlaceUse.Chest: OpenChest(place); break;
             case FarmPlaceUse.Fell: _ = Fell(place); break;
             case FarmPlaceUse.Collect when State.Collect(place.Project):
                 if (CollectSound.Length > 0) SoundBoard.Instance?.Play(CollectSound);
                 Sites.ShowWaiting(State.Buildings);
+                Pieces.ShowWaiting();
                 Hud.Show(State);
                 break;
         }
@@ -159,32 +204,6 @@ public partial class HomesteadMode : Node
         }
     }
 
-    /// <summary>Put up what was ordered or finished since the last call.</summary>
-    private void Raise()
-    {
-        if (Sites.NeedsDraw(State.Buildings)) Hands.SetBuilt(Array.Empty<FarmPlace>());
-        Sites.Draw(State.Buildings);
-        Hands.SetBuilt(BuiltPlaces);
-        if (Sites.Covers(Bedroll.GlobalPosition)) Bedroll.GlobalPosition = CampBed.GlobalPosition;
-        Bedroll.Visible = Sites.Beds.Length == 0;
-    }
-
-    private FarmPlace[] BuiltPlaces => Sites.Places.Concat(Woods.Places).Concat(_cart?.Places ?? Array.Empty<FarmPlace>()).ToArray();
-
-    private void ShowCart()
-    {
-        if (State.CartIsHere == (_cart != null)) return;
-        if (_cart != null)
-        {
-            if (Hud.Offers.Visible) return;
-            Hands.SetBuilt(Array.Empty<FarmPlace>());
-            _cart.QueueFree();
-            _cart = null;
-        }
-        else CartSpot.AddChild(_cart = CartScene.Instantiate<BuildingStage>());
-        Hands.SetBuilt(BuiltPlaces);
-    }
-
     /// <summary>Open the setup screens, or the trip that is still under way.</summary>
     private void GoOut()
     {
@@ -211,7 +230,9 @@ public partial class HomesteadMode : Node
     /// <summary>Let game minutes pass at once, as an expedition does. Days end on the way.</summary>
     public void Advance(int minutes)
     {
+        int day = State.Clock.Day;
         State.Advance(minutes);
+        if (State.Clock.Day != day) Wake();
         Refresh();
     }
 
@@ -224,6 +245,8 @@ public partial class HomesteadMode : Node
 
     public override void _ExitTree()
     {
+        HeroSpriteMap.EndOutfit(this);
+        Hands.Finish();
         _store?.Save();
     }
 
@@ -237,8 +260,7 @@ public partial class HomesteadMode : Node
             await Fade.FadeIn(FadeSeconds);
             if (!IsInsideTree()) return;
             State.EndDay();
-            Raise();
-            Stand(Sites.Beds.Length > 0 ? Sites.Beds : Beds);
+            Wake();
             Refresh();
             await ToSignal(GetTree().CreateTimer(NightSeconds, processAlways: false), SceneTreeTimer.SignalName.Timeout);
             if (!IsInsideTree()) return;
@@ -263,6 +285,7 @@ public partial class HomesteadMode : Node
         if (now == _shown) return;
         _shown = now;
         Sites.ShowMinute(State.Clock.Minute);
+        Pieces.Dark = Sites.Dark;
         ShowCart();
         Hud.Show(State);
     }

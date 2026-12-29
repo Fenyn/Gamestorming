@@ -4,6 +4,7 @@ is: its origin is the map's north-west corner, 1 m a tile, +X east, +Z south. Th
 import math
 import os
 
+import draw_farm as farm
 import draw_homestead as home
 
 OUT = os.path.join(home.ROOT, "scenes", "homestead", "buildings")
@@ -95,12 +96,16 @@ def site(name, kind, x, z, w, d, heap, what):
     s.keep(name, what)
 
 
-FARM, KITCHEN, BARN, SMITHY, POST = (22.3, 8.3), (36.4, 8.3), (44.2, 28.2), (44.5, 16.5), (5.7, 18.4)
+# The farmhouse stands on the farm, the smithy in the quarry, the others in the camp.
+BUNKHOUSE = (22.3, 8.3)
+FARM = (BUNKHOUSE[0] + farm.HOUSE_SHIFT[0], BUNKHOUSE[1] + farm.HOUSE_SHIFT[1])
+KITCHEN, SMITHY, POST = (36.4, 8.3), (29.5, 8.5), (5.7, 18.4)
 
 
-def farmhouse(step):
+def farmhouse(step, bunk=False):
+    """The bunkhouse is the same house, with no bed of the player's."""
     s = Stage()
-    x, z = FARM
+    x, z = BUNKHOUSE if bunk else FARM
     house = s.house(f"farmhouse_{step}", x, z, True)
     s.solid("house", x + 4.2, z + 2.7, 8.5, 5.5, 3.0)
     for px in (3.23, 5.17):
@@ -108,8 +113,9 @@ def farmhouse(step):
     s.scene("res://scenes/props/ward_smoke.tscn", "smoke", x + 6.9, z + 1.9, 7.4)
     s.lamp(x + 4.2, 1.7, z + 6.3)
     s.put("*ward/hand_lantern", x + 3.0, z + 6.1, 0.3, y=0.12)
-    s.place("Door", "sleep", "Sleep", round(x + 4.2, 2), round(z + 5.9, 2), 1.3, 2.1, "")
-    s.wake([(x + 4.2, z + 6.6), (x + 5.8, z + 6.9), (x + 2.6, z + 6.9), (x + 6.9, z + 6.5)])
+    if not bunk:
+        s.place("Door", "sleep", "Sleep", round(x + 4.2, 2), round(z + 5.9, 2), 1.3, 2.1, "")
+        s.wake([(round(x + dx, 2), round(z + dz, 2)) for dx, dz in [(4.2, 6.6), (5.8, 6.9), (2.6, 6.9), (6.9, 6.5)]])
     s.put("*ward/barrel_a", x + 7.8, z + 5.95, 0.4)
     s.solid("barrel", x + 7.8, z + 5.95, 0.36, 0, 0.9)
     s.put("*ward/wood_stack", x + 9.0, z + 3.2, ACROSS)
@@ -125,7 +131,7 @@ def farmhouse(step):
         s.bed(["*flowers_mixed"], x - 2.6, z + 5.7, 3, 0.4, 0.2, (0.9, 1.2))
     else:
         s.bed(TALL + FERN, x - 0.5, z + 3, 7, 0.3, 2.4, (0.6, 0.9))
-    s.keep(f"farmhouse_{step}", f"The farmhouse, step {step}.")
+    s.keep("bunkhouse_1" if bunk else f"farmhouse_{step}", "The bunkhouse." if bunk else f"The farmhouse, step {step}.")
 
 
 def kitchen(step):
@@ -219,52 +225,65 @@ def trading_post():
     s.keep("trading_post_1", "The trading post.")
 
 
-def barn():
+def rails(s, ax, az, bx, bz):
+    """Fence from one corner to another."""
+    long, a = math.hypot(bx - ax, bz - az), 0 if az == bz else ACROSS
+    n = max(1, round(long / 1.6))
+    for i in range(n):
+        t = (i + 0.5) / n
+        s.put(HOUSE + "hen_fence", ax + (bx - ax) * t, az + (bz - az) * t, a, (long / n / 1.6, 1, 1))
+    s.solid("fence", (ax + bx) / 2, (az + bz) / 2, long, 0.2, 1.1, a)
+
+
+def coop():
+    """The henhouse in its run, 7 squares by 6, round its own middle. The player puts it anywhere and turns it."""
     s = Stage()
-    x, z = BARN
-    s.house("barn", x, z, True)
-    s.solid("barn", x + 2.6, z + 2.3, 5.3, 4.7, 3.0)
-    s.lamp(x + 2.6, 2.4, z + 5.4)
-    s.house("coop", x + 5.6, z + 2.6, True)
-    s.solid("coop", x + 6.45, z + 3.2, 1.8, 1.3, 1.5)
-    s.put("barn_hay_a", x + 0.4, z + 5.3, 0.3, 0.85)
-    s.solid("hay", x + 0.4, z + 5.3, 0.6, 0, 0.8)
-    s.put("*ward/bucket", x + 4.7, z + 5.1, 0.4)
-    # The run: from the barn's corner round the henhouse, with an open gate on the south side.
-    west, north, east, south, gate = 45.0, 30.3, 51.5, 37.0, (46.3, 47.7)
-    def rails(ax, az, bx, bz):
-        long, a = math.hypot(bx - ax, bz - az), 0 if az == bz else ACROSS
-        n = max(1, round(long / 1.6))
-        for i in range(n):
-            t = (i + 0.5) / n
-            s.put(HOUSE + "hen_fence", ax + (bx - ax) * t, az + (bz - az) * t, a, (long / n / 1.6, 1, 1))
-        s.solid("fence", (ax + bx) / 2, (az + bz) / 2, long, 0.2, 1.1, a)
-    rails(west, 33.0, west, south)
-    rails(west, south, gate[0], south)
-    rails(gate[1], south, east, south)
-    rails(49.6, north, east, north)
-    rails(east, north, east, south)
-    for px, pz in [(west, 33.0), (west, south), (gate[0], south), (gate[1], south), (east, south), (east, north), (49.6, north)]:
+    x, z, west, north, east, south, gate = -2.9, -2.5, -3.4, -2.9, 3.4, 2.9, (-0.7, 0.7)
+    s.put(HOUSE + "coop", x, z, 0.0)
+    s.put(HOUSE + "coop_lit", x, z, 0.0)
+    s.lists["Night"].append(s.last())
+    s.solid("coop", x + 0.95, z + 0.6, 2.1, 1.3, 1.5)
+    rails(s, west, north, east, north)
+    rails(s, west, north, west, south)
+    rails(s, east, north, east, south)
+    rails(s, west, south, gate[0], south)
+    rails(s, gate[1], south, east, south)
+    for px, pz in [(west, north), (east, north), (west, south), (east, south), (gate[0], south), (gate[1], south)]:
         s.put(HOUSE + "hen_post", px, pz, 0.0)
     s.put(HOUSE + "hen_gate", gate[1], south, 1.75)
-    s.put("trough", 50.4, 36.3, 0.05, 0.7)
-    s.solid("trough", 50.4, 36.3, 1.3, 0.5, 0.5)
-    for k, px, pz, a in [("a", 48.6, 34.6, 0.3), ("b", 50.2, 35.4, 1.4), ("a", 46.8, 34.9, 2.0), ("b", 49.6, 33.4, 0.8)]:
+    s.put("trough", 2.4, 2.2, 0.05, 0.7)
+    s.solid("trough", 2.4, 2.2, 1.3, 0.5, 0.5)
+    for k, px, pz, a in [("a", 0.6, 0.6, 0.3), ("b", 2.2, 1.2, 1.4), ("a", -1.6, 1.2, 2.0), ("b", 1.7, -1.3, 0.8)]:
         s.put("yard_straw_" + k, px, pz, a)
-    for hen, px, pz, face, frame in [("hen_brown", 48.0, 34.4, 1, 0), ("hen_white", 49.4, 35.5, -1, 5), ("hen_brown", 50.4, 34.3, -1, 9), ("hen_dark", 47.0, 35.4, 1, 13)]:
+    for hen, px, pz, face, frame in [("hen_brown", 0.2, 0.4, 1, 0), ("hen_white", 1.9, 1.0, -1, 5), ("hen_brown", 2.3, -0.7, -1, 9), ("hen_dark", -1.6, 1.4, 1, 13)]:
         s.scene(f"res://scenes/world/wildlife/{hen}.tscn", hen, px, pz, Facing=f"Vector2({face}, 0)", StartFrame=frame)
     first = len(s.nodes)
-    s.put("*ward/basket_b", 49.55, 32.5, 0.4)
+    s.put("*ward/basket_b", 0.3, -1.6, 0.4)
     for i, (dx, dz) in enumerate([(-0.08, 0.02), (0.07, 0.05), (0.0, -0.07)]):
-        s.put(HOUSE + "egg", 49.55 + dx, 32.5 + dz, 0.5 * i, y=0.2)
+        s.put(HOUSE + "egg", 0.3 + dx, -1.6 + dz, 0.5 * i, y=0.2)
     basket = s.nodes[first].split('"')[1]
     s.ready(first)
-    s.place("Nest", "collect", "Take eggs", 49.55, 32.7, 1.4, 0.9, basket, "barn")
-    s.keep("barn_1", "The barn, the henhouse and its run.")
+    s.place("Nest", "collect", "Take eggs", 0.3, -1.5, 1.4, 0.9, basket, "coop")
+    s.keep("coop_1", "The henhouse and its run, round its own middle.")
+
+
+def coop_works():
+    s = Stage()
+    for px in (-3.4, 0.0, 3.4):
+        for pz in (-2.9, 2.9):
+            s.put(HOUSE + "hen_post", px, pz, 0.0)
+    s.put(HOUSE + "scaffold", -1.9, -1.4, 0.0, 0.8)
+    s.solid("poles", -1.9, -1.4, 2.0, 1.4, 1.4)
+    s.put(HOUSE + "lumber", 1.5, -0.9, 0.2, 0.75)
+    s.solid("lumber", 1.5, -0.9, 2.2, 0.9, 0.6, 0.2)
+    s.put(HOUSE + "cut_stones", -0.4, 1.4, 0.4)
+    s.solid("stones", -0.4, 1.4, 0.9, 0.7, 0.5)
+    s.keep("coop_works", "The henhouse and its run on the day they are being built.")
 
 
 def orchard():
     s = Stage()
+    s.dx, s.dz = farm.ORCHARD_SHIFT
     s.put("*ward/ladder", 10.35, 34.55, -0.5, 1.2)
     s.put("log_pile", 17.9, 34.9, ACROSS, 0.6)
     s.solid("logs", 17.9, 34.9, 1.1, 1.0, 0.7)
@@ -276,12 +295,13 @@ def orchard():
         s.put(HOUSE + "apple", 11.2 + dx, 36.2 + dz, 0.7 * i, y=y)
     basket = s.nodes[first].split('"')[1]
     s.ready(first)
-    s.place("Basket", "collect", "Take apples", 11.2, 36.3, 1.4, 0.9, basket, "orchard")
+    s.place("Basket", "collect", "Take apples", round(11.2 + s.dx, 2), round(36.3 + s.dz, 2), 1.4, 0.9, basket, "orchard")
     s.keep("orchard_1", "The orchard once it is pruned.")
 
 
 def orchard_works():
     s = Stage()
+    s.dx, s.dz = farm.ORCHARD_SHIFT
     s.put("*ward/ladder", 10.35, 34.55, -0.5, 1.2)
     for x, z, a, q in [(11.6, 35.4, 0.4, 0.7), (8.6, 36.0, 1.9, 0.6), (14.4, 34.4, 2.8, 0.7)]:
         s.put("driftwood", x, z, a, q)
@@ -290,26 +310,20 @@ def orchard_works():
     s.keep("orchard_works", "The orchard while it is being pruned.")
 
 
-def field_2(done):
+def bridge(done):
+    """The camp's bridge on the east road. The deck is the map's own (h1_homestead_bridge.txt)."""
     s = Stage()
-    x, z, w, d = home.FIELDS[1]
     if done:
-        for i in range(4):
-            fx = x + 1.3 + i * 2.45
-            s.put("fence_" + "ab"[i % 2], fx, z + d + 0.35, 0)
-            s.solid("fence", fx, z + d + 0.35, 2.1, 0.25, 1.0)
-        s.put("fence_b", x + w + 0.65, z + 5.2, ACROSS)
-        s.solid("fence", x + w + 0.65, z + 5.2, 2.1, 0.25, 1.0, ACROSS)
-        s.keep("field_2_1", "The fences of the second field.")
+        for z in (24.88, 28.12):
+            s.put("wood_rail", 54.5, z, 0.0)
+            s.solid("rail", 54.5, z, 4.2, 0.2, 1.2)
+        s.keep("bridge_1", "The rails of the mended bridge.")
         return
-    s.put(HOUSE + "lumber", x + 0.6, z + 0.5, 0.1)
-    s.solid("lumber", x + 1.9, z + 1.0, 2.7, 1.1, 0.8, 0.1)
-    s.put("log_pile", x + 8.2, z + 2.2, 0.3, 0.8)
-    s.solid("logs", x + 8.2, z + 2.2, 1.4, 1.5, 0.8, 0.3)
-    s.put("*sewer/shovel", x + 4.4, z + 1.6, 0.6, tilt=(0.0, 0.28))
-    for i in range(3):
-        s.put("driftwood", x + 4.2 + i * 1.3, z + 4.0 + 0.4 * (i % 2), 0.8 * i, 0.6)
-    s.keep("field_2_works", "The second field while it is being cleared.")
+    s.put(HOUSE + "lumber", 49.4, 23.2, 0.12)
+    s.solid("lumber", 50.7, 23.7, 2.7, 1.1, 0.8, 0.12)
+    s.put("*rooms/toolbox", 51.6, 25.2, 0.5)
+    s.put("*ward/rope_coil", 51.7, 27.6, 0.0)
+    s.keep("bridge_works", "The timber for the bridge.")
 
 
 def small_works(name, x, z, what):
@@ -341,23 +355,25 @@ def cart():
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    site("farmhouse_works", "farmhouse", *FARM, 8.4, 5.4, (24.0, 16.0), "The farmhouse half built.")
+    site("farmhouse_works", "farmhouse", *FARM, 8.4, 5.4, (47.0, 13.6), "The farmhouse half built.")
+    site("bunkhouse_works", "farmhouse", *BUNKHOUSE, 8.4, 5.4, (24.0, 16.0), "The bunkhouse half built.")
     site("kitchen_works", "kitchen", *KITCHEN, 6.2, 5.4, (37.6, 15.9), "The kitchen half built.")
-    site("barn_works", "barn", *BARN, 5.2, 4.6, (45.4, 34.8), "The barn half built.")
-    site("smithy_works", "smithy", *SMITHY, 6.0, 3.4, (45.0, 21.5), "The smithy half built.")
+    site("smithy_works", "smithy", *SMITHY, 6.0, 3.4, (30.0, 13.5), "The smithy half built.")
     site("trading_post_works", "trading_post", *POST, 7.6, 4.4, (14.4, 21.2), "The trading post half built.")
     small_works("farmhouse_wing_works", FARM[0] - 2.8, FARM[1] + 3.6, "The poles for the farmhouse's wing.")
     small_works("kitchen_oven_works", KITCHEN[0] + 6.6, KITCHEN[1] + 4.0, "The poles for the kitchen's oven.")
     for step in (1, 2):
         farmhouse(step)
         kitchen(step)
-    barn()
+    farmhouse(1, bunk=True)
     smithy()
     trading_post()
     orchard()
     orchard_works()
-    field_2(True)
-    field_2(False)
+    coop()
+    coop_works()
+    bridge(True)
+    bridge(False)
     cart()
 
 

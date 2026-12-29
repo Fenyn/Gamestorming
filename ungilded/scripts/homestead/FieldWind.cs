@@ -17,9 +17,15 @@ public partial class FieldWind : Node
     [Export] public float Grass { get; set; } = 0.12f;
     [Export] public float Trees { get; set; } = 0.012f;
 
-    public override void _Ready() => Field.Ready += Blow;
+    private string _screen = "";
 
-    private void Blow() => Bend(Field, false);
+    /// <summary>Each map is built when the party comes to it.</summary>
+    public override void _Process(double delta)
+    {
+        if (Field.ActiveScreen == _screen) return;
+        _screen = Field.ActiveScreen;
+        Bend(Field, false);
+    }
 
     private void Bend(Node node, bool tree)
     {

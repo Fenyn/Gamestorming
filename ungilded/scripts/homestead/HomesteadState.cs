@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Ungilded.Freeplay;
+using Ungilded.Gathering;
 
 namespace Ungilded.Homestead;
 
@@ -10,14 +11,13 @@ namespace Ungilded.Homestead;
 public sealed partial class HomesteadState
 {
     private readonly Dictionary<string, int> _items = new();
-    private readonly TripRules _trips;
 
     public HomesteadState(FarmData data, TripRules trips, BuildingData buildings)
     {
         Data = data;
-        _trips = trips;
         Buildings = new Buildings(buildings);
         Roster = HomeRoster.NewProgress(trips);
+        Heroes.Buildings = Buildings.States.Keys.ToHashSet();
         Clock = new DayClock(data.Clock);
         Farm = new Farm(data);
         Gold = data.StartGold;
@@ -30,6 +30,9 @@ public sealed partial class HomesteadState
 
     public FarmData Data { get; }
     public DayClock Clock { get; }
+
+    /// <summary>The spots of the maps that are used up.</summary>
+    public GatherLedger Gathered { get; } = new();
     public Farm Farm { get; }
     public int Gold { get; private set; }
 
@@ -81,44 +84,50 @@ public sealed partial class HomesteadState
 
     public void EndDay()
     {
-        Farm.EndDay();
+        Farm.EndDay(Clock.Day);
         FinishBuildings();
         Clock.StartNextDay();
+        Gathered.Sweep(Clock.Day);
         DayEnded?.Invoke();
     }
 
     public void FillCan() => Water = Data.CanSquares;
 
-    /// <summary>What the held item does at the square. A ripe crop comes off with anything in hand.</summary>
-    public FarmAction ActionAt(FarmSquare square)
+    /// <summary>What the held item does at a square of the farm. A ripe crop comes off with anything in hand.</summary>
+    public FarmAction ActionAt(int x, int y)
     {
-        if (Farm.IsRipe(square)) return FarmAction.Harvest;
-        if (Data.Tool(Pack.Held) is { } tool) return Farm.ActionOf(tool, square);
-        return HeldSeed != null && square is { Ground: SquareGround.Tilled, Crop: null } ? FarmAction.Sow : FarmAction.None;
+        var square = Farm.At(x, y);
+        if (square != null && Farm.IsRipe(square)) return FarmAction.Harvest;
+        if (Data.Tool(Pack.Held) is { } tool) return Farm.ActionOf(tool, x, y) is var action && action == FarmAction.Fill && Water == Data.CanSquares ? FarmAction.None : action;
+        return HeldSeed != null && square is { Crop: null } ? FarmAction.Sow : FarmAction.None;
     }
 
     private CropData? HeldSeed => Data.Crops.FirstOrDefault(crop => crop.Seed == Pack.Held);
 
+    /// <summary>True when <see cref="Work"/> would do something at the square.</summary>
+    public bool CanWork(int x, int y) => ActionAt(x, y) is not FarmAction.None and var action && (action != FarmAction.Water || Water > 0);
+
     /// <summary>Use the held item on the square. False when it does nothing there or the can is empty.</summary>
-    public bool Work(FarmSquare square)
+    public bool Work(int x, int y)
     {
-        switch (ActionAt(square))
+        var square = Farm.At(x, y);
+        switch (ActionAt(x, y))
         {
-            case FarmAction.Clear:
-                Farm.Clear(square);
-                return true;
             case FarmAction.Till:
-                Farm.Till(square);
+                Farm.Till(x, y);
+                return true;
+            case FarmAction.Fill:
+                FillCan();
                 return true;
             case FarmAction.Sow when HeldSeed is { } crop:
-                Farm.Sow(square, crop);
+                Farm.Sow(square!, crop);
                 Add(crop.Seed, -1);
                 return true;
             case FarmAction.Water when Water > 0:
                 Water--;
-                Farm.Water(square);
+                Farm.Water(square!);
                 return true;
-            case FarmAction.Harvest when Farm.Harvest(square) is { } ripe:
+            case FarmAction.Harvest when Farm.Harvest(square!) is { } ripe:
                 Add(ripe.Id, ripe.Harvest);
                 return true;
             default:
@@ -126,7 +135,8 @@ public sealed partial class HomesteadState
         }
     }
 
-    private void Tidy() => Pack.Tidy(Data.PackKinds, Count);
+    /// <summary>An item in a chest needs no slot in the pack.</summary>
+    private void Tidy() => Pack.Tidy(Data.PackKinds.Except(Farm.Layout.TidyChests(Count)), Count, id => Data.Tool(id) != null);
 
     public HomesteadSave ToSave() => new()
     {
@@ -138,17 +148,37 @@ public sealed partial class HomesteadState
         PackRow = Pack.Row,
         HeldSlot = Pack.Place,
         Items = new(_items),
-        OpenFields = Farm.OpenFields.ToList(),
-        SelfWateringFields = Farm.SelfWateringFields.ToList(),
-        Squares = Farm.Squares.ToList(),
+        Wild = Farm.WildRows(),
+        Tilled = Farm.Tilled.ToList(),
+        Placed = Farm.Layout.Things.ToList(),
         Buildings = new(Buildings.States),
         Meal = Meal,
         MealDay = MealDay,
         Felled = _felled.ToList(),
+        News = _news.ToList(),
+        Longest = new(_longest),
+        Gathered = Gathered.Gone.ToDictionary(map => map.Key, map => new Dictionary<string, int>(map.Value)),
         Roster = Roster,
         TripMinutes = _tripMinutes,
         Arrival = Arrival,
     };
+
+    /// <summary>What the player paid for the parts of the first farm that are gone, and what grew on its fields.</summary>
+    private void GiveBack(HomesteadSave save)
+    {
+        foreach (var (project, price) in Buildings.Data.Gone)
+        {
+            if (!save.Buildings.Remove(project, out var gone) || gone is { Stage: 0, Underway: false }) continue;
+            Earn(price.Gold);
+            foreach (var (item, count) in price.Cost) Add(item, count);
+        }
+        foreach (var square in save.Squares ?? new())
+            if (Data.Crop(square.Crop) is { } crop)
+            {
+                bool ripe = square.Grown >= crop.WateredDays;
+                Add(ripe ? crop.Id : crop.Seed, ripe ? crop.Harvest : 1);
+            }
+    }
 
     public void Restore(HomesteadSave save)
     {
@@ -160,19 +190,37 @@ public sealed partial class HomesteadState
         // A file from before the backpack has no tools.
         if (save.Slots == null)
             foreach (var tool in Data.Tools.Where(tool => !tool.Made)) _items[tool.Id] = 1;
-        Pack.Restore(save.Slots ?? new(), Data.PackKinds, save.PackRow, save.HeldSlot);
+        // The chests come first, because what is in them gets no slot in the pack.
+        bool farmed = save.Version >= HomesteadSave.FarmVersion;
+        if (farmed) Farm.Restore(save.Wild, save.Tilled);
+        var homeless = Farm.Layout.Restore(farmed ? save.Placed : []);
+        Pack.Restore(save.Slots ?? new(), Data.PackKinds.Except(Farm.Layout.TidyChests(Count)).ToList(), save.PackRow, save.HeldSlot);
         Tidy();
+        foreach (var thing in homeless) GiveBack(thing);
+        // Before version 5 the house stood where the bunkhouse stands now, and the farm was another place.
+        if (!farmed && save.Buildings.Remove("farmhouse", out var house))
+        {
+            // The bunkhouse has one step, so the house's second is paid back.
+            if (house.Stage > 1 || house is { Stage: 1, Underway: true }) save.Buildings["farmhouse_2"] = house;
+            save.Buildings["bunkhouse"] = house.Stage > 0 ? new BuildingState { Stage = 1 } : house;
+        }
+        if (!farmed) GiveBack(save);
         Buildings.Restore(save.Buildings);
         (Meal, MealDay) = (save.Meal, save.MealDay);
         _felled.Clear();
         _felled.UnionWith(save.Felled);
-        Farm.Restore(save.OpenFields, save.SelfWateringFields, save.Squares);
+        Gathered.Restore(save.Gathered);
+        _longest = new(save.Longest);
         if (save.Roster is { } roster)
         {
             roster.Home ??= new();
             FreeplaySave.Mend(roster);
             Roster = roster;
+            Heroes.Buildings = Buildings.States.Keys.ToHashSet();
         }
+        if (Roster.Stories.Contains(Buildings.Data.Hardwoods.Story)) _felled.UnionWith(Buildings.Data.Hardwoods.Trees);
+        _news.Clear();
+        _news.AddRange(save.News);
         (_tripMinutes, Arrival) = (save.TripMinutes, save.Arrival);
         // The game closed while the day was ending.
         if (Clock.DayOver) EndDay();

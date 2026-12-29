@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+; A chest that holds items.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="Script" path="res://scripts/homestead/FarmPlace.cs" id="place"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/strongbox.res" id="chest"]
+
+[sub_resource type="BoxShape3D" id="box"]
+size = Vector3(0.85, 0.7, 0.6)
+
+[node name="Chest" type="Node3D" node_paths=PackedStringArray("Places")]
+script = ExtResource("stage")
+Places = [NodePath("Lid")]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.15, 0, 0.0, 0, 1.15, 0, -0.0, 0, 1.15, 0, 0, 0)
+mesh = ExtResource("chest")
+
+[node name="Body" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.35, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+shape = SubResource("box")
+
+[node name="Lid" type="Node3D" parent="." node_paths=PackedStringArray("Things")]
+script = ExtResource("place")
+Use = 9
+Verb = "Open"
+Reach = 1.25
+WordHeight = 1.0
+Things = [NodePath("../Model")]

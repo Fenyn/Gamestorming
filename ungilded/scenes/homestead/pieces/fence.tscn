@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+; One square of fence: a post, and a rail to each side where the fence goes on.
+
+[ext_resource type="Script" path="res://scripts/homestead/FarmPiece.cs" id="piece"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/hen_post.res" id="post"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/yard_rail.res" id="rail"]
+
+[sub_resource type="BoxShape3D" id="post_box"]
+size = Vector3(0.2, 1.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="rail_box"]
+size = Vector3(0.5, 1.1, 0.2)
+
+[node name="Fence" type="Node3D" node_paths=PackedStringArray("Sides")]
+script = ExtResource("piece")
+Sides = [NodePath("North"), NodePath("East"), NodePath("South"), NodePath("West")]
+
+[node name="Post" type="MeshInstance3D" parent="."]
+mesh = ExtResource("post")
+
+[node name="Body" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.55, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+shape = SubResource("post_box")
+
+[node name="North" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, 1.0, 0, 1, 0, -1.0, 0, 0.0, 0, 0, 0)
+
+[node name="Rail" type="MeshInstance3D" parent="North"]
+mesh = ExtResource("rail")
+
+[node name="Body" type="StaticBody3D" parent="North"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.25, 0.55, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="North/Body"]
+shape = SubResource("rail_box")
+
+[node name="East" type="Node3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0, 0)
+
+[node name="Rail" type="MeshInstance3D" parent="East"]
+mesh = ExtResource("rail")
+
+[node name="Body" type="StaticBody3D" parent="East"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.25, 0.55, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="East/Body"]
+shape = SubResource("rail_box")
+
+[node name="South" type="Node3D" parent="."]
+transform = Transform3D(0.0, 0, -1.0, 0, 1, 0, 1.0, 0, 0.0, 0, 0, 0)
+
+[node name="Rail" type="MeshInstance3D" parent="South"]
+mesh = ExtResource("rail")
+
+[node name="Body" type="StaticBody3D" parent="South"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.25, 0.55, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="South/Body"]
+shape = SubResource("rail_box")
+
+[node name="West" type="Node3D" parent="."]
+transform = Transform3D(-1.0, 0, 0.0, 0, 1, 0, -0.0, 0, -1.0, 0, 0, 0)
+
+[node name="Rail" type="MeshInstance3D" parent="West"]
+mesh = ExtResource("rail")
+
+[node name="Body" type="StaticBody3D" parent="West"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.25, 0.55, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="West/Body"]
+shape = SubResource("rail_box")

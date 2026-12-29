@@ -8,7 +8,7 @@ using Ungilded.UI;
 namespace Ungilded.Homestead;
 
 /// <summary>The backpack on the menu key. The first row is the toolbar. An item goes to another slot by a drag, or by a press on it
-/// and one on the slot; the two change places. The game stands still while the page is open.</summary>
+/// and one on the slot; the two change places. At a chest its slots are there too. The game stands still while the page is open.</summary>
 public partial class BackpackPage : CanvasLayer
 {
     [Export] public PackedScene SlotScene { get; set; } = null!;
@@ -26,6 +26,7 @@ public partial class BackpackPage : CanvasLayer
 
     private readonly List<ItemSlot> _slots = new();
     private Backpack _pack = null!;
+    private string?[]? _chest;
     private PackView _view = null!;
     private TextureRect _lifted = null!;
     private Label _name = null!;
@@ -51,22 +52,43 @@ public partial class BackpackPage : CanvasLayer
     public void Set(Backpack pack, PackView view)
     {
         (_pack, _view) = (pack, view);
-        for (int i = 0; i < pack.Slots.Count; i++)
-        {
-            int index = i;
-            var slot = SlotScene.Instantiate<ItemSlot>();
-            slot.FocusMode = Control.FocusModeEnum.All;
-            GetNode<Control>(i < Backpack.RowSlots ? "%TopRow" : "%OtherRows").AddChild(slot);
-            slot.Pressed += () => Press(index);
-            slot.MouseEntered += slot.GrabFocus;
-            slot.FocusEntered += () => Light(index);
-            _slots.Add(slot);
-        }
+        for (int i = 0; i < pack.Slots.Count; i++) AddSlot(i < Backpack.RowSlots ? "%TopRow" : "%OtherRows");
     }
 
-    public void Open()
+    private void AddSlot(string row)
+    {
+        int index = _slots.Count;
+        var slot = SlotScene.Instantiate<ItemSlot>();
+        slot.FocusMode = Control.FocusModeEnum.All;
+        GetNode<Control>(row).AddChild(slot);
+        slot.Pressed += () => Press(index);
+        slot.MouseEntered += slot.GrabFocus;
+        slot.FocusEntered += () => Light(index);
+        _slots.Add(slot);
+    }
+
+    /// <summary>The slots after the backpack's are the chest's.</summary>
+    private string? ItemAt(int index) => index < _pack.Slots.Count ? _pack.Slots[index] : _chest?[index - _pack.Slots.Count];
+
+    private void SetItem(int index, string? item)
+    {
+        if (index < _pack.Slots.Count) _pack.Set(index, item);
+        else _chest![index - _pack.Slots.Count] = item;
+    }
+
+    /// <param name="chest">The slots of the chest the party stands at, or null for the backpack alone.</param>
+    public void Open(string?[]? chest = null)
     {
         if (Visible) return;
+        _chest = chest;
+        while (_slots.Count > _pack.Slots.Count)
+        {
+            _slots[^1].Free();
+            _slots.RemoveAt(_slots.Count - 1);
+        }
+        for (int i = 0; i < (chest?.Length ?? 0); i++) AddSlot("%ChestRow");
+        GetNode<Control>("%ChestPart").Visible = chest != null;
+        GetNode<Control>("%GameMenu").Visible = chest == null;
         ModalStack.Instance?.Push(this);
         GetTree().Paused = true;
         Show();
@@ -78,7 +100,7 @@ public partial class BackpackPage : CanvasLayer
     public void Close()
     {
         if (!Visible) return;
-        _from = null;
+        (_from, _lit) = (null, 0);
         Hide();
         GetTree().Paused = false;
         ModalStack.Instance?.Pop(this);
@@ -108,7 +130,7 @@ public partial class BackpackPage : CanvasLayer
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (Visible || !IsMenuKey(e) || GetTree().Paused || ModalStack.Instance?.IsOpen == true || !CanOpen()) return;
+        if (Visible || !IsMenuKey(e) || e is InputEventJoypadButton && !e.IsActionPressed(InputNames.FarmPack) || GetTree().Paused || ModalStack.Instance?.IsOpen == true || !CanOpen()) return;
         Open();
         GetViewport().SetInputAsHandled();
     }
@@ -129,11 +151,13 @@ public partial class BackpackPage : CanvasLayer
             _from = null;
             if (from != index)
             {
-                _pack.Swap(from, index);
+                string? moved = ItemAt(from);
+                SetItem(from, ItemAt(index));
+                SetItem(index, moved);
                 Changed?.Invoke();
             }
         }
-        else if (_pack.Slots[index] != null) _from = index;
+        else if (ItemAt(index) != null) _from = index;
         Refresh();
     }
 
@@ -147,11 +171,11 @@ public partial class BackpackPage : CanvasLayer
     {
         for (int i = 0; i < _slots.Count; i++)
         {
-            _slots[i].Show(_view.Of(_pack.Slots[i]));
+            _slots[i].Show(_view.Of(ItemAt(i)));
             _slots[i].Lit = i == _lit;
             _slots[i].Lifted = i == _from;
         }
-        string? shown = _pack.Slots[_from ?? _lit];
+        string? shown = ItemAt(_from ?? _lit);
         _name.Text = _view.NameOf(shown);
         _lifted.Visible = _from != null;
         _lifted.Texture = _view.Of(shown).Icon;

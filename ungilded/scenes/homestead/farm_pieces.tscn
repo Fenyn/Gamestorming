@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+; What the player puts on the farm. What it costs is in assets/homestead/farm.json.
+
+[ext_resource type="Script" path="res://scripts/homestead/FarmPieces.cs" id="pieces"]
+[ext_resource type="Script" path="res://scripts/homestead/PieceLook.cs" id="look"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/coop_1.tscn" id="coop_1"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/coop_works.tscn" id="coop_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/pieces/fence.tscn" id="fence"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/pieces/gate.tscn" id="gate"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/pieces/path_a.tscn" id="path_a"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/pieces/path_b.tscn" id="path_b"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/pieces/path_c.tscn" id="path_c"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/pieces/chest.tscn" id="chest"]
+
+[sub_resource type="Resource" id="look_coop"]
+script = ExtResource("look")
+Kind = "coop"
+Scenes = Array[PackedScene]([ExtResource("coop_1")])
+Works = ExtResource("coop_works")
+
+[sub_resource type="Resource" id="look_fence"]
+script = ExtResource("look")
+Kind = "fence"
+Scenes = Array[PackedScene]([ExtResource("fence")])
+
+[sub_resource type="Resource" id="look_gate"]
+script = ExtResource("look")
+Kind = "gate"
+Scenes = Array[PackedScene]([ExtResource("gate")])
+
+[sub_resource type="Resource" id="look_path"]
+script = ExtResource("look")
+Kind = "path"
+Scenes = Array[PackedScene]([ExtResource("path_a"), ExtResource("path_b"), ExtResource("path_c")])
+
+[sub_resource type="Resource" id="look_chest"]
+script = ExtResource("look")
+Kind = "chest"
+Scenes = Array[PackedScene]([ExtResource("chest")])
+
+[node name="FarmPieces" type="Node3D"]
+script = ExtResource("pieces")
+Looks = Array[ExtResource("look")]([SubResource("look_coop"), SubResource("look_fence"), SubResource("look_gate"), SubResource("look_path"), SubResource("look_chest")])

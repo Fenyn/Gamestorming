@@ -6,7 +6,7 @@ using Ungilded.World;
 
 namespace Ungilded.Homestead;
 
-/// <summary>Puts the buildings on the map as far as they are built, in place of the ruins and the growth.</summary>
+/// <summary>Puts the buildings on the map the party is on as far as they are built, in place of the ruins and the growth.</summary>
 public partial class BuildingSites : Node
 {
     /// <summary>The godot group of the parts of the map a building can clear away.</summary>
@@ -26,20 +26,32 @@ public partial class BuildingSites : Node
     private readonly Dictionary<BuildingSite, List<BuildingStage>> _standing = new();
     private bool? _dark;
 
+    /// <summary>The lamps are lit.</summary>
+    public bool Dark => _dark == true;
+
     public IEnumerable<FarmPlace> Places => _standing.Values.SelectMany(s => s).SelectMany(s => s.Places);
 
     /// <summary>The beds of a finished house, or none.</summary>
     public Node3D[] Beds => _standing.Values.SelectMany(s => s).Select(s => s.Beds).FirstOrDefault(b => b.Length > 0) ?? Array.Empty<Node3D>();
 
     /// <summary>Whether a building or its scaffold stands here.</summary>
-    public bool Covers(Vector3 at) => _drawn.Any(d => d.Value != default && d.Key.Holds(at));
+    public bool Covers(Vector3 at) => _drawn.Any(d => d.Value != default && d.Key.Holds(Ground.ToLocal(at)));
 
-    public bool NeedsDraw(Buildings buildings) => Sites.Any(site => _drawn.GetValueOrDefault(site) != Now(site, buildings));
+    /// <summary>The map that was drawn is gone, and the buildings on it with it.</summary>
+    public void Forget()
+    {
+        _drawn.Clear();
+        _standing.Clear();
+    }
+
+    private IEnumerable<BuildingSite> Here => Sites.Where(site => site.Screen == Field.ActiveScreen);
+
+    public bool NeedsDraw(Buildings buildings) => Here.Any(site => _drawn.GetValueOrDefault(site) != Now(site, buildings));
 
     public void Draw(Buildings buildings)
     {
         bool changed = false;
-        foreach (var site in Sites)
+        foreach (var site in Here)
         {
             var now = Now(site, buildings);
             if (_drawn.GetValueOrDefault(site) == now) continue;
@@ -51,7 +63,7 @@ public partial class BuildingSites : Node
             foreach (var stage in _standing[site])
             {
                 Ground.AddChild(stage);
-                stage.Dark = _dark == true;
+                stage.Dark = Dark;
             }
             changed = true;
         }
@@ -75,7 +87,8 @@ public partial class BuildingSites : Node
 
     private static (int Stage, bool Underway) Now(BuildingSite site, Buildings buildings) => (buildings[site.Project].Stage, buildings[site.Project].Underway);
 
-    private IEnumerable<Node3D> Parts => GetTree().GetNodesInGroup(YardPart).OfType<Node3D>();
+    /// <summary>The parts of the map that stands.</summary>
+    public IEnumerable<Node3D> Parts => GetTree().GetNodesInGroup(YardPart).OfType<Node3D>();
 
     /// <summary>The map's own things, so the field finds the houses among them and opens them round whoever they hide.</summary>
     private Node3D Ground => Parts.First().GetParent<Node3D>();

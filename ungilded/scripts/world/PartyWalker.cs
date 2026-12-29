@@ -102,6 +102,19 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
         }
     }
 
+    /// <summary>While true the body stands where it is but still takes the walk keys the moment this ends.</summary>
+    public bool Planted
+    {
+        get => _planted;
+        set
+        {
+            if (value && !_planted) SetMoving(false, 0f);
+            _planted = value;
+        }
+    }
+
+    private bool _planted;
+
     public bool IsMoving { get; private set; }
 
     /// <summary>Ground speed made in the last physics frame, metres per second; 0 when still.</summary>
@@ -169,9 +182,9 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
         }
         if (Coasting) CoastStep((float)delta);
         if (Frozen) return;
-        var direction = MoveDirection();
+        var direction = Planted ? Vector3.Zero : MoveDirection();
         bool held = DebugMove != null ? DebugRunHeld : Input.IsActionPressed(InputNames.Run);
-        float speed = held == HoldToWalk ? WalkSpeed : RunSpeed;
+        float speed = held == HoldToWalk || LightTilt ? WalkSpeed : RunSpeed;
         var before = GlobalPosition;
         Velocity = direction * speed;
         var wanted = Velocity;
@@ -189,6 +202,12 @@ public partial class PartyWalker : CharacterBody3D, IFollowFacing
         // The ground speed actually made, so a body pushing into a wall counts as still.
         Speed = new Vector2(after.X - before.X, after.Z - before.Z).Length() / (float)delta;
     }
+
+    /// <summary>The stick is pushed only part of the way.</summary>
+    private static bool LightTilt => Devices.InputDevice.PadActive
+        && Input.GetVector(InputNames.WalkLeft, InputNames.WalkRight, InputNames.WalkUp, InputNames.WalkDown).Length() < FullTilt;
+
+    private const float FullTilt = 0.6f;
 
     private void Stride(Vector2 way, float delta)
     {

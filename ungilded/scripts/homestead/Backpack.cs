@@ -35,6 +35,9 @@ public sealed class Backpack
 
     public void Swap(int from, int to) => (_slots[from], _slots[to]) = (_slots[to], _slots[from]);
 
+    /// <summary>Put an item in a slot, or empty it.</summary>
+    public void Set(int slot, string? item) => _slots[slot] = item;
+
     /// <summary>Put an item in the slot of another. Does nothing when that one has no slot.</summary>
     public void Replace(string old, string item)
     {
@@ -42,16 +45,17 @@ public sealed class Backpack
         if (slot >= 0) _slots[slot] = item;
     }
 
-    /// <summary>Empty the slots of items that are gone and give those without one the first free slot. An item that finds none is in
-    /// the stash until a slot is free.</summary>
-    /// <param name="kinds">The items that belong in the pack, in the order they get slots.</param>
-    public void Tidy(IEnumerable<string> kinds, Func<string, int> count)
+    /// <summary>Empty the slots of items that are gone and give those without one the first free slot. A tool that finds none
+    /// takes the last slot that holds a good. A good without a slot is in the stash until one is free.</summary>
+    /// <param name="kinds">The items that belong in the pack, in the order they get slots, tools first.</param>
+    public void Tidy(IEnumerable<string> kinds, Func<string, int> count, Func<string, bool> isTool)
     {
         for (int i = 0; i < _slots.Length; i++)
             if (_slots[i] is { } item && count(item) == 0) _slots[i] = null;
         foreach (string item in kinds.Where(item => count(item) > 0 && !_slots.Contains(item)))
         {
             int free = Array.IndexOf(_slots, null);
+            if (free < 0 && isTool(item)) free = Array.FindLastIndex(_slots, held => !isTool(held!));
             if (free < 0) return;
             _slots[free] = item;
         }

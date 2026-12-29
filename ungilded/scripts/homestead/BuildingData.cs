@@ -13,10 +13,8 @@ public sealed record YieldData(string Item, int Count, int Days, int Most);
 /// <summary>One step of a building.</summary>
 /// <param name="Cost">Items by id.</param>
 /// <param name="Beds">Heroes who have a bed once it stands. 0 changes nothing.</param>
-/// <param name="Waters">Fields that water themselves from then on.</param>
-/// <param name="Opens">Fields it opens.</param>
-public sealed record StageData(string Does, IReadOnlyDictionary<string, int> Cost, int Gold = 0, int Beds = 0, string[]? Waters = null, string[]? Opens = null,
-    YieldData? Yield = null);
+/// <param name="Held">Not for sale yet. One that a save already has stays.</param>
+public sealed record StageData(string Does, IReadOnlyDictionary<string, int> Cost, int Gold = 0, int Beds = 0, YieldData? Yield = null, bool Held = false);
 
 /// <param name="Story">The story id that puts it on the planning board, or null for one that is there from the start.</param>
 public sealed record ProjectData(string Id, string Name, IReadOnlyList<StageData> Stages, string? Story = null);
@@ -42,7 +40,7 @@ public sealed record ShopData(string Project, IReadOnlyDictionary<string, int> B
 /// <param name="Replaces">The tool whose slot it takes, or null.</param>
 public sealed record CraftData(string Id, string Does, int Stage, IReadOnlyDictionary<string, int> Cost, int Gold = 0, string? Replaces = null);
 
-/// <summary>The trees over the north path.</summary>
+/// <summary>What lies over the north path.</summary>
 /// <param name="Trees">Their ids, which are the names of their groups on the map.</param>
 /// <param name="Gives">What one tree leaves.</param>
 /// <param name="Story">The story id that opens once all are down.</param>
@@ -54,11 +52,14 @@ public sealed record CartData(int FirstDay, int EveryDays, int From, int To, IRe
     public bool IsHere(int day, int minute) => day >= FirstDay && (day - FirstDay) % EveryDays == 0 && minute >= From && minute < To;
 }
 
+public sealed record PriceData(IReadOnlyDictionary<string, int> Cost, int Gold = 0);
+
 /// <summary>What can be built, what it costs and what it does. Read from one JSON file.</summary>
 /// <param name="Kitchen">The project whose steps the meals need.</param>
 /// <param name="Forge">The project whose steps the crafts need.</param>
+/// <param name="Gone">What projects of an older farm cost, to pay back when its save is opened.</param>
 public sealed record BuildingData(IReadOnlyList<ProjectData> Projects, string Kitchen, IReadOnlyList<MealData> Meals, CartData Cart, ShopData Shop,
-    string Forge, IReadOnlyList<CraftData> Crafts, HardwoodData Hardwoods)
+    string Forge, IReadOnlyList<CraftData> Crafts, HardwoodData Hardwoods, IReadOnlyDictionary<string, PriceData> Gone)
 {
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase };
 

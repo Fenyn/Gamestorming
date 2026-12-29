@@ -22,6 +22,7 @@ script = ExtResource("page")
 RowScene = ExtResource("row")
 PickCaption = "Pick"
 CloseCaption = "Close"
+MostHeight = 800.0
 
 [node name="Root" type="Control" parent="."]
 layout_mode = 3
@@ -81,9 +82,16 @@ theme_override_constants/margin_top = 16
 theme_override_constants/margin_right = 16
 theme_override_constants/margin_bottom = 16
 
-[node name="Rows" type="VBoxContainer" parent="Root/Middle/Page/Panel/Margin"]
+[node name="Scroll" type="ScrollContainer" parent="Root/Middle/Page/Panel/Margin"]
 unique_name_in_owner = true
 layout_mode = 2
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Rows" type="VBoxContainer" parent="Root/Middle/Page/Panel/Margin/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
 [node name="Foot" type="HBoxContainer" parent="Root/Middle/Page"]

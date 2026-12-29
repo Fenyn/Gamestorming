@@ -11,6 +11,9 @@ public partial class BuildingSite : Resource
 {
     [Export] public string Project { get; set; } = "";
 
+    /// <summary>The map it stands on, such as f1_farm.</summary>
+    [Export] public string Screen { get; set; } = "";
+
     /// <summary>Groups of the map's own things that go when the work starts, by the name of their node.</summary>
     [Export] public string[] Clears { get; set; } = Array.Empty<string>();
 

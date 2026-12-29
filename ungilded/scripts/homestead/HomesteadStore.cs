@@ -17,7 +17,7 @@ public sealed class HomesteadStore
     {
         _path = ProjectSettings.GlobalizePath(saveFile);
         Rules = TripRules.Parse(Godot.FileAccess.GetFileAsString(tripFile));
-        State = new HomesteadState(FarmData.Parse(Godot.FileAccess.GetFileAsString(dataFile)), Rules, BuildingData.Parse(Godot.FileAccess.GetFileAsString(buildingFile)));
+        State = new HomesteadState(FarmData.Parse(Godot.FileAccess.GetFileAsString(dataFile), Godot.FileAccess.GetFileAsString), Rules, BuildingData.Parse(Godot.FileAccess.GetFileAsString(buildingFile)));
         try
         {
             var save = HomesteadFile.Read(_path, out string? problem);

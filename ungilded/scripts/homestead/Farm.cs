@@ -4,16 +4,13 @@ using System.Linq;
 
 namespace Ungilded.Homestead;
 
-public enum SquareGround { Bare, Weeds, Stone, Stump, Tilled }
+public enum FarmAction { None, Clear, Till, Sow, Water, Harvest, Fill }
 
-public enum FarmAction { None, Clear, Till, Sow, Water, Harvest }
-
-/// <summary>One square of an open field.</summary>
+/// <summary>One square of the farm that is tilled. This is what a save keeps of it.</summary>
 public sealed class FarmSquare
 {
     public required int X { get; init; }
     public required int Y { get; init; }
-    public SquareGround Ground { get; set; }
     public string? Crop { get; set; }
 
     /// <summary>Day ends the crop has been wet for.</summary>
@@ -21,54 +18,59 @@ public sealed class FarmSquare
     public bool Wet { get; set; }
 }
 
-/// <summary>The rules of the fields: what a square lets the hero do, and what a night does to it.</summary>
+/// <summary>The rules of the farm's ground: what grows wild on it, what a square lets the hero do, and what a night does to it.</summary>
 public sealed class Farm
 {
     /// <summary>Growth steps a crop is drawn in. The last is the ripe one.</summary>
     public const int Steps = 4;
 
     private readonly FarmData _data;
-    private readonly Dictionary<(int X, int Y), FarmSquare> _squares = new();
-    private readonly HashSet<string> _open = new();
-    private readonly HashSet<string> _selfWatering = new();
+    private readonly char[][] _ground;
+    private readonly Dictionary<(int X, int Y), FarmSquare> _tilled = new();
 
     public Farm(FarmData data)
     {
         _data = data;
-        foreach (var field in data.Fields.Where(f => f.Open)) Open(field.Id);
+        _ground = data.Ground.Select(row => row.ToCharArray()).ToArray();
+        Layout = new(data, IsClear);
     }
 
-    /// <summary>A square changed.</summary>
+    /// <summary>A tilled square changed.</summary>
     public event Action<FarmSquare>? Changed;
 
-    public IEnumerable<FarmSquare> Squares => _squares.Values;
-    public IReadOnlyCollection<string> OpenFields => _open;
-    public IReadOnlyCollection<string> SelfWateringFields => _selfWatering;
+    /// <summary>A wild thing came up on a square.</summary>
+    public event Action<int, int, string>? Grew;
 
-    /// <summary>The square there, or null outside the open fields.</summary>
-    public FarmSquare? At(int x, int y) => _squares.GetValueOrDefault((x, y));
+    /// <summary>Squares from west to east and from north to south.</summary>
+    public (int Wide, int Deep) Size => (_ground.Max(row => row.Length), _ground.Length);
 
-    /// <summary>Open a field with the ground its data gives it.</summary>
-    public void Open(string id)
+    /// <summary>What the player put on the farm.</summary>
+    public FarmLayout Layout { get; }
+
+    public IEnumerable<FarmSquare> Tilled => _tilled.Values;
+
+    /// <summary>Everything wild that stands on the farm, by its kind of spot.</summary>
+    public IEnumerable<(int X, int Y, string Kind)> Wild
     {
-        if (_data.Fields.FirstOrDefault(f => f.Id == id) is not { } field || !_open.Add(id)) return;
-        for (int y = 0; y < field.Height; y++)
-            for (int x = 0; x < field.Width; x++)
-            {
-                var square = new FarmSquare { X = field.X + x, Y = field.Y + y, Ground = GroundOf(field.Ground?[y][x] ?? '.') };
-                _squares[(square.X, square.Y)] = square;
-                Changed?.Invoke(square);
-            }
+        get
+        {
+            for (int y = 0; y < _ground.Length; y++)
+                for (int x = 0; x < _ground[y].Length; x++)
+                    if (_data.Wild.TryGetValue(_ground[y][x].ToString(), out string? kind)) yield return (x, y, kind);
+        }
     }
 
-    /// <summary>From now on this field's squares count as watered at each day end.</summary>
-    public void WaterItself(string id)
-    {
-        if (!_selfWatering.Add(id)) return;
-        foreach (var square in Squares.Where(SelfWatered)) Changed?.Invoke(square);
-    }
+    /// <summary>The tilled square there, or null.</summary>
+    public FarmSquare? At(int x, int y) => _tilled.GetValueOrDefault((x, y));
 
-    public bool IsWet(FarmSquare square) => square.Wet || SelfWatered(square);
+    /// <summary>Whether the square is water.</summary>
+    public bool IsWater(int x, int y) => Letter(x, y) == FarmGround.Water;
+
+    /// <summary>Whether the square is open ground with nothing on it.</summary>
+    public bool IsBare(int x, int y) => IsClear(x, y) && Layout.At(x, y) == null;
+
+    /// <summary>Whether neither a wild thing nor tilled earth is in the way there.</summary>
+    private bool IsClear(int x, int y) => Letter(x, y) is FarmGround.Open or FarmGround.Kept && At(x, y) == null;
 
     public bool IsRipe(FarmSquare square) => _data.Crop(square.Crop) is { } crop && square.Grown >= crop.WateredDays;
 
@@ -79,20 +81,26 @@ public sealed class Farm
         return IsRipe(square) ? Steps : 1 + Math.Min(Steps - 2, square.Grown * (Steps - 1) / crop.WateredDays);
     }
 
-    /// <summary>What a tool does at this square.</summary>
-    public FarmAction ActionOf(ToolData tool, FarmSquare square) => square.Ground switch
+    /// <summary>What a tool does at a square.</summary>
+    public FarmAction ActionOf(ToolData tool, int x, int y)
     {
-        SquareGround.Weeds when tool.Works.Contains(ToolWork.Weeds) => FarmAction.Clear,
-        SquareGround.Stone when tool.Works.Contains(ToolWork.Stone) => FarmAction.Clear,
-        SquareGround.Stump when tool.Works.Contains(ToolWork.Stump) => FarmAction.Clear,
-        SquareGround.Bare when tool.Works.Contains(ToolWork.Till) => FarmAction.Till,
-        SquareGround.Tilled when tool.Works.Contains(ToolWork.Water) && !IsWet(square) => FarmAction.Water,
-        _ => FarmAction.None,
-    };
+        if (tool.Works.Contains(ToolWork.Till) && IsBare(x, y)) return FarmAction.Till;
+        if (!tool.Works.Contains(ToolWork.Water)) return FarmAction.None;
+        return IsWater(x, y) ? FarmAction.Fill : At(x, y) is { Wet: false } ? FarmAction.Water : FarmAction.None;
+    }
 
-    public void Clear(FarmSquare square) => Change(square, s => s.Ground = SquareGround.Bare);
+    /// <summary>The wild thing on the square is gone.</summary>
+    public void Clear(int x, int y)
+    {
+        if (_data.Wild.ContainsKey(Letter(x, y).ToString())) _ground[y][x] = FarmGround.Open;
+    }
 
-    public void Till(FarmSquare square) => Change(square, s => s.Ground = SquareGround.Tilled);
+    public void Till(int x, int y)
+    {
+        if (!IsBare(x, y)) return;
+        var square = _tilled[(x, y)] = new FarmSquare { X = x, Y = y };
+        Changed?.Invoke(square);
+    }
 
     public void Sow(FarmSquare square, CropData crop) => Change(square, s => (s.Crop, s.Grown) = (crop.Id, 0));
 
@@ -106,39 +114,68 @@ public sealed class Farm
         return crop;
     }
 
-    /// <summary>A wet crop grows by a day, a dry one waits, and the earth dries.</summary>
-    public void EndDay()
+    /// <summary>A wet crop grows by a day, a dry one waits, the earth dries, and a few wild things come up.</summary>
+    /// <param name="day">The day that ends. The same day grows the same things.</param>
+    public void EndDay(int day)
     {
-        foreach (var square in Squares)
+        foreach (var square in _tilled.Values.Where(s => s.Wet))
         {
-            if (square.Crop != null && !IsRipe(square) && IsWet(square)) square.Grown++;
+            if (square.Crop != null && !IsRipe(square)) square.Grown++;
             Change(square, s => s.Wet = false);
+        }
+        var chance = new Random(day * 7919 + 17);
+        foreach (var wild in _data.GrowsBack)
+        {
+            char letter = _data.Wild.First(w => w.Value == wild.Kind).Key[0];
+            int have = _ground.Sum(row => row.Count(c => c == letter));
+            for (int i = 0; i < wild.EachMorning && have < wild.Most; i++, have++)
+                if (Free(chance) is (int x, int y)) Grow(x, y, letter);
         }
     }
 
-    public void Restore(IEnumerable<string> open, IEnumerable<string> selfWatering, IEnumerable<FarmSquare> squares)
+    private (int X, int Y)? Free(Random chance)
     {
-        foreach (string id in open) Open(id);
-        foreach (string id in selfWatering) _selfWatering.Add(id);
-        foreach (var saved in squares)
-            if (At(saved.X, saved.Y) is { } square)
-                Change(square, s => (s.Ground, s.Crop, s.Grown, s.Wet) = (saved.Ground, _data.Crop(saved.Crop)?.Id, saved.Grown, saved.Wet));
+        for (int i = 0; i < 200; i++)
+        {
+            int y = chance.Next(_ground.Length), x = chance.Next(_ground[y].Length);
+            if (_ground[y][x] == FarmGround.Open && IsBare(x, y)) return (x, y);
+        }
+        return null;
     }
+
+    private void Grow(int x, int y, char letter)
+    {
+        _ground[y][x] = letter;
+        Grew?.Invoke(x, y, _data.Wild[letter.ToString()]);
+    }
+
+    /// <summary>The wild things as rows of letters, for a save.</summary>
+    public List<string> WildRows() => _ground.Select(row => new string(row.Select(c => _data.Wild.ContainsKey(c.ToString()) ? c : FarmGround.Open).ToArray())).ToList();
+
+    /// <summary>Put back what a save kept. Ground the map has shut since then stays shut.</summary>
+    public void Restore(IReadOnlyList<string> wild, IEnumerable<FarmSquare> tilled)
+    {
+        for (int y = 0; y < Math.Min(wild.Count, _ground.Length); y++)
+            for (int x = 0; x < Math.Min(wild[y].Length, _ground[y].Length); x++)
+            {
+                if (_ground[y][x] is FarmGround.Shut or FarmGround.Water) continue;
+                if (_data.Wild.ContainsKey(wild[y][x].ToString())) _ground[y][x] = wild[y][x];
+                else Clear(x, y);
+            }
+        foreach (var square in tilled)
+        {
+            if (!IsBare(square.X, square.Y)) continue;
+            square.Crop = _data.Crop(square.Crop)?.Id;
+            _tilled[(square.X, square.Y)] = square;
+            Changed?.Invoke(square);
+        }
+    }
+
+    private char Letter(int x, int y) => y >= 0 && y < _ground.Length && x >= 0 && x < _ground[y].Length ? _ground[y][x] : FarmGround.Shut;
 
     private void Change(FarmSquare square, Action<FarmSquare> how)
     {
         how(square);
         Changed?.Invoke(square);
     }
-
-    private bool SelfWatered(FarmSquare square) => square.Ground == SquareGround.Tilled && _selfWatering.Count > 0
-        && _data.Fields.Any(f => f.Holds(square.X, square.Y) && _selfWatering.Contains(f.Id));
-
-    private static SquareGround GroundOf(char letter) => letter switch
-    {
-        'w' => SquareGround.Weeds,
-        's' => SquareGround.Stone,
-        't' => SquareGround.Stump,
-        _ => SquareGround.Bare,
-    };
 }

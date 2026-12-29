@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+; The trees, rocks, branches and weeds of the farm. assets/homestead/farm_ground.txt says where they stand on day one.
+
+[ext_resource type="Script" path="res://scripts/homestead/FarmWild.cs" id="wild"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/gather_spot.tscn" id="spot"]
+
+[node name="FarmWild" type="Node3D"]
+script = ExtResource("wild")
+SpotScene = ExtResource("spot")

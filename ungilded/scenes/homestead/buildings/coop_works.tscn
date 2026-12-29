@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+; The henhouse and its run on the day they are being built. Written by tools/world/homestead/draw_buildings.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/hen_post.res" id="homestead_hen_post"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/scaffold.res" id="homestead_scaffold"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/lumber.res" id="homestead_lumber"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/cut_stones.res" id="homestead_cut_stones"]
+
+[sub_resource type="BoxShape3D" id="box_20_14_14"]
+size = Vector3(2.0, 1.4, 1.4)
+
+[sub_resource type="BoxShape3D" id="box_22_06_09"]
+size = Vector3(2.2, 0.6, 0.9)
+
+[sub_resource type="BoxShape3D" id="box_09_05_07"]
+size = Vector3(0.9, 0.5, 0.7)
+
+[node name="CoopWorks" type="Node3D"]
+script = ExtResource("stage")
+
+[node name="HenPost1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -3.40, 0.000, -2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="HenPost2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -3.40, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="HenPost3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.00, 0.000, -2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="HenPost4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.00, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="HenPost5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 3.40, 0.000, -2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="HenPost6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 3.40, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="Scaffold1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8000, 0.0000, 0.0000, 0.0000, 0.8000, 0.0000, 0.0000, 0.0000, 0.8000, -1.90, 0.000, -1.40)
+mesh = ExtResource("homestead_scaffold")
+
+[node name="BlockPoles1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -1.90, 0.600, -1.40)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockPoles1"]
+shape = SubResource("box_20_14_14")
+
+[node name="Lumber1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7350, 0.0000, 0.1490, 0.0000, 0.7500, 0.0000, -0.1490, 0.0000, 0.7350, 1.50, 0.000, -0.90)
+mesh = ExtResource("homestead_lumber")
+
+[node name="BlockLumber1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9801, 0, 0.1987, 0, 1, 0, -0.1987, 0, 0.9801, 1.50, 0.200, -0.90)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockLumber1"]
+shape = SubResource("box_22_06_09")
+
+[node name="CutStones1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, -0.40, 0.000, 1.40)
+mesh = ExtResource("homestead_cut_stones")
+
+[node name="BlockStones1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -0.40, 0.150, 1.40)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockStones1"]
+shape = SubResource("box_09_05_07")

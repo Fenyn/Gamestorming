@@ -17,6 +17,9 @@ public partial class OfferPage : CanvasLayer
     [Export] public string PickCaption { get; set; } = "";
     [Export] public string CloseCaption { get; set; } = "";
 
+    /// <summary>A longer list scrolls, in pixels.</summary>
+    [Export] public float MostHeight { get; set; } = 800f;
+
     /// <summary>An offer was taken.</summary>
     public event Action? Changed;
 
@@ -52,6 +55,13 @@ public partial class OfferPage : CanvasLayer
         ModalStack.Instance?.Pop(this);
     }
 
+    /// <summary>Close, and do something once the pressed button is done.</summary>
+    public void Leave(Action then) => Callable.From(() =>
+    {
+        Close();
+        then();
+    }).CallDeferred();
+
     public override void _ExitTree() => Close();
 
     public override void _Input(InputEvent e)
@@ -75,6 +85,9 @@ public partial class OfferPage : CanvasLayer
             made.Done += () => Taken(made);
             _rows.Add(made);
         }
+        // A scroll box asks for no height of its own.
+        float high = GetNode<Control>("%Rows").GetCombinedMinimumSize().Y;
+        GetNode<Control>("%Scroll").CustomMinimumSize = new Vector2(GetNode<Control>("%Rows").GetCombinedMinimumSize().X, Math.Min(high, MostHeight));
         // The same button again, or the nearest that works.
         var working = _rows.SelectMany((r, i) => r.Acts.Select((b, n) => (Button: b, Row: i, Act: n))).Where(b => !b.Button.Disabled);
         UiFocus.Grab(working.OrderBy(b => (Math.Abs(b.Row - row), Math.Abs(b.Act - act))).FirstOrDefault().Button);

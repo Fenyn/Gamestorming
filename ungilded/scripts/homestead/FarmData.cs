@@ -14,17 +14,34 @@ public sealed record ClockData(int DayStart, int DayEnd, float MinutesPerSecond,
 /// <param name="Harvest">How many one square gives.</param>
 public sealed record CropData(string Id, string Name, string Seed, int WateredDays, int Harvest);
 
-/// <summary>A field in map squares from the map's north-west corner.</summary>
-/// <param name="Open">True when it can be farmed from the first day.</param>
-/// <param name="Ground">One row of letters for each row of squares: '.' bare, 'w' weeds, 's' stone, 't' stump. Null for bare earth.</param>
-public sealed record FieldData(string Id, int X, int Y, int Width, int Height, bool Open = false, string[]? Ground = null)
+/// <summary>The letters of the farm's ground that are no wild thing.</summary>
+public static class FarmGround
 {
-    public bool Holds(int x, int y) => x >= X && x < X + Width && y >= Y && y < Y + Height;
+    public const char Shut = '#', Water = '~', Open = '.';
+
+    /// <summary>Open ground where nothing wild comes up.</summary>
+    public const char Kept = ',';
 }
 
-public enum ToolWork { Till, Water, Weeds, Stone, Stump }
+/// <param name="Kind">The kind of spot, from the gathering data.</param>
+/// <param name="EachMorning">How many come up in a night.</param>
+/// <param name="Most">None come up while this many stand.</param>
+public sealed record RegrowthData(string Kind, int EachMorning, int Most);
 
-/// <param name="Works">What the tool does on a field.</param>
+/// <summary>How a fence beside a thing meets it: not at all, from every side, or at the two ends of a gate.</summary>
+public enum JoinKind { None, Every, Ends }
+
+/// <summary>Something the player puts on a square of the farm.</summary>
+/// <param name="Draws">Its sides show where it meets what stands beside it.</param>
+/// <param name="Flat">It lies on the ground, so it may go under someone's feet.</param>
+/// <param name="Slots">Kinds of item it holds.</param>
+/// <param name="Project">The building of the same id. The first step's cost is its price, and there is one of it.</param>
+public sealed record PlaceableData(string Id, string Name, int Wide = 1, int Deep = 1, bool Turns = false, JoinKind Joins = JoinKind.None, bool Draws = false,
+    bool Flat = false, int Slots = 0, bool Project = false, IReadOnlyDictionary<string, int>? Cost = null);
+
+public enum ToolWork { Till, Water }
+
+/// <param name="Works">What the tool does to the ground. The gathering data says which things it clears.</param>
 /// <param name="Made">Not there from the first day. Someone has to make it.</param>
 public sealed record ToolData(string Id, string Name, ToolWork[] Works, bool Made = false);
 
@@ -32,22 +49,29 @@ public sealed record ToolData(string Id, string Name, ToolWork[] Works, bool Mad
 /// <param name="PackRows">Rows of the backpack, the toolbar's row counted.</param>
 /// <param name="Tools">The tools, with those that are made later.</param>
 /// <param name="PackGoods">What else the backpack holds, after the tools, seeds and crops.</param>
+/// <param name="GroundFile">The picture of the farm's ground, one letter a square.</param>
+/// <param name="Wild">The kind of spot each letter of a wild thing stands for.</param>
 public sealed record FarmData(ClockData Clock, int CanSquares, int StartGold, int PackRows, IReadOnlyList<ToolData> Tools, IReadOnlyDictionary<string, int> StartItems,
-    IReadOnlyList<CropData> Crops, IReadOnlyList<FieldData> Fields, IReadOnlyList<string> PackGoods)
+    IReadOnlyList<CropData> Crops, IReadOnlyList<string> PackGoods, string GroundFile, IReadOnlyDictionary<string, string> Wild, IReadOnlyList<RegrowthData> GrowsBack,
+    IReadOnlyList<PlaceableData> Placeables)
 {
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, Converters = { new JsonStringEnumConverter() } };
 
-    public static FarmData Parse(string json)
+    /// <summary>The rows of the ground on day one, from the map's north-west corner.</summary>
+    [JsonIgnore] public IReadOnlyList<string> Ground { get; private init; } = Array.Empty<string>();
+
+    /// <param name="read">Reads the ground's file.</param>
+    public static FarmData Parse(string json, Func<string, string> read)
     {
         var data = JsonSerializer.Deserialize<FarmData>(json, Json) ?? throw new JsonException("The farm data is empty.");
-        foreach (var field in data.Fields)
-            if (field.Ground is { } rows && (rows.Length != field.Height || rows.Any(r => r.Length != field.Width)))
-                throw new JsonException($"{field.Id}: the ground is not {field.Width} by {field.Height}.");
         if (data.Clock.DayEnd <= data.Clock.DayStart) throw new JsonException("The day ends before it starts.");
-        return data;
+        if (data.GrowsBack.FirstOrDefault(back => !data.Wild.Values.Contains(back.Kind)) is { } odd) throw new JsonException($"{odd.Kind} grows back but has no letter.");
+        return data with { Ground = read(data.GroundFile).Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(row => row.TrimEnd('\r')).ToArray() };
     }
 
     public CropData? Crop(string? id) => Crops.FirstOrDefault(c => c.Id == id);
+
+    public PlaceableData? Placeable(string id) => Placeables.FirstOrDefault(p => p.Id == id);
 
     public ToolData? Tool(string? id) => Tools.FirstOrDefault(t => t.Id == id);
 

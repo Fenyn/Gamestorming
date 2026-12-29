@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+; The timber for the bridge. Written by tools/world/homestead/draw_buildings.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/lumber.res" id="homestead_lumber"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/toolbox.res" id="rooms_toolbox"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/rope_coil.res" id="ward_rope_coil"]
+
+[sub_resource type="BoxShape3D" id="box_27_08_11"]
+size = Vector3(2.7, 0.8, 1.1)
+
+[node name="BridgeWorks" type="Node3D"]
+script = ExtResource("stage")
+
+[node name="Lumber1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9928, 0.0000, 0.1197, 0.0000, 1.0000, 0.0000, -0.1197, 0.0000, 0.9928, 49.40, 0.000, 23.20)
+mesh = ExtResource("homestead_lumber")
+
+[node name="BlockLumber1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9928, 0, 0.1197, 0, 1, 0, -0.1197, 0, 0.9928, 50.70, 0.300, 23.70)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockLumber1"]
+shape = SubResource("box_27_08_11")
+
+[node name="Toolbox1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8776, 0.0000, 0.4794, 0.0000, 1.0000, 0.0000, -0.4794, 0.0000, 0.8776, 51.60, 0.000, 25.20)
+mesh = ExtResource("rooms_toolbox")
+
+[node name="RopeCoil1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 51.70, 0.000, 27.60)
+mesh = ExtResource("ward_rope_coil")

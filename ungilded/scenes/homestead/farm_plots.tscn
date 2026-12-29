@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-; What stands on the squares of the open fields. The models come from tools/art/outer/build_crops.gd.
+; The tilled squares of the farm. The models come from tools/art/outer/build_crops.gd.
 
 [ext_resource type="Script" path="res://scripts/homestead/FarmPlots.cs" id="plots"]
 [ext_resource type="Script" path="res://scripts/homestead/CropLook.cs" id="look"]
@@ -18,13 +18,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_crop_potato_4.res" id="life_crop_potato_4"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_soil_dry.res" id="life_soil_dry"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_soil_wet.res" id="life_soil_wet"]
-[ext_resource type="PackedScene" path="res://scenes/homestead/plots/weeds_a.tscn" id="weeds_a"]
-[ext_resource type="PackedScene" path="res://scenes/homestead/plots/weeds_b.tscn" id="weeds_b"]
-[ext_resource type="PackedScene" path="res://scenes/homestead/plots/weeds_c.tscn" id="weeds_c"]
-[ext_resource type="PackedScene" path="res://scenes/homestead/plots/weeds_d.tscn" id="weeds_d"]
-[ext_resource type="PackedScene" path="res://scenes/homestead/plots/stone_a.tscn" id="stone_a"]
-[ext_resource type="PackedScene" path="res://scenes/homestead/plots/stone_b.tscn" id="stone_b"]
-[ext_resource type="PackedScene" path="res://scenes/homestead/plots/stump.tscn" id="stump"]
 
 [sub_resource type="Resource" id="turnip"]
 script = ExtResource("look")
@@ -46,6 +39,4 @@ script = ExtResource("plots")
 DrySoil = ExtResource("life_soil_dry")
 WetSoil = ExtResource("life_soil_wet")
 Crops = Array[ExtResource("look")]([SubResource("turnip"), SubResource("carrot"), SubResource("potato")])
-Weeds = Array[PackedScene]([ExtResource("weeds_a"), ExtResource("weeds_b"), ExtResource("weeds_c"), ExtResource("weeds_d")])
-Stones = Array[PackedScene]([ExtResource("stone_a"), ExtResource("stone_b")])
-Stumps = Array[PackedScene]([ExtResource("stump")])
+Loose = PackedStringArray("Rock", "Pebble", "Mushroom")

@@ -224,6 +224,16 @@ public partial class FieldSegment : Node3D
         screen.QueueFree();
     }
 
+    /// <summary>Take another painting of a map whose floor does not stand now. The party finds it when it comes back.</summary>
+    internal void ReplaceScreen(PackedScene scene)
+    {
+        ReadScreen(scene);
+        var made = _definitions[^1];
+        _definitions.RemoveAt(_definitions.Count - 1);
+        _definitions[_definitions.FindIndex(def => def.Layout.Name == made.Layout.Name)] = made;
+        PlanWorld();
+    }
+
     private ScreenScene Host(PackedScene scene) => Host(scene.Instantiate<ScreenScene>());
 
     private ScreenScene Host(ScreenScene screen)

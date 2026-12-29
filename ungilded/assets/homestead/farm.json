@@ -6,32 +6,32 @@
   "tools": [
     { "id": "hoe", "name": "Hoe", "works": ["till"] },
     { "id": "watering_can", "name": "Watering can", "works": ["water"] },
-    { "id": "scythe", "name": "Scythe", "works": ["weeds"] },
-    { "id": "pickaxe", "name": "Pickaxe", "works": ["stone"] },
-    { "id": "axe", "name": "Axe", "works": ["stump"] },
-    { "id": "iron_axe", "name": "Iron axe", "works": ["stump"], "made": true }
+    { "id": "scythe", "name": "Scythe", "works": [] },
+    { "id": "pickaxe", "name": "Pickaxe", "works": [] },
+    { "id": "axe", "name": "Axe", "works": [] },
+    { "id": "iron_axe", "name": "Iron axe", "works": [], "made": true },
+    { "id": "fishing_rod", "name": "Fishing rod", "works": [], "made": true }
   ],
-  "packGoods": ["apple", "egg", "timber", "stone", "iron", "herbs", "grave_goods"],
+  "packGoods": ["apple", "egg", "wood", "stone", "iron", "herbs", "wild_berries", "field_mushroom", "wild_leek", "duck_egg", "clay", "grave_goods", "fiber", "ironwork", "grave_moss", "pale_mushroom",
+    "fish_roach", "fish_perch", "fish_trout", "fish_carp", "fish_eel", "fish_pike"],
   "startItems": { "turnip_seed": 12, "carrot_seed": 6, "potato_seed": 6 },
   "crops": [
     { "id": "turnip", "name": "Turnip", "seed": "turnip_seed", "wateredDays": 4, "harvest": 1 },
     { "id": "carrot", "name": "Carrot", "seed": "carrot_seed", "wateredDays": 4, "harvest": 1 },
     { "id": "potato", "name": "Potato", "seed": "potato_seed", "wateredDays": 6, "harvest": 2 }
   ],
-  "fields": [
-    {
-      "id": "field_1", "x": 20, "y": 30, "width": 10, "height": 6, "open": true,
-      "ground": [
-        "wsw......w",
-        "www......w",
-        "tww......s",
-        "wws......w",
-        "wwwwswwwww",
-        "wtwwwwwwtw"
-      ]
-    },
-    { "id": "field_2", "x": 32, "y": 30, "width": 10, "height": 6 },
-    { "id": "field_3", "x": 20, "y": 38, "width": 10, "height": 6 },
-    { "id": "field_4", "x": 32, "y": 38, "width": 10, "height": 6 }
+  "placeables": [
+    { "id": "coop", "name": "Coop", "wide": 7, "deep": 6, "turns": true, "joins": "every", "project": true },
+    { "id": "fence", "name": "Fence", "joins": "every", "draws": true, "cost": { "wood": 1 } },
+    { "id": "gate", "name": "Gate", "turns": true, "joins": "ends", "cost": { "wood": 4 } },
+    { "id": "path", "name": "Gravel path", "flat": true, "cost": { "stone": 1 } },
+    { "id": "chest", "name": "Chest", "turns": true, "slots": 12, "cost": { "wood": 40 } }
+  ],
+  "groundFile": "res://assets/homestead/farm_ground.txt",
+  "wild": { "t": "tree", "r": "rock", "b": "branch", "w": "weeds", "T": "old_tree", "x": "old_bramble", "v": "path_bramble", "l": "log" },
+  "growsBack": [
+    { "kind": "weeds", "eachMorning": 4, "most": 60 },
+    { "kind": "branch", "eachMorning": 2, "most": 20 },
+    { "kind": "rock", "eachMorning": 1, "most": 20 }
   ]
 }

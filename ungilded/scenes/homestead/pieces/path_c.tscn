@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+; One square of gravel path.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_yard_gravel_c.res" id="gravel"]
+
+[node name="Path" type="Node3D"]
+script = ExtResource("stage")
+
+[node name="Gravel" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("gravel")

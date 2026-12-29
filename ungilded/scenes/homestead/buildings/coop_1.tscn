@@ -1,0 +1,255 @@
+[gd_scene format=3]
+
+; The henhouse and its run, round its own middle. Written by tools/world/homestead/draw_buildings.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/coop.res" id="homestead_coop"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/coop_lit.res" id="homestead_coop_lit"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/hen_fence.res" id="homestead_hen_fence"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/hen_post.res" id="homestead_hen_post"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/hen_gate.res" id="homestead_hen_gate"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_trough.res" id="trough"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_yard_straw_a.res" id="yard_straw_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_yard_straw_b.res" id="yard_straw_b"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/hen_brown.tscn" id="hen_brown"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/hen_white.tscn" id="hen_white"]
+[ext_resource type="PackedScene" path="res://scenes/world/wildlife/hen_dark.tscn" id="hen_dark"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/basket_b.res" id="ward_basket_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/egg.res" id="homestead_egg"]
+[ext_resource type="Script" path="res://scripts/homestead/FarmPlace.cs" id="place"]
+
+[sub_resource type="BoxShape3D" id="box_21_15_13"]
+size = Vector3(2.1, 1.5, 1.3)
+
+[sub_resource type="BoxShape3D" id="box_68_11_02"]
+size = Vector3(6.8, 1.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="box_58_11_02"]
+size = Vector3(5.8, 1.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="box_27_11_02"]
+size = Vector3(2.7, 1.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="box_13_05_05"]
+size = Vector3(1.3, 0.5, 0.5)
+
+[node name="Coop1" type="Node3D" node_paths=PackedStringArray("Places", "Night", "Ready")]
+script = ExtResource("stage")
+Places = [NodePath("Nest")]
+Night = [NodePath("CoopLit1")]
+Ready = [NodePath("BasketB1"), NodePath("Egg1"), NodePath("Egg2"), NodePath("Egg3")]
+
+[node name="Coop1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -2.90, 0.000, -2.50)
+mesh = ExtResource("homestead_coop")
+
+[node name="CoopLit1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -2.90, 0.000, -2.50)
+mesh = ExtResource("homestead_coop_lit")
+
+[node name="BlockCoop1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -1.95, 0.650, -1.90)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockCoop1"]
+shape = SubResource("box_21_15_13")
+
+[node name="HenFence1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0625, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -2.55, 0.000, -2.90)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="HenFence2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0625, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.85, 0.000, -2.90)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="HenFence3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0625, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.85, 0.000, -2.90)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="HenFence4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0625, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 2.55, 0.000, -2.90)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="BlockFence1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0.00, 0.450, -2.90)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockFence1"]
+shape = SubResource("box_68_11_02")
+
+[node name="HenFence5" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -0.9062, 0.0000, 0.0000, -3.40, 0.000, -2.17)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="HenFence6" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -0.9062, 0.0000, 0.0000, -3.40, 0.000, -0.73)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="HenFence7" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -0.9062, 0.0000, 0.0000, -3.40, 0.000, 0.73)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="HenFence8" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -0.9062, 0.0000, 0.0000, -3.40, 0.000, 2.18)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="BlockFence2" type="StaticBody3D" parent="."]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, -3.40, 0.450, 0.00)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockFence2"]
+shape = SubResource("box_58_11_02")
+
+[node name="HenFence9" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -0.9062, 0.0000, 0.0000, 3.40, 0.000, -2.17)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="HenFence10" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -0.9062, 0.0000, 0.0000, 3.40, 0.000, -0.73)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="HenFence11" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -0.9062, 0.0000, 0.0000, 3.40, 0.000, 0.73)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="HenFence12" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0000, 0.0000, 1.0000, 0.0000, 1.0000, 0.0000, -0.9062, 0.0000, 0.0000, 3.40, 0.000, 2.18)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="BlockFence3" type="StaticBody3D" parent="."]
+transform = Transform3D(0.0000, 0, 1.0000, 0, 1, 0, -1.0000, 0, 0.0000, 3.40, 0.450, 0.00)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockFence3"]
+shape = SubResource("box_58_11_02")
+
+[node name="HenFence13" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8438, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -2.72, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="HenFence14" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8438, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -1.37, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="BlockFence4" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.05, 0.450, 2.90)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockFence4"]
+shape = SubResource("box_27_11_02")
+
+[node name="HenFence15" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8438, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 1.38, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="HenFence16" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8438, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 2.73, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_fence")
+
+[node name="BlockFence5" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.05, 0.450, 2.90)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockFence5"]
+shape = SubResource("box_27_11_02")
+
+[node name="HenPost1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -3.40, 0.000, -2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="HenPost2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 3.40, 0.000, -2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="HenPost3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -3.40, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="HenPost4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 3.40, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="HenPost5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.70, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="HenPost6" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.70, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_post")
+
+[node name="HenGate1" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.1782, 0.0000, 0.9840, 0.0000, 1.0000, 0.0000, -0.9840, 0.0000, -0.1782, 0.70, 0.000, 2.90)
+mesh = ExtResource("homestead_hen_gate")
+
+[node name="Trough1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6991, 0.0000, 0.0350, 0.0000, 0.7000, 0.0000, -0.0350, 0.0000, 0.6991, 2.40, 0.000, 2.20)
+mesh = ExtResource("trough")
+
+[node name="BlockTrough1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.40, 0.150, 2.20)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockTrough1"]
+shape = SubResource("box_13_05_05")
+
+[node name="YardStrawA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9553, 0.0000, 0.2955, 0.0000, 1.0000, 0.0000, -0.2955, 0.0000, 0.9553, 0.60, 0.000, 0.60)
+mesh = ExtResource("yard_straw_a")
+
+[node name="YardStrawB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.1700, 0.0000, 0.9854, 0.0000, 1.0000, 0.0000, -0.9854, 0.0000, 0.1700, 2.20, 0.000, 1.20)
+mesh = ExtResource("yard_straw_b")
+
+[node name="YardStrawA2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-0.4161, 0.0000, 0.9093, 0.0000, 1.0000, 0.0000, -0.9093, 0.0000, -0.4161, -1.60, 0.000, 1.20)
+mesh = ExtResource("yard_straw_a")
+
+[node name="YardStrawB2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.6967, 0.0000, 0.7174, 0.0000, 1.0000, 0.0000, -0.7174, 0.0000, 0.6967, 1.70, 0.000, -1.30)
+mesh = ExtResource("yard_straw_b")
+
+[node name="HenBrown1" parent="." instance=ExtResource("hen_brown")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.20, 0.000, 0.40)
+Facing = Vector2(1, 0)
+StartFrame = 0
+
+[node name="HenWhite1" parent="." instance=ExtResource("hen_white")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.90, 0.000, 1.00)
+Facing = Vector2(-1, 0)
+StartFrame = 5
+
+[node name="HenBrown2" parent="." instance=ExtResource("hen_brown")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.30, 0.000, -0.70)
+Facing = Vector2(-1, 0)
+StartFrame = 9
+
+[node name="HenDark1" parent="." instance=ExtResource("hen_dark")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.60, 0.000, 1.40)
+Facing = Vector2(1, 0)
+StartFrame = 13
+
+[node name="BasketB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 0.30, 0.000, -1.60)
+mesh = ExtResource("ward_basket_b")
+
+[node name="Egg1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.22, 0.200, -1.58)
+mesh = ExtResource("homestead_egg")
+
+[node name="Egg2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.8776, 0.0000, 0.4794, 0.0000, 1.0000, 0.0000, -0.4794, 0.0000, 0.8776, 0.37, 0.200, -1.55)
+mesh = ExtResource("homestead_egg")
+
+[node name="Egg3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5403, 0.0000, 0.8415, 0.0000, 1.0000, 0.0000, -0.8415, 0.0000, 0.5403, 0.30, 0.200, -1.67)
+mesh = ExtResource("homestead_egg")
+
+[node name="Nest" type="Node3D" parent="." node_paths=PackedStringArray("Things")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, -1.5)
+script = ExtResource("place")
+Use = 5
+Verb = "Take eggs"
+Reach = 1.4
+WordHeight = 0.9
+Project = "coop"
+Things = [NodePath("../BasketB1")]

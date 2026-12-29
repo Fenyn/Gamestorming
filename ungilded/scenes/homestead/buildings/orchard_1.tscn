@@ -22,57 +22,57 @@ Places = [NodePath("Basket")]
 Ready = [NodePath("BasketA1"), NodePath("Apple1"), NodePath("Apple2"), NodePath("Apple3"), NodePath("Apple4"), NodePath("Apple5")]
 
 [node name="Ladder1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0531, 0.0000, -0.5753, 0.0000, 1.2000, 0.0000, 0.5753, 0.0000, 1.0531, 10.35, 0.000, 34.55)
+transform = Transform3D(1.0531, 0.0000, -0.5753, 0.0000, 1.2000, 0.0000, 0.5753, 0.0000, 1.0531, 64.35, 0.000, 30.55)
 mesh = ExtResource("ward_ladder")
 
 [node name="LogPile1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.0000, 0.0000, 0.6000, 0.0000, 0.6000, 0.0000, -0.6000, 0.0000, 0.0000, 17.90, 0.000, 34.90)
+transform = Transform3D(0.0000, 0.0000, 0.6000, 0.0000, 0.6000, 0.0000, -0.6000, 0.0000, 0.0000, 71.90, 0.000, 30.90)
 mesh = ExtResource("log_pile")
 
 [node name="BlockLogs1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 17.90, 0.250, 34.90)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 71.90, 0.250, 30.90)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockLogs1"]
 shape = SubResource("box_11_07_10")
 
 [node name="CrateB1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9801, 0.0000, 0.1987, 0.0000, 1.0000, 0.0000, -0.1987, 0.0000, 0.9801, 12.00, 0.000, 35.90)
+transform = Transform3D(0.9801, 0.0000, 0.1987, 0.0000, 1.0000, 0.0000, -0.1987, 0.0000, 0.9801, 66.00, 0.000, 31.90)
 mesh = ExtResource("ward_crate_b")
 
 [node name="BlockCrate1" type="StaticBody3D" parent="."]
-transform = Transform3D(0.9801, 0, 0.1987, 0, 1, 0, -0.1987, 0, 0.9801, 12.00, 0.250, 35.90)
+transform = Transform3D(0.9801, 0, 0.1987, 0, 1, 0, -0.1987, 0, 0.9801, 66.00, 0.250, 31.90)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockCrate1"]
 shape = SubResource("box_08_07_06")
 
 [node name="BasketA1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9904, 0.0000, 0.6776, 0.0000, 1.2000, 0.0000, -0.6776, 0.0000, 0.9904, 11.20, 0.000, 36.20)
+transform = Transform3D(0.9904, 0.0000, 0.6776, 0.0000, 1.2000, 0.0000, -0.6776, 0.0000, 0.9904, 65.20, 0.000, 32.20)
 mesh = ExtResource("ward_basket_a")
 
 [node name="Apple1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 11.08, 0.240, 36.22)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 65.08, 0.240, 32.22)
 mesh = ExtResource("homestead_apple")
 
 [node name="Apple2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.7648, 0.0000, 0.6442, 0.0000, 1.0000, 0.0000, -0.6442, 0.0000, 0.7648, 11.30, 0.240, 36.26)
+transform = Transform3D(0.7648, 0.0000, 0.6442, 0.0000, 1.0000, 0.0000, -0.6442, 0.0000, 0.7648, 65.30, 0.240, 32.26)
 mesh = ExtResource("homestead_apple")
 
 [node name="Apple3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.1700, 0.0000, 0.9854, 0.0000, 1.0000, 0.0000, -0.9854, 0.0000, 0.1700, 11.20, 0.250, 36.10)
+transform = Transform3D(0.1700, 0.0000, 0.9854, 0.0000, 1.0000, 0.0000, -0.9854, 0.0000, 0.1700, 65.20, 0.250, 32.10)
 mesh = ExtResource("homestead_apple")
 
 [node name="Apple4" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.5048, 0.0000, 0.8632, 0.0000, 1.0000, 0.0000, -0.8632, 0.0000, -0.5048, 11.22, 0.330, 36.23)
+transform = Transform3D(-0.5048, 0.0000, 0.8632, 0.0000, 1.0000, 0.0000, -0.8632, 0.0000, -0.5048, 65.22, 0.330, 32.23)
 mesh = ExtResource("homestead_apple")
 
 [node name="Apple5" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.9422, 0.0000, 0.3350, 0.0000, 1.0000, 0.0000, -0.3350, 0.0000, -0.9422, 11.17, 0.240, 36.34)
+transform = Transform3D(-0.9422, 0.0000, 0.3350, 0.0000, 1.0000, 0.0000, -0.3350, 0.0000, -0.9422, 65.17, 0.240, 32.34)
 mesh = ExtResource("homestead_apple")
 
 [node name="Basket" type="Node3D" parent="." node_paths=PackedStringArray("Things")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.2, 0, 36.3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 65.2, 0, 32.3)
 script = ExtResource("place")
 Use = 5
 Verb = "Take apples"

@@ -16,6 +16,13 @@ public static class InputNames
     public const string Autobattle = "combat_autobattle";
     public const string Confirm = "combat_confirm";
     public const string Decline = "combat_decline";
+    /// <summary>Confirm a set of chosen targets or squares. On the controller the confirm button
+    /// chooses each one, so the set has its own.</summary>
+    public const string ConfirmSet = "combat_confirm_set";
+    /// <summary>Controller only: move the cursor over the board while the command menu waits.</summary>
+    public const string Look = "combat_look";
+    /// <summary>Controller only: put the cursor on the next target.</summary>
+    public const string NextTarget = "combat_next_target";
     public const string Help = "combat_help";
     public const string LogToggle = "combat_log_toggle";
     public const string Journal = "combat_journal";
@@ -35,6 +42,10 @@ public static class InputNames
     public const string RotateLeft = "camera_rotate_left";
     public const string RotateRight = "camera_rotate_right";
 
+    /// <summary>Controller only: hold to bring the camera closer or take it back. The mouse has the wheel.</summary>
+    public const string ZoomIn = "camera_zoom_in";
+    public const string ZoomOut = "camera_zoom_out";
+
     /// <summary>Paged screens: Q and E page back and forth.</summary>
     public const string MenuPrev = "menu_prev";
     public const string MenuNext = "menu_next";
@@ -51,6 +62,14 @@ public static class InputNames
     public const string SetupBestiary = "setup_bestiary";
     public const string SetupAchievements = "setup_achievements";
     public const string SetupTitle = "setup_title";
+
+    /// <summary>Controller only: the hero before or after, on the triggers.</summary>
+    public const string HeroPrev = "menu_hero_prev";
+    public const string HeroNext = "menu_hero_next";
+
+    /// <summary>Open the party menu, and the pause menu where there is none.</summary>
+    public const string PartyMenu = "party_menu";
+    public const string PauseMenu = "pause_menu";
 
     /// <summary>Party menu: hand the lit item to another hero.</summary>
     public const string MenuGive = "menu_give";
@@ -82,6 +101,10 @@ public static class InputNames
     public const string FarmPack = "farm_pack";
     public const string FarmPackMove = "farm_pack_move";
 
+    /// <summary>Homestead: open the list of things to put on the farm, and turn or pick up one of them.</summary>
+    public const string FarmBuild = "farm_build";
+    public const string FarmTurn = "farm_turn";
+
     /// <summary>Homestead: take a slot of the toolbar in hand, first to last.</summary>
     public static readonly System.Collections.Generic.List<StringName> FarmSlots = new()
     {
@@ -109,9 +132,16 @@ public static class InputNames
     /// <summary>
     /// Display name of the first key bound to <paramref name="action"/> ("1", "Q", "Space").
     /// Falls back to the given text when the action has no key event, so an unbound action reads
-    /// as itself instead of as an empty keycap.
+    /// as itself instead of as an empty keycap. With the controller in use it is the picture of the
+    /// action's button, or empty when the action has none.
     /// </summary>
     public static string KeyLabelFor(StringName action)
+    {
+        return Devices.InputDevice.PadActive ? Devices.PadGlyphs.Label(action) : KeyName(action);
+    }
+
+    /// <summary>As <see cref="KeyLabelFor"/>, but the key whichever device is in use.</summary>
+    public static string KeyName(StringName action)
     {
         if (!InputMap.HasAction(action)) return action.ToString();
 

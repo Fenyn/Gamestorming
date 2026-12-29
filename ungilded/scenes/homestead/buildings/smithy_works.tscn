@@ -29,67 +29,67 @@ size = Vector3(2.0, 0.9, 0.9)
 script = ExtResource("stage")
 
 [node name="FrameSmithy1" type="MeshInstance3D" parent="." groups=["overhead_part"]]
-transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 44.50, 0.000, 16.50)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 29.50, 0.000, 8.50)
 mesh = ExtResource("homestead_frame_smithy")
 
 [node name="BlockNorth1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 47.50, 0.600, 16.50)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 32.50, 0.600, 8.50)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockNorth1"]
 shape = SubResource("box_60_14_04")
 
 [node name="BlockWest1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 44.50, 0.600, 18.20)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 29.50, 0.600, 10.20)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockWest1"]
 shape = SubResource("box_04_14_34")
 
 [node name="BlockEast1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 50.50, 0.600, 18.20)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 35.50, 0.600, 10.20)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockEast1"]
 shape = SubResource("box_04_14_34")
 
 [node name="BlockSouth1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 47.50, 0.600, 20.40)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 32.50, 0.600, 12.40)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockSouth1"]
 shape = SubResource("box_66_14_13")
 
 [node name="Lumber1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9928, 0.0000, 0.1197, 0.0000, 1.0000, 0.0000, -0.1197, 0.0000, 0.9928, 45.00, 0.000, 21.50)
+transform = Transform3D(0.9928, 0.0000, 0.1197, 0.0000, 1.0000, 0.0000, -0.1197, 0.0000, 0.9928, 30.00, 0.000, 13.50)
 mesh = ExtResource("homestead_lumber")
 
 [node name="BlockLumber1" type="StaticBody3D" parent="."]
-transform = Transform3D(0.9928, 0, 0.1197, 0, 1, 0, -0.1197, 0, 0.9928, 46.30, 0.300, 22.00)
+transform = Transform3D(0.9928, 0, 0.1197, 0, 1, 0, -0.1197, 0, 0.9928, 31.30, 0.300, 14.00)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockLumber1"]
 shape = SubResource("box_27_08_11")
 
 [node name="CutStones1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9801, 0.0000, -0.1987, 0.0000, 1.0000, 0.0000, 0.1987, 0.0000, 0.9801, 48.20, 0.000, 21.80)
+transform = Transform3D(0.9801, 0.0000, -0.1987, 0.0000, 1.0000, 0.0000, 0.1987, 0.0000, 0.9801, 33.20, 0.000, 13.80)
 mesh = ExtResource("homestead_cut_stones")
 
 [node name="BlockStones1" type="StaticBody3D" parent="."]
-transform = Transform3D(0.9801, 0, -0.1987, 0, 1, 0, 0.1987, 0, 0.9801, 49.10, 0.350, 22.10)
+transform = Transform3D(0.9801, 0, -0.1987, 0, 1, 0, 0.1987, 0, 0.9801, 34.10, 0.350, 14.10)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockStones1"]
 shape = SubResource("box_20_09_09")
 
 [node name="Ladder1" type="MeshInstance3D" parent="."]
-transform = Transform3D(-1.1500, 0.0000, 0.0000, 0.0000, 1.1500, 0.0000, -0.0000, 0.0000, -1.1500, 49.66, 0.000, 21.15)
+transform = Transform3D(-1.1500, 0.0000, 0.0000, 0.0000, 1.1500, 0.0000, -0.0000, 0.0000, -1.1500, 34.66, 0.000, 13.15)
 mesh = ExtResource("ward_ladder")
 
 [node name="Bucket1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 47.90, 0.000, 22.70)
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 32.90, 0.000, 14.70)
 mesh = ExtResource("ward_bucket")
 
 [node name="YardStrawA1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 46.60, 0.000, 23.00)
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 31.60, 0.000, 15.00)
 mesh = ExtResource("yard_straw_a")

@@ -47,111 +47,111 @@ Places = [NodePath("Anvil")]
 Night = [NodePath("SmithyLit1"), NodePath("Glow1")]
 
 [node name="Smithy1" type="MeshInstance3D" parent="." groups=["overhead_part"]]
-transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 44.50, 0.000, 16.50)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 29.50, 0.000, 8.50)
 mesh = ExtResource("homestead_smithy")
 
 [node name="SmithyLit1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 44.50, 0.000, 16.50)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 29.50, 0.000, 8.50)
 mesh = ExtResource("homestead_smithy_lit")
 
 [node name="BlockHouse1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 47.50, 1.400, 18.20)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 32.50, 1.400, 10.20)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockHouse1"]
 shape = SubResource("box_61_30_35")
 
 [node name="BlockForge1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 46.60, 0.600, 21.05)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 31.60, 0.600, 13.05)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockForge1"]
 shape = SubResource("box_43_14_24")
 
 [node name="Smoke1" parent="." instance=ExtResource("ward_smoke")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.50, 7.200, 18.00)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.50, 7.200, 10.00)
 
 [node name="SmallForge1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 46.50, 0.120, 20.22)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 31.50, 0.120, 12.22)
 mesh = ExtResource("ward_small_forge")
 
 [node name="Bellows1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9801, 0.0000, 0.1987, 0.0000, 1.0000, 0.0000, -0.1987, 0.0000, 0.9801, 47.95, 0.120, 20.80)
+transform = Transform3D(0.9801, 0.0000, 0.1987, 0.0000, 1.0000, 0.0000, -0.1987, 0.0000, 0.9801, 32.95, 0.120, 12.80)
 mesh = ExtResource("ward_bellows")
 
 [node name="Anvil1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0970, 0.0000, 0.5993, 0.0000, 1.2500, 0.0000, -0.5993, 0.0000, 1.0970, 46.60, 0.120, 21.70)
+transform = Transform3D(1.0970, 0.0000, 0.5993, 0.0000, 1.2500, 0.0000, -0.5993, 0.0000, 1.0970, 31.60, 0.120, 13.70)
 mesh = ExtResource("ward_anvil")
 
 [node name="QuenchTub1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.1271, 0.0000, 0.2285, 0.0000, 1.1500, 0.0000, -0.2285, 0.0000, 1.1271, 45.60, 0.120, 21.60)
+transform = Transform3D(1.1271, 0.0000, 0.2285, 0.0000, 1.1500, 0.0000, -0.2285, 0.0000, 1.1271, 30.60, 0.120, 13.60)
 mesh = ExtResource("ward_quench_tub")
 
 [node name="IronPlates1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 44.95, 0.120, 20.10)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 29.95, 0.120, 12.10)
 mesh = ExtResource("ward_iron_plates")
 
 [node name="HorseshoeHeap1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 47.80, 0.120, 21.80)
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 32.80, 0.120, 13.80)
 mesh = ExtResource("ward_horseshoe_heap")
 
 [node name="ToolRack1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 48.05, 0.500, 19.93)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 33.05, 0.500, 11.93)
 mesh = ExtResource("ward_tool_rack")
 
 [node name="CoalBin1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.1000, 0.0000, 0.0000, 0.0000, 1.1000, 0.0000, 0.0000, 0.0000, 1.1000, 43.75, 0.000, 20.10)
+transform = Transform3D(1.1000, 0.0000, 0.0000, 0.0000, 1.1000, 0.0000, 0.0000, 0.0000, 1.1000, 28.75, 0.000, 12.10)
 mesh = ExtResource("ward_coal_bin")
 
 [node name="BlockCoal1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 43.75, 0.200, 20.45)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 28.75, 0.200, 12.45)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockCoal1"]
 shape = SubResource("box_11_06_08")
 
 [node name="Grindstone1" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.1053, 0.0000, 0.4673, 0.0000, 1.2000, 0.0000, -0.4673, 0.0000, 1.1053, 49.40, 0.000, 21.50)
+transform = Transform3D(1.1053, 0.0000, 0.4673, 0.0000, 1.2000, 0.0000, -0.4673, 0.0000, 1.1053, 34.40, 0.000, 13.50)
 mesh = ExtResource("ward_grindstone")
 
 [node name="BlockGrindstone1" type="StaticBody3D" parent="."]
-transform = Transform3D(0.9211, 0, 0.3894, 0, 1, 0, -0.3894, 0, 0.9211, 49.40, 0.300, 21.50)
+transform = Transform3D(0.9211, 0, 0.3894, 0, 1, 0, -0.3894, 0, 0.9211, 34.40, 0.300, 13.50)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockGrindstone1"]
 shape = SubResource("box_08_08_07")
 
 [node name="BarrelA1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.7648, 0.0000, 0.6442, 0.0000, 1.0000, 0.0000, -0.6442, 0.0000, 0.7648, 50.50, 0.000, 20.45)
+transform = Transform3D(0.7648, 0.0000, 0.6442, 0.0000, 1.0000, 0.0000, -0.6442, 0.0000, 0.7648, 35.50, 0.000, 12.45)
 mesh = ExtResource("ward_barrel_a")
 
 [node name="BlockBarrel1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 50.50, 0.350, 20.45)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 35.50, 0.350, 12.45)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockBarrel1"]
 shape = SubResource("post_036_09")
 
 [node name="WoodStack1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.0000, 0.0000, 0.9000, 0.0000, 0.9000, 0.0000, -0.9000, 0.0000, 0.0000, 43.80, 0.000, 18.10)
+transform = Transform3D(0.0000, 0.0000, 0.9000, 0.0000, 0.9000, 0.0000, -0.9000, 0.0000, 0.0000, 28.80, 0.000, 10.10)
 mesh = ExtResource("ward_wood_stack")
 
 [node name="BlockWood1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 43.80, 0.350, 18.10)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 28.80, 0.350, 10.10)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockWood1"]
 shape = SubResource("box_06_09_13")
 
 [node name="Glow1" type="OmniLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, 1.4, 21.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 1.4, 13.5)
 light_color = Color(1, 0.74, 0.42, 1)
 light_energy = 1.8
 omni_range = 5.0
 omni_attenuation = 1.4
 
 [node name="Anvil" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.6, 0, 22.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.6, 0, 14.6)
 script = ExtResource("place")
 Use = 6
 Verb = "Forge"
@@ -159,26 +159,26 @@ Reach = 1.5
 WordHeight = 2.0
 
 [node name="FernB1" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.2917, 0.0000, -0.5874, 0.0000, 0.6558, 0.0000, 0.5874, 0.0000, -0.2917, 50.88, 0.000, 18.27)
+transform = Transform3D(-0.2917, 0.0000, -0.5874, 0.0000, 0.6558, 0.0000, 0.5874, 0.0000, -0.2917, 35.88, 0.000, 10.27)
 mesh = ExtResource("fern_b")
 instance_shader_parameters/sway = 0.07
 
 [node name="GrassLowB1" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.5883, 0.0000, -0.2088, 0.0000, 0.6242, 0.0000, 0.2088, 0.0000, -0.5883, 50.93, 0.000, 18.81)
+transform = Transform3D(-0.5883, 0.0000, -0.2088, 0.0000, 0.6242, 0.0000, 0.2088, 0.0000, -0.5883, 35.93, 0.000, 10.81)
 mesh = ExtResource("grass_low_b")
 instance_shader_parameters/sway = 0.12
 
 [node name="GrassLowA1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.6140, 0.0000, -0.2158, 0.0000, 0.6508, 0.0000, 0.2158, 0.0000, 0.6140, 50.97, 0.000, 17.95)
+transform = Transform3D(0.6140, 0.0000, -0.2158, 0.0000, 0.6508, 0.0000, 0.2158, 0.0000, 0.6140, 35.97, 0.000, 9.95)
 mesh = ExtResource("grass_low_a")
 instance_shader_parameters/sway = 0.12
 
 [node name="FernB2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.5148, 0.0000, 0.4310, 0.0000, 0.6714, 0.0000, -0.4310, 0.0000, 0.5148, 51.12, 0.000, 17.86)
+transform = Transform3D(0.5148, 0.0000, 0.4310, 0.0000, 0.6714, 0.0000, -0.4310, 0.0000, 0.5148, 36.12, 0.000, 9.86)
 mesh = ExtResource("fern_b")
 instance_shader_parameters/sway = 0.07
 
 [node name="GrassLowB2" type="MeshInstance3D" parent="."]
-transform = Transform3D(-0.2335, 0.0000, -0.5733, 0.0000, 0.6190, 0.0000, 0.5733, 0.0000, -0.2335, 50.72, 0.000, 18.03)
+transform = Transform3D(-0.2335, 0.0000, -0.5733, 0.0000, 0.6190, 0.0000, 0.5733, 0.0000, -0.2335, 35.72, 0.000, 10.03)
 mesh = ExtResource("grass_low_b")
 instance_shader_parameters/sway = 0.12

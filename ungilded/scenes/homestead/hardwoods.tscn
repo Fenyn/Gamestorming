@@ -1,65 +1,39 @@
 [gd_scene format=3]
 
-; The three hardwoods over the north path. tools/world/homestead/draw_homestead.py puts the trees on the map.
+; The half-rotten trunk over the north path. tools/world/homestead/draw_homestead.py puts it on the map.
 
 [ext_resource type="Script" path="res://scripts/homestead/Hardwoods.cs" id="woods"]
 [ext_resource type="Script" path="res://scripts/homestead/FarmPlace.cs" id="place"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_yard_stump.res" id="stump"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_log_old.res" id="log"]
 
 [node name="Hardwoods" type="Node3D" node_paths=PackedStringArray("Places", "Stumps")]
 script = ExtResource("woods")
 YardPart = &"yard_part"
-Places = [NodePath("Tree1"), NodePath("Tree2"), NodePath("Tree3")]
-Stumps = [NodePath("Stump1"), NodePath("Stump2"), NodePath("Stump3")]
-Growth = "NorthHardwoodGrowth"
+Places = [NodePath("Trunk")]
+Stumps = [NodePath("Rest")]
+Growth = "NorthTrunkGrowth"
 ChopSound = "mallet"
 FallSound = "death_plant"
+Blows = 6
 
-[node name="Tree1" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, 0, 6.9)
+[node name="Trunk" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.5, 0, 6.8)
 script = ExtResource("place")
 Use = 7
 Verb = "Chop"
-Reach = 1.3
-WordHeight = 2.0
-Project = "NorthHardwood1"
+Reach = 1.7
+WordHeight = 1.8
+Project = "NorthTrunk"
 Needs = "iron_axe"
 NeedsText = "Needs an iron axe"
 
-[node name="Stump1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 33.6, 0, 6.0)
+[node name="Rest" type="Node3D" parent="."]
 visible = false
-mesh = ExtResource("stump")
 
-[node name="Tree2" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.1, 0, 6.7)
-script = ExtResource("place")
-Use = 7
-Verb = "Chop"
-Reach = 1.3
-WordHeight = 2.0
-Project = "NorthHardwood2"
-Needs = "iron_axe"
-NeedsText = "Needs an iron axe"
+[node name="West" type="MeshInstance3D" parent="Rest"]
+transform = Transform3D(0.35, 0, 0.94, 0, 1, 0, -0.94, 0, 0.35, 30.9, 0, 6.2)
+mesh = ExtResource("log")
 
-[node name="Stump2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 31.9, 0, 4.9)
-visible = false
-mesh = ExtResource("stump")
-
-[node name="Tree3" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.95, 0, 6.7)
-script = ExtResource("place")
-Use = 7
-Verb = "Chop"
-Reach = 1.3
-WordHeight = 2.0
-Project = "NorthHardwood3"
-Needs = "iron_axe"
-NeedsText = "Needs an iron axe"
-
-[node name="Stump3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 35.3, 0, 4.7)
-visible = false
-mesh = ExtResource("stump")
-
+[node name="East" type="MeshInstance3D" parent="Rest"]
+transform = Transform3D(-0.45, 0, 0.89, 0, 1, 0, -0.89, 0, -0.45, 36.2, 0, 5.8)
+mesh = ExtResource("log")

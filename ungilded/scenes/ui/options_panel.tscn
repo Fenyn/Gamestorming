@@ -226,16 +226,22 @@ grow_vertical = 2
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="KeyBinds" type="VBoxContainer" parent="Pages/KeysPage"]
+[node name="KeyBinds" type="VBoxContainer" parent="Pages/KeysPage" node_paths=PackedStringArray("Device")]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 3
 script = ExtResource("3_keys")
 RowScene = ExtResource("4_key")
+Device = NodePath("Device")
 HeadingVariation = &"OptionSection"
 HeadingHeight = 54.0
-Rows = PackedStringArray("Movement", "walk_up|Walk or pan up", "walk_left|Walk or pan left", "walk_down|Walk or pan down", "walk_right|Walk or pan right", "run|Run", "interact|Interact", "field_map|Map", "farm_row|Next backpack row", "camera_rotate_left|Turn camera left", "camera_rotate_right|Turn camera right", "Combat", "combat_move|Move", "combat_end_turn|End turn", "combat_delay|Delay turn", "combat_autobattle|Autobattle", "combat_focus|Centre on active unit", "camera_overview|Overview", "combat_layer_up|Move higher", "combat_layer_down|Move lower", "combat_switch_creature|Other creature in the square", "forecast_details|Forecast details", "combat_journal|Creature journal", "combat_log_toggle|Combat log", "combat_help|Controls help")
+Rows = PackedStringArray("Movement", "walk_up|Walk or pan up", "walk_left|Walk or pan left", "walk_down|Walk or pan down", "walk_right|Walk or pan right", "run|Run", "interact|Interact", "party_menu|Party menu", "field_map|Map", "camera_rotate_left|Turn camera left", "camera_rotate_right|Turn camera right", "camera_zoom_in|Zoom in", "camera_zoom_out|Zoom out", "Combat", "combat_move|Move", "combat_end_turn|End turn", "combat_delay|Delay turn", "combat_autobattle|Autobattle", "combat_look|Look over the board", "combat_next_target|Next target", "combat_confirm_set|Cast at chosen targets", "combat_focus|Centre on active unit", "camera_overview|Overview", "combat_layer_up|Move higher", "combat_layer_down|Move lower", "combat_switch_creature|Other creature in the square", "forecast_details|Forecast details", "combat_journal|Creature journal", "combat_log_toggle|Combat log", "combat_help|Controls help", "Homestead", "farm_use|Use tool", "farm_slot_prev|Previous tool", "farm_slot_next|Next tool", "farm_row|Next backpack row", "farm_pack|Backpack", "farm_build|Build on the farm", "farm_turn|Turn or pick up", "farm_slot_1|Toolbar 1", "farm_slot_2|Toolbar 2", "farm_slot_3|Toolbar 3", "farm_slot_4|Toolbar 4", "farm_slot_5|Toolbar 5", "farm_slot_6|Toolbar 6", "farm_slot_7|Toolbar 7", "farm_slot_8|Toolbar 8", "farm_slot_9|Toolbar 9", "farm_slot_10|Toolbar 10", "farm_slot_11|Toolbar 11", "farm_slot_12|Toolbar 12", "Menus", "menu_prev|Previous page", "menu_next|Next page", "menu_give|Give item", "Freeplay", "menu_hero_prev|Previous hero", "menu_hero_next|Next hero", "setup_suggest|Suggested build", "setup_confirm|Confirm level", "setup_depart|Depart", "setup_blueprints|Blueprints", "setup_bestiary|Bestiary", "setup_achievements|Achievements", "setup_title|Title")
+
+[node name="Device" parent="Pages/KeysPage/KeyBinds" instance=ExtResource("2_row")]
+layout_mode = 2
+Caption = "Device"
+Choices = PackedStringArray("Keyboard", "Controller")
 
 [node name="Hint" type="Label" parent="."]
 unique_name_in_owner = true

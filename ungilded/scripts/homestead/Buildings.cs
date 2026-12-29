@@ -38,8 +38,8 @@ public sealed class Buildings
     /// <summary>Beds under a roof.</summary>
     public int Beds => Standing.Select(s => s.Stage.Beds).DefaultIfEmpty().Max();
 
-    /// <summary>The step that comes next, or null when all stand.</summary>
-    public StageData? Next(ProjectData project) => project.Stages.ElementAtOrDefault(this[project.Id].Stage);
+    /// <summary>The step that comes next, or null when all that can be had stand.</summary>
+    public StageData? Next(ProjectData project) => project.Stages.ElementAtOrDefault(this[project.Id].Stage) is { Held: false } next ? next : null;
 
     /// <summary>What a project gives now, or null.</summary>
     public YieldData? YieldOf(string project) => Data.Project(project).Stages.Take(this[project].Stage).LastOrDefault(s => s.Yield != null)?.Yield;

@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+; A gate one square wide between two posts. It swings on the west one.
+
+[ext_resource type="Script" path="res://scripts/homestead/FarmPiece.cs" id="piece"]
+[ext_resource type="Script" path="res://scripts/homestead/FarmPlace.cs" id="place"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/hen_post.res" id="post"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/yard_gate.res" id="leaf"]
+
+[sub_resource type="BoxShape3D" id="post_box"]
+size = Vector3(0.14, 1.1, 0.2)
+
+[sub_resource type="BoxShape3D" id="leaf_box"]
+size = Vector3(0.9, 1.1, 0.2)
+
+[node name="Gate" type="Node3D" node_paths=PackedStringArray("WhenShut", "WhenOpen", "Places")]
+script = ExtResource("piece")
+WhenShut = [NodePath("Shut")]
+WhenOpen = [NodePath("Open")]
+Places = [NodePath("Shut/Latch"), NodePath("Open/Latch")]
+
+[node name="WestPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -0.47, 0, 0)
+mesh = ExtResource("post")
+
+[node name="WestPostBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -0.47, 0.55, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="WestPostBody"]
+shape = SubResource("post_box")
+
+[node name="EastPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.47, 0, 0)
+mesh = ExtResource("post")
+
+[node name="EastPostBody" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0.47, 0.55, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="EastPostBody"]
+shape = SubResource("post_box")
+
+[node name="Shut" type="Node3D" parent="."]
+
+[node name="Leaf" type="MeshInstance3D" parent="Shut"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, -0.43, 0, 0)
+mesh = ExtResource("leaf")
+
+[node name="Body" type="StaticBody3D" parent="Shut"]
+transform = Transform3D(1.0, 0, 0.0, 0, 1, 0, -0.0, 0, 1.0, 0, 0.55, 0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Shut/Body"]
+shape = SubResource("leaf_box")
+
+[node name="Latch" type="Node3D" parent="Shut" node_paths=PackedStringArray("Things")]
+script = ExtResource("place")
+Use = 8
+Verb = "Open"
+Reach = 1.15
+WordHeight = 1.4
+Things = [NodePath("../Leaf")]
+
+[node name="Open" type="Node3D" parent="."]
+visible = false
+
+[node name="Leaf" type="MeshInstance3D" parent="Open"]
+transform = Transform3D(-0.2079, 0, -0.9781, 0, 1, 0, 0.9781, 0, -0.2079, -0.43, 0, 0)
+mesh = ExtResource("leaf")
+
+[node name="Latch" type="Node3D" parent="Open" node_paths=PackedStringArray("Things")]
+script = ExtResource("place")
+Use = 8
+Verb = "Close"
+Reach = 1.15
+WordHeight = 1.4
+Things = [NodePath("../Leaf")]

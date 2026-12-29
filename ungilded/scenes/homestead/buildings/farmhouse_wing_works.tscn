@@ -16,22 +16,22 @@ size = Vector3(2.2, 0.7, 0.9)
 script = ExtResource("stage")
 
 [node name="Scaffold1" type="MeshInstance3D" parent="." groups=["overhead_part"]]
-transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 19.50, 0.000, 11.90)
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 42.50, 0.000, 9.90)
 mesh = ExtResource("homestead_scaffold")
 
 [node name="BlockPoles1" type="StaticBody3D" parent="."]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 20.80, 0.600, 12.80)
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 43.80, 0.600, 10.80)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockPoles1"]
 shape = SubResource("box_30_14_19")
 
 [node name="Lumber1" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.7960, 0.0000, 0.0799, 0.0000, 0.8000, 0.0000, -0.0799, 0.0000, 0.7960, 19.30, 0.000, 14.10)
+transform = Transform3D(0.7960, 0.0000, 0.0799, 0.0000, 0.8000, 0.0000, -0.0799, 0.0000, 0.7960, 42.30, 0.000, 12.10)
 mesh = ExtResource("homestead_lumber")
 
 [node name="BlockLumber1" type="StaticBody3D" parent="."]
-transform = Transform3D(0.9950, 0, 0.0998, 0, 1, 0, -0.0998, 0, 0.9950, 20.40, 0.250, 14.50)
+transform = Transform3D(0.9950, 0, 0.0998, 0, 1, 0, -0.0998, 0, 0.9950, 43.40, 0.250, 12.50)
 collision_mask = 0
 
 [node name="Shape" type="CollisionShape3D" parent="BlockLumber1"]

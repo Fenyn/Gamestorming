@@ -8,6 +8,9 @@
 [ext_resource type="PackedScene" path="res://scenes/homestead/farm_toolbar.tscn" id="bar"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/backpack_page.tscn" id="page"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/offer_page.tscn" id="offers"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/placing_bar.tscn" id="placing"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
 
 [node name="HomesteadHud" type="Control"]
 layout_mode = 3
@@ -44,6 +47,43 @@ offset_top = -20.0
 offset_bottom = -20.0
 grow_horizontal = 2
 grow_vertical = 0
+
+[node name="Placing" parent="." instance=ExtResource("placing")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_top = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BuildPlate" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("theme")
+
+[node name="BuildKey" parent="BuildPlate" instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 2
+Action = &"farm_build"
+Caption = "Build"
 
 [node name="Backpack" parent="." instance=ExtResource("page")]
 unique_name_in_owner = true

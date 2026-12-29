@@ -1,10 +1,11 @@
 [gd_scene format=3]
 
-; The square in front of the leader, gold where the held item works.
+; The square in front of the leader, bright where the held item works.
 
 [ext_resource type="Script" path="res://scripts/homestead/FarmHands.cs" id="hands"]
 [ext_resource type="PackedScene" path="res://scenes/world/interact_cue.tscn" id="cue"]
 [ext_resource type="Shader" path="res://assets/shaders/board_tile_glow.gdshader" id="glow"]
+[ext_resource type="PackedScene" path="res://scenes/fishing/angler.tscn" id="angler"]
 
 [sub_resource type="PlaneMesh" id="square"]
 size = Vector2(1, 1)
@@ -29,8 +30,36 @@ Sounds = Dictionary[int, String]({
 2: "drain_rake",
 3: "step_grass",
 4: "wash",
-5: "pickup"
+5: "pickup",
+6: "pump_stroke"
 })
+Clips = Dictionary[int, StringName]({
+2: &"hoe",
+3: &"sow",
+4: &"water",
+5: &"pick"
+})
+KeyPictures = Dictionary[int, int]({
+2: 3,
+3: 2,
+4: 2,
+5: 1
+})
+ToolClips = Dictionary[String, StringName]({
+"axe": &"axe",
+"hoe": &"hoe",
+"iron_axe": &"axe",
+"pickaxe": &"pickaxe",
+"scythe": &"scythe"
+})
+ToolKeyPictures = Dictionary[String, int]({
+"axe": 3,
+"hoe": 3,
+"iron_axe": 3,
+"pickaxe": 3,
+"scythe": 2
+})
+BlowSeconds = 0.52
 FillSound = "pump_stroke"
 FullText = "Can is full"
 
@@ -46,4 +75,7 @@ mesh = SubResource("square")
 surface_material_override/0 = SubResource("line")
 
 [node name="Cue" parent="." instance=ExtResource("cue")]
+unique_name_in_owner = true
+
+[node name="Angler" parent="." instance=ExtResource("angler")]
 unique_name_in_owner = true

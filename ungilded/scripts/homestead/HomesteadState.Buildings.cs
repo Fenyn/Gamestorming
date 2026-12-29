@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Ungilded.Freeplay;
 
 namespace Ungilded.Homestead;
 
@@ -7,6 +8,7 @@ namespace Ungilded.Homestead;
 public sealed partial class HomesteadState
 {
     private readonly HashSet<string> _felled = new();
+    private readonly List<string> _news = new();
 
     public Buildings Buildings { get; }
 
@@ -108,7 +110,7 @@ public sealed partial class HomesteadState
 
     public bool Buy(string item, int count)
     {
-        if (count <= 0 || !Market.Sells.TryGetValue(item, out int price) || Gold < price * count) return false;
+        if (count <= 0 || !Market.Sells.TryGetValue(item, out int price) || Gold < price * count || Data.Tool(item) != null && (count > 1 || Count(item) > 0)) return false;
         Earn(-price * count);
         Add(item, count);
         return true;
@@ -120,16 +122,24 @@ public sealed partial class HomesteadState
         Earn(-gold);
     }
 
-    /// <summary>The night's work: each new step does what its data says and pays its points the first time.</summary>
+    /// <summary>What finished buildings opened since the last call, or null.</summary>
+    public string? TakeNews()
+    {
+        if (_news.Count == 0) return null;
+        string news = string.Join(" · ", _news);
+        _news.Clear();
+        return news;
+    }
+
+    /// <summary>The night's work: each new step does what its data says.</summary>
     private void FinishBuildings()
     {
         foreach (var project in Buildings.EndDay())
         {
             int stage = Buildings[project.Id].Stage;
-            var made = project.Stages[stage - 1];
-            foreach (string field in made.Opens ?? []) Farm.Open(field);
-            foreach (string field in made.Waters ?? []) Farm.WaterItself(field);
-            if (Heroes.Firsts.Add($"building:{project.Id}:{stage}")) Roster.Points += _trips.Points.Building;
+            string first = HomeRoster.BuildingFirst(project.Id, stage);
+            if (Heroes.Firsts.Add(first) && FreeplayUnlocks.OpenedBy(first, Roster) is { Count: > 0 } feats)
+                _news.Add($"{project.Name}: {string.Join(", ", feats)}");
         }
     }
 }

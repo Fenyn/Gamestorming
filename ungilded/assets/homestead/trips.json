@@ -6,29 +6,34 @@
   "longRestHours": 8,
   "potion": "healing_potion",
   "join": "average",
-  "points": { "building": 1, "floor": 2, "secret": 2, "boss": 3 },
   "places": [
     {
       "id": "overgrown_farms",
       "name": "Overgrown farms",
       "theme": "farm",
       "floors": 1,
-      "rooms": [5, 7],
+      "rooms": [7, 7],
       "level": 1,
       "packs": [
         ["Goblin Warrior", "Goblin Commando", "Goblin Dog"],
-        ["Goblin Warrior", "Goblin Dog"],
         ["Giant Rat", "Viper"],
-        ["Guard Dog", "Wolf"]
+        ["Guard Dog", "Wolf"],
+        ["Boar", "Giant Rat"],
+        ["Giant Centipede", "Hunting Spider"],
+        ["Rat Swarm", "Giant Rat"],
+        ["Giant Ant", "Flash Beetle"],
+        ["Grindylow", "Boggard Scout"]
       ],
       "haul": [
-        { "items": ["timber"], "count": 8, "found": 2 },
-        { "items": ["stone"], "count": 5, "found": 1 },
         { "items": ["turnip_seed", "carrot_seed", "potato_seed"], "count": 4, "found": 1 },
-        { "items": ["herbs"], "count": 3, "found": 1 }
+        { "items": ["herbs"], "count": 2, "found": 0 },
+        { "items": ["herbs"], "count": 1, "found": 1, "guard": "secret" },
+        { "items": ["ironwork"], "count": 2, "found": 0 },
+        { "items": ["ironwork"], "count": 2, "found": 0, "guard": "hardest" }
       ],
-      "findGold": 8,
+      "findGold": 5,
       "chestGold": 12,
+      "secretGold": 3,
       "key": { "item": "crypt_gate_key", "story": "crypt_gate", "chances": [0.34, 0.6, 1] },
       "tunnel": { "find": "tunnel", "name": "Tunnel", "story": "crypt_tunnel" },
       "stories": []
@@ -38,22 +43,29 @@
       "name": "Graveyard crypt",
       "theme": "graveyard",
       "floors": 1,
-      "rooms": [5, 6],
+      "rooms": [8, 8],
       "level": 2,
       "packs": [
         ["Skeleton Guard", "Skeletal Champion"],
         ["Zombie Shambler", "Plague Zombie", "Zombie Brute"],
-        ["Ghoul Stalker", "Ghoul Soldier", "Crawling Hand"]
+        ["Ghoul Stalker", "Ghoul Soldier", "Crawling Hand"],
+        ["Skeletal Giant", "Skeletal Horse", "Skeleton Guard"],
+        ["Vampire Servitor", "Ghoul Soldier", "Ghoul Stalker"],
+        ["Giant Crawling Hand", "Zombie Brute", "Crawling Hand"]
       ],
       "haul": [
-        { "items": ["timber"], "count": 2, "found": 2 },
-        { "items": ["stone"], "count": 8, "found": 0 },
-        { "items": ["grave_goods"], "count": 2, "found": 2 },
-        { "items": ["grave_goods"], "count": 1, "found": 1 }
+        { "items": ["grave_goods"], "count": 1, "found": 1 },
+        { "items": ["grave_goods"], "count": 1, "found": 1 },
+        { "items": ["grave_goods"], "count": 1, "found": 1, "guard": "secret" },
+        { "items": ["grave_moss"], "count": 1, "found": 0 },
+        { "items": ["grave_moss"], "count": 1, "found": 0, "guard": "hardest" },
+        { "items": ["pale_mushroom"], "count": 1, "found": 0 },
+        { "items": ["pale_mushroom"], "count": 1, "found": 0, "guard": "hardest" }
       ],
-      "findGold": 10,
-      "chestGold": 0,
-      "boss": { "name": "Wight", "pack": ["Skeleton Guard"], "gold": 25 },
+      "findGold": 6,
+      "chestGold": 12,
+      "secretGold": 5,
+      "boss": { "name": "Wight", "pack": ["Skeleton Guard"], "gold": 12 },
       "stories": ["crypt_gate", "crypt_tunnel"]
     },
     {
@@ -74,6 +86,33 @@
       "stories": [],
       "after": "graveyard_crypt",
       "rescue": { "hero": "arkus", "story": "hero_arkus_mine" }
+    },
+    {
+      "id": "old_forest",
+      "name": "Old forest",
+      "theme": "old_forest",
+      "floors": 2,
+      "rooms": [14, 14],
+      "level": 4,
+      "packs": [
+        ["Dire Wolf", "Warg"], ["Boar", "Daeodon"], ["Twigjack", "Arboreal Warden"], ["Forest Troll", "Warg"], ["Giant Stag Beetle", "Giant Mantis"],
+        ["Kholo Sergeant", "Kholo Hunter"], ["Orc Commander", "Ogre Warrior"], ["Wasp Swarm", "Giant Wasp"], ["Redcap", "Twigjack"]
+      ],
+      "packsBelow": [
+        ["Giant Tarantula", "Giant Scorpion"], ["Giant Bat", "Vampire Bat Swarm"], ["Ogre Glutton", "Ogre Warrior"], ["Scorpion Swarm", "Ankhrav"], ["Basilisk", "Giant Monitor Lizard"],
+        ["Aapoph Granitescale", "Aapoph Serpentfolk"], ["Sedacthy Marauder", "Sedacthy Scout"], ["Xulgath Leader", "Xulgath Skulker"]
+      ],
+      "haul": [
+        { "items": ["resin"], "count": 2, "found": 0 },
+        { "items": ["rare_herbs"], "count": 2, "found": 0 },
+        { "items": ["rare_herbs"], "count": 1, "found": 1, "guard": "secret" },
+        { "items": ["hardwood"], "count": 3, "found": 0, "guard": "hardest" }
+      ],
+      "findGold": 10,
+      "secretGold": 5,
+      "chestGold": 0,
+      "boss": { "name": "Cave Bear", "pack": ["Grizzly Bear"], "exact": true, "gold": 40 },
+      "stories": ["forest_path"]
     }
   ],
   "stash": [
@@ -98,11 +137,36 @@
     {
       "heading": "Materials",
       "items": [
-        { "id": "timber", "name": "Timber" },
+        { "id": "wood", "name": "Wood" },
         { "id": "stone", "name": "Stone" },
+        { "id": "clay", "name": "Clay", "whenOwned": true },
         { "id": "iron", "name": "Iron" },
         { "id": "herbs", "name": "Herbs" },
-        { "id": "grave_goods", "name": "Grave goods", "whenOwned": true }
+        { "id": "wild_berries", "name": "Wild berries", "whenOwned": true },
+        { "id": "field_mushroom", "name": "Field mushrooms", "whenOwned": true },
+        { "id": "wild_leek", "name": "Wild leeks", "whenOwned": true },
+        { "id": "duck_egg", "name": "Duck egg", "whenOwned": true },
+        { "id": "grave_goods", "name": "Grave goods", "whenOwned": true },
+        { "id": "ironwork", "name": "Ironwork", "whenOwned": true },
+        { "id": "grave_moss", "name": "Grave moss", "whenOwned": true },
+        { "id": "pale_mushroom", "name": "Pale mushrooms", "whenOwned": true },
+        { "id": "hardwood", "name": "Hardwood", "whenOwned": true },
+        { "id": "resin", "name": "Resin", "whenOwned": true },
+        { "id": "rare_herbs", "name": "Rare herbs", "whenOwned": true },
+        { "id": "fiber", "name": "Fiber", "whenOwned": true }
+      ]
+    },
+    {
+      "heading": "Fish",
+      "items": [
+        { "id": "fish_roach", "name": "Roach", "whenOwned": true },
+        { "id": "fish_perch", "name": "Perch", "whenOwned": true },
+        { "id": "fish_trout", "name": "Trout", "whenOwned": true },
+        { "id": "fish_carp", "name": "Carp", "whenOwned": true },
+        { "id": "fish_eel", "name": "Eel", "whenOwned": true },
+        { "id": "fish_pike", "name": "Pike", "whenOwned": true },
+        { "id": "lure_popper", "name": "Popper", "whenOwned": true },
+        { "id": "lure_minnow", "name": "Minnow", "whenOwned": true }
       ]
     },
     { "heading": "Supplies", "items": [{ "id": "healing_potion", "name": "Healing potion" }, { "id": "crypt_gate_key", "name": "Crypt gate key", "whenOwned": true }] }

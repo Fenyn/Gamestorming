@@ -31,8 +31,12 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/flowers_mixed.res" id="r28"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/flowers_red.res" id="r29"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/mushroom.res" id="r30"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/sewer/drift_branch.res" id="r31"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_nettle_b.res" id="r32"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_nettle_b.res" id="r31"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/broken_axle.res" id="r32"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_yard_stump.res" id="r33"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/bowl_a.res" id="r34"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_wild_herb.res" id="r35"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms_glow_shroom_b.res" id="r36"]
 
 [sub_resource type="Resource" id="s0"]
 script = ExtResource("r1")
@@ -194,16 +198,40 @@ Places = Array[Transform3D]([Transform3D(-0.534, 0, -0.925, 0, 1.0681, 0, 0.925,
 [sub_resource type="Resource" id="s29"]
 script = ExtResource("r1")
 Mesh = ExtResource("r31")
-Find = "wood"
-Places = Array[Transform3D]([Transform3D(0.513, 0, 1.4095, 0, 1.5, 0, -1.4095, 0, 0.513, 4.6, 0, 13.2), Transform3D(1.3787, 0, 0.2431, 0, 1.4, 0, -0.2431, 0, 1.3787, 5.2, 0, 13.6), Transform3D(-0.9642, 0, 1.1491, 0, 1.5, 0, -1.1491, 0, -0.9642, 4.9, 0, 12.9)])
+Find = "herbs"
+Places = Array[Transform3D]([Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 17.4, 0, 13.3), Transform3D(0.1302, 0, 0.7386, 0, 0.75, 0, -0.7386, 0, 0.1302, 17.9, 0, 13.7)])
 
 [sub_resource type="Resource" id="s30"]
 script = ExtResource("r1")
 Mesh = ExtResource("r32")
-Find = "herbs"
-Places = Array[Transform3D]([Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 17.4, 0, 13.3), Transform3D(0.1302, 0, 0.7386, 0, 0.75, 0, -0.7386, 0, 0.1302, 17.9, 0, 13.7)])
+Find = "ironwork"
+Places = Array[Transform3D]([Transform3D(0.9397, 0, 0.342, 0, 1, 0, -0.342, 0, 0.9397, 18.2, 0, 5.3)])
 
 [sub_resource type="Resource" id="s31"]
+script = ExtResource("r1")
+Mesh = ExtResource("r33")
+Find = "resin"
+Places = Array[Transform3D]([Transform3D(0.433, 0, 0.25, 0, 0.5, 0, -0.25, 0, 0.433, 20.5, 0, 14.3)])
+
+[sub_resource type="Resource" id="s32"]
+script = ExtResource("r1")
+Mesh = ExtResource("r34")
+Find = "resin"
+Places = Array[Transform3D]([Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 20.6, 0, 15.02)])
+
+[sub_resource type="Resource" id="s33"]
+script = ExtResource("r1")
+Mesh = ExtResource("r35")
+Find = "rare"
+Places = Array[Transform3D]([Transform3D(0.8927, 0, 0.3249, 0, 0.95, 0, -0.3249, 0, 0.8927, 2.35, 0, 13.5)])
+
+[sub_resource type="Resource" id="s34"]
+script = ExtResource("r1")
+Mesh = ExtResource("r36")
+Find = "rare"
+Places = Array[Transform3D]([Transform3D(0.766, 0, 0.6428, 0, 1, 0, -0.6428, 0, 0.766, 2.9, 0, 13.72)])
+
+[sub_resource type="Resource" id="s35"]
 script = ExtResource("r3")
 Id = "look"
 Name = "Eel trap"
@@ -212,7 +240,7 @@ Place = Vector3(6.8, 0, 3.6)
 MirroredPlace = Vector3(6.8, 0, 3.6)
 Line = "Still wet. The fisher was here this morning."
 
-[sub_resource type="Resource" id="s32"]
+[sub_resource type="Resource" id="s36"]
 script = ExtResource("r3")
 Id = "log"
 Name = "Hollow log"
@@ -221,27 +249,27 @@ Place = Vector3(16, 0, 2.6)
 MirroredPlace = Vector3(16, 0, 2.6)
 Sound = "pickup"
 
-[sub_resource type="Resource" id="s33"]
+[sub_resource type="Resource" id="s37"]
 script = ExtResource("r4")
 Skill = 2
 Verb = "Haul it in"
 
-[sub_resource type="Resource" id="s34"]
+[sub_resource type="Resource" id="s38"]
 script = ExtResource("r4")
 Skill = 14
 Verb = "Hook the line"
 
-[sub_resource type="Resource" id="s35"]
+[sub_resource type="Resource" id="s39"]
 script = ExtResource("r3")
 Id = "trap"
 Name = "Sunken trap"
 Kind = 2
 Place = Vector3(7.4, 0, 5.5)
 MirroredPlace = Vector3(7.4, 0, 5.5)
-Ways = Array[ExtResource("r4")]([SubResource("s33"), SubResource("s34")])
+Ways = Array[ExtResource("r4")]([SubResource("s37"), SubResource("s38")])
 Sound = "step_water"
 
-[sub_resource type="Resource" id="s36"]
+[sub_resource type="Resource" id="s40"]
 script = ExtResource("r3")
 Id = "bucket"
 Name = "Fisher's bucket"
@@ -250,17 +278,7 @@ Place = Vector3(12.4, 0, 4.4)
 MirroredPlace = Vector3(12.4, 0, 4.4)
 Sound = "pickup"
 
-[sub_resource type="Resource" id="s37"]
-script = ExtResource("r3")
-Id = "wood"
-Name = "Driftwood"
-Kind = 3
-Place = Vector3(4.9, 0, 13.2)
-MirroredPlace = Vector3(4.9, 0, 13.2)
-Material = "timber"
-Sound = "pickup"
-
-[sub_resource type="Resource" id="s38"]
+[sub_resource type="Resource" id="s41"]
 script = ExtResource("r3")
 Id = "herbs"
 Name = "Bankside herbs"
@@ -270,10 +288,40 @@ MirroredPlace = Vector3(17.6, 0, 13.5)
 Material = "herbs"
 Sound = "pickup"
 
+[sub_resource type="Resource" id="s42"]
+script = ExtResource("r3")
+Id = "ironwork"
+Name = "Broken axle"
+Kind = 3
+Place = Vector3(18, 0, 5.4)
+MirroredPlace = Vector3(18, 0, 5.4)
+Material = "ironwork"
+Sound = "pickup"
+
+[sub_resource type="Resource" id="s43"]
+script = ExtResource("r3")
+Id = "resin"
+Name = "Bleeding stump"
+Kind = 3
+Place = Vector3(20.5, 0, 14.6)
+MirroredPlace = Vector3(20.5, 0, 14.6)
+Material = "resin"
+Sound = "pickup"
+
+[sub_resource type="Resource" id="s44"]
+script = ExtResource("r3")
+Id = "rare"
+Name = "Rare herbs"
+Kind = 3
+Place = Vector3(2.5, 0, 13.8)
+MirroredPlace = Vector3(2.5, 0, 13.8)
+Material = "rare_herbs"
+Sound = "pickup"
+
 [resource]
 script = ExtResource("r0")
-Pieces = Array[ExtResource("r1")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("s23"), SubResource("s24"), SubResource("s25"), SubResource("s26"), SubResource("s27"), SubResource("s28"), SubResource("s29"), SubResource("s30")])
+Pieces = Array[ExtResource("r1")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("s23"), SubResource("s24"), SubResource("s25"), SubResource("s26"), SubResource("s27"), SubResource("s28"), SubResource("s29"), SubResource("s30"), SubResource("s31"), SubResource("s32"), SubResource("s33"), SubResource("s34")])
 Lamps = Array[ExtResource("r2")]([])
-Finds = Array[ExtResource("r3")]([SubResource("s31"), SubResource("s32"), SubResource("s35"), SubResource("s36"), SubResource("s37"), SubResource("s38")])
+Finds = Array[ExtResource("r3")]([SubResource("s35"), SubResource("s36"), SubResource("s39"), SubResource("s40"), SubResource("s41"), SubResource("s42"), SubResource("s43"), SubResource("s44")])
 Bare = Array[Vector2i]([Vector2i(2, 2), Vector2i(2, 3), Vector2i(2, 4), Vector2i(3, 2), Vector2i(3, 3), Vector2i(4, 12), Vector2i(4, 13), Vector2i(5, 3), Vector2i(5, 10), Vector2i(5, 11), Vector2i(5, 12), Vector2i(5, 13), Vector2i(6, 3), Vector2i(6, 4), Vector2i(6, 5), Vector2i(6, 6), Vector2i(6, 7), Vector2i(6, 10), Vector2i(6, 11), Vector2i(7, 2), Vector2i(7, 3), Vector2i(7, 4), Vector2i(7, 5), Vector2i(8, 4), Vector2i(9, 4), Vector2i(9, 5), Vector2i(10, 4), Vector2i(10, 5), Vector2i(10, 14), Vector2i(11, 4), Vector2i(11, 5), Vector2i(12, 3), Vector2i(12, 4), Vector2i(12, 11), Vector2i(12, 12), Vector2i(13, 4), Vector2i(13, 5), Vector2i(13, 6), Vector2i(13, 11), Vector2i(13, 12), Vector2i(14, 3), Vector2i(14, 4), Vector2i(14, 5), Vector2i(14, 8), Vector2i(14, 11), Vector2i(15, 1), Vector2i(15, 2), Vector2i(15, 3), Vector2i(15, 4), Vector2i(16, 1), Vector2i(16, 2), Vector2i(16, 3), Vector2i(16, 4), Vector2i(17, 1), Vector2i(17, 2), Vector2i(17, 5), Vector2i(17, 13), Vector2i(18, 6), Vector2i(19, 7)])
 Own = Array[Vector2i]([])

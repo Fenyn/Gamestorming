@@ -34,9 +34,8 @@ public sealed partial class FreeplaySession
     public bool ReturnOldRun()
     {
         if (!RunIsOld) return false;
-        var run = Run;
-        run.Drafts.Clear();
-        Bank(80, 2 + run.Gold / 25);
+        Run.Drafts.Clear();
+        Bank(80);
         Close("Returned");
         return true;
     }
@@ -56,9 +55,12 @@ public sealed partial class FreeplaySession
             if (boss.Length > 0 && Place?.Boss is { Exact: true } fixedFoes) return fixedFoes.Pack.Prepend(fixedFoes.Name).ToList();
             var layout = data.Build();
             bool deep = Enumerable.Range(0, layout.Width * layout.Height).Any(i => layout.Holds(i % layout.Width, i / layout.Width, SquareFeature.DeepWater));
+            int most = data.MostFoes > 0 ? data.MostFoes : DungeonFights.MostFoes;
+            if (first && boss.Length == 0 && dungeon.CurrentFloor.OnGrid && Place?.PacksOn(floor) is { } dealt)
+                return DungeonPacks.Roll(DataManager.Instance, data.BiomeId, budget, Run.Threat, rng, deep, DungeonPacks.For(DataManager.Instance, dungeon.CurrentFloor, room, dealt, Place.Level), most);
             return DungeonFights.Roll(DataManager.Instance, data.BiomeId, budget, Run.Threat, boss, rng, deep,
-                boss.Length > 0 && Place?.Boss is { } waits ? waits.Pack : Place?.Packs is { } packs ? packs[rng.Next(packs.Length)] : null,
-                boss.Length > 0 ? Place?.Boss?.Name : null);
+                boss.Length > 0 && Place?.Boss is { } waits ? waits.Pack : Place?.PacksOn(floor) is { } packs ? packs[rng.Next(packs.Length)] : null,
+                boss.Length > 0 ? Place?.Boss?.Name : null, most);
         }
         state.Seen = true;
         state.Visits++;
@@ -132,7 +134,8 @@ public sealed partial class FreeplaySession
         int gold = Place?.ChestGold ?? 15 + Run.Threat * 5;
         Run.Gold += gold;
         Notice = $"{gold} gold";
-        UnlockBlueprint();
+        // Where a boss waits, the blueprint is the boss's.
+        if (Place?.Boss == null) UnlockBlueprint();
         if (Place != null) FindKey(Place);
         string found = Notice;
         Continue();
@@ -140,11 +143,11 @@ public sealed partial class FreeplaySession
         return found;
     }
 
-    /// <summary>A secret door is found. Gives the points it pays.</summary>
-    private int FindSecret(int link)
+    /// <summary>A secret door is found.</summary>
+    private void FindSecret(int link)
     {
         Run.Dungeon!.Find(Run.Dungeon.Floor, link);
-        return PaySecret();
+        if (Trip != null) Home.Firsts.Add(First("secret"));
     }
 
     /// <summary>One look for a secret door. The best of the party's Perception checks counts.</summary>

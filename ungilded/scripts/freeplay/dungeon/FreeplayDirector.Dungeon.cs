@@ -284,7 +284,7 @@ public partial class FreeplayDirector
         _leftColumn.SizeFlagsStretchRatio = Dungeon!.FactsShare;
         _dungeonMap = Dungeon!.MapScene.Instantiate<DungeonMap>();
         _middle.AddChild(_dungeonMap);
-        _dungeonMap.Show(dungeon, _rooms ?? new DungeonRooms(dungeon, Dungeon!));
+        _dungeonMap.Show(dungeon, _rooms ?? new DungeonRooms(dungeon, Dungeon!), Session.HarvestIn);
         Button(_footer, $"Rest · {TravelRestHours} h", () => { Session.Rest(false); Save(); ShowRun(); },
             "Restore HP, spells, focus, and equipment." + (Home != null ? "" : " Threat rises by 1 after every second rest here, or after every fourth at a camp."));
         PrimaryButton("Back", CloseFieldMenu);
@@ -298,7 +298,7 @@ public partial class FreeplayDirector
         if (Home != null) { ShowTripFacts(run); return; }
         const string banked = "Kept when the expedition ends, by return, defeat or abandon.";
         AddPairs(_left, ("Victories", $"{run.Wins}", ""), ("Bosses", $"{run.Bosses}", ""),
-            ("Banked roster XP", $"{run.BankedExperience}", banked), ("Banked points", $"{run.BankedPoints}", banked));
+            ("Banked roster XP", $"{run.BankedExperience}", banked));
     }
 
     public void OpenFieldMenu()
@@ -317,8 +317,9 @@ public partial class FreeplayDirector
 
     public override void _UnhandledInput(InputEvent e)
     {
-        if (!e.IsActionPressed(InputNames.UiCancel)) return;
-        if (FieldIsFree) Guard(OpenFieldMenu);
+        bool menu = e.IsActionPressed(InputNames.PartyMenu);
+        if (!menu && !e.IsActionPressed(InputNames.UiCancel)) return;
+        if (FieldIsFree && menu) Guard(OpenFieldMenu);
         else if (_fieldMenu && _ui.Visible) Guard(CloseFieldMenu);
         else return;
         GetViewport().SetInputAsHandled();
@@ -328,6 +329,7 @@ public partial class FreeplayDirector
     {
         if (!FieldIsFree || Field is not { Walker: { } walker } field || Session.Progress.Run?.Dungeon is not { } dungeon) return;
         var at = GridSpace.WorldToGrid(walker.GlobalPosition);
+        TendGathering(field);
         LookForFinds(new Vector2(walker.GlobalPosition.X, walker.GlobalPosition.Z));
         WatchHazards(dungeon, walker.GlobalPosition);
         if (!FieldIsFree) return;
@@ -337,12 +339,10 @@ public partial class FreeplayDirector
             if (door.Link < 0 || !dungeon.IsHidden(dungeon.Floor, door.Link) || _searched.Contains(door.Link)
                 || !RoomWalk.Squares(door.Exit, room.Width, room.Height).Any(square => DungeonPlaces.Far(square, at) <= Dungeon!.SecretReach)) continue;
             _searched.Add(door.Link);
-            int before = Session.Progress.Points;
             if (!Session.Search(door.Link, Dungeon!.SecretDc + Session.Run.Threat)) continue;
-            int points = Session.Progress.Points - before;
             Save();
             field.Refresh();
-            field.Say(points > 0 ? $"Secret door · {points} points" : "Secret door");
+            field.Say("Secret door");
             return;
         }
     }

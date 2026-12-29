@@ -5,19 +5,26 @@ using System.Text.Json.Serialization;
 
 namespace Ungilded.Freeplay;
 
-/// <summary>Points for the first time something is done. Each first pays once in a save.</summary>
-public sealed record FirstPoints(int Building, int Floor, int Secret, int Boss);
-
-/// <summary>Materials of one sort that a whole trip brings home. A gathering spot gives its own of <paramref name="Items"/>.</summary>
+/// <summary>Materials of one sort that a floor of a trip holds. A gathering spot gives its own of <paramref name="Items"/>.</summary>
 /// <param name="Found">Lies in the hidden finds instead of the gathering spots. The rest of <paramref name="Count"/> is gathered.</param>
-public sealed record TripMaterial(string[] Items, int Count, int Found);
+/// <param name="Guard">Which fight stands before it.</param>
+public sealed record TripMaterial(string[] Items, int Count, int Found, TripGuard Guard = TripGuard.Any);
+
+public enum TripGuard
+{
+    Any,
+    /// <summary>The hardest one whose room has a spot for the material.</summary>
+    Hardest,
+    /// <summary>None: it lies in the room that only secret doors lead to.</summary>
+    Secret,
+}
 
 /// <summary>What the last room of a place can hold once, to open another place.</summary>
 /// <param name="Story">The story id that taking it home opens.</param>
 /// <param name="Chances">By how many chests of the place were opened before. The last one goes on.</param>
 public sealed record TripKey(string Item, string Story, double[] Chances);
 
-/// <summary>A hidden way out of a room, by the id of its find. It pays the points of a secret and stays open.</summary>
+/// <summary>A hidden way out of a room, by the id of its find. It stays open.</summary>
 public sealed record TripTunnel(string Find, string Name, string Story);
 
 /// <summary>Who waits in the last room of a place, instead of a chest.</summary>
@@ -42,15 +49,20 @@ public sealed record TripRescue(string Hero, string Story);
 /// <param name="Rooms">The fewest and the most rooms.</param>
 /// <param name="Level">The level of the monsters and of the skill checks. It never rises.</param>
 /// <param name="Packs">Creatures that stand in a room together, by name.</param>
-/// <param name="FindGold">Gold in the hidden finds of a whole trip.</param>
-/// <param name="ChestGold">Gold in the last room's chest.</param>
+/// <param name="PacksBelow">Those of the floors under the first, or null for the same.</param>
+/// <param name="Haul">What each floor holds.</param>
+/// <param name="FindGold">Gold in the hidden finds of a floor.</param>
+/// <param name="ChestGold">Gold in the chest.</param>
+/// <param name="SecretGold">Gold in the room that only secret doors lead to.</param>
 /// <param name="Boss">Null where the last room holds a chest. The theme has to agree.</param>
 /// <param name="Stories">Any of these opens the place. Empty is open from the start.</param>
 /// <param name="After">The id of the place whose boss has to be beaten first, or null.</param>
 public sealed record TripPlace(string Id, string Name, string Theme, int Floors, int[] Rooms, int Level, string[][] Packs, TripMaterial[] Haul,
     int FindGold, int ChestGold, TripKey? Key, TripTunnel? Tunnel, TripBoss? Boss, string[] Stories, string? After = null,
-    TripRescue? Rescue = null)
+    TripRescue? Rescue = null, int SecretGold = 0, string[][]? PacksBelow = null)
 {
+    public string[][] PacksOn(int floor) => floor > 0 && PacksBelow is { } below ? below : Packs;
+
     /// <param name="firsts">What the save has done before, with each boss it has beaten.</param>
     public bool IsOpen(IReadOnlySet<string> stories, IReadOnlySet<string> firsts)
         => (Stories.Length == 0 || Stories.Any(stories.Contains)) && (After == null || firsts.Contains(BossFirst(After)));
@@ -77,7 +89,7 @@ public sealed record StashGroup(string Heading, StashItem[] Items);
 /// <param name="Potion">The stash item that holds the healing potions.</param>
 /// <param name="Places">Where the west road leads, the nearest first.</param>
 public sealed record TripRules(string[] StartHeroes, int LevelXp, double HomeShare, int RestDays, int LongRestHours, string Potion,
-    JoinLevel Join, FirstPoints Points, TripPlace[] Places, StashGroup[] Stash)
+    JoinLevel Join, TripPlace[] Places, StashGroup[] Stash)
 {
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) } };
 

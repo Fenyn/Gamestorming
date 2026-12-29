@@ -1,9 +1,21 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonMap.cs" id="1"]
+[ext_resource type="Texture2D" path="res://assets/ui/dungeon_map/fight.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/dungeon_map/boss.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/dungeon_map/chest.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/dungeon_map/stairs.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/dungeon_map/secret.png" id="6"]
+[ext_resource type="Resource" path="res://assets/ui/farm_icons.tres" id="7"]
 
 [node name="DungeonMap" type="Control"]
 custom_minimum_size = Vector2(0, 450)
 size_flags_horizontal = 3
 size_flags_vertical = 3
 script = ExtResource("1")
+FightIcon = ExtResource("2")
+BossIcon = ExtResource("3")
+ChestIcon = ExtResource("4")
+StairsIcon = ExtResource("5")
+SecretIcon = ExtResource("6")
+HarvestIcons = ExtResource("7")

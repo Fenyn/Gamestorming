@@ -5,12 +5,17 @@ from pathlib import Path
 from PIL import Image
 
 SHEET = Path("F:/UnityNVME/Art/Sprites/Raven Megapack/Icons Premium/Full Spritesheet/16x16.png")
+# The rod and the fish are single pictures of the pack's "Fishing and Sea" set.
+SEA = Path("F:/UnityNVME/Art/Sprites/Raven Megapack/Fishing and Sea/16x16")
 OUT = Path(__file__).resolve().parents[2] / "assets/icons/homestead"
 BIG = 3
 PICKS = {"watering_can": (135, 13), "axe": (279, 8), "iron_axe": (279, 15),
          "turnip": (130, 0), "carrot": (145, 12), "potato": (142, 2), "coin": (23, 2),
-         "timber": (41, 10), "stone": (54, 2), "iron": (31, 12), "herbs": (79, 0), "apple": (141, 2), "egg": (143, 3), "grave_goods": (11, 11),
+         "wood": (41, 10), "stone": (54, 2), "iron": (31, 12), "herbs": (79, 0), "rare_herbs": (80, 0), "hardwood": (43, 10), "resin": (57, 2), "apple": (141, 2), "egg": (143, 3), "duck_egg": (143, 4),
+         "wild_berries": (143, 2), "field_mushroom": (130, 11), "wild_leek": (130, 6), "clay": (30, 1), "grave_goods": (11, 11),
          "turnip_soup": (142, 9), "carrot_stew": (145, 1), "farm_breakfast": (150, 11), "apple_pie": (139, 4)}
+SEA_PICKS = {"fishing_rod": 1, "fish_roach": 25, "fish_perch": 32, "fish_trout": 27, "fish_carp": 31, "fish_eel": 39, "fish_pike": 26,
+             "lure_worm": 6, "lure_popper": 70, "lure_minnow": 68}
 SEEDS = ("turnip", "carrot", "potato")
 POUCH = (16, 5)
 
@@ -140,6 +145,7 @@ def grown(image, by):
 def main():
     sheet = Image.open(SHEET).convert("RGBA")
     icons = {name: grown(cell(sheet, at), BIG) for name, at in PICKS.items()}
+    icons |= {name: grown(Image.open(SEA / f"{at}.png").convert("RGBA"), BIG) for name, at in SEA_PICKS.items()}
     for crop in SEEDS:
         icon = Image.new("RGBA", (16 * BIG, 16 * BIG))
         icon.alpha_composite(grown(cell(sheet, POUCH), BIG))

@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using PF2e.Core;
@@ -23,6 +24,16 @@ public sealed partial class FreeplaySession
         var dungeon = Run.Dungeon!;
         dungeon.Here.Finds ??= Place is { } place ? TripFinds.Deal(dungeon.CurrentFloor, dungeon.Room, place, Progress.Stories)
             : DungeonFinds.Deal(dungeon.CurrentFloor, dungeon.Room, FindLevel, Rules.PotionCost);
+    }
+
+    /// <summary>The materials still to gather in a room of the floor the party is on, for the map. Hidden finds stay out of it.</summary>
+    public IReadOnlyList<string> HarvestIn(int room)
+    {
+        if (Place is not { } place) return [];
+        var dungeon = Run.Dungeon!;
+        var spots = RoomDressing.For(dungeon.CurrentFloor.Rooms[room].RoomId)?.Finds.Where(find => find.Kind == RoomFindKind.Gather).Select(find => find.Id).ToHashSet() ?? [];
+        return (dungeon.State(dungeon.Floor, room).Finds ?? TripFinds.Deal(dungeon.CurrentFloor, room, place, Progress.Stories))
+            .Where(find => !find.Done && spots.Contains(find.Id)).Select(find => find.Item).OfType<string>().Distinct().ToList();
     }
 
     /// <summary>One look for a hidden find. The best of the party's Perception checks counts.</summary>
@@ -82,8 +93,8 @@ public sealed partial class FreeplaySession
         int secret = Enumerable.Range(0, dungeon.CurrentFloor.Links.Length).FirstOrDefault(link => dungeon.IsHidden(dungeon.Floor, link), -1);
         if (secret >= 0)
         {
-            int points = FindSecret(secret);
-            return points > 0 ? $"Secret door on the map · {points} points" : "Secret door on the map";
+            FindSecret(secret);
+            return "Secret door on the map";
         }
         var held = dungeon.CurrentFloor.Locks.FirstOrDefault(l => dungeon.IsShut(dungeon.Floor, l.Link) && !dungeon.HasKey(dungeon.Floor, l.Link)
             && !dungeon.State(dungeon.Floor, l.OpenedFrom).Seen && !dungeon.Marked.Contains(DungeonRun.RoomId(dungeon.Floor, l.OpenedFrom)));

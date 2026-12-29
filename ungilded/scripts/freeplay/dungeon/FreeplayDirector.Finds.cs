@@ -29,7 +29,8 @@ public partial class FreeplayDirector
         switch (find.Kind)
         {
             case RoomFindKind.Look: _ = LookAt(find); break;
-            case RoomFindKind.Search or RoomFindKind.Gather when state != null: Take(find, state, critical: false); break;
+            case RoomFindKind.Search when state != null: Take(find, state, critical: false); break;
+            case RoomFindKind.Gather when _gathering.TryGetValue(find.Id, out var spot): spot.Strike(); break;
             case RoomFindKind.Use when state != null: OfferFind(find, state); break;
         }
     }

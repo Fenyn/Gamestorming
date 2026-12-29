@@ -32,9 +32,10 @@ public partial class DungeonMap : Control
 
     public override void _Ready() => Resized += QueueRedraw;
 
-    public void Show(DungeonRun run, DungeonRooms rooms)
+    /// <param name="harvest">What a room still has to gather, by its index on the floor.</param>
+    public void Show(DungeonRun run, DungeonRooms rooms, System.Func<int, IReadOnlyList<string>> harvest)
     {
-        _run = run;
+        (_run, _harvest) = (run, harvest);
         _rooms.Clear();
         for (int i = 0; i < run.CurrentFloor.Rooms.Length; i++)
             if (run.State(run.Floor, i).Seen) _rooms[i] = Paint(rooms.Layout(run.Floor, i));
@@ -60,6 +61,7 @@ public partial class DungeonMap : Control
     {
         if (_run is not { } run) return;
         var floor = run.CurrentFloor;
+        if (floor.OnGrid) { DrawGrid(run, floor); return; }
         // Only the rooms seen set the frame, so its size says nothing about the rest.
         if (_rooms.Count == 0) return;
         var marked = run.Marked.Select(DungeonRun.Parse).Where(at => at.Floor == run.Floor).Select(at => at.Room);

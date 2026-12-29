@@ -54,6 +54,7 @@ public sealed partial class DungeonRooms : IMadeRooms
         var layout = data.Build();
         layout.Name = id;
         foreach (var door in walled) RoomWalk.WallUp(layout, door.Exit);
+        foreach (var exit in RoomWalk.Added(data)) RoomWalk.WallUp(layout, exit);
         _painted[id] = (shape, layout);
         return layout;
     }
@@ -91,6 +92,7 @@ public sealed partial class DungeonRooms : IMadeRooms
         var data = _run.Layout.Floors[floor].Rooms[room];
         var layout = data.Build();
         foreach (var door in data.Doors.Where(door => !door.Used)) RoomWalk.WallUp(layout, door.Exit);
+        foreach (var exit in RoomWalk.Added(data)) RoomWalk.WallUp(layout, exit);
         var finds = Dressing(floor, room)?.Finds.Select(find => RoomDressing.SquareOf(find, layout.Mirrored)).ToList();
         return _places[id] = DungeonPlaces.Of(layout, data, Stairs(floor, room, always: true).Concat(Things(floor, room, always: true).Select(thing => thing.Id)), finds);
     }
@@ -130,7 +132,7 @@ public sealed partial class DungeonRooms : IMadeRooms
             Halo = new HaloPlan(),
             BiomeId = data.BiomeId,
             Seed = layout.Seed,
-            StartExit = exits[0].Id,
+            StartExit = exits.Count > 0 ? exits[0].Id : "",
             Origin = new PF2eVec(0, 0),
             Exits = exits,
             Spots = Things(floor, room).Select(thing => new ScreenSpotData(thing.Id, places.At[thing.Id] - new PF2eVec(SpotReach, SpotReach),

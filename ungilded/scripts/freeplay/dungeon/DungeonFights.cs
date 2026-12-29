@@ -15,7 +15,7 @@ namespace Ungilded.Freeplay;
 /// <summary>The fights of a dungeon: who stands in a room, and the board when the party meets them there.</summary>
 public static class DungeonFights
 {
-    private const int MostFoes = 6;
+    public const int MostFoes = 6;
 
     /// <summary>Levels a creature can be under or over the danger of the floor.</summary>
     private const int LevelsUnder = 4, LevelsOver = 3;
@@ -30,7 +30,8 @@ public static class DungeonFights
     /// <param name="deepWater">The room has water to swim in. Fish and the like only come there.</param>
     /// <param name="pack">The only creatures that live here, by name, or null for any.</param>
     /// <param name="leader">The creature that leads them, by name, or null for a boss out of the pool.</param>
-    public static List<string> Roll(DataManager data, string biome, int budget, int threat, string boss, Random rng, bool deepWater, string[]? pack = null, string? leader = null)
+    /// <param name="most">The most creatures the room has space for.</param>
+    public static List<string> Roll(DataManager data, string biome, int budget, int threat, string boss, Random rng, bool deepWater, string[]? pack = null, string? leader = null, int most = MostFoes)
     {
         var able = FreeplayEncounters.EligibleCreatures(data).Where(c => pack?.Contains(c.CreatureName) != false).Where(c => deepWater || c.CreatureTraits?.HasTraitById("aquatic") != true).ToArray();
         var pool = able.Where(c => c.StatBlock.CreatureLevel - threat is >= -LevelsUnder and <= LevelsOver).ToArray();
@@ -49,9 +50,9 @@ public static class DungeonFights
         int rest = leader != null ? left : budget;
         // One kind of creature often makes up most of a fight.
         EnemyDefinition? kind = null;
-        while (foes.Count < MostFoes)
+        while (foes.Count < most)
         {
-            var fits = pool.Where(c => Xp(c) <= left && Xp(c) * MostFoes >= rest).ToArray();
+            var fits = pool.Where(c => Xp(c) <= left && Xp(c) * most >= rest).ToArray();
             if (fits.Length == 0) break;
             if (kind == null || !fits.Contains(kind) || rng.Next(2) == 0) kind = RoomChoice.Pick(fits, biome, rng);
             Add(kind);

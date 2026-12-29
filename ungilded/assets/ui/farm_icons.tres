@@ -14,17 +14,39 @@
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/carrot.png" id="carrot"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/potato.png" id="potato"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/coin.png" id="coin"]
-[ext_resource type="Texture2D" path="res://assets/icons/homestead/timber.png" id="timber"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/wood.png" id="wood"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/stone.png" id="stone"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/iron.png" id="iron"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/herbs.png" id="herbs"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/hardwood.png" id="hardwood"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/resin.png" id="resin"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/rare_herbs.png" id="rare_herbs"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/apple.png" id="apple"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/egg.png" id="egg"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/duck_egg.png" id="duck_egg"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/wild_berries.png" id="wild_berries"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/field_mushroom.png" id="field_mushroom"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/wild_leek.png" id="wild_leek"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/clay.png" id="clay"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/grave_goods.png" id="grave_goods"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/fiber.png" id="fiber"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/ironwork.png" id="ironwork"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/grave_moss.png" id="grave_moss"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/pale_mushroom.png" id="pale_mushroom"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/turnip_soup.png" id="turnip_soup"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/carrot_stew.png" id="carrot_stew"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/farm_breakfast.png" id="farm_breakfast"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/apple_pie.png" id="apple_pie"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/fishing_rod.png" id="fishing_rod"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/fish_roach.png" id="fish_roach"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/fish_perch.png" id="fish_perch"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/fish_trout.png" id="fish_trout"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/fish_carp.png" id="fish_carp"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/fish_eel.png" id="fish_eel"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/fish_pike.png" id="fish_pike"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/lure_worm.png" id="lure_worm"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/lure_popper.png" id="lure_popper"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/lure_minnow.png" id="lure_minnow"]
 
 [resource]
 script = ExtResource("1")
@@ -42,15 +64,37 @@ Icons = Dictionary[String, Texture2D]({
 "carrot": ExtResource("carrot"),
 "potato": ExtResource("potato"),
 "coin": ExtResource("coin"),
-"timber": ExtResource("timber"),
+"wood": ExtResource("wood"),
 "stone": ExtResource("stone"),
 "iron": ExtResource("iron"),
 "herbs": ExtResource("herbs"),
+"hardwood": ExtResource("hardwood"),
+"resin": ExtResource("resin"),
+"rare_herbs": ExtResource("rare_herbs"),
 "apple": ExtResource("apple"),
 "egg": ExtResource("egg"),
+"duck_egg": ExtResource("duck_egg"),
+"wild_berries": ExtResource("wild_berries"),
+"field_mushroom": ExtResource("field_mushroom"),
+"wild_leek": ExtResource("wild_leek"),
+"clay": ExtResource("clay"),
 "grave_goods": ExtResource("grave_goods"),
+"fiber": ExtResource("fiber"),
+"ironwork": ExtResource("ironwork"),
+"grave_moss": ExtResource("grave_moss"),
+"pale_mushroom": ExtResource("pale_mushroom"),
 "turnip_soup": ExtResource("turnip_soup"),
 "carrot_stew": ExtResource("carrot_stew"),
 "farm_breakfast": ExtResource("farm_breakfast"),
-"apple_pie": ExtResource("apple_pie")
+"apple_pie": ExtResource("apple_pie"),
+"fishing_rod": ExtResource("fishing_rod"),
+"fish_roach": ExtResource("fish_roach"),
+"fish_perch": ExtResource("fish_perch"),
+"fish_trout": ExtResource("fish_trout"),
+"fish_carp": ExtResource("fish_carp"),
+"fish_eel": ExtResource("fish_eel"),
+"fish_pike": ExtResource("fish_pike"),
+"lure_worm": ExtResource("lure_worm"),
+"lure_popper": ExtResource("lure_popper"),
+"lure_minnow": ExtResource("lure_minnow")
 })

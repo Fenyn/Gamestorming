@@ -16,7 +16,7 @@ public partial class FreeplayDirector
         if (!_loaded) return new(false, false, false, false, false, 1, MaximumLevel, "Freeplay is loading.");
         var progress = Session.Progress;
         var run = progress.Run;
-        string summary = $"Roster: level {progress.StartingLevel}  |  {progress.Points} unlock points  |  {progress.Experience} XP\n"
+        string summary = $"Roster: level {progress.StartingLevel}  |  {progress.Experience} XP\n"
             + $"{progress.Heroes.Count}/{FreeplayRoster.All.Count} characters  |  {progress.Unlocked.Count} unlocked options\n"
             + (run == null ? "No active expedition." : $"Expedition: level {run.Level}  |  {run.Gold} gold  |  {run.Potions} potions  |  day {run.Day}")
             + (!DebugCanEdit ? "\nFinish or leave combat before editing freeplay." : "");
@@ -38,9 +38,8 @@ public partial class FreeplayDirector
         {
             switch (command)
             {
-                case FreeplayDebugCommand.AddPoints: progress.Points = AddDebugAmount(progress.Points, amount); break;
                 case FreeplayDebugCommand.AddRosterXp:
-                    progress.Bank(Math.Min(amount, int.MaxValue - progress.Experience), 0, StartingLevelXp, MaximumLevel); break;
+                    progress.Bank(Math.Min(amount, int.MaxValue - progress.Experience), StartingLevelXp, MaximumLevel); break;
                 case FreeplayDebugCommand.SetStartingLevel: progress.StartingLevel = Math.Clamp(amount, 1, MaximumLevel); break;
                 case FreeplayDebugCommand.UnlockHeroes: progress.Heroes.UnionWith(FreeplayRoster.All.Select(hero => hero.Id)); break;
                 case FreeplayDebugCommand.UnlockOptions: progress.Unlocked.UnionWith(FreeplayUnlocks.Known); break;

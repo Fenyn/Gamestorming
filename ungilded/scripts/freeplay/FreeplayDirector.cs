@@ -26,8 +26,6 @@ public partial class FreeplayDirector : Node3D
     [Export] public int[] PartyWinsPerLevel { get; set; } = System.Linq.Enumerable.ToArray(FreeplayRules.DefaultPartyWinsPerLevel);
     [Export] public int StartingLevelXp { get; set; } = 1200;
     [Export] public int MaximumLevel { get; set; } = 10;
-    [Export] public int FeatCost { get; set; } = 3;
-    [Export] public int SpecialtyCost { get; set; } = 8;
     [Export] public int PotionCost { get; set; } = 4;
     [Export] public int WeaponCost { get; set; } = 8;
     [Export] public int RuneCost { get; set; } = 35;
@@ -51,6 +49,7 @@ public partial class FreeplayDirector : Node3D
     {
         Ungilded.Audio.SoundBoard.Instance?.EnterScene("freeplay");
         _ui = GetNode<CanvasLayer>("%FreeplayUI");
+        _ui.AddToGroup(Devices.PadFocus.MenuGroup);
         _left = GetNode<VBoxContainer>("%LeftRows"); _middle = GetNode<VBoxContainer>("%MiddleRows");
         _right = GetNode<VBoxContainer>("%RightRows"); _footer = GetNode<HBoxContainer>("%Footer");
         _heading = GetNode<Label>("%Heading"); _notice = GetNode<Label>("%Notice");

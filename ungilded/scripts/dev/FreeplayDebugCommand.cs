@@ -2,7 +2,7 @@ namespace Ungilded.Dev;
 
 public enum FreeplayDebugCommand
 {
-    AddPoints, AddRosterXp, SetStartingLevel, UnlockHeroes, UnlockOptions, UnlockBlueprints,
+    AddRosterXp, SetStartingLevel, UnlockHeroes, UnlockOptions, UnlockBlueprints,
     AddGold, AddPotions, AdvancePartyLevel, RestoreParty, ResetProgress, RestoreBackup
 }
 

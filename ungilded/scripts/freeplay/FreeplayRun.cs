@@ -42,7 +42,6 @@ public sealed class FreeplayRun
     public int Potions { get; set; }
     public int Wins { get; set; }
     public int Bosses { get; set; }
-    public int BankedPoints { get; set; }
     public int BankedExperience { get; set; }
     public List<FreeplayBuild> Party { get; set; } = new();
     public Dictionary<string, FreeplayResources> Resources { get; set; } = new();

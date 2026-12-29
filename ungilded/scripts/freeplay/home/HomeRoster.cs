@@ -14,14 +14,20 @@ public sealed class HeroStanding
     public HeroKit Kit { get; set; } = new();
 }
 
-/// <summary>Heroes with a level each, and the firsts that have paid their points. A <see cref="FreeplayProgress"/> without one has
+/// <summary>Heroes with a level each, and what was done for the first time. A <see cref="FreeplayProgress"/> without one has
 /// one level for the whole roster.</summary>
 public sealed class HomeRoster
 {
     public Dictionary<string, HeroStanding> Heroes { get; set; } = new();
+    /// <summary>Building steps that stand, bosses beaten, secrets found and floors cleared.</summary>
     public HashSet<string> Firsts { get; set; } = new();
+    /// <summary>The ids of the buildings the game has, built or not.</summary>
+    [System.Text.Json.Serialization.JsonIgnore] public IReadOnlySet<string> Buildings { get; set; } = new HashSet<string>();
     /// <summary>Chests of a place's last room that were opened, by place id.</summary>
     public Dictionary<string, int> Chests { get; set; } = new();
+
+    /// <param name="step">1 is the first step of the building.</param>
+    public static string BuildingFirst(string building, int step) => $"building:{building}:{step}";
 
     /// <summary>A hero's standing to change.</summary>
     public HeroStanding Of(string heroId) => Heroes.TryGetValue(heroId, out var standing) ? standing : Heroes[heroId] = new();

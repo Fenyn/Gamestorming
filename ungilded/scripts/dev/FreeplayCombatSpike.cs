@@ -32,7 +32,7 @@ public partial class FreeplayCombatSpike : SpikeBase
             {
                 var session = director.Session;
                 int levelBefore = session.Run.Level, partyXpBefore = session.Run.Experience;
-                int pointsBefore = session.Progress.Points, rosterXpBefore = session.Run.BankedExperience, goldBefore = session.Run.Gold;
+                int rosterXpBefore = session.Run.BankedExperience, goldBefore = session.Run.Gold;
                 Check($"fight {fight + 1} hosted combat opens", await director.MeetMonsters());
                 director.ActiveCombat!.SetAllPlayerAi(true);
                 var deadline = DateTime.UtcNow.AddSeconds(TimeoutSeconds);
@@ -49,12 +49,11 @@ public partial class FreeplayCombatSpike : SpikeBase
                 var banner = director.ActiveCombat.GetNode<VictoryBanner>("%VictoryBanner");
                 var reward = session.PreviewCombatReward(won);
                 var projectedParty = session.Rules.ProjectPartyLevel(levelBefore, partyXpBefore, reward?.PartyXp ?? 0);
-                Check($"fight {fight + 1} preview keeps rewards uncommitted", session.Progress.Points == pointsBefore
-                    && session.Run.BankedExperience == rosterXpBefore && session.Run.Gold == goldBefore
+                Check($"fight {fight + 1} preview keeps rewards uncommitted", session.Run.BankedExperience == rosterXpBefore && session.Run.Gold == goldBefore
                     && session.Run.Level == levelBefore && session.Run.Experience == partyXpBefore
-                    && new FreeplaySave(path).Load().Points == pointsBefore);
+                    && new FreeplaySave(path).Load().Run?.BankedExperience == rosterXpBefore);
                 Check($"fight {fight + 1} victory displays every currency and XP gain", !won || reward != null
-                    && new[] { ("Party XP", reward.PartyXp), ("Roster XP", reward.RosterXp), ("Unlock points", reward.Points), ("Gold", reward.Gold) }
+                    && new[] { ("Party XP", reward.PartyXp), ("Roster XP", reward.RosterXp), ("Gold", reward.Gold) }
                         .All(expected => banner.FigureLabels.Any(label => label.CaptionText == expected.Item1 && label.ValueText == $"+{expected.Item2}")));
                 Check($"fight {fight + 1} victory displays party level progress", !won || banner.GetNode<Label>("%ProgressLabel").Visible
                     && banner.GetNode<ProgressBar>("%XpProgress").Visible && banner.GetNode<ProgressBar>("%XpProgress").MaxValue == 1);
@@ -100,14 +99,13 @@ public partial class FreeplayCombatSpike : SpikeBase
                 Check($"fight {fight + 1} result click dismisses the banner", !banner.Visible);
                 Check($"fight {fight + 1} reward commits once", session.Run.PendingOutcome == null && (session.Run.CurrentResolved || session.Run.Dungeon!.Here.Cleared));
                 Check($"fight {fight + 1} awarded gains match its displayed rewards", !won || reward != null
-                    && session.Progress.Points == pointsBefore + reward.Points
                     && session.Run.BankedExperience == rosterXpBefore + reward.RosterXp && session.Run.Gold == goldBefore + reward.Gold);
                 Check($"fight {fight + 1} awarded level and XP match the preview", !won
                     || session.Run.Level == projectedParty.Level && session.Run.Experience == projectedParty.Experience);
-                if (!won) { Check("defeat retained banked progress", session.Progress.Points >= 0); break; }
-                int points = session.Progress.Points; director.ContinueCombat();
+                if (!won) { Check("defeat retained banked progress", session.Run.BankedExperience == rosterXpBefore); break; }
+                int banked = session.Run.BankedExperience; director.ContinueCombat();
                 next.EmitSignal(Button.SignalName.Pressed);
-                Check("second Continue cannot duplicate rewards", session.Progress.Points == points);
+                Check("second Continue cannot duplicate rewards", session.Run.BankedExperience == banked);
                 while (session.PrepareDraft() is { } draft) session.Choose(draft.Options[0]);
                 Check("all heroes remain controllable party members", session.Heroes.Count == 4);
                 session.Run.Continue(); session.Rest(false); director.Save(); director.ShowRun();
@@ -139,7 +137,7 @@ public partial class FreeplayCombatSpike : SpikeBase
         var session = director.Session;
         if (session.Progress.Run != null) { await director.FieldOpen(); session.Abandon(); director.ShowCamp(); }
         director.StartDungeon(1701); director.Save();
-        int points = session.Progress.Points;
+        int xp = session.Progress.Experience;
         await OpenFromRoom(director);
         var menu = PauseMenu.Instance!;
         Check("the pause menu offers Abandon run during a freeplay fight", menu.AbandonRun != null);
@@ -153,6 +151,6 @@ public partial class FreeplayCombatSpike : SpikeBase
             && director.GetNode<Control>("%PartySetup").Visible && !menu.IsOpen && !GetTree().Paused);
         Check("abandon mid-fight stops the encounter and withdraws the menu entry",
             director.ActiveCombat!.ProcessMode == ProcessModeEnum.Disabled && menu.AbandonRun == null);
-        Check("abandon mid-fight keeps banked points", session.Progress.Points == points);
+        Check("abandon mid-fight keeps roster XP", session.Progress.Experience == xp);
     }
 }

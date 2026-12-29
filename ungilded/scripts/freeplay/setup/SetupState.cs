@@ -25,7 +25,6 @@ public sealed class SetupState(FreeplaySession session, ItemIconCatalog items, S
     public FreeplayBuild Build => Progress.PreviewBuild(HeroId);
     public int Level => Standing.Level(HeroId);
     public PF2eCharacter Hero => HeroOf(HeroId);
-    public int Points => Progress.Points;
     public FreeplayCommitment? Commitment => Progress.Commitments.GetValueOrDefault(HeroId);
 
     private const string ShieldIcon = "steel-shield";
@@ -50,7 +49,7 @@ public sealed class SetupState(FreeplaySession session, ItemIconCatalog items, S
         if (_open.TryGetValue(heroId, out int count)) return count;
         var build = Progress.PreviewBuild(heroId);
         int level = Standing.Level(heroId);
-        count = FreeplayReadiness.UnassignedChoices(build, level, Progress.Unlocked);
+        count = FreeplayReadiness.UnassignedChoices(build, level, Progress.OpenFor(heroId));
         for (int n = 2; n <= level; n++)
         {
             if (FreeplayAdvances.HasBoosts(n) && FreeplayAdvances.Boosts(build, n) == null) count++;
@@ -67,13 +66,6 @@ public sealed class SetupState(FreeplaySession session, ItemIconCatalog items, S
         return true;
     }
 
-    public bool Learn(string key)
-    {
-        if (!Progress.Buy(key, session.Rules)) return false;
-        Refresh();
-        return true;
-    }
-
     /// <summary>Drop what was read from the save, and have the save written.</summary>
     public void Refresh()
     {
@@ -82,14 +74,11 @@ public sealed class SetupState(FreeplaySession session, ItemIconCatalog items, S
         Changed?.Invoke();
     }
 
-    /// <summary>The price or the story source of a locked option, for the end of its row.</summary>
-    public string SourceNote(string key)
-    {
-        var source = FreeplayUnlocks.Source(key, session.Rules, session.Progress);
-        return source.Points is { } points ? $"{points} points" : source.StoryLabel;
-    }
+    /// <summary>The heading and the button of options the hero can't choose yet.</summary>
+    public const string LockedWord = "Locked";
 
-    /// <summary>The button of a locked option.</summary>
-    public (string Action, bool Enabled) Lesson(string key) => FreeplayUnlocks.Source(key, session.Rules, session.Progress).Points is { } points
-        ? ($"Learn · {points} points", Points >= points) : ("Not learned", false);
+    public bool IsOpen(string key) => FreeplayUnlocks.IsOpen(key, HeroId, Progress);
+
+    /// <summary>What opens a locked option, for the end of its row.</summary>
+    public string SourceNote(string key) => FreeplayUnlocks.Source(key, HeroId, Progress);
 }

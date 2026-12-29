@@ -201,7 +201,7 @@ public class BestiaryGateHostTests
         Assert.That(restored.IsFieldRevealed(PrologueBestiary.SewerRatId, CreatureKnowledgeField.Perception), Is.True);
     }
 
-    private static FreeplayRules Rules => new(160, 1200, 10, 3, 8, 4, 8, 35, 8, 4);
+    private static FreeplayRules Rules => new(160, 1200, 10, 4, 8, 35, 8, 4);
 
     [Test]
     public void FreeplayManual_PersistsAndStaysApartFromStory()

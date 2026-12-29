@@ -34,7 +34,7 @@ public static class BuildPage
     private static OptionSlot? DailyFeat(SetupState state)
     {
         if (!FreeplayFlexibility.Applies(state.Hero)) return null;
-        var options = FreeplayFlexibility.Options(state.Build, state.Level, state.Progress.Unlocked);
+        var options = FreeplayFlexibility.Options(state.Build, state.Level, state.Progress.OpenFor(state.HeroId));
         var today = FreeplayFlexibility.Today(state.Build, state.Level);
         FreeplayOption Find(string id) => options.First(option => option.Id == id);
         return new(state, "daily-feat", "Combat Flexibility")

@@ -9,7 +9,7 @@ namespace Ungilded.HostTests;
 public sealed class FreeplaySetupHostTests
 {
     private const int TopLevel = 5;
-    private static readonly FreeplayRules Rules = new(160, 1200, 10, FeatCost: 3, SpecialtyCost: 8, 4, 8, 35, 8, 4);
+    private static readonly FreeplayRules Rules = new(160, 1200, 10, 4, 8, 35, 8, 4);
 
     private string _folder = "";
 
@@ -112,21 +112,24 @@ public sealed class FreeplaySetupHostTests
     }
 
     [Test]
-    public void ALockedOptionNeedsPointsOrItsStory()
+    public void ALockedOptionOpensWithItsEvent()
     {
         var progress = Prepared("arkus", 1).Progress;
         var giant = progress.PreviewBuild("arkus"); giant.Instinct = "giant";
-        string key = FreeplayUnlocks.Used(giant).Single(used => !progress.Unlocked.Contains(used));
-        progress.Points = Rules.SpecialtyCost - 1;
-        Assert.That(progress.Buy(key, Rules), Is.False);
-        Assert.That(progress.SetBuild(giant), Is.False);
-        progress.Points = Rules.SpecialtyCost;
-        Assert.That(progress.Buy(key, Rules), Is.True);
-        Assert.That((progress.Points, progress.SetBuild(giant)), Is.EqualTo((0, true)));
+        progress.Home = new() { Buildings = new HashSet<string> { "infirmary" } };
+        Assert.That(progress.SetBuild(giant), Is.False, "no event opens another instinct yet");
+        foreach (var (first, option) in new[] { (HomeRoster.BuildingFirst("infirmary", 1), "medic-dedication"),
+            (TripPlace.BossFirst("graveyard_crypt"), "marshal-dedication") })
+        {
+            Assert.That(FreeplayUnlocks.IsOpen(option, "arkus", progress), Is.False);
+            progress.Home.Firsts.Add(first);
+            Assert.That(FreeplayUnlocks.IsOpen(option, "arkus", progress), Is.True);
+        }
+        progress.Home = null;
+        Assert.That(progress.SetBuild(giant), Is.True);
 
         var story = FreeplayUnlocks.Stories.First(s => s.Options.Count > 0);
-        progress.Points = 1000;
-        Assert.That(progress.Buy(story.Options[0], Rules), Is.False);
+        Assert.That(FreeplayUnlocks.IsOpen(story.Options[0], "arkus", progress), Is.False);
         Assert.That(progress.UnlockStory(story.Id), Is.True);
         Assert.That(story.Options, Is.SubsetOf(progress.Unlocked));
     }
@@ -143,7 +146,7 @@ public sealed class FreeplaySetupHostTests
 
         var save = new FreeplaySave(path);
         var progress = save.Load();
-        Assert.That((progress.Points, progress.BuildFor("arkus").Instinct, progress.Commitments.Count), Is.EqualTo((7, "giant", 0)));
+        Assert.That((progress.BuildFor("arkus").Instinct, progress.Commitments.Count), Is.EqualTo(("giant", 0)));
         Assert.That(progress.SetBuild(progress.PreviewBuild("arkus")), Is.True, "the save's own specialty is open");
 
         save.Write(progress);

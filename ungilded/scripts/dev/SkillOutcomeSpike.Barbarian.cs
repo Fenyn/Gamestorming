@@ -63,7 +63,7 @@ public partial class SkillOutcomeSpike
         var saved = JsonSerializer.Deserialize<FreeplayResources>(JsonSerializer.Serialize(FreeplayResources.Capture(intimidating)))!;
         var run = new FreeplayRun { Level = 1, StartingLevel = 1, Party = [new() { HeroId = "arkus" }] };
         run.Resources["arkus"] = saved; run.GenerateFrontier();
-        var restored = new FreeplaySession(new() { Run = run }, new(160, 1200, 10, 3, 8, 4, 8, 35, 8, 4));
+        var restored = new FreeplaySession(new() { Run = run }, new(160, 1200, 10, 4, 8, 35, 8, 4));
         var rebuilt = restored.Heroes.Single(); RageRules.Begin(rebuilt);
         Check("Rage recovery survives JSON and character reconstruction", rebuilt.Health.TempHP == 0);
         rebuilt.Combat.Rage.End(); restored.Capture(); restored.Rebuild();

@@ -15,7 +15,7 @@ public partial class FreeplaySpike : SpikeBase
     [Export] public PackedScene FreeplayScene { get; set; } = null!;
     [Export] public string SavePath { get; set; } = "";
     [Export] public string ShotPath { get; set; } = "";
-    private static FreeplayRules Rules => new(160, 1200, 10, 3, 8, 4, 8, 35, 8, 4);
+    private static FreeplayRules Rules => new(160, 1200, 10, 4, 8, 35, 8, 4);
     protected override async Task RunSpikeAsync(DataManager data)
     {
         if (OS.GetEnvironment("UNGILDED_CLERIC_INFUSION_ONLY") == "1")
@@ -108,10 +108,9 @@ public partial class FreeplaySpike : SpikeBase
         Check("unresolved battle blocks travel", !session.Run.Continue() && !session.Travel(first.Id));
         session.Heroes[0].Health.SetCurrentHP(2);
         session.ResolveCombat(true);
-        Check("victory banks roster progress without changing starting level", progress.Points == 1 && progress.StartingLevel == 1 && progress.Experience == 40);
-        int points = progress.Points;
+        Check("victory banks roster progress without changing starting level", progress.StartingLevel == 1 && progress.Experience == 40);
         session.ResolveCombat(true);
-        Check("repeated completion cannot duplicate rewards", progress.Points == points);
+        Check("repeated completion cannot duplicate rewards", progress.Experience == 40);
         Check("first victory raises the party to level two", session.Run.Level == 2 && session.Run.Experience == 0
             && progress.StartingLevel == 1 && session.Heroes.All(h => h.Stats.Level == 2));
         Check("leveling preserves missing HP", session.Heroes[0].Health.CurrentHP < session.Heroes[0].Health.MaxHP);
@@ -178,14 +177,14 @@ public partial class FreeplaySpike : SpikeBase
         string path = ProjectSettings.GlobalizePath(SavePath);
         var store = new FreeplaySave(path); store.Write(progress);
         var loaded = store.Load(); var resumed = new FreeplaySession(loaded, Rules);
-        Check("save preserves progression and run state", loaded.Points == progress.Points && resumed.Run.Seed == session.Run.Seed
+        Check("save preserves progression and run state", loaded.Experience == progress.Experience && resumed.Run.Seed == session.Run.Seed
             && resumed.Run.Party[0].Weapon == "greatsword" && resumed.Run.Resources["player"].Hp == session.Run.Resources["player"].Hp);
         Check("banked unlocks survive defeat", DefeatKeepsProgress(resumed));
-        progress.Bank(5000, 0, Rules.StartingLevelXp, Rules.MaxLevel);
+        progress.Bank(5000, Rules.StartingLevelXp, Rules.MaxLevel);
         Check("starting level unlocks independently", progress.StartingLevel > 1 && session.Run.Level < 10);
         Enter(session, FreeplayNodeKind.Exit, 703);
-        int beforeReturn = progress.Points; session.Finish(true);
-        Check("return grants bonus and clears expedition", progress.Run == null && progress.Points > beforeReturn);
+        var (levelBefore, xpBefore) = (progress.StartingLevel, progress.Experience); session.Finish(true);
+        Check("return grants bonus and clears expedition", progress.Run == null && (progress.StartingLevel > levelBefore || progress.Experience > xpBefore));
         Check("abandon keeps banked progress and clears expedition", AbandonKeepsProgress(session));
         CheckCastingResources();
         store.Write(progress);
@@ -250,16 +249,16 @@ public partial class FreeplaySpike : SpikeBase
     private static bool AbandonKeepsProgress(FreeplaySession session)
     {
         var p = session.Progress; session.Start(77);
-        int points = p.Points, xp = p.Experience, blueprints = p.Blueprints.Count;
+        int xp = p.Experience, blueprints = p.Blueprints.Count;
         session.Abandon();
-        return p.Run == null && p.Points == points && p.Experience == xp && p.Blueprints.Count == blueprints
+        return p.Run == null && p.Experience == xp && p.Blueprints.Count == blueprints
             && session.Notice.StartsWith("Abandoned");
     }
     private static bool DefeatKeepsProgress(FreeplaySession session)
     {
-        var p = session.Progress; int points = p.Points, xp = p.Experience, blueprints = p.Blueprints.Count;
+        var p = session.Progress; int xp = p.Experience, blueprints = p.Blueprints.Count;
         session.Run.Current = new(999, FreeplayNodeKind.Battle, 3, "forest", "iron");
         session.Run.CurrentResolved = false; session.ResolveCombat(false); session.Finish(false);
-        return p.Run == null && p.Points == points && p.Experience == xp && p.Blueprints.Count == blueprints;
+        return p.Run == null && p.Experience == xp && p.Blueprints.Count == blueprints;
     }
 }

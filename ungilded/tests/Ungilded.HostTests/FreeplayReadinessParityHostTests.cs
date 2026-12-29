@@ -10,7 +10,7 @@ namespace Ungilded.HostTests;
 [TestFixture, NonParallelizable]
 public class FreeplayReadinessParityHostTests
 {
-    private static FreeplayRules Rules => new(160, 1200, 10, 3, 8, 4, 8, 35, 8, 4);
+    private static FreeplayRules Rules => new(160, 1200, 10, 4, 8, 35, 8, 4);
     [OneTimeSetUp] public void Load() => HostData.EnsureLoaded();
 
     [TestCase(1, "none")] [TestCase(5, "none")] [TestCase(10, "none")]
@@ -127,12 +127,12 @@ public class FreeplayReadinessParityHostTests
         var progress = new FreeplayProgress { StartingLevel = level, Heroes = new() { initial.HeroId },
             Unlocked = new(unlocked), Builds = new() { [initial.HeroId] = initial.Copy() } };
         var session = new FreeplaySession(progress, Rules);
-        session.PrepareBuilds();
+        session.PrepareBuild(initial.HeroId, unlocked);
         var actual = progress.BuildFor(initial.HeroId);
         Assert.That(actual.Picks, Is.EqualTo(expected.Picks), $"{initial.HeroId} level {level}: chosen option IDs and order");
         Assert.That(actual.SplinterRetrained, Is.EqualTo(expected.SplinterRetrained));
         string prepared = JsonSerializer.Serialize(actual);
-        session.PrepareBuilds();
+        session.PrepareBuild(initial.HeroId, unlocked);
         Assert.That(JsonSerializer.Serialize(actual), Is.EqualTo(prepared), "preparation must be idempotent");
     }
 

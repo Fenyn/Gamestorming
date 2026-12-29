@@ -96,7 +96,7 @@ public partial class FreeplayDirector
             ClearCampRows(_right);
             GetNode<ScrollContainer>("%Right").ScrollVertical = 0;
             CampHeading(_right, choice.Name);
-            CampContext(_right, "This expedition").TooltipText = "Merchant purchases do not unlock starting equipment or spend unlock points.";
+            CampContext(_right, "This expedition").TooltipText = "Merchant purchases do not unlock starting equipment.";
             CampFields(_right, new("Cost", $"{choice.Cost} gold"));
             CampFields(_right, new("Gold", Session.Run.Gold.ToString()));
             int shortfall = Math.Max(0, choice.Cost - Session.Run.Gold);

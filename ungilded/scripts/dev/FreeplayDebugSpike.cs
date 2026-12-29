@@ -27,13 +27,13 @@ public partial class FreeplayDebugSpike : SpikeBase
         menu.Open();
         Check("F9 menu pauses and binds the current freeplay host", menu.IsOpen && GetTree().Paused && director.DebugState().CanEdit);
         panel.GetNode<SpinBox>("%GrantAmount").Value = 37;
-        panel.GetNode<Button>("%AddPoints").EmitSignal(Button.SignalName.Pressed);
-        Check("point button grants the chosen amount and saves", director.Session.Progress.Points == 37 && save.Load().Points == 37);
+        panel.GetNode<Button>("%AddRosterXp").EmitSignal(Button.SignalName.Pressed);
+        Check("roster XP button grants the chosen amount and saves", director.Session.Progress.Experience == 37 && save.Load().Experience == 37);
         panel.GetNode<SpinBox>("%StartingLevel").Value = 2;
         panel.GetNode<Button>("%SetStartingLevel").EmitSignal(Button.SignalName.Pressed);
         Check("starting level button persists", save.Load().StartingLevel == 2);
         director.ExecuteDebugCommand(FreeplayDebugCommand.AddRosterXp, director.StartingLevelXp * 2);
-        Check("roster XP uses normal starting-level thresholds", director.Session.Progress.StartingLevel == 3 && director.Session.Progress.Experience == 0);
+        Check("roster XP uses normal starting-level thresholds", director.Session.Progress.StartingLevel == 3 && director.Session.Progress.Experience == 37);
         director.ExecuteDebugCommand(FreeplayDebugCommand.SetStartingLevel, 100);
         Check("starting level respects configured cap", director.Session.Progress.StartingLevel == director.MaximumLevel);
         director.ExecuteDebugCommand(FreeplayDebugCommand.SetStartingLevel, 1);
@@ -88,14 +88,14 @@ public partial class FreeplayDebugSpike : SpikeBase
         }
         var confirm = panel.GetNode<ConfirmationDialog>("%DebugConfirm");
         panel.GetNode<Button>("%ResetProgress").EmitSignal(Button.SignalName.Pressed);
-        Check("reset requires confirmation", confirm.Visible && director.Session.Progress.Points == 37);
+        Check("reset requires confirmation", confirm.Visible && director.Session.Progress.Experience == 37);
         confirm.EmitSignal(ConfirmationDialog.SignalName.Canceled); confirm.Hide();
-        Check("cancel leaves saved progress intact", save.Load().Points == 37 && save.Load().Run != null);
+        Check("cancel leaves saved progress intact", save.Load().Experience == 37 && save.Load().Run != null);
         panel.GetNode<Button>("%ResetProgress").EmitSignal(Button.SignalName.Pressed);
         confirm.EmitSignal(ConfirmationDialog.SignalName.Confirmed); confirm.Hide();
         var fresh = new FreeplayProgress();
         loaded = save.Load();
-        Check("confirmed reset returns to the initial roster", loaded.Points == 0 && loaded.Experience == 0 && loaded.StartingLevel == 1
+        Check("confirmed reset returns to the initial roster", loaded.Experience == 0 && loaded.StartingLevel == 1
             && loaded.Run == null && loaded.Heroes.SetEquals(fresh.Heroes) && loaded.Unlocked.SetEquals(fresh.Unlocked)
             && loaded.Blueprints.Count == 0 && loaded.ArmorBlueprints.SetEquals(fresh.ArmorBlueprints)
             && loaded.Achievements.Count == 0 && loaded.Bestiary.Count == 0);
@@ -103,7 +103,7 @@ public partial class FreeplayDebugSpike : SpikeBase
         panel.GetNode<Button>("%RestoreBackup").EmitSignal(Button.SignalName.Pressed);
         Check("restore requires confirmation", confirm.Visible && director.Session.Progress.Run == null);
         confirm.EmitSignal(ConfirmationDialog.SignalName.Confirmed); confirm.Hide();
-        Check("restore replaces the live session and save", director.Session.Progress.Points == 37 && director.Session.Run.Level == 2
+        Check("restore replaces the live session and save", director.Session.Progress.Experience == 37 && director.Session.Run.Level == 2
             && director.Session.Heroes.Count == 4 && save.Load().Run?.Gold == 51);
         menu.Close();
         // A corrupt backup must leave both the running session and its save usable.
@@ -111,21 +111,21 @@ public partial class FreeplayDebugSpike : SpikeBase
         File.WriteAllText(path + ".debug-reset-backup", "{\"Version\":99}");
         string result = director.ExecuteDebugCommand(FreeplayDebugCommand.RestoreBackup);
         Check("invalid backup leaves live progress and save intact", result.StartsWith("Could not complete")
-            && director.Session.Progress.Points == 37 && save.Load().Points == 37);
+            && director.Session.Progress.Experience == 37 && save.Load().Experience == 37);
         File.WriteAllText(path + ".debug-reset-backup", backup);
         Check("hosted combat disables progression edits", await director.MeetMonsters() && !director.DebugState().CanEdit);
         director.ExecuteDebugCommand(FreeplayDebugCommand.ResetProgress);
-        Check("reset is rejected during combat", director.Session.Progress.Points == 37 && director.Session.Progress.Run != null);
+        Check("reset is rejected during combat", director.Session.Progress.Experience == 37 && director.Session.Progress.Run != null);
         director.AbandonFromCombat();
         Check("controls return after leaving combat", director.DebugState().CanEdit);
         director.ExecuteDebugCommand(FreeplayDebugCommand.RestoreBackup);
         director.QueueFree();
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         menu.Open();
-        Check("leaving freeplay clears the menu target", panel.GetNode<Button>("%AddPoints").Disabled);
+        Check("leaving freeplay clears the menu target", panel.GetNode<Button>("%AddRosterXp").Disabled);
         menu.Close();
         var reopened = FreeplayScene.Instantiate<FreeplayDirector>(); reopened.SavePath = SavePath; AddChild(reopened);
-        Check("reloaded director resumes restored party", reopened.Session.Run.Level == 2 && reopened.Session.Progress.Points == 37);
+        Check("reloaded director resumes restored party", reopened.Session.Run.Level == 2 && reopened.Session.Progress.Experience == 37);
         reopened.QueueFree();
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
     }

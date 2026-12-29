@@ -11,16 +11,7 @@ public partial class FreeplayDirector
     private void CampAccess(Node parent, FreeplayAccess access, Action? acquire = null)
     {
         CampFields(parent, new("Library", access.Owned ? "Unlocked" : "Locked"));
-        if (!access.Owned)
-        {
-            CampFields(parent, new("Unlock", access.Method));
-            if (access.Alternative.Length > 0) CampFields(parent, new("Or", access.Alternative));
-            if (access.Cost.HasValue)
-            {
-                CampFields(parent, new("Points", access.Balance!.Value.ToString()));
-                if (access.Shortfall > 0) CampFields(parent, new("Shortfall", $"{access.Shortfall} points"));
-            }
-        }
+        if (!access.Owned) CampFields(parent, new("Unlock", access.Method));
         if (acquire != null) Button(parent, access.Action, () =>
         {
             if (access.CanAcquire) acquire();

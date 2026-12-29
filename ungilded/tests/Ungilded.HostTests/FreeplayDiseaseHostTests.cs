@@ -15,7 +15,7 @@ namespace Ungilded.HostTests;
 public class FreeplayDiseaseHostTests
 {
     private const string Plague = "putrid-plague", Rot = "zombie-rot", Weeps = "wretched-weeps";
-    private static FreeplayRules Rules => new(160, 1200, 10, 3, 8, 4, 8, 35, 8, 4);
+    private static FreeplayRules Rules => new(160, 1200, 10, 4, 8, 35, 8, 4);
     private static readonly Dictionary<string, AfflictionDefinition> diseases = new();
 
     [OneTimeSetUp]

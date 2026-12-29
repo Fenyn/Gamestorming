@@ -45,6 +45,9 @@ public partial class PartySetup : Control
     public string LibraryWord { get; set; } = "Blueprints";
     public string LeaveWord { get; set; } = "Title";
 
+    /// <summary>Back on the controller asks before it leaves for the title.</summary>
+    public bool AsksToLeave { get; set; } = true;
+
     public override void _Ready()
     {
         _tabs = [GetNode<Button>("%RosterTab"), GetNode<Button>("%BuildTab"), GetNode<Button>("%GearTab"), GetNode<Button>("%SpellsTab")];
@@ -68,6 +71,7 @@ public partial class PartySetup : Control
         _confirm.Pressed += AskConfirm;
         _depart.Pressed += AskDepart;
         _hints.Clicked += OnAction;
+        Devices.InputDevice.Watch(this, () => { if (_state != null) RenderHints(); });
     }
 
     public void Open(FreeplaySession session)
@@ -114,7 +118,6 @@ public partial class PartySetup : Control
         var state = _state!;
         for (int n = 0; n < _tabs.Length; n++) _tabs[n].SetPressedNoSignal(n == (int)_tab);
         _tabs[(int)SetupTab.Spells].Disabled = !SpellsPage.Has(state.Hero);
-        GetNode<Label>("%Points").Text = $"{state.Points}";
         string away = Away(state);
         (_depart.Disabled, _depart.TooltipText) = (away.Length > 0, away);
         bool roster = _tab == SetupTab.Roster;
@@ -179,7 +182,7 @@ public partial class PartySetup : Control
         FocusLeft();
     }
 
-    /// <summary>After a choice, go to the next slot that waits. Gear, spells and a feat just learned stay where they are.</summary>
+    /// <summary>After a choice, go to the next slot that waits. Gear and spells stay where they are.</summary>
     private void Advance(SetupSlot done)
     {
         if (BuildPage.LevelOf(done.Key) is { } level) { Unfold(level); return; }
@@ -207,10 +210,12 @@ public partial class PartySetup : Control
 
     private void RenderHints()
     {
-        var hints = new List<(StringName, string)> { (InputNames.MenuPrev, ""), (InputNames.MenuNext, "Page"),
-            (InputNames.MenuTab1, ""), (InputNames.MenuTab2, ""), (InputNames.MenuTab3, ""), (InputNames.MenuTab4, "Hero") };
+        bool pad = Devices.InputDevice.PadActive;
+        var hints = new List<(StringName, string)> { (InputNames.MenuPrev, ""), (InputNames.MenuNext, "Page") };
+        if (pad) hints.AddRange([(InputNames.HeroPrev, ""), (InputNames.HeroNext, "Hero")]);
+        else hints.AddRange([(InputNames.MenuTab1, ""), (InputNames.MenuTab2, ""), (InputNames.MenuTab3, ""), (InputNames.MenuTab4, "Hero")]);
         if (_tab == SetupTab.Roster) hints.AddRange([(InputNames.SetupBlueprints, LibraryWord), (InputNames.SetupBestiary, "Bestiary"),
-            (InputNames.SetupAchievements, "Achievements"), (InputNames.SetupTitle, LeaveWord)]);
+            (InputNames.SetupAchievements, "Achievements"), (pad ? InputNames.UiCancel : InputNames.SetupTitle, LeaveWord)]);
         else
         {
             hints.Add((InputNames.UiCancel, "Back"));

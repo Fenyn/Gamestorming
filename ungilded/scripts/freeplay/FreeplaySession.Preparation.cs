@@ -116,7 +116,7 @@ public sealed partial class FreeplaySession
 
     /// <summary>The feats Combat Flexibility offers a hero of the run, today's included.</summary>
     public IReadOnlyList<FreeplayOption> DailyFeats(string heroId)
-        => FreeplayFlexibility.Options(Run.Party.First(b => b.HeroId == heroId), Run.LevelOf(heroId), Progress.Unlocked);
+        => FreeplayFlexibility.Options(Run.Party.First(b => b.HeroId == heroId), Run.LevelOf(heroId), Progress.OpenFor(heroId));
 
     /// <summary>Combat Flexibility: today's fighter feat, while daily preparations are open.</summary>
     public bool SetDailyFeat(string heroId, string optionId)

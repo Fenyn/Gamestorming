@@ -13,7 +13,7 @@ namespace Ungilded.HostTests;
 [TestFixture, NonParallelizable]
 public class FreeplayMapRuntimeHostTests
 {
-    private static FreeplayRules Rules => new(160, 1200, 10, 3, 8, 4, 8, 35, 8, 4);
+    private static FreeplayRules Rules => new(160, 1200, 10, 4, 8, 35, 8, 4);
 
     [OneTimeSetUp]
     public void LoadPacks() => HostData.EnsureLoaded();

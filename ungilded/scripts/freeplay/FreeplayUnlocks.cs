@@ -3,23 +3,42 @@ using System.Linq;
 
 namespace Ungilded.Freeplay;
 
-/// <summary>Where an option comes from: free, points, or a story event with its label.</summary>
-public sealed record FreeplaySource(int? Points = null, string? StoryId = null, string StoryLabel = "");
+/// <summary>Something that happens once in a save, and the options and heroes it opens. A story event and a step of a hero's chain go through
+/// <see cref="FreeplayProgress.UnlockStory"/>. A building or a boss is in <see cref="HomeRoster.Firsts"/>.</summary>
+public sealed record FreeplayStory(string Id, string Label, IReadOnlyList<string> Options, IReadOnlyList<string> Heroes)
+{
+    /// <summary>The building it waits for. While the game has no such building, its options are open.</summary>
+    public string? Building { get; init; }
 
-/// <summary>A story event, and the options and heroes it opens. <see cref="FreeplayProgress.UnlockStory"/> takes the id.</summary>
-public sealed record FreeplayStory(string Id, string Label, IReadOnlyList<string> Options, IReadOnlyList<string> Heroes);
+    /// <summary>The hero whose class feats beyond the default path it opens.</summary>
+    public string? FeatsOf { get; init; }
 
+    /// <summary>The hero whose other class specialties it opens.</summary>
+    public string? SpecialtiesOf { get; init; }
+
+    public bool Opens(string key, string heroId) => Options.Contains(key)
+        || (FreeplayUnlocks.IsSpecialty(key) ? SpecialtiesOf == heroId : FeatsOf == heroId && FreeplayOptions.Find(key).Slot == FreeplayOptions.Class);
+}
+
+/// <summary>What opens the options that are not on a hero's default path.</summary>
 public static class FreeplayUnlocks
 {
     public const string ArkusStory = "hero_arkus_mine", JosenStory = "hero_josen_infirmary", SporeStory = "hero_spore_forest";
 
-    /// <summary>Events that are not battle rewards. Homestead buildings go here.</summary>
+    /// <summary>What opens options and brings heroes at home. An option no row names is open, and a specialty no row names is locked. The steps
+    /// of a hero's story chain go here, with an id from <see cref="ChainStep"/>.</summary>
     private static readonly FreeplayStory[] Events =
     [
         new(ArkusStory, "Old mine", [], ["arkus"]),
         new(JosenStory, "Infirmary", [], ["josen"]),
         new(SporeStory, "Old forest", [], ["spore"]),
+        new(HomeRoster.BuildingFirst("infirmary", 1), "Infirmary", ["medic-dedication", "treat-condition"], []) { Building = "infirmary" },
+        new(TripPlace.BossFirst("graveyard_crypt"), "Graveyard crypt", ["marshal-dedication", "inspiring-marshal-stance"], []),
+        new(TripPlace.BossFirst("old_forest"), "Old forest", ["archer-dedication"], []),
     ];
+
+    /// <summary>The event id of a step of a hero's story chain.</summary>
+    public static string ChainStep(string heroId, string step) => $"chain:{heroId}:{step}";
 
     public static readonly IReadOnlyList<FreeplayStory> Stories = FreeplayAchievements.All
         .Select(a => new FreeplayStory(a.Id, a.Goal, a.OptionIds, a.HeroId is { } hero ? [hero] : [])).Concat(Events).ToArray();
@@ -39,14 +58,25 @@ public static class FreeplayUnlocks
     public static FreeplayStory? HeroStory(string heroId, FreeplayProgress progress)
         => progress.Home == null ? HeroStory(heroId) : Events.FirstOrDefault(story => story.Heroes.Contains(heroId));
 
-    public static FreeplaySource Source(string key, FreeplayRules rules, FreeplayProgress progress)
+    /// <summary>Whether a hero can choose the option in this save. In Freeplay only the battle rewards are locked.</summary>
+    public static bool IsOpen(string key, string heroId, FreeplayProgress progress)
     {
-        if (Starters.Contains(key)) return new();
-        if ((progress.Home == null ? Stories : Events).FirstOrDefault(story => story.Options.Contains(key)) is { } story) return new(null, story.Id, story.Label);
-        return new(IsSpecialty(key) ? rules.SpecialtyCost : rules.FeatCost);
+        if (progress.Unlocked.Contains(key)) return true;
+        if (progress.Home is not { } home) return !FreeplayAchievements.All.Any(reward => reward.OptionIds.Contains(key));
+        var openers = Events.Where(story => story.Opens(key, heroId)).ToArray();
+        return openers.Length == 0 ? !IsSpecialty(key) : openers.Any(story => progress.Stories.Contains(story.Id) || home.Firsts.Contains(story.Id)
+            || story.Building is { } building && !home.Buildings.Contains(building));
     }
 
-    /// <summary>The options one purchase opens: a feat with variants opens all of them.</summary>
+    /// <summary>The name of what opens a locked option, or empty.</summary>
+    public static string Source(string key, string heroId, FreeplayProgress progress)
+        => (progress.Home == null ? Stories : Events).FirstOrDefault(story => story.Opens(key, heroId))?.Label ?? "";
+
+    /// <summary>The names of the options an event opens at home that the save does not have.</summary>
+    public static IReadOnlyList<string> OpenedBy(string id, FreeplayProgress progress) => Events.Where(story => story.Id == id)
+        .SelectMany(story => story.Options).Where(key => !progress.Unlocked.Contains(key)).Select(key => FreeplayOptions.Find(key).Name).ToArray();
+
+    /// <summary>The option, or every variant of a feat that has variants.</summary>
     public static IEnumerable<string> Bundle(string key)
         => FreeplayFamily.Of(key) is { } family ? FreeplayOptions.All.Where(o => family.Holds(o.Id)).Select(o => o.Id) : [key];
 

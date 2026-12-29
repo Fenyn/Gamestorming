@@ -74,7 +74,6 @@ public partial class SquadAssembly : Control
             ? $"Roster XP   {progress.Experience} / {levelXp * progress.StartingLevel}" : "Roster level   Max";
         GetNode<ProgressBar>("%RosterProgress").Value = progress.StartingLevel < maximumLevel
             ? 100.0 * progress.Experience / (levelXp * progress.StartingLevel) : 100;
-        GetNode<Label>("%Points").Text = $"{progress.Points:00}   Unlock points";
         GetNode<Label>("%CampNotice").Text = notice;
         GetNode<Button>("%Depart").Disabled = progress.Party.Count != 4;
         var cards = GetNode<HBoxContainer>("%Cards"); ClearRows(cards);
@@ -92,7 +91,7 @@ public partial class SquadAssembly : Control
             var character = Presets.PresetCharacters.BuildFreeplay(build, progress.StartingLevel);
             string offHand = character.Equipment.MainHandWeapon?.Hands == PF2e.Data.HandRequirement.TwoHands ? "Two hands"
                 : character.Equipment.HasShieldEquipped ? "Shield" : FreeplayEquipment.OffHandName(FreeplayEquipment.OffHandId(build));
-            int missing = FreeplayReadiness.UnassignedChoices(build, progress.StartingLevel, progress.Unlocked);
+            int missing = FreeplayReadiness.UnassignedChoices(build, progress.StartingLevel, progress.OpenFor(hero.Id));
             card.Present(hero.Name, hero.Class, Presets.RosterFeats.Name(build.Weapon),
                 string.IsNullOrEmpty(FreeplayEquipment.ArmorId(build)) ? "Robes" : Presets.RosterFeats.Name(FreeplayEquipment.ArmorId(build)),
                 offHand, progress.StartingLevel, character.Health.MaxHP,

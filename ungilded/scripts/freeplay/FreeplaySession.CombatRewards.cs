@@ -10,7 +10,7 @@ public sealed partial class FreeplaySession
         if (!won || Run.CurrentResolved || Run.Current?.Kind is not (FreeplayNodeKind.Battle or FreeplayNodeKind.Boss)) return null;
         bool boss = Run.Current.Kind == FreeplayNodeKind.Boss;
         if (Trip != null) return TripReward(boss);
-        return new(boss ? Rules.RunLevelXp : Rules.RunLevelXp / 2, boss ? 100 : 40, boss ? 4 : 1,
+        return new(boss ? Rules.RunLevelXp : Rules.RunLevelXp / 2, boss ? 100 : 40,
             (boss ? 40 : 15) + Run.Threat * 5, boss ? FindBlueprintReward() : null,
             FreeplayAchievements.PreviewVictory(Progress, boss ? Run.Current.Boss : null));
     }

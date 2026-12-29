@@ -44,7 +44,7 @@ public partial class FreeplayDirector : ILoadsInSteps
         var progress = Home?.Open() ?? _save.Load();
         foreach (string id in progress.Party) EnemySpriteMap.Request(HeroSpriteMap.FolderFor(id));
         yield return null;
-        Session = new(progress, new(RunLevelXp, StartingLevelXp, MaximumLevel, FeatCost, SpecialtyCost,
+        Session = new(progress, new(RunLevelXp, StartingLevelXp, MaximumLevel,
             PotionCost, WeaponCost, RuneCost, TravelRestHours, CampRestHours, PartyWinsPerLevel), Home?.Rules);
         if (Home != null) Session.HeroState.Absence = Home.Absence;
         _loaded = true;

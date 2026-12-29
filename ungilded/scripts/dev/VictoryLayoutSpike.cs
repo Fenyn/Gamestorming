@@ -19,7 +19,7 @@ public partial class VictoryLayoutSpike : SpikeBase
         var rich = new CombatResultsView
         {
             Summary = [new("Rounds", "4"), new("Foes defeated", "3") { Max = "3" }],
-            Figures = [new("Party XP", "+160"), new("Roster XP", "+100"), new("Unlock points", "+4"), new("Gold", "+45")],
+            Figures = [new("Party XP", "+160"), new("Roster XP", "+100"), new("Gold", "+45")],
             LevelChanges = [new("Party level", "4") { Before = "3" }, new("Starting level", "2") { Before = "1" }],
             Progress = .375, ProgressLabel = "Next level     120 / 320 XP",
             Unlocks = [new("Blueprint", "Reinforced Stockade Shield"), new("Achievement", "Iron boss"),

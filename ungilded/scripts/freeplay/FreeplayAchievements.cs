@@ -26,7 +26,7 @@ public static class FreeplayAchievements
         new("ten-victories", "Ten victories", 10, "Win 10 battles", HeroId: "aldric"),
     };
 
-    /// <summary>The achievements of a save. At home a won fight opens nothing: options cost points or come with the story.</summary>
+    /// <summary>The achievements of a save. There are none at home, where <see cref="FreeplayUnlocks"/> names what opens each option.</summary>
     public static IReadOnlyList<FreeplayAchievement> For(FreeplayProgress progress)
         => progress.Home == null ? All : [];
 
@@ -58,7 +58,7 @@ public static class FreeplayAchievements
         return For(progress).Where(achievement => !progress.Achievements.Contains(achievement.Id) && State(achievement, after).Earned).ToArray();
     }
 
-    /// <summary>Repairs earned rewards in older saves without repeating currency or random rewards.</summary>
+    /// <summary>Repairs earned rewards in older saves without repeating random rewards.</summary>
     public static void Reconcile(FreeplayProgress progress)
     {
         foreach (var achievement in For(progress))

@@ -40,7 +40,7 @@ public partial class FreeplayDirector
             foreach (string id in draft.Options)
             {
                 var option = FreeplayOptions.Find(id);
-                string status = Session.Progress.Unlocked.Contains(id) ? "Unlocked" : "This run only";
+                string status = FreeplayUnlocks.IsOpen(id, draft.HeroId, Session.Progress) ? "Unlocked" : "This run only";
                 _assembly.AddChoice(_middle, option.Name, status, "", false, group, () => Guard(() =>
                 {
                     if (FreeplayFaithSelections.RequiresChoice(id)) ShowFaithFeatSelection(Session.Run.Party.First(build => build.HeroId == draft.HeroId),
@@ -69,7 +69,7 @@ public partial class FreeplayDirector
                 if (run.Dungeon is { } stairs) ShowStairs(stairs);
                 if (Home != null) Button(_middle, HomeWord, () => EndRun(true), "End the trip with everything found on it.");
                 else Button(_middle, "Return", () => EndRun(true),
-                    "Bank 80 roster XP and 2 points, plus 1 point per 25 gold. Run equipment and remaining gold expire."); break;
+                    "Bank 80 roster XP. Run equipment and gold expire."); break;
             case FreeplayNodeKind.Camp:
                 Button(_middle, $"Rest · {CampRestHours} h", () => { Session.Rest(true); Save(); ShowRun(); },
                     "Restore HP, spells, focus, and equipment. Rest advances time and renews daily preparations."); break;
@@ -85,7 +85,7 @@ public partial class FreeplayDirector
         CampHeading(_left, "Route");
         const string banked = "Kept when the expedition ends, by return, defeat or abandon.";
         AddPairs(_left, ("Victories", $"{run.Wins}", ""), ("Bosses", $"{run.Bosses}", ""),
-            ("Banked roster XP", $"{run.BankedExperience}", banked), ("Banked points", $"{run.BankedPoints}", banked));
+            ("Banked roster XP", $"{run.BankedExperience}", banked));
         if (run.History.Count == 0) return;
         var recent = Text(_left, "Recent"); recent.ThemeTypeVariation = "BrowseSectionHeading";
         recent.RemoveThemeFontSizeOverride("font_size");

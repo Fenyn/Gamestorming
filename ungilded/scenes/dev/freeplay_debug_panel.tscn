@@ -30,7 +30,7 @@ value = 100.0
 
 [node name="Hint" type="Label" parent="AmountRow"]
 layout_mode = 2
-text = "Used for points, XP, gold and potions."
+text = "Used for XP, gold and potions."
 
 [node name="RosterHeading" type="Label" parent="."]
 layout_mode = 2
@@ -39,14 +39,6 @@ text = "ROSTER PROGRESSION"
 [node name="RosterRow" type="HBoxContainer" parent="."]
 layout_mode = 2
 theme_override_constants/separation = 10
-
-[node name="AddPoints" type="Button" parent="RosterRow"]
-layout_mode = 2
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 42)
-size_flags_horizontal = 3
-text = "Add unlock points"
-tooltip_text = ""
 
 [node name="AddRosterXp" type="Button" parent="RosterRow"]
 layout_mode = 2

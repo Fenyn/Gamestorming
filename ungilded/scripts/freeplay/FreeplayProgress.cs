@@ -12,10 +12,10 @@ public sealed class FreeplayProgress
     public const int CurrentVersion = 2;
     public const int PartySize = 4;
     public int Version { get; set; } = CurrentVersion;
-    public int Points { get; set; }
     public int Experience { get; set; }
     public int StartingLevel { get; set; } = 1;
     public int Victories { get; set; }
+    /// <summary>Options this save keeps open for every hero. <see cref="OpenFor"/> adds what else is open.</summary>
     public HashSet<string> Unlocked { get; set; } = new(FreeplayUnlocks.Starters);
     /// <summary>Story events that have happened, by <see cref="FreeplayStory"/> id.</summary>
     public HashSet<string> Stories { get; set; } = new();
@@ -55,7 +55,7 @@ public sealed class FreeplayProgress
     public bool SetBuild(FreeplayBuild build)
     {
         if (Run != null || !Heroes.Contains(build.HeroId) || !FreeplayLock.Allows(Commitments.GetValueOrDefault(build.HeroId), build)
-            || !FreeplayUnlocks.Used(build).All(Unlocked.Contains)) return false;
+            || !FreeplayUnlocks.Used(build).All(key => FreeplayUnlocks.IsOpen(key, build.HeroId, this))) return false;
         Builds[build.HeroId] = build;
         return true;
     }
@@ -102,17 +102,12 @@ public sealed class FreeplayProgress
         return true;
     }
 
-    /// <summary>Open a feat or a specialty with points.</summary>
-    public bool Buy(string key, FreeplayRules rules)
-    {
-        if (!FreeplayUnlocks.Known.Contains(key) || Unlocked.Contains(key)
-            || FreeplayUnlocks.Source(key, rules, this).Points is not { } cost || Points < cost) return false;
-        Points -= cost; Unlocked.UnionWith(FreeplayUnlocks.Bundle(key)); return true;
-    }
+    /// <summary>The options a hero can choose from now.</summary>
+    public HashSet<string> OpenFor(string heroId) => FreeplayUnlocks.Known.Where(key => FreeplayUnlocks.IsOpen(key, heroId, this)).ToHashSet();
 
-    public void Bank(int xp, int points, int levelThreshold, int maxLevel)
+    public void Bank(int xp, int levelThreshold, int maxLevel)
     {
-        Experience += xp; Points += points;
+        Experience += xp;
         while (StartingLevel < maxLevel && Experience >= levelThreshold * StartingLevel)
         { Experience -= levelThreshold * StartingLevel; StartingLevel++; }
     }
@@ -144,6 +139,9 @@ public sealed class FreeplaySave
         FreeplayAchievements.Reconcile(result);
         if (result.Version < FreeplayProgress.CurrentVersion) Upgrade(result);
         result.EnforceCommitments();
+        // What a hero has chosen stays open when the game later locks it.
+        foreach (var build in result.Builds.Values.Where(build => FreeplayRoster.All.Any(hero => hero.Id == build.HeroId)))
+            result.Unlocked.UnionWith(FreeplayUnlocks.Used(build));
     }
     /// <summary>A save from before specialties were locked: whatever its builds use stays open, and no choice is confirmed.</summary>
     private static void Upgrade(FreeplayProgress progress)

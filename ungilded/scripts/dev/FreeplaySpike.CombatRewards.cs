@@ -42,7 +42,7 @@ public partial class FreeplaySpike
         foreach (var (boss, level, partyXp, rosterXp) in new[] { (false, 1, 0, 0), (false, 1, 80, 1180),
             (true, 1, 0, 1150), (true, 10, 140, 12000) })
         {
-            var progress = new FreeplayProgress { StartingLevel = level, Experience = rosterXp, Points = 7, Victories = 9 };
+            var progress = new FreeplayProgress { StartingLevel = level, Experience = rosterXp, Victories = 9 };
             var session = new FreeplaySession(progress, Rules);
             session.Start(1701);
             session.Run.Experience = partyXp;
@@ -55,22 +55,20 @@ public partial class FreeplaySpike
             Check($"reward preview leaves all progress unchanged for boss={boss} level={level}", before == JsonSerializer.Serialize(progress, json)
                 && reward.Gold == repeat.Gold && reward.Blueprint == repeat.Blueprint);
             Check($"reward preview follows battle payouts for boss={boss} level={level}", reward.PartyXp == (boss ? 160 : 80)
-                && reward.RosterXp == (boss ? 100 : 40) && reward.Points == (boss ? 4 : 1)
+                && reward.RosterXp == (boss ? 100 : 40)
                 && reward.Gold == (boss ? 40 : 15) + session.Run.Threat * 5);
             var party = Rules.ProjectPartyLevel(level, partyXp, reward.PartyXp);
             var roster = FreeplayCombatReward.ProjectLevel(level, rosterXp, reward.RosterXp, Rules.StartingLevelXp, Rules.MaxLevel, scaling: true);
             session.ResolveCombat(true);
-            Check($"awarded currency matches the preview for boss={boss} level={level}", progress.Points == 7 + reward.Points
-                && session.Run.Gold == reward.Gold && session.Run.BankedExperience == reward.RosterXp);
+            Check($"awarded currency matches the preview for boss={boss} level={level}", session.Run.Gold == reward.Gold && session.Run.BankedExperience == reward.RosterXp);
             Check($"awarded progression matches the preview for boss={boss} level={level}", session.Run.Level == party.Level
                 && session.Run.Experience == party.Experience && progress.StartingLevel == roster.Level && progress.Experience == roster.Experience);
             Check($"awarded achievements and blueprint match the preview for boss={boss} level={level}", reward.Achievements.Count > 0
                 && reward.Achievements.All(achievement => progress.Achievements.Contains(achievement.Id))
                 && (!boss || reward.Blueprint is { } bp && (bp.Armor ? progress.ArmorBlueprints : progress.Blueprints).Contains(bp.Id)));
-            int points = progress.Points;
             session.ResolveCombat(true);
             Check($"resolved combat has no further reward preview for boss={boss} level={level}",
-                session.PreviewCombatReward(true) == null && progress.Points == points);
+                session.PreviewCombatReward(true) == null && session.Run.BankedExperience == reward.RosterXp);
         }
         var defeatProgress = new FreeplayProgress();
         var defeat = new FreeplaySession(defeatProgress, Rules);
@@ -79,7 +77,7 @@ public partial class FreeplaySpike
         defeat.Run.CurrentResolved = false;
         Check("defeat has no XP or currency payout preview", defeat.PreviewCombatReward(false) == null);
         defeat.ResolveCombat(false);
-        Check("defeat awards no XP or currency", defeatProgress.Points == 0 && defeatProgress.Experience == 0
+        Check("defeat awards no XP or currency", defeatProgress.Experience == 0
             && defeat.Run.Experience == 0 && defeat.Run.Gold == 0);
     }
 }

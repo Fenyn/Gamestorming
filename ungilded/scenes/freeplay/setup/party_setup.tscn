@@ -78,26 +78,6 @@ horizontal_alignment = 1
 clip_text = true
 text_overrun_behavior = 3
 
-[node name="PointsLine" type="HBoxContainer" parent="."]
-layout_mode = 0
-offset_left = 1556.0
-offset_top = 40.0
-offset_right = 1856.0
-offset_bottom = 88.0
-theme_override_constants/separation = 12
-alignment = 2
-
-[node name="Word" type="Label" parent="PointsLine"]
-layout_mode = 2
-theme_type_variation = &"PartyMuted"
-text = "Points"
-
-[node name="Points" type="Label" parent="PointsLine"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-theme_type_variation = &"SetupNumber"
-
 [node name="Left" type="PanelContainer" parent="."]
 layout_mode = 0
 offset_left = 64.0

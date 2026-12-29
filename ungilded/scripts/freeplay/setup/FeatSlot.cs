@@ -56,7 +56,7 @@ public sealed class FeatSlot : SetupSlot
         Cost = _pick == null ? null : CostOf(_pick),
     };
 
-    private bool Learned(FreeplayOption option) => State.Progress.Unlocked.Contains(option.Id);
+    private bool Learned(FreeplayOption option) => State.IsOpen(option.Id);
     private static string RowOf(FreeplayOption option) => FreeplayFamily.Of(option.Id)?.Prefix ?? option.Id;
     private FreeplayOption[] Family(string row) => _options.Where(option => RowOf(option) == row).ToArray();
 
@@ -70,7 +70,7 @@ public sealed class FeatSlot : SetupSlot
         {
             if (rows[state].Any()) sections.Add(new(heading, rows[state].Select(row => Item(row.Row, row.Best, state)).ToArray()));
         }
-        Add("", 0); Add("Requirement not met", 1); Add("Not learned", 2);
+        Add("", 0); Add("Requirement not met", 1); Add(SetupState.LockedWord, 2);
         return sections;
 
         FreeplayOption Best(IEnumerable<FreeplayOption> family) => family.OrderByDescending(o => o == _pick).ThenByDescending(o => _eligible.Contains(o.Id)).First();
@@ -118,7 +118,7 @@ public sealed class FeatSlot : SetupSlot
         string? wrong = null;
         if (FreeplayFaithSelections.RequiresChoice(option.Id) && Learned(option)) groups.Add(Splinter(draft, out wrong));
         bool learned = Learned(option), can = _eligible.Contains(option.Id), changed = groups.Any(g => g.Key == Domains) && draft.Has(Domains);
-        var (action, enabled) = Locked ? ("Confirmed", false) : !learned ? State.Lesson(option.Id)
+        var (action, enabled) = Locked ? ("Confirmed", false) : !learned ? (SetupState.LockedWord, false)
             : option == _pick && !changed ? ("Chosen", false) : ("Choose", (can || option == _pick) && wrong == null);
         var cards = ActionDetails.ForOption(option);
         var requirements = FreeplayOptionRequirements.Check(option, _hero, _chosen).Where(r => r.Label != $"Level {option.Level}" || !r.Met).ToList();
@@ -147,7 +147,7 @@ public sealed class FeatSlot : SetupSlot
     {
         if (Locked) return false;
         var option = Lit(choice, draft);
-        if (!Learned(option)) return State.Learn(option.Id);
+        if (!Learned(option)) return false;
         var build = _build;
         if (FreeplayFaithSelections.RequiresChoice(option.Id)) { build = _build.Copy(); ApplySplinter(build, draft); }
         return State.Set(FreeplayBuildEdit.WithPick(build, _slot, option.Id, State.Level));

@@ -18,7 +18,7 @@ public partial class PerformanceSpike : SpikeBase
     [Export] public int Warmups { get; set; } = 1;
     [Export] public int Seed { get; set; } = 1701;
     [Export] public int[] Levels { get; set; } = [1, 5, 10];
-    private static FreeplayRules Rules => new(160, 1200, 10, 3, 8, 4, 8, 35, 8, 4);
+    private static FreeplayRules Rules => new(160, 1200, 10, 4, 8, 35, 8, 4);
 
     protected override Task RunSpikeAsync(DataManager data)
     {

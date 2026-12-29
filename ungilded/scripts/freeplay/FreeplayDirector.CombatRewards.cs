@@ -21,7 +21,6 @@ public partial class FreeplayDirector
         {
             new("Party XP", $"+{reward.PartyXp}"),
             new("Roster XP", $"+{reward.RosterXp}"),
-            new("Unlock points", $"+{reward.Points}"),
             new("Gold", $"+{reward.Gold}")
         };
         var levelChanges = new List<FigureView>();

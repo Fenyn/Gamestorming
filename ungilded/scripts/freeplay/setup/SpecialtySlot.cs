@@ -36,14 +36,14 @@ public sealed class SpecialtySlot(SetupState state, FreeplaySpecialtyKind kind) 
 
     public override IReadOnlyList<SetupSection> Choices(SetupDraft draft)
     {
-        var options = FreeplaySpecialties.Options(kind).ToLookup(option => State.Progress.Unlocked.Contains(option.Key));
+        var options = FreeplaySpecialties.Options(kind).ToLookup(option => State.IsOpen(option.Key));
         var sections = new List<SetupSection> { new("", options[true].Select(Item).ToArray()) };
-        if (options[false].Any()) sections.Add(new("Not learned", options[false].Select(Item).ToArray()));
+        if (options[false].Any()) sections.Add(new(SetupState.LockedWord, options[false].Select(Item).ToArray()));
         return sections;
 
         SetupItem Item(FreeplaySpecialty option)
         {
-            bool open = State.Progress.Unlocked.Contains(option.Key), chosen = option.Id == Current;
+            bool open = State.IsOpen(option.Key), chosen = option.Id == Current;
             return new(option.Id, FreeplaySpecialties.Name(option))
             {
                 Tone = open ? SetupTone.Plain : SetupTone.Dim, Ticked = chosen ? true : null,
@@ -57,9 +57,9 @@ public sealed class SpecialtySlot(SetupState state, FreeplaySpecialtyKind kind) 
     {
         var option = new FreeplaySpecialty(kind, choice);
         var build = Apply(option, draft);
-        bool open = State.Progress.Unlocked.Contains(option.Key);
+        bool open = State.IsOpen(option.Key);
         bool same = choice == Current && Same(build);
-        var (action, enabled) = Locked ? ("Confirmed", false) : !open ? State.Lesson(option.Key) : same ? ("Chosen", false) : ("Choose", true);
+        var (action, enabled) = Locked ? ("Confirmed", false) : !open ? (SetupState.LockedWord, false) : same ? ("Chosen", false) : ("Choose", true);
         return new(FreeplaySpecialties.Name(option), FreeplaySpecialties.Description(option, build))
         {
             Groups = open ? Groups(choice, draft) : [], Action = action, Enabled = enabled, Facts = same ? [] : Facts(build),
@@ -82,9 +82,7 @@ public sealed class SpecialtySlot(SetupState state, FreeplaySpecialtyKind kind) 
     public override bool Act(string choice, SetupDraft draft)
     {
         var option = new FreeplaySpecialty(kind, choice);
-        if (Locked) return false;
-        return State.Progress.Unlocked.Contains(option.Key)
-            ? State.Set(FreeplayBuildEdit.Settle(Apply(option, draft), State.Level)) : State.Learn(option.Key);
+        return !Locked && State.IsOpen(option.Key) && State.Set(FreeplayBuildEdit.Settle(Apply(option, draft), State.Level));
     }
 
     private bool Same(FreeplayBuild build) => FreeplaySpecialties.Current(build, kind) == FreeplaySpecialties.Current(_build, kind)

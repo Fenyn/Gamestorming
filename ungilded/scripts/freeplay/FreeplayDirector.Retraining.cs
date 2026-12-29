@@ -56,7 +56,7 @@ public partial class FreeplayDirector
                 else if (Session.Retrain(selected.HeroId, option.Id)) { Save(); ShowRun(); }
             }, "Replace the most recent feat on one character. This consumes the retraining visit.",
                 option.Id == pick.Option && !reselectFaith || !eligible.Contains(option.Id));
-            CampFields(_right, new("Starting loadouts", Session.Progress.Unlocked.Contains(option.Id) ? "Unlocked" : "Locked"));
+            CampFields(_right, new("Starting loadouts", FreeplayUnlocks.IsOpen(option.Id, selected.HeroId, Session.Progress) ? "Unlocked" : "Locked"));
             CampContext(_right, "Starting loadout unlocks").TooltipText = "Starting loadout unlocks do not restrict expedition feat choices or retraining.";
             _right.AddChild(new HSeparator());
             CampOption(_right, option);

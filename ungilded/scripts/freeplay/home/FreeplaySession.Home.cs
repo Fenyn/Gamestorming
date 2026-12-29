@@ -106,27 +106,10 @@ public sealed partial class FreeplaySession
 
     public int HomeXp(int xp) => (int)(xp * Trip!.HomeShare);
 
-    /// <summary>Pay the points of a first. 0 when it has paid before.</summary>
-    public int PayFirst(string first, int points)
-    {
-        if (!Home.Firsts.Add(first)) return 0;
-        Progress.Points += points;
-        return points;
-    }
-
     public bool HasBeatenBoss(TripPlace place) => Home.Firsts.Contains(TripPlace.BossFirst(place.Id));
 
     private string First(string kind) => $"{kind}:{Place!.Id}";
     private string FloorFirst => $"{First("floor")}:{Run.Dungeon!.Floor + 1}";
-
-    /// <summary>What a secret path found pays.</summary>
-    private int PaySecret()
-    {
-        if (Trip == null) return 0;
-        int points = PayFirst(First("secret"), Trip.Points.Secret);
-        Run.BankedPoints += points;
-        return points;
-    }
 
     /// <summary>Put what a find holds with the haul and return its name. A critical success finds half as many again.</summary>
     private string BringItem(DungeonFindState find, bool critical)
@@ -145,9 +128,8 @@ public sealed partial class FreeplaySession
     {
         var tunnel = Place!.Tunnel!;
         Progress.Stories.Add(tunnel.Story);
-        int points = PayFirst($"secret:{tunnel.Story}", Trip!.Points.Secret);
-        Run.BankedPoints += points;
-        return points > 0 ? $"{tunnel.Name} · {points} points" : tunnel.Name;
+        Home.Firsts.Add($"secret:{tunnel.Story}");
+        return tunnel.Name;
     }
 
     /// <summary>The key a chest can hold, until one is home.</summary>
@@ -167,10 +149,10 @@ public sealed partial class FreeplaySession
     private void PayFight(FreeplayCombatReward reward, bool boss)
     {
         EarnXp(reward.PartyXp);
-        if (boss) Run.BankedPoints += PayFirst(First("boss"), Trip!.Points.Boss);
+        if (boss) Home.Firsts.Add(TripPlace.BossFirst(Place!.Id));
         foreach (var (item, count) in reward.Items) Bring(item, count);
         if (boss && Place!.Boss?.First is { } once) Run.Haul!.Stories.Add(once.Story);
-        if (FloorClearAfter(Run.Dungeon!.Room)) Run.BankedPoints += PayFirst(FloorFirst, Trip!.Points.Floor);
+        if (FloorClearAfter(Run.Dungeon!.Room)) Home.Firsts.Add(FloorFirst);
     }
 
     private FreeplayCombatReward TripReward(bool boss)
@@ -178,13 +160,11 @@ public sealed partial class FreeplaySession
         // The XP of each monster against the party's level (GM Core, "Experience Points").
         int xp = Run.Dungeon!.Here.Foes.Select(name => DungeonFights.Find(DataManager.Instance, name)).OfType<PF2e.Data.EnemyDefinition>()
             .Sum(foe => EncounterXPCalculator.GetCreatureXP(foe.StatBlock.CreatureLevel, Run.Level));
-        int points = 0;
-        if (boss && !Home.Firsts.Contains(First("boss"))) points += Trip!.Points.Boss;
-        if (FloorClearAfter(Run.Dungeon.Room) && !Home.Firsts.Contains(FloorFirst)) points += Trip!.Points.Floor;
-        return new(xp, HomeXp(xp), points, boss ? Place!.Boss?.Gold ?? 0 : 0, boss ? FindBlueprintReward() : null,
+        return new(xp, HomeXp(xp), boss ? Place!.Boss?.Gold ?? 0 : 0, boss ? FindBlueprintReward() : null,
             FreeplayAchievements.PreviewVictory(Progress, boss ? Run.Current!.Boss : null))
         {
             Items = boss && Place!.Boss?.First is { } once && !HasStory(once.Story) ? once.Items : new Dictionary<string, int>(),
+            Feats = boss && !HasBeatenBoss(Place!) ? FreeplayUnlocks.OpenedBy(TripPlace.BossFirst(Place!.Id), Progress) : [],
         };
     }
 

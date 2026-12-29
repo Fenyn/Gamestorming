@@ -18,7 +18,7 @@ public partial class FreeplayDirector
     private void WireHome()
     {
         if (Home == null) return;
-        (_setup.LibraryWord, _setup.LeaveWord) = (StashWord, HomeWord);
+        (_setup.LibraryWord, _setup.LeaveWord, _setup.AsksToLeave) = (StashWord, HomeWord, false);
         GetNode<Button>("%AbandonYes").TooltipText = "The party loses the trip's gold and finds, and rests for "
             + $"{Home.Rules.RestDays} days. XP and worn gear stay.";
         (StartingLevelXp, TravelRestHours, CampRestHours) = (Home.Rules.LevelXp, Home.Rules.LongRestHours, Home.Rules.LongRestHours);
@@ -97,7 +97,7 @@ public partial class FreeplayDirector
 
     private void ShowTripFacts(FreeplayRun run)
     {
-        AddPairs(_left, ("Victories", $"{run.Wins}", ""), ("XP", $"{run.Experience}", ""), ("Points", $"{run.BankedPoints}", ""));
+        AddPairs(_left, ("Victories", $"{run.Wins}", ""), ("XP", $"{run.Experience}", ""));
         if (run.Haul?.Meal is { } meal) AddPairs(_left, ("Meal", meal.Name, meal.Does));
         if (run.Haul is not { } haul || haul.Items.Count + haul.Weapons.Count + haul.Armors.Count == 0) return;
         CampHeading(_left, "Haul");
@@ -112,12 +112,12 @@ public partial class FreeplayDirector
         var figures = new List<FigureView> { new("XP", $"+{reward.PartyXp}") };
         if (reward.Gold > 0) figures.Add(new("Gold", $"+{reward.Gold}"));
         figures.AddRange(reward.Items.Select(item => new FigureView(Home!.Rules.ItemName(item.Key), $"+{item.Value}")));
-        if (reward.Points > 0) figures.Add(new("Unlock points", $"+{reward.Points}"));
         if (Session.Progress.Heroes.Count > Session.Run.Party.Count) figures.Add(new("XP at home", $"+{reward.RosterXp}"));
         var levels = Session.Progress.Heroes.Select(id => (Id: id, Was: Session.Progress.LevelOf(id), Now: Session.XpAfter(id, reward.PartyXp).Level))
             .Where(hero => hero.Now != hero.Was).Select(hero => new FigureView(FreeplayRoster.Find(hero.Id).Name, $"{hero.Now}") { Before = $"{hero.Was}" }).ToArray();
         var unlocks = new List<DetailFieldValue>();
         if (reward.Blueprint is { } found) unlocks.Add(new("Gear", found.Name));
+        unlocks.AddRange(reward.Feats.Select(name => new DetailFieldValue("Feat", name)));
         foreach (var achievement in reward.Achievements)
             unlocks.AddRange(achievement.Rewards.Select(name => new DetailFieldValue("Reward", name)));
         // The bar shows the hero who is nearest to a level.

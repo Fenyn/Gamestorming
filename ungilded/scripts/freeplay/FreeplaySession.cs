@@ -8,7 +8,7 @@ using PF2e.Data;
 
 namespace Ungilded.Freeplay;
 
-public sealed record FreeplayRules(int RunLevelXp, int StartingLevelXp, int MaxLevel, int FeatCost, int SpecialtyCost,
+public sealed record FreeplayRules(int RunLevelXp, int StartingLevelXp, int MaxLevel,
     int PotionCost, int WeaponCost, int RuneCost, int TravelRestHours, int CampRestHours,
     int[]? PartyWinsPerLevel = null)
 {
@@ -57,16 +57,18 @@ public sealed partial class FreeplaySession
     }
 
     /// <summary>Fill the empty picks of one hero's build.</summary>
-    public void PrepareBuild(string id)
+    /// <param name="open">The options to pick from, or null for those the hero has open.</param>
+    public void PrepareBuild(string id, IReadOnlySet<string>? open = null)
     {
         var build = Progress.BuildFor(id);
+        open ??= Progress.OpenFor(id);
         foreach (var slot in FreeplayOptions.Slots(id, HeroState.Level(id), build.Instinct))
         {
             if (build.Picks.Any(p => p.Level == slot.Level && p.Slot == slot.Kind)) continue;
-            if (!FreeplayOptions.HasCandidates(build, slot, Progress.Unlocked)) continue;
+            if (!FreeplayOptions.HasCandidates(build, slot, open)) continue;
             var hero = PresetCharacters.BuildFreeplay(build, slot.Level);
             hero.BuildChoices.FaithRetrainingAllowed = true;
-            var option = FreeplayDefaults.Suggest(id, FreeplayOptions.Eligible(build, slot, hero, Progress.Unlocked));
+            var option = FreeplayDefaults.Suggest(id, FreeplayOptions.Eligible(build, slot, hero, open));
             if (option != null)
             {
                 if (option.Id == "splinter-faith" && slot.Level > 1) build.SplinterRetrained = true;
@@ -161,11 +163,10 @@ public sealed partial class FreeplaySession
         bool boss = Run.Current.Kind == FreeplayNodeKind.Boss;
         Run.Wins++;
         var earned = FreeplayAchievements.RecordVictory(Progress, boss ? Run.Current.Boss : null);
-        int points = reward!.Points, xp = reward.RosterXp;
-        if (Trip != null) PayFight(reward, boss); else Bank(xp, points);
+        if (Trip != null) PayFight(reward!, boss); else Bank(reward!.RosterXp);
         Run.Gold += reward.Gold;
         Run.Experience += reward.PartyXp;
-        Notice = Trip != null ? $"Victory · +{reward.PartyXp} XP" : $"Victory · +{points} points · +{xp} roster XP";
+        Notice = Trip != null ? $"Victory · +{reward.PartyXp} XP" : $"Victory · +{reward.RosterXp} roster XP";
         if (boss)
         {
             Run.Bosses++;
@@ -229,10 +230,10 @@ public sealed partial class FreeplaySession
         build.Picks.Add(new(draft.Level, draft.Slot, id));
         Run.Drafts.RemoveAt(0); Rebuild(); Capture(); PrepareDraft(); return true;
     }
-    private void Bank(int xp, int points)
+    private void Bank(int xp)
     {
-        Progress.Bank(xp, points, Rules.StartingLevelXp, Rules.MaxLevel);
-        Run.BankedExperience += xp; Run.BankedPoints += points;
+        Progress.Bank(xp, Rules.StartingLevelXp, Rules.MaxLevel);
+        Run.BankedExperience += xp;
     }
     private void UnlockBlueprint()
     {
@@ -348,10 +349,10 @@ public sealed partial class FreeplaySession
         if (returned && (Run.Current?.Kind != FreeplayNodeKind.Exit || !Run.CurrentResolved))
             throw new InvalidOperationException("Return requires an exit node.");
         if (!returned && !Run.Defeated) throw new InvalidOperationException("The expedition is still active.");
-        if (returned) Bank(80, 2 + Run.Gold / 25);
+        if (returned) Bank(80);
         return Close(returned ? "Returned" : "Defeated");
     }
-    /// <summary>End the expedition at once, as a defeat does: roster XP and points banked so far are
+    /// <summary>End the expedition at once, as a defeat does: roster XP banked so far is
     /// kept; run gold and equipment are lost.</summary>
     public string Abandon()
     {
@@ -361,7 +362,7 @@ public sealed partial class FreeplaySession
     private string Close(string outcome)
     {
         string summary = $"{outcome} · Day {Run.Day} · {Run.Wins} victories · {Run.Bosses} bosses\n"
-            + $"Roster XP +{Run.BankedExperience} · Points +{Run.BankedPoints}";
+            + $"Roster XP +{Run.BankedExperience}";
         Progress.Run = null; Heroes.Clear(); SeatParty(); return Notice = summary;
     }
     private bool AtShop => !Run.Defeated && Run.CurrentResolved && Run.Current?.Kind == FreeplayNodeKind.Merchant;

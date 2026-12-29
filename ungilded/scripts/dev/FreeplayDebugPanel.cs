@@ -20,7 +20,6 @@ public partial class FreeplayDebugPanel : VBoxContainer
         _amount = GetNode<SpinBox>("%GrantAmount");
         _level = GetNode<SpinBox>("%StartingLevel");
         _confirm = GetNode<ConfirmationDialog>("%DebugConfirm");
-        Wire("AddPoints", FreeplayDebugCommand.AddPoints, () => (int)_amount.Value);
         Wire("AddRosterXp", FreeplayDebugCommand.AddRosterXp, () => (int)_amount.Value);
         Wire("SetStartingLevel", FreeplayDebugCommand.SetStartingLevel, () => (int)_level.Value);
         Wire("UnlockHeroes", FreeplayDebugCommand.UnlockHeroes);
@@ -32,7 +31,7 @@ public partial class FreeplayDebugPanel : VBoxContainer
         Wire("RestoreParty", FreeplayDebugCommand.RestoreParty);
         GetNode<Button>("%ResetProgress").Pressed += () => Confirm(FreeplayDebugCommand.ResetProgress,
             "Reset all freeplay progress?",
-            "Ends the expedition and clears points, levels, unlocks, builds, achievements and bestiary progress.\nA copy of the current save will replace the previous pre-reset backup.");
+            "Ends the expedition and clears levels, unlocks, builds, achievements and bestiary progress.\nA copy of the current save will replace the previous pre-reset backup.");
         GetNode<Button>("%RestoreBackup").Pressed += () => Confirm(FreeplayDebugCommand.RestoreBackup,
             "Restore pre-reset progress?", "Replaces current freeplay progress and the expedition with the latest pre-reset backup.");
         _confirm.Confirmed += () =>

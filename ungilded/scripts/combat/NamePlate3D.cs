@@ -56,7 +56,7 @@ public partial class NamePlate3D : Node3D
     }
 
     /// <summary>Extra pixels along the lane's direction, set by the scene's plate layout to clear
-    /// another plate or a Dying badge.</summary>
+    /// another plate or a row of condition badges.</summary>
     public void SetNudge(float pixels)
     {
         _nudge = pixels;

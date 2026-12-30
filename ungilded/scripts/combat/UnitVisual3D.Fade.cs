@@ -42,7 +42,9 @@ public partial class UnitVisual3D
         float own = Presence == TokenPresence.Translucent ? InvisibleTransparency : 0f;
         _sprite.SetSeeThrough(1f - (1f - own) * (1f - aside));
         DrawBody(Presence != TokenPresence.Swallowed);
-        _hpBar.SetTransparency(Mathf.Max(_asideShare, _plateShare) * AsideTransparency);
+        float plate = Mathf.Max(_asideShare, _plateShare) * AsideTransparency;
+        _hpBar.SetTransparency(plate);
+        _badges.SetTransparency(plate);
         RefreshSelection();
     }
 

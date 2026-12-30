@@ -54,7 +54,7 @@ public partial class PrologueEncounterRunner
     {
         string hover = Safety?.DyingCapHover ?? "";
         foreach (var hero in new ICharacter?[] { Player, Friend })
-            if (hero != null && scene.UnitVisual(hero) is { } token) token.Dying.CapHover = hover;
+            if (hero != null && scene.UnitVisual(hero) is { } token) token.Badges.CapHover = hover;
     }
 
     /// <summary>Each fight starts with the Defeat banner on; a script with its own defeat screen

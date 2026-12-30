@@ -65,8 +65,8 @@ public partial class FieldRoamSpike
     private void NoteLob()
     {
         if (_lobBadge != null || _net.Scene?.UnitVisual(_net.Player!) is not { } token) return;
-        _lobBadge = token.Dying.Text;
-        _lobHover = token.Dying.CapHoverShown;
+        _lobBadge = token.Badges.DyingText;
+        _lobHover = token.Badges.CapHoverShown;
         _lobAfter = (Time.GetTicksMsec() - _dropAt) / 1000f;
         _lobCounts = Counts(_net.Player!, Condition.Unconscious, Condition.Prone, Condition.Blinded, Condition.OffGuard);
     }
@@ -78,8 +78,8 @@ public partial class FieldRoamSpike
         var lying = session.Runtime!.DroppedItems.Lying().Where(l => ReferenceEquals(l.Owner, player)).ToList();
         bool prone = player.Conditions.HasCondition(Condition.Prone);
         bool mark = ConditionMarks.For(player).Any(m => m.IconKey == nameof(Condition.Prone));
-        var dyingBadge = _net.Scene!.UnitVisual(player)?.Dying;
-        bool badge = dyingBadge?.ProneShown == true && dyingBadge.Text == nameof(Condition.Prone);
+        var badges = _net.Scene!.UnitVisual(player)?.Badges;
+        bool badge = badges?.Has(Condition.Prone) == true && badges.DyingText.Length == 0;
         var offsets = _net.Scene.GroundItemOffsets;
         bool beside = offsets.Count == 2 && offsets.All(o => o.Length() >= GroundItemSide - 0.001f)
             && Mathf.IsEqualApprox((offsets[0] - offsets[1]).Length(), GroundItemSpread, 0.001f);
@@ -88,7 +88,7 @@ public partial class FieldRoamSpike
         bool pickUp = session.Query(() => session.PlayerActions.GetSkillEntries(player).Any(e => e.ActionId == PickUpId));
         bool handsEmpty = player.Equipment.MainHandWeapon == null;
         string counts = Counts(player, Condition.Unconscious, Condition.Prone, Condition.OffGuard);
-        _risen = $"prone {prone}, chip {mark}, board mark '{dyingBadge?.Text}' {badge}, {counts}, {lying.Count} items on {player.GridPosition} {onSquare}, "
+        _risen = $"prone {prone}, chip {mark}, board mark {badge}, {counts}, {lying.Count} items on {player.GridPosition} {onSquare}, "
             + $"drawn {drawn} at {_net.Scene.GroundItemPixelSize}, beside and apart {beside} ({string.Join(" ", offsets.Select(o => $"{o.Length():0.00}"))}), "
             + $"Pick Up {pickUp}, hands empty {handsEmpty}";
         _risenOk = prone && mark && badge && beside && counts == "0 Unconscious, 1 Prone, 1 OffGuard" && onSquare && drawn

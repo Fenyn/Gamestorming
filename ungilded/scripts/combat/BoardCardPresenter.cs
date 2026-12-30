@@ -205,6 +205,7 @@ public partial class BoardCardPresenter : Node
             _space.Bodies[visual.Character.UniqueId] = rect.Grow(-Geometry.UnitPadding);
             if (visual.HpPlate.IsVisibleInTree() && !visual.HpPlate.Muted)
                 rect = rect.Merge(_space.Plates[visual.Character.UniqueId] = visual.HpPlate.ScreenRect(camera, visual.HpPlate.Nudge));
+            if (visual.Badges.ScreenRect(camera) is { } badges) rect = rect.Merge(badges);
             if (visual.Plate.PlateVisible) rect = rect.Merge(visual.Plate.PlateRect(camera));
             _space.Units[visual.Character.UniqueId] = rect;
         }

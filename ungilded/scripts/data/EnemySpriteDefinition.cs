@@ -37,6 +37,11 @@ public partial class EnemySpriteDefinition : Resource
     [Export] public StringName ReadyMoveAnimation { get; set; } = "";
     /// <summary>Non-looping clip from the idle into <see cref="ReadyMoveAnimation"/>, used as <see cref="StowAnimation"/> is.</summary>
     [Export] public StringName ReadyLinkAnimation { get; set; } = "";
+    /// <summary>Optional looping run with the weapons in hand, drawn from the side, for a hero in a fight. It keeps a planted foot in
+    /// place at <see cref="EaseRunSpeed"/>. The clip only has to be there. The torch and empty off hand endings work as on the walk.</summary>
+    [Export] public StringName ReadyRunAnimation { get; set; } = "run_ready";
+    /// <summary>True for a fighter without a weapon to put away, whose fight walk shows bare hands.</summary>
+    public bool FightsBareHanded => !StowAnimation.IsEmpty && ReadyMoveAnimation.IsEmpty && AwayMoveAnimation.IsEmpty;
     /// <summary>Optional idle in a fight with the weapons away, or with empty hands for a body that has no place for its weapon.</summary>
     [Export] public StringName AwayAnimation { get; set; } = "";
     /// <summary>Optional walk that goes with <see cref="AwayAnimation"/>. Empty uses <see cref="MoveAnimation"/>.</summary>

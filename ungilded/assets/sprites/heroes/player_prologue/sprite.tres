@@ -2236,6 +2236,7 @@ script = ExtResource("script")
 Frames = SubResource("Frames")
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
+MoveStepSeconds = 0.707
 EaseIdleAnimation = &"stand"
 EaseMoveAnimation = &"walk"
 EaseRunAnimation = &"run"

@@ -8,6 +8,16 @@ public partial class BillboardSpriteAnimator
     /// <summary>How long a walker may be between two steps before it stands.</summary>
     [Export] public double StandAfterSeconds { get; set; } = 0.08;
 
+    /// <summary>The share of its authored time a monster takes over a square in a fight. The walk clip plays faster to match.</summary>
+    [Export(PropertyHint.Range, "0.3,1,0.05")] public float FightStepShare { get; set; } = 0.7f;
+
+    /// <summary>The longest a monster takes over a straight square in a fight, in seconds.</summary>
+    [Export(PropertyHint.Range, "0.2,2,0.05")] public float MostStepSeconds { get; set; } = 0.7f;
+
+    /// <summary>How much faster than authored the body's own walk plays. 1 outside fights and for a walk without a pace of its own.</summary>
+    private float WalkRate => StepByStep && AuthoredStepSeconds is > 0f and var authored
+        ? authored / (HeroPace ? HeroStepSeconds : Mathf.Min(authored * FightStepShare, MostStepSeconds)) : 1f;
+
     /// <summary>Screen width of a straight square against its length, seen from the corner. The walk pace is measured on it.</summary>
     private const float StraightAcross = 0.7071f;
 
@@ -39,7 +49,7 @@ public partial class BillboardSpriteAnimator
             }
         }
         FitStep();
-        _stepRate = StepRate(ground) * _walkFit;
+        _stepRate = PlayRate(ground) * _walkFit;
     }
 
     public void EndStep()

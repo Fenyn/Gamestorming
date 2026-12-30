@@ -28,7 +28,7 @@ public partial class BillboardSpriteAnimator
     {
         if (PlannedArt is not { } art || !InWalk(art)) return;
         _stepsLeft.Clear();
-        foreach (var step in steps) _stepsLeft.Enqueue(StepSeconds * step.Length() * StepRate(step));
+        foreach (var step in steps) _stepsLeft.Enqueue(StepSeconds * step.Length() * PlayRate(step));
         float plays = _stepsLeft.Sum() - StowLeft;
         if (plays <= 0f) return;
         _planned = true;
@@ -63,8 +63,8 @@ public partial class BillboardSpriteAnimator
         _walkFit = 1f;
     }
 
-    /// <summary>Art whose walk is timed to end on a certain picture.</summary>
-    private EnemySpriteDefinition? PlannedArt => StowArt ?? StopArt;
+    /// <summary>Art whose walk is timed to end on a certain picture. A run is not.</summary>
+    private EnemySpriteDefinition? PlannedArt => _enemyDefinition is { } art && FightRunOf(art) != null ? null : StowArt ?? StopArt;
 
     private int EndsOn(EnemySpriteDefinition art) => StowArt == null ? art.StopFrom : art.StowTo;
 

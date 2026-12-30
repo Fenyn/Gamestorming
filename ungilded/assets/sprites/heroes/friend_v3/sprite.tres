@@ -1228,6 +1228,7 @@ script = ExtResource("script")
 Frames = SubResource("Frames")
 IdleAnimation = &"rest"
 MoveAnimation = &"walk"
+MoveStepSeconds = 0.707
 HandBehindAnimations = Array[StringName]([&"stand_front34", &"stand_side", &"stand_back34", &"walk_front34", &"walk_side", &"walk_back34", &"run_front34", &"run_side", &"run_back34"])
 EaseIdleAnimation = &"stand"
 EaseEmptyAnimation = &"easy"

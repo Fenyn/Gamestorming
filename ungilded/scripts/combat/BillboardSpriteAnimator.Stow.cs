@@ -28,7 +28,7 @@ public partial class BillboardSpriteAnimator
     private bool _torchWalk;
 
     private StringName WalkOf(EnemySpriteDefinition art) => _swims && art.Frames?.HasAnimation(art.SwimAnimation) == true
-        ? art.SwimAnimation : DryWalkOf(art);
+        ? art.SwimAnimation : FightRunOf(art) ?? DryWalkOf(art);
     private StringName StowOf(EnemySpriteDefinition art) => WalksReady(art) ? WithOffHand(art, art.ReadyLinkAnimation) : WithTorch(art, art.StowAnimation);
     private StringName StowedOf(EnemySpriteDefinition art) => WalksReady(art) ? "" : WithTorch(art, art.StowedAnimation);
     private StringName WithTorch(EnemySpriteDefinition art, StringName clip) => _torchWalk ? art.TorchClip(clip) : clip;
@@ -48,7 +48,7 @@ public partial class BillboardSpriteAnimator
     private bool StandsStowed(EnemySpriteDefinition art) => art.Frames is { } frames && IsStrike(frames, StowedOf(art), 0);
     private bool PuttingAway => Stowing && _stowWay > 0;
 
-    /// <summary>Seconds of a move that has begun that pass before its walk clip plays.</summary>
+    /// <summary>Seconds of a move that has begun that pass before its walk clip plays, at the authored pace.</summary>
     private float StowLeft => PuttingAway ? Mathf.Max(0f, ClipSeconds(StowOf(_enemyDefinition!)) - (float)_stowAt) : 0f;
 
     /// <summary>Start a walk by putting the weapons away. Weapons on their way out turn back.</summary>
@@ -130,7 +130,9 @@ public partial class BillboardSpriteAnimator
         }
         var art = _enemyDefinition!;
         double full = ClipSeconds(StowOf(art));
-        _stowAt += _stowWay * delta;
+        // Putting the weapons away is part of the walk and keeps its pace.
+        double rate = _stowWay > 0 ? WalkRate : 1;
+        _stowAt += _stowWay * delta * rate;
         double over = _stowWay > 0 ? _stowAt - full : -_stowAt;
         if (over < 0)
         {
@@ -143,6 +145,6 @@ public partial class BillboardSpriteAnimator
         if (!walks) _sheathed = false;
         PlayEnemyAnimation(StanceClip(art));
         if (walks && _enemyAnimation.Animation == WalkOf(art)) _enemyAnimation.SkipTo(_walkInto, still: false);
-        return Mathf.Min(over, delta);
+        return Mathf.Min(over / rate, delta);
     }
 }

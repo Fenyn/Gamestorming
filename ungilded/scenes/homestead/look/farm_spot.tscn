@@ -1,0 +1,67 @@
+[gd_scene format=3]
+
+; The things to clear on the farm, one shape for each kind.
+
+[ext_resource type="PackedScene" path="res://scenes/gathering/gather_spot.tscn" id="spot"]
+[ext_resource type="Script" path="res://scripts/gathering/GatherLook.cs" id="look"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/look/weeds.tscn" id="weeds"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/look/branch.tscn" id="branch"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/look/stone.tscn" id="rock"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/log_a.tscn" id="log"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/tree_a.tscn" id="tree"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/old_tree_a.tscn" id="old_tree"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/old_bramble_a.tscn" id="old_bramble"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/models/path_bramble.tscn" id="path_bramble"]
+
+[sub_resource type="Resource" id="look_weeds"]
+script = ExtResource("look")
+Kind = "weeds"
+Small = Array[PackedScene]([ExtResource("weeds")])
+Still = true
+
+[sub_resource type="Resource" id="look_branch"]
+script = ExtResource("look")
+Kind = "branch"
+Small = Array[PackedScene]([ExtResource("branch")])
+Still = true
+
+[sub_resource type="Resource" id="look_rock"]
+script = ExtResource("look")
+Kind = "rock"
+Small = Array[PackedScene]([ExtResource("rock")])
+Still = true
+
+[sub_resource type="Resource" id="look_log"]
+script = ExtResource("look")
+Kind = "log"
+Small = Array[PackedScene]([ExtResource("log")])
+Still = true
+
+[sub_resource type="Resource" id="look_tree"]
+script = ExtResource("look")
+Kind = "tree"
+Small = Array[PackedScene]([ExtResource("tree")])
+Still = true
+Falls = true
+
+[sub_resource type="Resource" id="look_old_tree"]
+script = ExtResource("look")
+Kind = "old_tree"
+Small = Array[PackedScene]([ExtResource("old_tree")])
+Still = true
+Falls = true
+
+[sub_resource type="Resource" id="look_old_bramble"]
+script = ExtResource("look")
+Kind = "old_bramble"
+Small = Array[PackedScene]([ExtResource("old_bramble")])
+Still = true
+
+[sub_resource type="Resource" id="look_path_bramble"]
+script = ExtResource("look")
+Kind = "path_bramble"
+Small = Array[PackedScene]([ExtResource("path_bramble")])
+Still = true
+
+[node name="FarmSpot" instance=ExtResource("spot")]
+Looks = Array[ExtResource("look")]([SubResource("look_weeds"), SubResource("look_branch"), SubResource("look_rock"), SubResource("look_log"), SubResource("look_tree"), SubResource("look_old_tree"), SubResource("look_old_bramble"), SubResource("look_path_bramble")])

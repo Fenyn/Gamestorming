@@ -1,0 +1,11 @@
+[gd_scene format=3]
+
+; Weeds to scythe.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_look_weeds.res" id="weeds"]
+
+[node name="Weeds" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("weeds")
+instance_shader_parameters/sway = 0.08

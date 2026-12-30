@@ -15,6 +15,9 @@ W, H = 80, 65
 # Three heaps across the road to the lake. Cutting one opens it.
 LAKE_BRAMBLES = [(73, 17), (73, 18), (73, 19)]
 LOGS = [(24, 28), (57, 24), (6, 34), (60, 58)]  # mossy logs to chop
+# Trees in the open, to chop like the others: metres.
+SHADE = [(57.6, 5.6), (43.2, 4.4), (26.0, 6.4), (24.6, 18.6), (8.4, 29.8), (17.6, 19.8), (5.6, 13.4), (8.0, 12.0), (69.6, 12.6), (73.2, 24.4), (20.8, 43.6), (60.4, 50.0),
+         (32.4, 56.8), (52.6, 55.4), (48.8, 50.2), (74.6, 48.4), (9.0, 57.8)]
 LANE, EAST = 39, 18  # the middles of the road to the camp and of the road to the lake
 HOUSE = (45, 6, 9, 6)
 HOUSE_GROUND = (42, 6, 13, 9)  # the house with its wing and the way to its door, which stay clear
@@ -250,13 +253,10 @@ def grounds(m):
     m.solid("brambles", 73.2, 20.6, 5.4, 1.2, 1.2)
 
     m.into("ShadeTrees")
-    for kind, x, z, v, q in [("canopy", 57.6, 5.6, 0, 1.15), ("birch", 43.2, 4.4, 0, 1.0), ("canopy", 26.0, 6.4, 1, 1.1), ("birch", 24.6, 18.6, 1, 1.0), ("canopy", 8.4, 29.8, 0, 1.15), ("oak_dead", 17.6, 19.8, 0, 0.8),
-                             ("conifer", 5.6, 13.4, 0, 1.0), ("conifer", 8.0, 12.0, 1, 0.9), ("birch", 69.6, 12.6, 0, 1.0), ("canopy", 73.2, 24.4, 1, 1.0), ("willow", 20.8, 43.6, 0, 1.0), ("willow", 60.4, 50.0, 0, 0.9),
-                             ("yew", 32.4, 56.8, 0, 0.9), ("canopy", 52.6, 55.4, 0, 1.1), ("birch", 48.8, 50.2, 1, 1.0), ("conifer", 74.6, 48.4, 0, 1.0), ("canopy", 9.0, 57.8, 1, 1.0)]:
-        m.tree(kind, x, z, v, m.r.uniform(0, 6), q)
-        m.solid("tree", x, z, 0.34, 0)
+    for x, z in SHADE:
+        m.r.random()  # keeps the rest of the farm where it was
         m.bed(TALL + LOW, x, z + 0.2, 5, 0.8, 0.6, (0.6, 1.0))
-        m.put("leaf_drift", x + 0.4, z + 0.8, size=0.6)
+        m.r.random()
     m.scene("res://scenes/world/wildlife/bees.tscn", "bees", 53.4, 52.6)
 
     m.into("Fallen")
@@ -392,7 +392,8 @@ def hedge(m):
 
 def squares(g, solids):
     """One letter for each square: # shut for good, ~ water, . open, comma open with nothing ever growing back, t tree, r rock,
-    b branch, w weeds, T old tree and x brambles of the thicket, v brambles on the lake road, l a mossy log."""
+    b branch, w weeds, s shade tree, T old tree and x brambles of the thicket, v brambles on the lake road, l a mossy log."""
+    trunks = [(x - 0.34, z - 0.34, x + 0.34, z + 0.34) for x, z in SHADE]
     s = [["#" if c in "#ABo" else "~" if c == "~" else "." for c in row] for row in g]
     for y in range(H):
         for x in range(W):
@@ -400,11 +401,17 @@ def squares(g, solids):
                 s[y][x] = "#"
             elif s[y][x] == "." and (inside(x, y, FIELD) or inside(x, y, YARD)):
                 s[y][x] = ","
-    for x0, y0, x1, y1 in solids:
-        for y in range(max(0, math.floor(y0 + 0.06)), min(H, math.ceil(y1 - 0.06))):
-            for x in range(max(0, math.floor(x0 + 0.06)), min(W, math.ceil(x1 - 0.06))):
-                if s[y][x] != "~":
-                    s[y][x] = "#"
+
+    def under(boxes):
+        return [(x, y) for x0, y0, x1, y1 in boxes for y in range(max(0, math.floor(y0 + 0.06)), min(H, math.ceil(y1 - 0.06)))
+                for x in range(max(0, math.floor(x0 + 0.06)), min(W, math.ceil(x1 - 0.06))) if s[y][x] != "~"]
+
+    for x, y in under(solids):
+        s[y][x] = "#"
+    # The ground round a shade tree stays shut until the rest stands, so nothing moves.
+    shaded = [(x, y) for x, y in under(trunks) if s[y][x] != "#"]
+    for x, y in shaded:
+        s[y][x] = "#"
     for x, y in LOGS:
         s[y][x - 1:x + 2] = "###"
     rng = random.Random(4242)
@@ -480,6 +487,12 @@ def squares(g, solids):
         s[y][x] = "v"
     for x, y in LOGS:
         s[y][x - 1:x + 2] = ".l."
+    for x, y in shaded:
+        s[y][x] = "."
+    for x, z in SHADE:
+        # A pond's stones lie at the foot of one, so it stands on the free square beside them.
+        x, y = next(at for at in [(int(x), int(z)), (int(x + 0.34), int(z))] if at in shaded)
+        s[y][x] = "s"
     path = os.path.join(home.ROOT, "assets", "homestead", "farm_ground.txt")
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join("".join(r) for r in s) + "\n")

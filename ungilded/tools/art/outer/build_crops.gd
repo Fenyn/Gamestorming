@@ -1,11 +1,9 @@
 extends "res://tools/art/outer/build_life.gd"
-## Builds the homestead's tilled soil and its crops (life_crop_*, life_soil_*). A square is 1 m with two ridges along X.
+## Builds the homestead's crops (life_crop_*). A square is 1 m with two ridges along X.
 ##   Godot --headless --path . -s tools/art/outer/build_crops.gd
 ## Add a growth step's shape in its crop's function; step 1 is sown, step 4 is ripe.
 
 const CROP_LOOKS := {
-	"life_soil_dry": {3: "35241a 432e21 523a2a 624733 72553e 82644b 93745a a5866b"},
-	"life_soil_wet": {3: "1f1511 291c16 34241c 3f2c22 4a3529 563f31 634a3a 725644"},
 	# Broad light leaves (blade row), purple shoulder (petal_a row), cream root (petal_b row), its own earth (stone row).
 	"life_crop_turnip": {2: "3a6a34 46783a 548842 66984e 7caa5c 94bc70 acce88 c6dea6", 4: "28482a 33602e 417834 549040 6ca84c 88c05e a8d47a c8e6a0", 5: "4a1e4a 602a5e 783872 924c88 aa649c c080b0 d4a0c4 e6c4d8", 6: "8a7a6a a49484 bcae9a d0c4b0 e0d6c4 ece4d6 f6f0e6 fffbf4"},
 	# Dark blue-green feathers, orange shoulder.
@@ -23,9 +21,6 @@ const TWO := [Vector3(-0.24, 0.1, -0.2), Vector3(0.25, 0.1, 0.2)]
 func _initialize() -> void:
 	for name: String in CROP_LOOKS:
 		dress(name, CROP_LOOKS[name])
-	for wet in ["dry", "wet"]:
-		look = "life_soil_" + wet
-		keep("soil_" + wet, soil.bind(950))
 	for step in range(1, 5):
 		look = "life_crop_turnip"
 		keep("crop_turnip_%d" % step, turnips.bind(step, 960 + step))
@@ -34,34 +29,6 @@ func _initialize() -> void:
 		look = "life_crop_potato_ripe" if step == 4 else "life_crop_potato"
 		keep("crop_potato_%d" % step, potatoes.bind(step, 980 + step))
 	quit()
-
-
-## Two ridges along X. The ends match from square to square, so a row of squares reads as one long bed.
-func soil(seed: int) -> void:
-	rnd.seed = seed
-	var nx := 10
-	var nz := 16
-	var grid := []
-	for i in nx + 1:
-		var row := []
-		for j in nz + 1:
-			var x := -0.5 + float(i) / nx
-			var z := -0.5 + float(j) / nz
-			var inner := 1.0 if i > 0 and i < nx and j > 0 and j < nz else 0.0
-			var high := 0.13 * pow(absf(sin(TAU * z)), 0.8) + 0.012
-			if j == 0 or j == nz:
-				high = -0.02
-			row.append(Vector3(x + inner * rnd.randf_range(-0.03, 0.03), high + inner * rnd.randf_range(-0.014, 0.02), z + inner * rnd.randf_range(-0.012, 0.012)))
-		grid.append(row)
-	for i in nx:
-		for j in nz:
-			var valley := 0.95 if j in [0, 7, 8, 15] else 0.5 if j in [1, 6, 9, 14] else 0.0
-			var dim := valley + rnd.randf_range(0.0, 0.18)
-			facet(grid[i][j], grid[i + 1][j], grid[i + 1][j + 1], "stone", Vector3.DOWN * 9, dim)
-			facet(grid[i][j], grid[i + 1][j + 1], grid[i][j + 1], "stone", Vector3.DOWN * 9, dim + rnd.randf_range(-0.04, 0.08))
-	for k in 14:
-		var side := -0.25 if k % 2 else 0.25
-		clod(Vector3(rnd.randf_range(-0.44, 0.44), 0.06, side + rnd.randf_range(-0.16, 0.16)), rnd.randf_range(0.022, 0.045), false)
 
 
 ## One leaf on a bent rib: it rises, arches and droops. Two halves folded along the rib.

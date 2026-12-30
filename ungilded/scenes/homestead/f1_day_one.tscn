@@ -79,11 +79,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/bush.res" id="bush"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_bramble_b.res" id="bramble_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_den_bramble.res" id="den_bramble"]
-[ext_resource type="PackedScene" path="res://scenes/props/tree_canopy.tscn" id="tree_canopy"]
-[ext_resource type="PackedScene" path="res://scenes/props/tree_birch.tscn" id="tree_birch"]
-[ext_resource type="PackedScene" path="res://scenes/props/tree_conifer.tscn" id="tree_conifer"]
-[ext_resource type="PackedScene" path="res://scenes/props/tree_willow.tscn" id="tree_willow"]
-[ext_resource type="PackedScene" path="res://scenes/props/tree_yew.tscn" id="tree_yew"]
 [ext_resource type="PackedScene" path="res://scenes/world/wildlife/bees.tscn" id="bees"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/boulder_a.res" id="boulder_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/boulder_b.res" id="boulder_b"]
@@ -213,10 +208,6 @@ size = Vector3(5.4, 1.2, 2.0)
 [sub_resource type="BoxShape3D" id="box_54_12_12"]
 size = Vector3(5.4, 1.2, 1.2)
 
-[sub_resource type="CylinderShape3D" id="post_034_12"]
-radius = 0.34
-height = 1.2
-
 [sub_resource type="CylinderShape3D" id="post_0462_08"]
 radius = 0.462
 height = 0.8
@@ -258,7 +249,7 @@ size = Vector3(80, 1.0, 0.8)
 
 [node name="FarmDayOne" type="Node3D" node_paths=PackedStringArray("Trees")]
 script = ExtResource("landmark")
-Trees = [NodePath("Orchard/TreeApple1"), NodePath("Orchard/TreeApple2"), NodePath("Orchard/TreeApple3"), NodePath("Orchard/TreeApple4"), NodePath("Orchard/TreeApple5"), NodePath("Orchard/TreeApple6"), NodePath("Orchard/TreeApple7"), NodePath("Orchard/TreeOakDead1"), NodePath("Orchard/TreeApple8"), NodePath("Orchard/TreeApple9"), NodePath("Orchard/TreeApple10"), NodePath("Orchard/TreeApple11"), NodePath("ShadeTrees/TreeCanopy1"), NodePath("ShadeTrees/TreeBirch1"), NodePath("ShadeTrees/TreeCanopy2"), NodePath("ShadeTrees/TreeBirch2"), NodePath("ShadeTrees/TreeCanopy3"), NodePath("ShadeTrees/TreeOakDead2"), NodePath("ShadeTrees/TreeConifer1"), NodePath("ShadeTrees/TreeConifer2"), NodePath("ShadeTrees/TreeBirch3"), NodePath("ShadeTrees/TreeCanopy4"), NodePath("ShadeTrees/TreeWillow1"), NodePath("ShadeTrees/TreeWillow2"), NodePath("ShadeTrees/TreeYew1"), NodePath("ShadeTrees/TreeCanopy5"), NodePath("ShadeTrees/TreeBirch4"), NodePath("ShadeTrees/TreeConifer3"), NodePath("ShadeTrees/TreeCanopy6")]
+Trees = [NodePath("Orchard/TreeApple1"), NodePath("Orchard/TreeApple2"), NodePath("Orchard/TreeApple3"), NodePath("Orchard/TreeApple4"), NodePath("Orchard/TreeApple5"), NodePath("Orchard/TreeApple6"), NodePath("Orchard/TreeApple7"), NodePath("Orchard/TreeOakDead1"), NodePath("Orchard/TreeApple8"), NodePath("Orchard/TreeApple9"), NodePath("Orchard/TreeApple10"), NodePath("Orchard/TreeApple11")]
 
 [node name="Sounds" parent="." instance=ExtResource("sounds")]
 
@@ -2973,17 +2964,6 @@ shape = SubResource("box_54_12_12")
 
 [node name="ShadeTrees" type="Node3D" parent="." groups=["yard_part"]]
 
-[node name="TreeCanopy1" parent="ShadeTrees" instance=ExtResource("tree_canopy")]
-transform = Transform3D(-0.2228, 0, 1.1282, 0, 1.1500, 0, -1.1282, 0, -0.2228, 57.60, 0, 5.60)
-Variant = 0
-
-[node name="BlockTree1" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 57.60, 0.500, 5.60)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree1"]
-shape = SubResource("post_034_12")
-
 [node name="GrassTallA68" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(0.0667, 0.0000, 0.7930, 0.0000, 0.7958, 0.0000, -0.7930, 0.0000, 0.0667, 57.30, 0.000, 5.30)
 mesh = ExtResource("grass_tall_a")
@@ -3008,21 +2988,6 @@ instance_shader_parameters/sway = 0.12
 transform = Transform3D(0.7732, 0.0000, 0.1653, 0.0000, 0.7907, 0.0000, -0.1653, 0.0000, 0.7732, 57.55, 0.000, 6.06)
 mesh = ExtResource("grass_tall_a")
 instance_shader_parameters/sway = 0.12
-
-[node name="LeafDrift2" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(0.5999, 0.0000, 0.0119, 0.0000, 0.6000, 0.0000, -0.0119, 0.0000, 0.5999, 58.00, 0.000, 6.40)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeBirch1" parent="ShadeTrees" instance=ExtResource("tree_birch")]
-transform = Transform3D(0.6614, 0, -0.7501, 0, 1.0000, 0, 0.7501, 0, 0.6614, 43.20, 0, 4.40)
-Variant = 0
-
-[node name="BlockTree2" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 43.20, 0.500, 4.40)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree2"]
-shape = SubResource("post_034_12")
 
 [node name="GrassTallA72" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(-0.9521, 0.0000, 0.1906, 0.0000, 0.9710, 0.0000, -0.1906, 0.0000, -0.9521, 42.50, 0.000, 4.70)
@@ -3049,21 +3014,6 @@ transform = Transform3D(0.2382, 0.0000, 0.9216, 0.0000, 0.9519, 0.0000, -0.9216,
 mesh = ExtResource("grass_tall_b")
 instance_shader_parameters/sway = 0.12
 
-[node name="LeafDrift3" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(-0.5548, 0.0000, -0.2284, 0.0000, 0.6000, 0.0000, 0.2284, 0.0000, -0.5548, 43.60, 0.000, 5.20)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeCanopy2" parent="ShadeTrees" instance=ExtResource("tree_canopy")]
-transform = Transform3D(0.9679, 0, -0.5227, 0, 1.1000, 0, 0.5227, 0, 0.9679, 26.00, 0, 6.40)
-Variant = 1
-
-[node name="BlockTree3" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 26.00, 0.500, 6.40)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree3"]
-shape = SubResource("post_034_12")
-
 [node name="GrassLowA29" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(-0.4516, 0.0000, 0.3974, 0.0000, 0.6015, 0.0000, -0.3974, 0.0000, -0.4516, 26.56, 0.000, 6.49)
 mesh = ExtResource("grass_low_a")
@@ -3088,21 +3038,6 @@ instance_shader_parameters/sway = 0.12
 transform = Transform3D(0.5971, 0.0000, -0.3843, 0.0000, 0.7101, 0.0000, 0.3843, 0.0000, 0.5971, 25.61, 0.000, 6.66)
 mesh = ExtResource("grass_tall_a")
 instance_shader_parameters/sway = 0.12
-
-[node name="LeafDrift4" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(0.4805, 0.0000, 0.3594, 0.0000, 0.6000, 0.0000, -0.3594, 0.0000, 0.4805, 26.40, 0.000, 7.20)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeBirch2" parent="ShadeTrees" instance=ExtResource("tree_birch")]
-transform = Transform3D(-0.8112, 0, 0.5848, 0, 1.0000, 0, -0.5848, 0, -0.8112, 24.60, 0, 18.60)
-Variant = 1
-
-[node name="BlockTree4" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 24.60, 0.500, 18.60)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree4"]
-shape = SubResource("post_034_12")
 
 [node name="GrassLowA30" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(0.1984, 0.0000, 0.7178, 0.0000, 0.7447, 0.0000, -0.7178, 0.0000, 0.1984, 25.16, 0.000, 18.44)
@@ -3129,21 +3064,6 @@ transform = Transform3D(0.7214, 0.0000, -0.1022, 0.0000, 0.7286, 0.0000, 0.1022,
 mesh = ExtResource("grass_tall_a")
 instance_shader_parameters/sway = 0.12
 
-[node name="LeafDrift5" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(-0.4323, 0.0000, 0.4161, 0.0000, 0.6000, 0.0000, -0.4161, 0.0000, -0.4323, 25.00, 0.000, 19.40)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeCanopy3" parent="ShadeTrees" instance=ExtResource("tree_canopy")]
-transform = Transform3D(0.5319, 0, 1.0196, 0, 1.1500, 0, -1.0196, 0, 0.5319, 8.40, 0, 29.80)
-Variant = 0
-
-[node name="BlockTree5" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 8.40, 0.500, 29.80)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree5"]
-shape = SubResource("post_034_12")
-
 [node name="GrassLowB36" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(0.0374, 0.0000, 0.6554, 0.0000, 0.6565, 0.0000, -0.6554, 0.0000, 0.0374, 7.91, 0.000, 30.25)
 mesh = ExtResource("grass_low_b")
@@ -3168,21 +3088,6 @@ instance_shader_parameters/sway = 0.12
 transform = Transform3D(-0.6126, 0.0000, 0.2785, 0.0000, 0.6729, 0.0000, -0.2785, 0.0000, -0.6126, 7.68, 0.000, 30.02)
 mesh = ExtResource("grass_low_a")
 instance_shader_parameters/sway = 0.12
-
-[node name="LeafDrift6" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(0.4993, 0.0000, 0.3328, 0.0000, 0.6000, 0.0000, -0.3328, 0.0000, 0.4993, 8.80, 0.000, 30.60)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeOakDead2" parent="ShadeTrees" instance=ExtResource("tree_oak_dead")]
-transform = Transform3D(0.2031, 0, -0.7738, 0, 0.8000, 0, 0.7738, 0, 0.2031, 17.60, 0, 19.80)
-Variant = 0
-
-[node name="BlockTree6" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 17.60, 0.500, 19.80)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree6"]
-shape = SubResource("post_034_12")
 
 [node name="GrassLowA33" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(-0.2582, 0.0000, -0.6269, 0.0000, 0.6780, 0.0000, 0.6269, 0.0000, -0.2582, 17.78, 0.000, 20.47)
@@ -3209,21 +3114,6 @@ transform = Transform3D(0.1188, 0.0000, 0.8378, 0.0000, 0.8461, 0.0000, -0.8378,
 mesh = ExtResource("grass_low_b")
 instance_shader_parameters/sway = 0.12
 
-[node name="LeafDrift7" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(0.0966, 0.0000, 0.5922, 0.0000, 0.6000, 0.0000, -0.5922, 0.0000, 0.0966, 18.00, 0.000, 20.60)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeConifer1" parent="ShadeTrees" instance=ExtResource("tree_conifer")]
-transform = Transform3D(-0.3591, 0, 0.9333, 0, 1.0000, 0, -0.9333, 0, -0.3591, 5.60, 0, 13.40)
-Variant = 0
-
-[node name="BlockTree7" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 5.60, 0.500, 13.40)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree7"]
-shape = SubResource("post_034_12")
-
 [node name="GrassLowB41" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(0.2625, 0.0000, 0.7864, 0.0000, 0.8291, 0.0000, -0.7864, 0.0000, 0.2625, 5.32, 0.000, 13.33)
 mesh = ExtResource("grass_low_b")
@@ -3248,21 +3138,6 @@ instance_shader_parameters/sway = 0.12
 transform = Transform3D(-0.5873, 0.0000, 0.6357, 0.0000, 0.8655, 0.0000, -0.6357, 0.0000, -0.5873, 6.01, 0.000, 13.47)
 mesh = ExtResource("grass_tall_b")
 instance_shader_parameters/sway = 0.12
-
-[node name="LeafDrift8" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(-0.2736, 0.0000, 0.5340, 0.0000, 0.6000, 0.0000, -0.5340, 0.0000, -0.2736, 6.00, 0.000, 14.20)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeConifer2" parent="ShadeTrees" instance=ExtResource("tree_conifer")]
-transform = Transform3D(-0.8874, 0, 0.1503, 0, 0.9000, 0, -0.1503, 0, -0.8874, 8.00, 0, 12.00)
-Variant = 1
-
-[node name="BlockTree8" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 8.00, 0.500, 12.00)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree8"]
-shape = SubResource("post_034_12")
 
 [node name="GrassTallA83" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(-0.4026, 0.0000, -0.7824, 0.0000, 0.8799, 0.0000, 0.7824, 0.0000, -0.4026, 7.39, 0.000, 12.37)
@@ -3289,21 +3164,6 @@ transform = Transform3D(0.9369, 0.0000, 0.1451, 0.0000, 0.9481, 0.0000, -0.1451,
 mesh = ExtResource("grass_tall_b")
 instance_shader_parameters/sway = 0.12
 
-[node name="LeafDrift9" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(0.5017, 0.0000, 0.3291, 0.0000, 0.6000, 0.0000, -0.3291, 0.0000, 0.5017, 8.40, 0.000, 12.80)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeBirch3" parent="ShadeTrees" instance=ExtResource("tree_birch")]
-transform = Transform3D(-0.9959, 0, 0.0902, 0, 1.0000, 0, -0.0902, 0, -0.9959, 69.60, 0, 12.60)
-Variant = 0
-
-[node name="BlockTree9" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 69.60, 0.500, 12.60)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree9"]
-shape = SubResource("post_034_12")
-
 [node name="GrassLowB44" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(0.6984, 0.0000, -0.3161, 0.0000, 0.7666, 0.0000, 0.3161, 0.0000, 0.6984, 69.54, 0.000, 13.32)
 mesh = ExtResource("grass_low_b")
@@ -3328,21 +3188,6 @@ instance_shader_parameters/sway = 0.12
 transform = Transform3D(0.3021, 0.0000, -0.6975, 0.0000, 0.7601, 0.0000, 0.6975, 0.0000, 0.3021, 69.80, 0.000, 13.08)
 mesh = ExtResource("grass_tall_a")
 instance_shader_parameters/sway = 0.12
-
-[node name="LeafDrift10" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(0.5845, 0.0000, -0.1357, 0.0000, 0.6000, 0.0000, 0.1357, 0.0000, 0.5845, 70.00, 0.000, 13.40)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeCanopy4" parent="ShadeTrees" instance=ExtResource("tree_canopy")]
-transform = Transform3D(0.1342, 0, 0.9910, 0, 1.0000, 0, -0.9910, 0, 0.1342, 73.20, 0, 24.40)
-Variant = 1
-
-[node name="BlockTree10" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 73.20, 0.500, 24.40)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree10"]
-shape = SubResource("post_034_12")
 
 [node name="GrassTallA85" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(-0.7405, 0.0000, -0.5747, 0.0000, 0.9373, 0.0000, 0.5747, 0.0000, -0.7405, 73.02, 0.000, 24.99)
@@ -3369,21 +3214,6 @@ transform = Transform3D(0.5759, 0.0000, 0.7864, 0.0000, 0.9747, 0.0000, -0.7864,
 mesh = ExtResource("grass_low_b")
 instance_shader_parameters/sway = 0.12
 
-[node name="LeafDrift11" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(0.4170, 0.0000, -0.4314, 0.0000, 0.6000, 0.0000, 0.4314, 0.0000, 0.4170, 73.60, 0.000, 25.20)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeWillow1" parent="ShadeTrees" instance=ExtResource("tree_willow")]
-transform = Transform3D(0.3974, 0, -0.9176, 0, 1.0000, 0, 0.9176, 0, 0.3974, 20.80, 0, 43.60)
-Variant = 0
-
-[node name="BlockTree11" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 20.80, 0.500, 43.60)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree11"]
-shape = SubResource("post_034_12")
-
 [node name="GrassTallA86" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(-0.0705, 0.0000, 0.9918, 0.0000, 0.9943, 0.0000, -0.9918, 0.0000, -0.0705, 20.47, 0.000, 43.47)
 mesh = ExtResource("grass_tall_a")
@@ -3408,21 +3238,6 @@ instance_shader_parameters/sway = 0.12
 transform = Transform3D(0.0809, 0.0000, 0.8262, 0.0000, 0.8302, 0.0000, -0.8262, 0.0000, 0.0809, 21.33, 0.000, 43.99)
 mesh = ExtResource("grass_tall_a")
 instance_shader_parameters/sway = 0.12
-
-[node name="LeafDrift12" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(0.5997, 0.0000, 0.0182, 0.0000, 0.6000, 0.0000, -0.0182, 0.0000, 0.5997, 21.20, 0.000, 44.40)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeWillow2" parent="ShadeTrees" instance=ExtResource("tree_willow")]
-transform = Transform3D(-0.7527, 0, -0.4934, 0, 0.9000, 0, 0.4934, 0, -0.7527, 60.40, 0, 50.00)
-Variant = 0
-
-[node name="BlockTree12" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 60.40, 0.500, 50.00)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree12"]
-shape = SubResource("post_034_12")
 
 [node name="GrassTallA88" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(0.6351, 0.0000, 0.2454, 0.0000, 0.6808, 0.0000, -0.2454, 0.0000, 0.6351, 60.59, 0.000, 50.20)
@@ -3449,21 +3264,6 @@ transform = Transform3D(0.0575, 0.0000, -0.6203, 0.0000, 0.6229, 0.0000, 0.6203,
 mesh = ExtResource("grass_tall_a")
 instance_shader_parameters/sway = 0.12
 
-[node name="LeafDrift13" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(-0.2396, 0.0000, -0.5501, 0.0000, 0.6000, 0.0000, 0.5501, 0.0000, -0.2396, 60.80, 0.000, 50.80)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeYew1" parent="ShadeTrees" instance=ExtResource("tree_yew")]
-transform = Transform3D(0.8590, 0, 0.2686, 0, 0.9000, 0, -0.2686, 0, 0.8590, 32.40, 0, 56.80)
-Variant = 0
-
-[node name="BlockTree13" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 32.40, 0.500, 56.80)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree13"]
-shape = SubResource("post_034_12")
-
 [node name="GrassTallB80" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(-0.3974, 0.0000, -0.7860, 0.0000, 0.8808, 0.0000, 0.7860, 0.0000, -0.3974, 32.14, 0.000, 57.38)
 mesh = ExtResource("grass_tall_b")
@@ -3488,21 +3288,6 @@ instance_shader_parameters/sway = 0.12
 transform = Transform3D(-0.0648, 0.0000, -0.9523, 0.0000, 0.9545, 0.0000, 0.9523, 0.0000, -0.0648, 32.37, 0.000, 56.49)
 mesh = ExtResource("grass_tall_b")
 instance_shader_parameters/sway = 0.12
-
-[node name="LeafDrift14" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(0.4452, 0.0000, -0.4023, 0.0000, 0.6000, 0.0000, 0.4023, 0.0000, 0.4452, 32.80, 0.000, 57.60)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeCanopy5" parent="ShadeTrees" instance=ExtResource("tree_canopy")]
-transform = Transform3D(0.0856, 0, 1.0967, 0, 1.1000, 0, -1.0967, 0, 0.0856, 52.60, 0, 55.40)
-Variant = 0
-
-[node name="BlockTree14" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 52.60, 0.500, 55.40)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree14"]
-shape = SubResource("post_034_12")
 
 [node name="GrassTallB83" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(-0.8259, 0.0000, 0.1476, 0.0000, 0.8390, 0.0000, -0.1476, 0.0000, -0.8259, 52.30, 0.000, 54.89)
@@ -3529,21 +3314,6 @@ transform = Transform3D(0.4621, 0.0000, 0.6867, 0.0000, 0.8277, 0.0000, -0.6867,
 mesh = ExtResource("grass_tall_b")
 instance_shader_parameters/sway = 0.12
 
-[node name="LeafDrift15" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(-0.3989, 0.0000, -0.4482, 0.0000, 0.6000, 0.0000, 0.4482, 0.0000, -0.3989, 53.00, 0.000, 56.20)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeBirch4" parent="ShadeTrees" instance=ExtResource("tree_birch")]
-transform = Transform3D(0.1884, 0, -0.9821, 0, 1.0000, 0, 0.9821, 0, 0.1884, 48.80, 0, 50.20)
-Variant = 1
-
-[node name="BlockTree15" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 48.80, 0.500, 50.20)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree15"]
-shape = SubResource("post_034_12")
-
 [node name="GrassTallB86" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(0.2987, 0.0000, -0.7656, 0.0000, 0.8218, 0.0000, 0.7656, 0.0000, 0.2987, 48.41, 0.000, 50.44)
 mesh = ExtResource("grass_tall_b")
@@ -3568,21 +3338,6 @@ instance_shader_parameters/sway = 0.12
 transform = Transform3D(0.3350, 0.0000, 0.6856, 0.0000, 0.7631, 0.0000, -0.6856, 0.0000, 0.3350, 48.67, 0.000, 50.58)
 mesh = ExtResource("grass_low_a")
 instance_shader_parameters/sway = 0.12
-
-[node name="LeafDrift16" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(0.0254, 0.0000, 0.5995, 0.0000, 0.6000, 0.0000, -0.5995, 0.0000, 0.0254, 49.20, 0.000, 51.00)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeConifer3" parent="ShadeTrees" instance=ExtResource("tree_conifer")]
-transform = Transform3D(-0.1781, 0, -0.9840, 0, 1.0000, 0, 0.9840, 0, -0.1781, 74.60, 0, 48.40)
-Variant = 0
-
-[node name="BlockTree16" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 74.60, 0.500, 48.40)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree16"]
-shape = SubResource("post_034_12")
 
 [node name="GrassTallB87" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(0.4147, 0.0000, -0.8436, 0.0000, 0.9400, 0.0000, 0.8436, 0.0000, 0.4147, 73.57, 0.000, 48.57)
@@ -3609,21 +3364,6 @@ transform = Transform3D(0.2194, 0.0000, 0.7503, 0.0000, 0.7817, 0.0000, -0.7503,
 mesh = ExtResource("grass_tall_a")
 instance_shader_parameters/sway = 0.12
 
-[node name="LeafDrift17" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(-0.2080, 0.0000, -0.5628, 0.0000, 0.6000, 0.0000, 0.5628, 0.0000, -0.2080, 75.00, 0.000, 49.20)
-mesh = ExtResource("leaf_drift")
-
-[node name="TreeCanopy6" parent="ShadeTrees" instance=ExtResource("tree_canopy")]
-transform = Transform3D(-0.3858, 0, -0.9226, 0, 1.0000, 0, 0.9226, 0, -0.3858, 9.00, 0, 57.80)
-Variant = 1
-
-[node name="BlockTree17" type="StaticBody3D" parent="ShadeTrees"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 9.00, 0.500, 57.80)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="ShadeTrees/BlockTree17"]
-shape = SubResource("post_034_12")
-
 [node name="GrassTallA94" type="MeshInstance3D" parent="ShadeTrees"]
 transform = Transform3D(0.6624, 0.0000, -0.3508, 0.0000, 0.7496, 0.0000, 0.3508, 0.0000, 0.6624, 9.30, 0.000, 57.52)
 mesh = ExtResource("grass_tall_a")
@@ -3648,10 +3388,6 @@ instance_shader_parameters/sway = 0.12
 transform = Transform3D(-0.7063, 0.0000, 0.3053, 0.0000, 0.7695, 0.0000, -0.3053, 0.0000, -0.7063, 8.48, 0.000, 58.36)
 mesh = ExtResource("grass_tall_b")
 instance_shader_parameters/sway = 0.12
-
-[node name="LeafDrift18" type="MeshInstance3D" parent="ShadeTrees"]
-transform = Transform3D(0.5030, 0.0000, -0.3270, 0.0000, 0.6000, 0.0000, 0.3270, 0.0000, 0.5030, 9.40, 0.000, 58.60)
-mesh = ExtResource("leaf_drift")
 
 [node name="Bees1" parent="ShadeTrees" instance=ExtResource("bees")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.40, 0.000, 52.60)

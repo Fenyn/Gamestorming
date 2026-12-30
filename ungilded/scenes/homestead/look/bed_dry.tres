@@ -1,0 +1,7 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/farm_bed.gdshader" id="bed"]
+
+[resource]
+shader = ExtResource("bed")
+shader_parameter/ramp = PackedColorArray(0.184, 0.137, 0.106, 1, 0.247, 0.188, 0.149, 1, 0.314, 0.243, 0.196, 1, 0.376, 0.294, 0.239, 1, 0.435, 0.345, 0.282, 1)

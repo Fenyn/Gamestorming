@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+; A stone to break.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_look_stone.res" id="stone"]
+
+[sub_resource type="CylinderShape3D" id="post"]
+height = 0.7
+radius = 0.32
+
+[node name="Stone" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("stone")
+
+[node name="Body" type="StaticBody3D" parent="."]
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+shape = SubResource("post")

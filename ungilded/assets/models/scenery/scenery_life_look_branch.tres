@@ -1,15 +1,15 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_sibdo"]
-[ext_resource type="Texture2D" path="res://assets/models/scenery/atlas.res" id="2_7i617"]
-[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_life_yard_gravel.res" id="3_hca75"]
+[ext_resource type="Shader" path="res://assets/shaders/scenery.gdshader" id="1_xlo6u"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/atlas.res" id="2_v4i3m"]
+[ext_resource type="Texture2D" path="res://assets/models/scenery/palette_life_look_branch.res" id="3_y4f82"]
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_sibdo")
+shader = ExtResource("1_xlo6u")
 shader_parameter/indexed = null
-shader_parameter/atlas = ExtResource("2_7i617")
-shader_parameter/palette = ExtResource("3_hca75")
+shader_parameter/atlas = ExtResource("2_v4i3m")
+shader_parameter/palette = ExtResource("3_y4f82")
 shader_parameter/shade_steps = null
 shader_parameter/tree_cuts = null
 shader_parameter/tree_cut_origin = null

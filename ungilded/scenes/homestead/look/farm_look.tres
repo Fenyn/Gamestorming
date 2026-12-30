@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/homestead/FarmLook.cs" id="look"]
+[ext_resource type="Script" path="res://scripts/homestead/FarmBeds.cs" id="beds"]
+[ext_resource type="Resource" path="res://scenes/homestead/look/farm_tidy.tres" id="tidy"]
+[ext_resource type="Material" path="res://scenes/homestead/look/bed_dry.tres" id="dry"]
+[ext_resource type="Material" path="res://scenes/homestead/look/bed_wet.tres" id="wet"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/look/farm_sheet.tscn" id="sheet"]
+
+[sub_resource type="Resource" id="earth"]
+script = ExtResource("beds")
+Dry = ExtResource("dry")
+Wet = ExtResource("wet")
+
+[resource]
+script = ExtResource("look")
+Beds = SubResource("earth")
+Tidy = ExtResource("tidy")
+Sheet = ExtResource("sheet")
+StepSizes = PackedFloat32Array(1.45, 1.1, 1, 1.15)

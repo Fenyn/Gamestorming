@@ -80,7 +80,7 @@ public partial class GatherSpot : Node3D
         var chance = new Random(Mathf.RoundToInt(GlobalPosition.X * 100f) * 7919 + Mathf.RoundToInt(GlobalPosition.Z * 100f) * 104729);
         _model = models[chance.Next(models.Length)].Instantiate<Node3D>();
         AddChild(_model);
-        _model.RotateY(chance.NextSingle() * Mathf.Tau);
+        if (!_look.Still) _model.RotateY(chance.NextSingle() * Mathf.Tau);
         _stood = _model.Transform;
         _bodies.AddRange(Parts<CollisionObject3D>().Select(body => (body, body.CollisionLayer)));
         if (!IsUp) SetUp(false);

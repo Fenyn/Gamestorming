@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+; One square of the path the player lays.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_look_path.res" id="stones"]
+
+[node name="Path" type="Node3D"]
+script = ExtResource("stage")
+
+[node name="Stones" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = ExtResource("stones")

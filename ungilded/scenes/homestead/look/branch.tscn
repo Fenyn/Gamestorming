@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+; A fallen branch to chop.
+
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_look_branch.res" id="branch"]
+
+[node name="Branch" type="Node3D"]
+
+[node name="Model" type="MeshInstance3D" parent="."]
+mesh = ExtResource("branch")

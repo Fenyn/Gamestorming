@@ -3,22 +3,24 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Ungilded.Terrain;
+using Ungilded.World;
 
 namespace Ungilded.Homestead;
 
-/// <summary>Draws the tilled squares of the farm, in the map's own metres: dry and wet soil and the crops.</summary>
+/// <summary>Draws the tilled squares of the farm, in the map's own metres: the beds and the crops.</summary>
 public partial class FarmPlots : Node3D
 {
     private static readonly StringName Sway = "sway";
 
-    [Export] public Mesh DrySoil { get; set; } = null!;
-    [Export] public Mesh WetSoil { get; set; } = null!;
     [Export] public CropLook[] Crops { get; set; } = Array.Empty<CropLook>();
 
     /// <summary>What the names of the loose stones on the map start with. Those on a tilled square go, as the plants do.</summary>
     [Export] public string[] Loose { get; set; } = Array.Empty<string>();
 
-    /// <summary>Metres the soil lies over the map's floor.</summary>
+    /// <summary>One look for every kind of square.</summary>
+    [Export] public FarmLook Look { get; set; } = null!;
+
+    /// <summary>Metres the foot of a crop is over the map's floor.</summary>
     [Export] public float SoilHeight { get; set; } = 0.02f;
 
     /// <summary>How far a plant may stand from the square's middle, metres, and how much its size may differ.</summary>
@@ -37,6 +39,7 @@ public partial class FarmPlots : Node3D
         _farm = farm;
         farm.Changed += Redraw;
         farm.Layout.Changed += BareLayout;
+        farm.Grew += OnGrew;
         foreach (var square in farm.Tilled) Redraw(square);
     }
 
@@ -45,14 +48,15 @@ public partial class FarmPlots : Node3D
         if (_farm == null) return;
         _farm.Changed -= Redraw;
         _farm.Layout.Changed -= BareLayout;
+        _farm.Grew -= OnGrew;
     }
 
     /// <summary>Learn what grows on the map that was just built, and take it off the tilled squares.</summary>
-    public void TakeOver(Node map, IEnumerable<Node3D> parts)
+    public void TakeOver(FieldSegment map, IEnumerable<Node3D> parts)
     {
         _cover.Clear();
-        foreach (var plant in parts.SelectMany(part => part.GetChildren()).OfType<MeshInstance3D>().Where(IsLoose))
-            CoverOf(plant.GlobalPosition).Add(plant.Hide);
+        Tidy(map, parts);
+        foreach (var plant in LoosePlants(parts)) CoverOf(plant.GlobalPosition).Add(plant.Hide);
         foreach (var patch in Scatters(map).SelectMany(scatter => scatter.Models))
             for (int i = 0; i < patch.Multimesh.InstanceCount; i++)
             {
@@ -66,11 +70,14 @@ public partial class FarmPlots : Node3D
 
     private void BareLayout()
     {
+        _worksChanged = true;
         foreach (var (x, y) in _farm.Layout.Squares) Bare(x, y);
     }
 
     /// <summary>The map is about to go.</summary>
     public void LetGo() => _cover.Clear();
+
+    private IEnumerable<MeshInstance3D> LoosePlants(IEnumerable<Node3D> parts) => parts.SelectMany(part => part.GetChildren()).OfType<MeshInstance3D>().Where(thing => IsLoose(thing) || Look.Tidy.IsGone(ModelOf(thing.Mesh)));
 
     private bool IsLoose(MeshInstance3D thing)
     {
@@ -103,20 +110,21 @@ public partial class FarmPlots : Node3D
 
     private void Redraw(FarmSquare square)
     {
+        _worksChanged = true;
+        if (!_drawn.ContainsKey((square.X, square.Y))) JoinRound(square);
         Bare(square.X, square.Y);
         if (_drawn.Remove((square.X, square.Y), out var old)) old.QueueFree();
         var place = new Node3D { Position = new Vector3(square.X + 0.5f, 0f, square.Y + 0.5f) };
         var chance = new Random(square.X * 7919 + square.Y * 104729);
         AddChild(place);
         _drawn[(square.X, square.Y)] = place;
-        // Half the squares lie the other way round, so the rows do not repeat.
-        var soil = Lay(place, square.Wet ? WetSoil : DrySoil, Vector3.Up * SoilHeight);
-        if (chance.Next(2) == 0) soil.RotationDegrees = Vector3.Up * 180f;
+        LayBed(place, square);
         if (Crops.FirstOrDefault(c => c.Crop == square.Crop) is not { } look) return;
         float Off() => (chance.NextSingle() * 2f - 1f) * Stray;
-        var plant = Lay(place, look.Steps[_farm.StepOf(square) - 1], new Vector3(Off(), SoilHeight, Off()));
+        int step = _farm.StepOf(square);
+        var plant = Lay(place, look.Steps[step - 1], new Vector3(Off(), SoilHeight, Off()));
         plant.RotationDegrees = Vector3.Up * (chance.Next(2) * 180f + (chance.NextSingle() - 0.5f) * Turn);
-        plant.Scale = Vector3.One * (1f + (chance.NextSingle() * 2f - 1f) * SizeSpread);
+        plant.Scale = Vector3.One * (1f + (chance.NextSingle() * 2f - 1f) * SizeSpread) * Look.StepSizes[step - 1];
         plant.SetInstanceShaderParameter(Sway, look.Sway);
     }
 

@@ -14,5 +14,8 @@ public partial class GatherLook : Resource
     /// <summary>True for a thing that topples at the last blow, as a tree does. Others shrink away.</summary>
     [Export] public bool Falls { get; set; }
 
+    /// <summary>It always lies the same way round, so its shape is the same each time.</summary>
+    [Export] public bool Still { get; set; }
+
     public PackedScene[] Of(GatherSize size) => size == GatherSize.Large && Large.Length > 0 ? Large : Small;
 }

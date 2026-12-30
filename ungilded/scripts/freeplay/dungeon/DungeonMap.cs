@@ -3,6 +3,7 @@ using System.Linq;
 using Godot;
 using PF2e.MapGen;
 using PF2e.MapGen.Dungeons;
+using Ungilded.UI;
 
 namespace Ungilded.Freeplay;
 
@@ -27,10 +28,23 @@ public partial class DungeonMap : Control
     /// <summary>Squares kept round the rooms for the ways out of them.</summary>
     private const float WayOut = 5f;
 
-    private DungeonRun? _run;
-    private readonly Dictionary<int, ImageTexture> _rooms = new();
+    /// <summary>The map in the corner of the screen: no words, and only the icons of <see cref="CornerIcons"/>.</summary>
+    [Export] public bool Corner { get; set; }
+    /// <summary>Where the map stands when its box is larger, 0 to 1 across and down.</summary>
+    [Export] public Vector2 Align { get; set; } = new(0.5f, 0.5f);
+    [Export] public float EdgePixels { get; set; } = 2f;
 
-    public override void _Ready() => Resized += QueueRedraw;
+    private DungeonRun? _run;
+    /// <summary>The rooms seen. A floor on a grid needs no picture of them.</summary>
+    private readonly Dictionary<int, ImageTexture?> _rooms = new();
+
+    public override void _Ready()
+    {
+        Resized += QueueRedraw;
+        if (!Corner) return;
+        (Waiting, Done, Unseen, UnseenLine) = (UiColors.MinimapGround, UiColors.MinimapGround, UiColors.Ink, UiColors.MinimapGround);
+        (IconColor, HereLine) = (UiColors.Text, UiColors.Text);
+    }
 
     /// <param name="harvest">What a room still has to gather, by its index on the floor.</param>
     public void Show(DungeonRun run, DungeonRooms rooms, System.Func<int, IReadOnlyList<string>> harvest)
@@ -38,7 +52,7 @@ public partial class DungeonMap : Control
         (_run, _harvest) = (run, harvest);
         _rooms.Clear();
         for (int i = 0; i < run.CurrentFloor.Rooms.Length; i++)
-            if (run.State(run.Floor, i).Seen) _rooms[i] = Paint(rooms.Layout(run.Floor, i));
+            if (run.State(run.Floor, i).Seen) _rooms[i] = run.CurrentFloor.OnGrid ? null : Paint(rooms.Layout(run.Floor, i));
         QueueRedraw();
     }
 
@@ -69,14 +83,14 @@ public partial class DungeonMap : Control
         float zoom = Mathf.Min(MostZoom, Mathf.Min((Size.X - Margin * 2) / seen.Size.X, (Size.Y - Margin * 2) / seen.Size.Y));
         if (zoom <= 0f) return;
         // Down the map is toward the camera, as in the room.
-        var corner = Size / 2f - seen.GetCenter() * zoom;
+        var corner = Corner ? (Size - seen.Size * zoom) * Align - seen.Position * zoom : Size / 2f - seen.GetCenter() * zoom;
         Vector2 At(PF2e.Vector2Int square) => corner + new Vector2(square.x + 0.5f, square.y + 0.5f) * zoom;
 
         for (int i = 0; i < floor.Links.Length; i++)
         {
             var link = floor.Links[i];
             bool a = _rooms.ContainsKey(link.RoomA), b = _rooms.ContainsKey(link.RoomB);
-            if (!a && !b || run.IsHidden(run.Floor, i) || link.Path.Length < 2) continue;
+            if (!a && !b || !run.OnMap(run.Floor, i) || link.Path.Length < 2) continue;
             var points = (a ? link.Path : link.Path.Reverse()).Select(At).ToArray();
             var color = run.IsShut(run.Floor, i) ? ShutWay : Way;
             float width = DungeonGenerator.CorridorWidth * zoom * 0.6f;
@@ -85,13 +99,20 @@ public partial class DungeonMap : Control
             else DrawLine(points[0], points[0].MoveToward(points[1], width * 1.5f), color, width);
         }
         foreach (var (index, texture) in _rooms)
-            DrawTextureRect(texture, Rect(floor.Rooms[index], corner, zoom), false);
+        {
+            var rect = Rect(floor.Rooms[index], corner, zoom);
+            if (Corner)
+                foreach (var side in new[] { Vector2.Up, Vector2.Down, Vector2.Left, Vector2.Right })
+                    DrawTextureRect(texture, new Rect2(rect.Position + side * EdgePixels, rect.Size), false, Colors.Black);
+            DrawTextureRect(texture, rect, false);
+        }
         foreach (string id in run.Marked)
         {
             var (at, index) = DungeonRun.Parse(id);
             if (at != run.Floor || _rooms.ContainsKey(index)) continue;
             var rect = Rect(floor.Rooms[index], corner, zoom);
             DrawRect(rect, Way);
+            if (Corner) continue;
             DrawWords(run.OpenedFrom(at, index).Any(held => held.Kind == DungeonLockKind.Key) ? "Key" : "Lever", rect);
         }
         foreach (int index in _rooms.Keys)
@@ -99,6 +120,11 @@ public partial class DungeonMap : Control
             var room = floor.Rooms[index];
             var rect = Rect(room, corner, zoom);
             if (index == run.Room) DrawRect(rect.Grow(3f), HereLine, false, 2f);
+            if (Corner)
+            {
+                DrawPlate(rect, CornerIcons(run, floor, index, IsLeft(run, floor, index)), [], 1f);
+                continue;
+            }
             string words = RoomWords(run, floor, index);
             if (words.Length > 0) DrawWords(words, rect);
         }

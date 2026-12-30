@@ -57,6 +57,9 @@ public partial class Backdrop : Node3D
     /// <summary>The scenery of the authored room on the board, or null.</summary>
     public RoomScenery? Scenery { get; private set; }
 
+    /// <summary>The secret doors of the board that nobody has opened.</summary>
+    public System.Collections.Generic.List<SecretDoorway> Secrets { get; } = new();
+
     /// <summary>
     /// Apply <paramref name="biomeId"/>'s backdrop (null/unknown → the neutral default) around a
     /// board of the given tile bounds. Rebuilds this node's scenery children.
@@ -100,6 +103,9 @@ public partial class Backdrop : Node3D
             skirtHeights, margin, haloShade, bareRoads, bare, bones: dressing?.Tidy != true);
         if (decor != null) AddChild(decor);
         if (FeatureProps.Build(theme, decorLayout, skirtHeights, margin, own) is { } props) AddChild(props);
+        Secrets.Clear();
+        Secrets.AddRange(SecretDoorway.Build(theme, decorLayout, skirtHeights, margin, cutaway));
+        foreach (var secret in Secrets) AddChild(secret);
         if (theme.WallsAreTrees && ClosedExits.Build(theme.BiomeId, decorLayout, skirtHeights, margin) is { } closed) AddChild(closed);
         if (decorLayout != null && RoomBackdrops.HasRopes(decorLayout.RoomId)) AddChild(RopeRails.Build(decorLayout, skirtHeights, margin));
         if (decorLayout != null && RoomBackdrops.HasFalls(decorLayout.RoomId)) AddChild(WaterFalls.Build(decorLayout, skirtHeights, margin));

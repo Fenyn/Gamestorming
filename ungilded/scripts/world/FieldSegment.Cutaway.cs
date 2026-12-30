@@ -164,7 +164,7 @@ public partial class FieldSegment
         bool Add(PF2eVec global)
         {
             var merged = Plan.Merged(global);
-            return tiles.Add((merged.x + margin, merged.y + margin));
+            return !IsShutSecret(merged.x + margin, merged.y + margin) && tiles.Add((merged.x + margin, merged.y + margin));
         }
 
         var layout = Plan.Screens[screenId].Layout;

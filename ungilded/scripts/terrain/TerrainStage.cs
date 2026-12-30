@@ -108,6 +108,9 @@ public partial class TerrainStage : Node3D
     /// (<see cref="DressingContext.Field"/>). Set by the host before <see cref="Build"/>.</summary>
     public bool FieldDressing { get; set; }
 
+    /// <summary>The ground of the next builds where it lies under more than the layout shows, as behind a secret door that is still shut. Null reads the layout.</summary>
+    public MapLayout? Walked { get; set; }
+
     /// <summary>The finds of an authored room (<see cref="RoomDressing"/>) the next builds show as used up.</summary>
     public IReadOnlyCollection<string> UsedFinds { get; set; } = Array.Empty<string>();
 
@@ -275,6 +278,7 @@ public partial class TerrainStage : Node3D
                 SludgeFlow = flow * (_look?.SludgeFlowSpeed ?? 0f),
                 Field = FieldDressing,
             };
+            _options = options;
             var surfaces = EffectiveSurfaceGrid.Build(skirt.Layout);
             if (openField) ShorePass.PaintBed(skirt.Layout, surfaces);
             var ground = GroundSheet.Paints(theme) ? new GroundSheet(skirt.Layout, theme, surfaces) : null;
@@ -304,7 +308,7 @@ public partial class TerrainStage : Node3D
             Layout = layout;
             Skirt = skirt;
             UnitMetres = theme.HeightScale;
-            HeightMap = new TerrainHeightMap(layout, theme.HeightScale);
+            HeightMap = new TerrainHeightMap(Walked ?? layout, theme.HeightScale);
             _skirtHeights = new TerrainHeightMap(skirt.Layout, theme.HeightScale);
 
             _fader ??= AddFader();

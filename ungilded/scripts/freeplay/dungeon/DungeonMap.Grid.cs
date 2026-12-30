@@ -42,16 +42,19 @@ public partial class DungeonMap
     private void DrawGrid(DungeonRun run, DungeonFloor floor)
     {
         bool Seen(int room) => _rooms.ContainsKey(room);
-        var links = floor.Links.Where((link, i) => !run.IsHidden(run.Floor, i) && (Seen(link.RoomA) || Seen(link.RoomB))).ToList();
+        var links = floor.Links.Where((link, i) => run.OnMap(run.Floor, i) && (Seen(link.RoomA) || Seen(link.RoomB))).ToList();
         // Only what the party knows sets the frame, so its size says nothing about the rest.
         var known = links.SelectMany(link => new[] { link.RoomA, link.RoomB }).Concat(_rooms.Keys).ToHashSet();
         if (known.Count == 0) return;
         var frame = known.Select(room => Cells(floor.Rooms[room])).Aggregate((all, room) => all.Merge(room));
         var cell = CellSize * Mathf.Min(1f, Mathf.Min((Size.X - Margin * 2f) / (frame.Size.X * CellSize.X), (Size.Y - Margin * 2f) / (frame.Size.Y * CellSize.Y)));
+        if (Corner) cell = CellSize;
         if (cell.X <= Gap || cell.Y <= Gap) return;
-        var corner = (Size / 2f - frame.GetCenter() * cell).Round();
+        var corner = (Corner ? InView(frame, Cells(floor.Rooms[run.Room]).GetCenter(), cell) : Size / 2f - frame.GetCenter() * cell).Round();
         Rect2 Plate(int room) => new Rect2(corner + Cells(floor.Rooms[room]).Position * cell, Cells(floor.Rooms[room]).Size * cell).Grow(-Gap / 2f);
 
+        if (Corner)
+            foreach (int room in known) DrawRect(Plate(room).Grow(EdgePixels), UiColors.Ink);
         foreach (var link in links)
         {
             var door = floor.Rooms[link.RoomA].Doors[link.DoorA];
@@ -59,12 +62,22 @@ public partial class DungeonMap
             var from = floor.Rooms[link.RoomA].Cell + door.Cell;
             var middle = corner + new Vector2(from.x + 0.5f + way.x * 0.5f, from.y + 0.5f + way.y * 0.5f) * cell;
             var size = way.x != 0 ? new Vector2(Gap + 2f, DoorWidth) : new Vector2(DoorWidth, Gap + 2f);
+            if (Corner) DrawRect(new Rect2(middle - size / 2f, size).Grow(EdgePixels), UiColors.Ink);
             DrawRect(new Rect2(middle - size / 2f, size), Seen(link.RoomA) && Seen(link.RoomB) ? Waiting : UnseenLine.Darkened(0.35f));
         }
         foreach (int room in known)
         {
             var plate = Plate(room);
             bool left = IsLeft(run, floor, room);
+            if (Corner)
+            {
+                bool here = room == run.Room;
+                DrawRect(plate, here ? HereLine : Seen(room) ? Waiting : Unseen);
+                if (!Seen(room)) DrawRect(plate.Grow(-1f), UnseenLine, false, 2f);
+                var marks = CornerIcons(run, floor, room, left);
+                DrawPlate(plate, here ? marks.ConvertAll(mark => (mark.Icon, new Color(UiColors.Ink, mark.Color.A))) : marks, [], 1f);
+                continue;
+            }
             DrawRect(plate, !Seen(room) ? Unseen : left ? Waiting : Done);
             if (!Seen(room)) DrawRect(plate.Grow(-1f), UnseenLine, false, 2f);
             var icons = IconsOf(run, floor, room, left);
@@ -72,6 +85,32 @@ public partial class DungeonMap
             DrawPlate(plate, icons, name, left || room == run.Room ? 1f : Faded + 0.25f);
             if (room == run.Room) DrawRect(plate.Grow(2f), HereLine, false, 3f);
         }
+    }
+
+    /// <summary>Where the grid starts, so that all of a floor shows when it fits the box, and the party's room and those round it when not.</summary>
+    private Vector2 InView(Rect2 frame, Vector2 here, Vector2 cell)
+    {
+        var room = Size - Vector2.One * Margin * 2f;
+        float Start(float from, float size, float at, float space, float align)
+            => (size <= space ? (space - size) * align : Mathf.Clamp(space / 2f - (at - from), space - size, 0f)) - from + Margin;
+        return new Vector2(Start(frame.Position.X * cell.X, frame.Size.X * cell.X, here.X * cell.X, room.X, Align.X),
+            Start(frame.Position.Y * cell.Y, frame.Size.Y * cell.Y, here.Y * cell.Y, room.Y, Align.Y));
+    }
+
+    /// <summary>The one icon of a room on the map in the corner. A plain fight has none.</summary>
+    private List<(Texture2D Icon, Color Color)> CornerIcons(DungeonRun run, DungeonFloor floor, int room, bool left)
+    {
+        var data = floor.Rooms[room];
+        bool beaten = run.State(run.Floor, room).Cleared;
+        var icon = room == floor.BossRoom && beaten ? StairsIcon : data.Role switch
+        {
+            DungeonRole.Boss => BossIcon,
+            DungeonRole.Entrance => StairsIcon,
+            DungeonRole.Treasure => ChestIcon,
+            DungeonRole.Secret => SecretIcon,
+            _ => room == floor.BossRoom ? StairsIcon : data.Hard ? FightIcon : null,
+        };
+        return icon == null ? [] : [(icon, left || icon == StairsIcon ? IconColor : new Color(IconColor, Faded))];
     }
 
     private static Rect2 Cells(DungeonRoom room) => new(room.Cell.x, room.Cell.y, room.Cells.x, room.Cells.y);
@@ -101,7 +140,9 @@ public partial class DungeonMap
             case DungeonRole.Boss: icons.Add(state.Cleared ? (StairsIcon, IconColor) : (BossIcon, IconColor)); break;
             case DungeonRole.Treasure:
                 if (data.MonsterXp > 0 && !state.Cleared) icons.Add((FightIcon, IconColor));
-                icons.Add((ChestIcon, left ? IconColor : faded)); break;
+                icons.Add((ChestIcon, left ? IconColor : faded));
+                if (room == floor.BossRoom && state.Cleared) icons.Add((StairsIcon, IconColor));
+                break;
             case DungeonRole.Secret: icons.Add((SecretIcon, left ? IconColor : faded)); break;
             default:
                 icons.Add((FightIcon, state.Cleared && state.Foes.Count == 0 ? faded : IconColor));

@@ -43,8 +43,11 @@ public sealed class DungeonRun
     /// <summary>What long rests add to the danger. A rest outside a camp counts double.</summary>
     public int RestPoints { get; set; }
     public Dictionary<string, DungeonRoomState> Rooms { get; set; } = new();
-    /// <summary>Secret doors found, unlocked doors and the keys in hand, as "floor:link".</summary>
+    /// <summary>Secret doors opened, unlocked doors and the keys in hand, as "floor:link".</summary>
     public HashSet<string> Found { get; set; } = new();
+    /// <summary>Secret doors the party has noticed and not opened yet, and the ones a find told of.</summary>
+    public HashSet<string> Noticed { get; set; } = new();
+    public HashSet<string> Charted { get; set; } = new();
     public HashSet<string> Opened { get; set; } = new();
     public HashSet<string> Keys { get; set; } = new();
     /// <summary>Rooms a find marked on the map before the party has seen them, by <see cref="RoomId"/>.</summary>
@@ -118,6 +121,18 @@ public sealed class DungeonRun
     public void TakeKey(int floor, int link) => Keys.Add(LinkId(floor, link));
     public void Find(int floor, int link) => Found.Add(LinkId(floor, link));
     public bool IsHidden(int floor, int link) => Layout.Floors[floor].Links[link].Secret && !Found.Contains(LinkId(floor, link));
+
+    public bool IsNoticed(int floor, int link) => Noticed.Contains(LinkId(floor, link));
+    public void Notice(int floor, int link) => Noticed.Add(LinkId(floor, link));
+    /// <summary>Show a secret door on the map. The party knows its place when it gets there.</summary>
+    public void Chart(int floor, int link)
+    {
+        Charted.Add(LinkId(floor, link));
+        Notice(floor, link);
+    }
+
+    /// <summary>Whether the map shows the way.</summary>
+    public bool OnMap(int floor, int link) => !IsHidden(floor, link) || Charted.Contains(LinkId(floor, link));
 
     /// <summary>The locks whose key or lever is in a room, by index into the floor's links.</summary>
     public IEnumerable<DungeonLock> OpenedFrom(int floor, int room) => Layout.Floors[floor].Locks.Where(l => l.OpenedFrom == room);

@@ -16,7 +16,7 @@ public enum BackdropParticleKind
 /// <summary>One tile-decor sprite: art path under assets/sprites/decor/, its pick weight inside its
 /// list, and its world height in metres. <paramref name="Flat"/> lays the sprite on the tile surface
 /// instead of billboarding it (flower patches).</summary>
-public readonly record struct DecorDef(string Texture, float Weight, float Height, bool Flat = false, bool Bones = false);
+public readonly record struct DecorDef(string Texture, float Weight, float Height, bool Flat = false, bool Bones = false, bool Dense = false);
 
 /// <summary>The two scatter lists <see cref="TileDecor"/> draws from: one for ordinary ground, one
 /// for difficult terrain, where the denser scrub is what makes the movement penalty visible.</summary>
@@ -162,7 +162,7 @@ public static class BackdropThemes
             new("forest/grass_mid_b.png", 2f, 0.45f),
             new("forest/fireweed_a.png", 1.5f, 0.52f),
             new("forest/fireweed_b.png", 1.5f, 0.52f),
-            new("trees/tree_bush.png", 5f, 0.55f),
+            new("trees/tree_bush.png", 5f, 0.55f, Dense: true),
         },
     };
 

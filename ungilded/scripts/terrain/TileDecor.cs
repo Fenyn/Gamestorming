@@ -51,6 +51,10 @@ public static class TileDecor
     private const float OffsetMin = 0.15f;
     private const float OffsetMax = 0.34f;
 
+    /// <summary>In an authored room a dense bush stands in a corner of its square, this far from the middle each way, no taller than a
+    /// knee, so that nobody stands in it. One to a square.</summary>
+    private const float CornerOffset = 0.37f, CornerHeight = 0.42f;
+
     /// <summary>Billboards sink slightly so baked ground-contact pixels nestle into the surface.</summary>
     private const float BillboardSink = 0.03f;
 
@@ -204,6 +208,14 @@ public static class TileDecor
         if (clumped) pick = Mathf.PosMod(SkirtRelief.Noise(x / KindTiles, y / KindTiles, seed + SaltPick) * 2f + pick * KindMix, 1f);
         var def = PickWeighted(defs, pick);
 
+        Vector2? corner = null;
+        if (def.Dense && layout?.RoomId != null)
+        {
+            corner = index == 0 ? CornerFor(layout, x, y, seed) : null;
+            if (corner == null) def = defs[0];
+            else def = def with { Height = CornerHeight };
+        }
+
         // Flat patches need a level surface; on a sloped tile fall back to the first billboard def.
         if (def.Flat && layout != null && layout.GetCornerHeights(x, y).HeightSpan != 0)
             def = defs[0];
@@ -233,7 +245,7 @@ public static class TileDecor
             + MapHash.Hash01(x, y + index * 57, seed + SaltOffset) * Mathf.Max(0f, maxRadius - minRadius);
         var tile = new PF2eVec(x, y);
         Vector3 pos = GridSpace.GridToWorld(tile, heightMap)
-            + new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius);
+            + (corner is { } at ? new Vector3(at.X, 0f, at.Y) : new Vector3(Mathf.Cos(angle) * radius, 0f, Mathf.Sin(angle) * radius));
 
         pos.Y = heightMap.SampleY(tile, pos.X - x, pos.Z - y);
 
@@ -269,6 +281,22 @@ public static class TileDecor
 
         root.AddChild(sprite);
         root.Sprites.Add(sprite);
+    }
+
+    /// <summary>A corner of the square where the ground is level all round and the other squares are open too, or null.</summary>
+    private static Vector2? CornerFor(MapLayout layout, int x, int y, int seed)
+    {
+        int first = (int)(MapHash.Hash01(x, y, seed + SaltOffset) * 4f);
+        for (int i = 0; i < 4; i++)
+        {
+            int turn = (first + i) % 4, dx = turn is 0 or 3 ? 1 : -1, dy = turn < 2 ? 1 : -1;
+            float level = layout.GetCornerHeights(x, y).MaxHeight;
+            if (Level(x, y) && Level(x + dx, y) && Level(x, y + dy) && Level(x + dx, y + dy)) return new Vector2(dx, dy) * CornerOffset;
+
+            bool Level(int at, int down) => layout.IsInBounds(at, down) && (layout.GetTile(at, down) is TileRole.Ground or TileRole.DifficultTerrain)
+                && layout.GetCornerHeights(at, down) is { HeightSpan: 0 } heights && heights.MaxHeight == level;
+        }
+        return null;
     }
 
     private static DecorDef PickWeighted(DecorDef[] defs, float roll)

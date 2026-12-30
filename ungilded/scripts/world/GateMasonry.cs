@@ -14,6 +14,8 @@ public partial class GateMasonry : MeshInstance3D
 {
     /// <summary>The terrain theme whose stone walls these blocks match.</summary>
     [Export] public string BiomeId { get; set; } = "sewer";
+    /// <summary>Which of the theme's walls the brick is.</summary>
+    [Export] public SurfaceType Surface { get; set; } = SurfaceType.Stone;
     [Export] public Godot.Collections.Array<Aabb> Blocks { get; set; } = new();
 
     /// <summary>Height of the wall tops beside it. The brick is measured down from there.</summary>
@@ -53,7 +55,7 @@ public partial class GateMasonry : MeshInstance3D
             Top(edges, b.X - w, a.Z + w, b.X, b.Z - w, y);
         }
         var mesh = new ArrayMesh { ResourceName = "gate_masonry" };
-        var wall = MapMaterials.Wall(theme, SurfaceType.Stone);
+        var wall = MapMaterials.Wall(theme, Surface);
         sides.AppendTo(mesh, wall);
         tops.AppendTo(mesh, MapMaterials.StoneTrim(theme, "gate_top", TopShade, always: true) ?? wall);
         edges.AppendTo(mesh, MapMaterials.TerrainOverlay(theme.EdgeStripColor, "terrain_edge_strip"));

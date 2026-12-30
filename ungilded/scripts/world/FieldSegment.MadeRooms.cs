@@ -39,6 +39,18 @@ public interface IMadeRooms
     /// <summary>False for a spot the party can't use now: a find nobody has noticed, or one that is used up.</summary>
     bool IsOpen(string room, string spot);
 
+    /// <summary>A room as it looks now. In its definition the secret doors stand open.</summary>
+    MapLayout Shown(string room);
+
+    /// <summary>The exits of a room that are secret doors nobody has opened.</summary>
+    IReadOnlyList<string> SecretExits(string room);
+
+    /// <summary>The exit of the secret door that a spot opens, or null.</summary>
+    string? SecretBehind(string room, string spot);
+
+    /// <summary><see cref="Shown"/> with one of those doors open.</summary>
+    MapLayout ShownWith(string room, string exit);
+
     /// <summary>The finds of a room that show as used up.</summary>
     IReadOnlyCollection<string> UsedFinds(string room);
 }

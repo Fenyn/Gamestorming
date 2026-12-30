@@ -1,4 +1,5 @@
-"""Writes assets/rooms/closing_<biome>.tres, what fills an exit nobody can use in an open-air room (scripts/terrain/rooms/ClosedExits.cs).
+"""Writes assets/rooms/closing_<biome>.tres, what fills an exit nobody can use in an open-air room (scripts/terrain/rooms/ClosedExits.cs), and
+secret_<biome>.tres, what fills a secret way (scripts/terrain/rooms/SecretDoorway.cs).
 
     python tools/world/room_life/closings.py
 
@@ -31,8 +32,35 @@ SETS = {
 # The farm's hedges are the wood's.
 SETS["farm"] = SETS["forest"]
 
+def trail(model="w/mud_track", size=(.95, 1, .95)):
+    """Ground worn by feet that go in and out."""
+    return [p(model, 0, 1.15, 90, size, .012, flat=True)]
 
-def write(biome, pieces):
+
+# Unlike any closing of the same biome, and with a worn way that leads in.
+SECRETS = {
+    # A stretch of field wall that has no mortar and some stones out, where the hedge would be.
+    "farm": [p("r/life_field_wall_a", 0, .05, 2, (1.0, 1.15, 1.0)), p("r/life_field_wall_c", -1.35, .02, 8, (.95, 1.5, 1.0)), p("r/life_field_wall_c", 1.35, .06, 172, (.95, 1.6, 1.0)),
+             p("r/life_field_wall_a", 2.3, 0, 180, (.9, 1.1, 1.0)), p("r/life_field_wall_a", -2.3, 0, 0, (.9, 1.1, 1.0)), p("r/life_nettle_a", -.75, .5, 30, .7), p("r/life_nettle_a", 1.1, .52, 200, .75),
+             p("r/life_bramble_b", -.6, -.75, 40, .95), p("r/life_bramble_b", .7, -.8, 210, 1.0), p("r/bush", 0, -1.3, 120, 1.0), p("r/bush", 1.6, -.9, 20, .9), p("r/bush", -1.6, -.9, 260, .95)] + trail(),
+    # A curtain of bramble and fern between the trunks.
+    "forest": [p("r/life_bramble_b", 0, -.05, 20, (1.15, 1.35, 1.0)), p("r/life_bramble_b", -.95, -.1, 160, (1.05, 1.25, 1.0)), p("r/life_bramble_b", .98, -.08, 280, (1.05, 1.3, 1.0)),
+               p("r/life_fern_c", -.45, .4, 0, .95), p("r/life_fern_c", .55, .42, 140, 1.0), p("r/life_fern_a", 1.3, .38, 60, .95), p("r/life_fern_a", -1.35, .4, 220, .95), p("r/life_fern_c", 0, -.75, 60, 1.2),
+               p("r/life_bramble_b", 1.9, -.1, 60, 1.15), p("r/life_bramble_b", -1.9, -.1, 100, 1.15), p("r/life_bramble_b", -.5, -.95, 10, (1.2, 1.5, 1.1)), p("r/life_bramble_b", .55, -1.0, 190, (1.2, 1.5, 1.1))] + trail(),
+    # Broken stones heaped up by hand, with dry scrub on them.
+    "desert": [p("r/rooms_sand_rubble", 0, 0, 20, (1.25, 1.4, 1.1)), p("r/rooms_sand_rubble", -.95, -.05, 140, (1.15, 1.3, 1.1)), p("r/rooms_sand_rubble", .98, -.03, 260, (1.15, 1.35, 1.1)),
+               p("r/rooms_sand_rubble", 1.9, -.05, 60, 1.2), p("r/rooms_sand_rubble", -1.9, -.05, 200, 1.2), p("r/rooms_desert_grass_a", -.45, .48, 0, 1.1), p("r/rooms_desert_grass_a", .55, .5, 100, 1.0),
+               p("r/rooms_desert_grass_a", 1.35, .45, 210, 1.05), p("r/rooms_desert_grass_a", -1.4, .46, 300, 1.05), p("r/rooms_sand_rubble", -.5, -.8, 80, 1.3), p("r/rooms_sand_rubble", .55, -.85, 330, 1.3)] + trail("prints", (1.1, 1, 1.4)),
+    "snow": [p("r/rooms_snow_bush_a", 0, 0, 20, 1.15), p("r/rooms_snow_bush_b", -.9, -.05, 140, 1.1), p("r/rooms_snow_bush_b", .92, -.03, 260, 1.1), p("r/rooms_snow_bush_a", 1.8, -.05, 60, 1.1),
+             p("r/rooms_snow_bush_a", -1.8, -.05, 200, 1.1), p("r/rooms_snow_bush_b", -.45, -.8, 80, 1.25), p("r/rooms_snow_bush_a", .5, -.85, 330, 1.25), p("r/rooms_drift_b", .45, .4, 0, (1.6, 1.6, .8)),
+             p("r/rooms_drift_b", -.55, .42, 180, (1.6, 1.4, .8))] + trail("prints", (1.1, 1, 1.4)),
+    # Driftwood laid across, the reeds round it bent.
+    "swamp": [p("r/life_driftwood", 0, .15, 4, (.95, 1.1, .8)), p("r/life_rush_b", -.6, -.15, 60, 1.2), p("r/life_rush_b", .6, -.18, 200, 1.2), p("r/life_reed_b", -1.15, -.2, 300, .8), p("r/life_reed_b", 1.18, -.2, 80, .8),
+              p("r/life_reed_a", 0, -.7, 20, .8), p("r/life_reed_a", -.7, -.8, 130, .85), p("r/life_reed_a", .75, -.8, 250, .85), p("r/life_reed_b", 1.9, -.1, 30, .9), p("r/life_reed_b", -1.9, -.1, 170, .9)] + trail(),
+}
+
+
+def write(name, pieces):
     groups = {}
     for piece in pieces: groups.setdefault(piece["model"], []).append(piece)
     ext = ['[ext_resource type="Script" path="res://scripts/terrain/rooms/RoomDressing.cs" id="d"]', '[ext_resource type="Script" path="res://scripts/terrain/rooms/RoomPieces.cs" id="p"]']
@@ -40,12 +68,13 @@ def write(biome, pieces):
     subs = []
     for i, (model, of) in enumerate(groups.items()):
         places = ", ".join("Transform3D(" + ", ".join(dress.num(v) for v in dress.basis(o["turn"], dress.scale(o), 0) + [o["x"], o["y"], o["z"]]) + ")" for o in of)
-        subs += [f'[sub_resource type="Resource" id="s{i}"]', 'script = ExtResource("p")', f'Mesh = ExtResource("m{i}")', f"Places = Array[Transform3D]([{places}])", ""]
+        subs += [f'[sub_resource type="Resource" id="s{i}"]', 'script = ExtResource("p")', f'Mesh = ExtResource("m{i}")', *(["Shadow = false"] if of[0].get("flat") else []), f"Places = Array[Transform3D]([{places}])", ""]
     text = ['[gd_resource type="Resource" script_class="RoomDressing" format=3]', "", *ext, "", *subs, "[resource]", 'script = ExtResource("d")',
             'Pieces = Array[ExtResource("p")]([' + ", ".join(f'SubResource("s{i}")' for i in range(len(groups))) + "])", ""]
-    (dress.OUT / f"closing_{biome}.tres").write_text("\n".join(text), encoding="utf-8", newline="\n")
-    print(f"closing_{biome}: {len(pieces)} pieces of {len(groups)} models")
+    (dress.OUT / f"{name}.tres").write_text("\n".join(text), encoding="utf-8", newline="\n")
+    print(f"{name}: {len(pieces)} pieces of {len(groups)} models")
 
 
 if __name__ == "__main__":
-    for biome, pieces in SETS.items(): write(biome, pieces)
+    for biome, pieces in SETS.items(): write(f"closing_{biome}", pieces)
+    for biome, pieces in SECRETS.items(): write(f"secret_{biome}", pieces)

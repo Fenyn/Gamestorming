@@ -55,7 +55,7 @@ public static class TreeWalls
                 if (layout.Holds(x, y, SquareFeature.ClosedExit))
                 {
                     layout.SetCornerHeights(x, y, TileCornerHeights.Flat(layout.GetCornerHeights(x, y).MinHeight - wallHeight));
-                    if (closed is { } ground) layout.SetSurface(x, y, ground);
+                    if (closed is { } ground && !layout.Holds(x, y, SquareFeature.SecretDoor)) layout.SetSurface(x, y, ground);
                     continue;
                 }
 

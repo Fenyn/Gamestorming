@@ -398,6 +398,8 @@ public sealed partial class CombatSession
             all.AddRange(_team2);
             all.RemoveAll(c => _removed.Contains(c) || IsCompanionToken(c));
 
+            // Between fights there is time to reload.
+            foreach (var hero in all.Where(actor => actor.CreatureStats == null)) hero.Equipment?.ResetAllWeaponLoadState();
             await _runner.Emit(BattleEventType.EncounterStarted);
             cancellationToken.ThrowIfCancellationRequested();
             foreach (var disguised in all.Where(actor => PF2e.Utilities.DisguiseRules.Current(actor) != null))

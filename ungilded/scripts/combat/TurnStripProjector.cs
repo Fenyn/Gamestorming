@@ -44,7 +44,14 @@ public partial class TurnStripProjector : Node
     public void SetPickable(IEnumerable<int> ids) => _pickIds = new HashSet<int>(ids);
 
     /// <summary>Start showing <paramref name="unit"/>'s current conditions.</summary>
-    public void Track(ICharacter unit) => _shownConditions.Sync(unit);
+    public void Track(ICharacter unit)
+    {
+        _shownConditions.Sync(unit);
+        ShowBadges(unit);
+    }
+
+    /// <summary>The badges beside the unit's HP bar follow the same list as its row.</summary>
+    private void ShowBadges(ICharacter unit) => RowUnit(unit.UniqueId)?.Badges.Show(_shownConditions.For(unit));
 
     public void Reset()
     {
@@ -112,8 +119,10 @@ public partial class TurnStripProjector : Node
     private void RenderFaces(CombatSession session) => HeroFaces.Render(session.Team1.Where(session.CanCommand)
         .Select(hero => new HeroFaceView(hero.UniqueId, hero.Name, UnitPortraits.For(hero.Id, ""),
             RowUnit(hero.UniqueId)?.ShownHp ?? hero.Health?.CurrentHP ?? 0, hero.Health?.MaxHP ?? 0,
-            session.IsAiToggled(hero), hero.Health?.IsDead == true))
+            session.IsAiToggled(hero), Board.Units.ShownDead(hero), DyingValue(hero)))
         .ToList());
+
+    private int DyingValue(ICharacter hero) => _shownConditions.For(hero).FirstOrDefault(mark => mark.IconKey == nameof(Condition.Dying))?.Value ?? 0;
 
     public override void _Ready() => TurnBar.RowsRefitted += NumberPlates;
 
@@ -136,7 +145,7 @@ public partial class TurnStripProjector : Node
             HeroId = c.CreatureStats == null ? c.Id : "",
             SpriteFolder = RowUnit(c.UniqueId)?.ShapeFolder ?? CombatBoard.EnemyFolderFor(session, c) ?? "",
             IsCurrent = entry == current,
-            IsDead = c.Health != null && c.Health.IsDead,
+            IsDead = Board.Units.ShownDead(c),
             IsDelayed = delayed,
             IsPickable = _pickIds.Contains(c.UniqueId),
             Autobattle = session.IsAutobattling(c),
@@ -167,9 +176,9 @@ public partial class TurnStripProjector : Node
                 : unit.ShapeFolder ?? CombatBoard.EnemyFolderFor(fight, unit.Character) ?? "";
             var conditions = _conditionsDirty ? _shownConditions.For(unit.Character) : row.Conditions;
             bool conditionsChanged = _conditionsDirty && !SameMarks(row.Conditions, conditions);
-            if (!hpChanged && !conditionsChanged && folder == row.SpriteFolder) continue;
+            if (!hpChanged && !conditionsChanged && folder == row.SpriteFolder && row.IsDead == unit.ShownDead) continue;
             next ??= new List<UnitView>(rows);
-            next[i] = row with { Hp = unit.ShownHp, Conditions = conditions, SpriteFolder = folder };
+            next[i] = row with { Hp = unit.ShownHp, Conditions = conditions, SpriteFolder = folder, IsDead = unit.ShownDead };
         }
         _conditionsDirty = false;
         if (next == null) return;
@@ -194,9 +203,17 @@ public partial class TurnStripProjector : Node
     /// <summary>Strip and condition upkeep after the presenter played <paramref name="evt"/>.</summary>
     public void AfterPresented(BattleEvent evt)
     {
+        // A shot empties a crossbow and a Reload fills it.
+        if (evt.Source is { } shooter && _shownConditions.SyncGear(shooter))
+        {
+            _conditionsDirty = true;
+            ShowBadges(shooter);
+            Refresh();
+        }
         if (_shownConditions.Apply(evt))
         {
             _conditionsDirty = true;
+            if (evt.Target is { } unit) ShowBadges(unit);
             Refresh();
             return;
         }
@@ -211,7 +228,9 @@ public partial class TurnStripProjector : Node
             // The engine took the creature out of the order when it died; its chip goes once the
             // death has played.
             case BattleEventType.CreatureDied:
-                if (!Rebuild()) Refresh();
+                if (Rebuild()) break;
+                Refresh();
+                if (Session is { } ended) RenderFaces(ended);
                 break;
         }
     }
@@ -225,11 +244,26 @@ public partial class TurnStripProjector : Node
     }
 
     /// <summary>True when the board has shown the unit turn to stone.</summary>
-    public bool ShowsPetrified(ICharacter unit) => _shownConditions.Has(unit, Condition.Petrified);
+    public bool ShowsPetrified(ICharacter unit) => Shows(unit, Condition.Petrified);
+
+    /// <summary>True when the board has shown the unit gain the condition, and not lose it.</summary>
+    public bool Shows(ICharacter unit, Condition condition) => _shownConditions.Has(unit, condition);
+
+    /// <summary>The unit's bar has moved: its row follows at once.</summary>
+    /// <param name="falls">Show what the rules tie to 0 HP as well.</param>
+    public void HpShown(ICharacter unit, bool falls)
+    {
+        if (falls && _shownConditions.AtHp(unit, Board.Units.ShownHp(unit) ?? unit.Health?.CurrentHP ?? 0))
+        {
+            _conditionsDirty = true;
+            ShowBadges(unit);
+        }
+        Refresh();
+    }
 
     private void SyncShownConditions()
     {
         if (Session is not { } session) return;
-        foreach (var unit in session.Team1.Concat(session.Team2)) _shownConditions.Sync(unit);
+        foreach (var unit in session.Team1.Concat(session.Team2)) Track(unit);
     }
 }

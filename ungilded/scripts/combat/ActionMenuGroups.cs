@@ -49,8 +49,8 @@ internal static class ActionMenuGroups
 
     /// <summary>Actions that also get a row on the menu itself while they are listed, because the
     /// turn usually starts with them (standing up from prone, breaking a grab, cutting a strand, striking a hiding place, picking up a weapon, shaking a sleeping
-    /// ally awake, cleaning off filth that slows).</summary>
-    private static readonly HashSet<string> Pinned = new() { "stand", "escape", "cut-free", "strike-object", "pick-up", "interact-wake", "interact-clean-off" };
+    /// ally awake, cleaning off filth that slows, loading an empty crossbow).</summary>
+    private static readonly HashSet<string> Pinned = new() { "stand", "escape", "cut-free", "strike-object", "pick-up", "interact-wake", "interact-clean-off", "reload" };
 
     internal static ActionMenuGroup For(string id, BaseAction action, bool owned = false)
         => Groups.TryGetValue(id, out var group) ? group

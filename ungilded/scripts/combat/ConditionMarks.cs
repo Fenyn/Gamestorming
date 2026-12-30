@@ -44,6 +44,16 @@ public static class ConditionMarks
             ? new[] { new ConditionMarkView("brokenarmor", "Broken armor", 0, $"-{penalty} to AC until the armor is repaired. A rest repairs it.") }
             : Array.Empty<ConditionMarkView>();
 
+    /// <summary>The marks of a unit's gear in a fight: broken armor, and a held weapon without a shot.</summary>
+    public static ConditionMarkView[] Gear(ICharacter character)
+        => PF2e.Actions.ReloadAction.HeldNeedsLoading(character) && PF2e.Actions.ReloadAction.HeldLoader(character) is { } weapon
+            ? [.. BrokenArmor(character), new ConditionMarkView("unloaded", "Unloaded", 0, ReloadsLeft(weapon))]
+            : BrokenArmor(character);
+
+    /// <summary>"Crossbow: 1 Reload before the next shot."</summary>
+    internal static string ReloadsLeft(PF2e.Equipment.WeaponInstance weapon)
+        => $"{weapon.ItemName}: {weapon.Reload - weapon.ReloadProgress} {(weapon.Reload - weapon.ReloadProgress == 1 ? "Reload" : "Reloads")} before the next shot.";
+
     /// <summary>What an affliction's stage does and its next save; for the rest, the condition's rules.</summary>
     private static string Description(ConditionInstance instance)
         => AfflictionLabels.Of(instance) is { } affliction ? AfflictionLabels.Hover(affliction) : instance.Definition.Description ?? "";

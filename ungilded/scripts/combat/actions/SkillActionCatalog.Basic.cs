@@ -319,7 +319,9 @@ internal static partial class SkillActionCatalog
             Kind = TargetingKind.SelfArea,
             Mode = SkillExecutionMode.Self,
             Factory = () => new ReloadAction(),
-            NoTargetReason = _ => "No valid targets in range",
+            ShowWhen = ReloadAction.HeldNeedsLoading,
+            HoverFacts = actor => ReloadAction.HeldLoader(actor) is { } weapon ? ConditionMarks.ReloadsLeft(weapon) : "",
+            NoTargetReason = _ => "",
         },
     };
 

@@ -45,7 +45,7 @@ internal static class ActionBarStateBuilder
             Hp = inspect?.Hp ?? 0,
             MaxHp = inspect?.MaxHp ?? 0,
             Ac = inspect?.Ac ?? 0,
-            StrikeDisabledReason = DisabledReason(canStrike, actions, strikeCompelled ?? "No targets in reach"),
+            StrikeDisabledReason = DisabledReason(canStrike, actions, strikeCompelled ?? Unloaded(current) ?? "No targets in reach"),
             ShieldDisabledReason = canRaiseShield ? null : shieldCompelled ?? exec.GetRaiseShieldDisabledReason(current),
             DelayDisabledReason = DisabledReason(canDelay, actions, delayBlockedReason ?? ""),
             MoveRestriction = actions > 0 ? moveCompelled ?? exec.MoveRestriction(current) : null,
@@ -58,6 +58,10 @@ internal static class ActionBarStateBuilder
             SkillEntries = exec.GetSkillEntries(current),
         };
     }
+
+    /// <summary>"Crossbow is not loaded" while the weapon in the main hand has no shot.</summary>
+    private static string? Unloaded(ICharacter actor)
+        => PF2e.Utilities.WeaponAttackCalculator.ResolveWeapon(actor) is { IsLoaded: false } weapon ? $"{weapon.ItemName} is not loaded" : null;
 
     /// <summary>Common "no actions left" reason wins over the button-specific one; null when enabled.</summary>
     private static string? DisabledReason(bool can, int actionsRemaining, string specificReason)

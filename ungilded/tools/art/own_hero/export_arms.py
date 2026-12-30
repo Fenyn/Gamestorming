@@ -1,6 +1,6 @@
 """Pack the fight pictures of the player's own hero by stance, and the weapons as layers of their own (scripts/data/OwnHeroArms.cs).
 
-Reads design/player-creator/parts/cells/<outfit>_arms.pkl (parts/arms5.py) and weapons.json, and writes to assets/sprites/heroes/own/:
+Reads tools/art/player_creator/cells/<outfit>_arms.pkl (arms5.py) and weapons.json, and writes to assets/sprites/heroes/own/:
   arms_<outfit or armor>.png    the pieces of the body, arms_at.png the places of the head
   hold_<motion>_<drawing>.png, off_<drawing>.png   what the hands hold, a cell for each picture
   arms.json            which cells make up which picture, and the times of the clips Aldric does not have

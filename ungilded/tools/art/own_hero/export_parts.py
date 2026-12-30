@@ -1,6 +1,6 @@
 """Pack the parts of the player's own hero for the game (scripts/data/OwnHeroArt.cs).
 
-Reads design/player-creator/parts and writes assets/sprites/heroes/own/:
+Reads tools/art/player_creator and writes assets/sprites/heroes/own/:
   body_<outfit>.png   every picture without its head, two cells each: under the head, over the head
   head_at.png         three cells for each picture: head column, head column under headwear, head row
   body_<armor>.png    the same for each look of armor. The fight pictures in it are empty, they come from arms_<armor>.png
@@ -19,7 +19,7 @@ import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[3]
-PARTS = ROOT / "design/player-creator/parts"
+PARTS = ROOT / "tools/art/player_creator"
 OUT = ROOT / "assets/sprites/heroes/own"
 sys.path.insert(0, str(PARTS))
 import colours5 as colors  # noqa: E402

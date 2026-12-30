@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-SLOTS = json.loads((ROOT / "design/player-creator/parts/armor_slots.json").read_text())["slots"]
+SLOTS = json.loads((ROOT / "tools/art/player_creator/armor_slots.json").read_text())["slots"]
 
 # An armor is a look of export_parts.ARMORS, then the material that recolors it. An empty look shows the outfit.
 # The key is the id, or the shown name for one that OwnNames.cs renames.

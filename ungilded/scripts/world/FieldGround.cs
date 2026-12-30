@@ -70,6 +70,14 @@ public sealed partial class FieldGround
         return _layout.IsInBounds(tile.x, tile.y) && _layout.GetSurface(tile.x, tile.y) == PF2e.MapGen.SurfaceType.Stone;
     }
 
+    /// <summary>True on ground that feet or builders have made: earth, stone and boards.</summary>
+    public bool IsWay(Vector3 world)
+    {
+        if (_layout == null) return false;
+        var tile = Tile(world);
+        return _layout.IsInBounds(tile.x, tile.y) && _layout.GetSurface(tile.x, tile.y) is PF2e.MapGen.SurfaceType.Dirt or PF2e.MapGen.SurfaceType.Stone or PF2e.MapGen.SurfaceType.Wood;
+    }
+
     /// <summary>The layout tile under <paramref name="world"/>.</summary>
     private PF2eVec Tile(Vector3 world)
     {

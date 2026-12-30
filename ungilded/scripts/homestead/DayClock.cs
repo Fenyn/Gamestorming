@@ -5,6 +5,8 @@ namespace Ungilded.Homestead;
 /// <summary>The day and the minute. Days count from 1, minutes from midnight.</summary>
 public sealed class DayClock
 {
+    public static readonly string[] Weekdays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
     private readonly ClockData _data;
     private double _carried;
 
@@ -40,6 +42,9 @@ public sealed class DayClock
         if (DayOver) _carried = 0;
         return minutes - now;
     }
+
+    /// <summary>The day of the week, 0 for Monday, which is day 1.</summary>
+    public int Weekday => (Day - 1) % Weekdays.Length;
 
     public string DayText(int day) => $"{_data.Season} {day}";
 

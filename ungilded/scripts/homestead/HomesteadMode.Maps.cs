@@ -22,18 +22,10 @@ public partial class HomesteadMode
         Sites.Forget();
         if (_map == FarmMap) Plots.TakeOver(Field, Sites.Parts);
         else Plots.LetGo();
-        if (_map == CampMap) Settle();
-        if (_map == QuarryMap && !(SmithyStands && State.Roster.Heroes.Contains(Smith) && Field.HeroIds.All(hero => hero != Smith))) Field.Leave(SettlerPrefix + Smith, 0f);
+        if (_map == CampMap) Woods.Clear(State.Felled);
+        foreach (string hero in Rounds.Scheduled) Field.Leave(SettlerPrefix + hero, 0f);
+        Rounds.Arrive();
         Raise();
-    }
-
-    /// <summary>The camp's trunk and people as they are now. Someone who walks with the party is not by the fire too.</summary>
-    private void Settle()
-    {
-        Woods.Clear(State.Felled);
-        foreach (var hero in Field.HeroIds) Field.Leave(SettlerPrefix + hero, 0f);
-        foreach (string id in Latecomers.Where(id => !State.Roster.Heroes.Contains(id))) Field.Leave(SettlerPrefix + id, 0f);
-        if (SmithyStands) Field.Leave(SettlerPrefix + Smith, 0f);
     }
 
     private void ShowSpots() => _map?.Spots?.Show(State.Gathered, State.Clock.Day);
@@ -46,6 +38,7 @@ public partial class HomesteadMode
         Sites.Draw(State.Buildings);
         Pieces.Redraw();
         Hands.SetPlaces(AllPlaces);
+        Rounds.ChangeGround();
         if (_map != FarmMap) return;
         if (Sites.Covers(Bedroll.GlobalPosition)) Bedroll.GlobalPosition = CampBed.GlobalPosition;
         Bedroll.Visible = Sites.Beds.Length == 0;
@@ -70,9 +63,10 @@ public partial class HomesteadMode
         Hands.SetPlaces(AllPlaces);
     }
 
-    /// <summary>A new day: they get up on the farm, and every map is as the night left it.</summary>
+    /// <summary>A new day: they get up on the farm, and every map is as the night left it. Those who came back from a trip go their own ways again.</summary>
     private void Wake()
     {
+        if (Field.Followers.Count > 0) Field.PartWays();
         GoToFarm();
         if (!_bridged && BridgeStands)
         {
@@ -83,8 +77,6 @@ public partial class HomesteadMode
         ShowSpots();
         Stand(BedSpots);
     }
-
-    private bool SmithyStands => State.Buildings[SmithyProject].Stage > 0;
 
     private bool BridgeStands => State.Buildings[BridgeProject].Stage > 0;
 

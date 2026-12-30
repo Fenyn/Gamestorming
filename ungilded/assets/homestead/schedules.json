@@ -1,0 +1,498 @@
+{
+  "maps": {"camp": "h1_homestead", "farm": "f1_farm", "wood": "r1_riverside", "quarry": "q1_quarry", "lake": "f2_lake"},
+  "walkSpeed": 1.6,
+  "detour": 1.15,
+  "turnMinutes": 14,
+  "sickSpot": "sickbed",
+  "openings": {
+    "quarry_road": {"map": "wood", "spots": [["rockfall_1", "rockfall_2"], ["rockfall_3"]]},
+    "wood_path": {"map": "wood", "spots": [["brambles_1", "brambles_2", "brambles_3", "brambles_4"]]},
+    "lake_road": {"map": "farm", "squares": [[73, 17], [73, 18], [73, 19]]}
+  },
+  "roads": [
+    {"from": "camp", "at": [31.5, 32.6], "to": "farm", "in": [39.5, 0.6]},
+    {"from": "camp", "at": [62.5, 26.5], "to": "wood", "in": [0.5, 16.5], "needs": {"bridge": 1}},
+    {"from": "wood", "at": [34.5, 0.6], "to": "quarry", "in": [30.5, 28.6], "needs": {"quarry_road": 1}},
+    {"from": "farm", "at": [79.4, 18.5], "to": "lake", "in": [0.5, 8.5], "needs": {"lake_road": 1}},
+    {"from": "wood", "at": [23.5, 32.6], "to": "lake", "in": [15.5, 0.6], "needs": {"wood_path": 1}}
+  ],
+  "works": {
+    "hoe": {"clips": ["hoe"], "rest": 1.6},
+    "water": {"clips": ["water"], "rest": 2.2},
+    "axe": {"clips": ["axe"], "rest": 1.2},
+    "pickaxe": {"clips": ["pickaxe"], "rest": 1.3},
+    "swords": {"clips": ["attack"], "rest": 1.1},
+    "fish": {"clips": ["fish_cast", "fish_wait"], "rest": 0}
+  },
+  "spots": {
+    "tent": {"map": "camp", "at": [22.2, 16.4], "face": "s", "inside": true},
+    "bunk": {"map": "camp", "at": [26.5, 14.7], "face": "s", "needs": {"bunkhouse": 1}, "else": "tent", "inside": true},
+    "farmhouse_bed": {"map": "farm", "at": [49.5, 12.9], "face": "s", "needs": {"farmhouse": 1}, "else": "bunk", "inside": true},
+    "sickbed": {"map": "camp", "at": [28.9, 15.6], "face": "s w"},
+    "fire_aldric": {"map": "camp", "at": [26.6, 18.1], "face": "w"},
+    "fire_elara": {"map": "camp", "at": [24.7, 15.3], "face": "s"},
+    "fire_fenwick": {"map": "camp", "at": [22.4, 17.3], "face": "e se"},
+    "fire_tharr": {"map": "camp", "at": [26.2, 16.5], "face": "sw w"},
+    "fire_arkus": {"map": "camp", "at": [21.8, 19.2], "face": "e ne"},
+    "fire_josen": {"map": "camp", "at": [26.5, 19.4], "face": "nw w"},
+    "fire_spore": {"map": "camp", "at": [27.9, 17.0], "face": "w sw"},
+    "fire_cook": {"map": "camp", "at": [25.5, 17.2], "face": "w s"},
+    "cards_elara": {"map": "camp", "at": [27.9, 19.4], "face": "e"},
+    "cards_josen": {"map": "camp", "at": [29.4, 19.4], "face": "w"},
+    "alone_tharr": {"map": "camp", "at": [19.0, 20.8], "face": "s se"},
+    "alone_arkus": {"map": "camp", "at": [49.0, 21.0], "face": "e ne"},
+    "kitchen": {"map": "camp", "at": [40.8, 15.9], "face": "n s e", "needs": {"kitchen": 1}, "else": "fire_cook"},
+    "lunch_aldric": {"map": "camp", "at": [36.4, 16.8], "face": "e", "needs": {"kitchen": 1}, "else": "fire_aldric"},
+    "lunch_elara": {"map": "camp", "at": [38.0, 17.9], "face": "n ne", "needs": {"kitchen": 1}, "else": "fire_elara"},
+    "lunch_josen": {"map": "camp", "at": [39.9, 17.8], "face": "n nw", "needs": {"kitchen": 1}, "else": "fire_josen"},
+    "lunch_tharr": {"map": "camp", "at": [42.5, 17.1], "face": "w nw", "needs": {"kitchen": 1}, "else": "fire_tharr"},
+    "lunch_arkus": {"map": "camp", "at": [37.0, 18.6], "face": "ne", "needs": {"kitchen": 1}, "else": "fire_arkus"},
+    "lunch_spore": {"map": "camp", "at": [35.0, 17.8], "face": "e", "needs": {"kitchen": 1}, "else": "fire_spore"},
+    "tasting": {"map": "camp", "at": [39.5, 16.0], "face": "e", "needs": {"kitchen": 1}, "else": "fire_aldric"},
+    "trading_post": {"map": "camp", "at": [11.4, 24.3], "face": "s sw se", "needs": {"trading_post": 1}, "else": "goods"},
+    "goods": {"map": "camp", "at": [19.8, 19.3], "face": "s e"},
+    "west_road": {"map": "camp", "at": [5.0, 25.6], "face": "w s"},
+    "infirmary": {"map": "camp", "at": [16.6, 14.8], "face": "s se"},
+    "infirmary_yard": {"map": "camp", "at": [15.0, 16.6], "face": "s e w"},
+    "apothecary": {"map": "camp", "at": [15.4, 11.4], "face": "s se"},
+    "tea_spore": {"map": "camp", "at": [17.7, 12.3], "face": "e"},
+    "tea_guest": {"map": "camp", "at": [19.1, 12.3], "face": "w"},
+    "shade": {"map": "camp", "at": [17.4, 23.0], "face": "s e"},
+    "wood_stack": {"map": "camp", "at": [43.6, 22.6], "face": "w s"},
+    "chopping_block": {"map": "camp", "at": [40.9, 23.4], "face": "n"},
+    "birches": {"map": "camp", "at": [47.8, 12.6], "face": "n e"},
+    "west_trees": {"map": "camp", "at": [12.6, 7.0], "face": "n w"},
+    "camp_berries": {"map": "camp", "at": [45.6, 15.2], "face": "n e"},
+    "nap_cart": {"map": "camp", "at": [20.0, 17.9], "face": "s"},
+    "nap_logs": {"map": "camp", "at": [44.0, 24.2], "face": "s w"},
+    "yard_swords": {"map": "camp", "at": [30.4, 21.6], "face": "e"},
+    "stream_fish": {"map": "camp", "at": [51.8, 20.2], "face": "e"},
+    "stream_race_elara": {"map": "camp", "at": [51.6, 22.0], "face": "w e"},
+    "stream_race_a": {"map": "camp", "at": [49.9, 20.8], "face": "e"},
+    "stream_race_b": {"map": "camp", "at": [49.6, 22.0], "face": "e"},
+    "stream_race_c": {"map": "camp", "at": [49.9, 23.2], "face": "e"},
+    "stream_race_d": {"map": "camp", "at": [48.5, 21.4], "face": "e"},
+    "stream_race_e": {"map": "camp", "at": [48.4, 22.7], "face": "e"},
+    "stream_race_back": {"map": "camp", "at": [46.4, 22.1], "face": "e"},
+    "fence": {"map": "farm", "at": [30.4, 17.5], "face": "n"},
+    "fence_talk": {"map": "farm", "at": [32.0, 17.6], "face": "w"},
+    "farm_edge": {"map": "farm", "at": [28.2, 21.6], "face": "s"},
+    "porch": {"map": "farm", "at": [51.3, 14.0], "face": "s sw"},
+    "farmhouse": {"map": "farm", "at": [49.5, 12.9], "face": "s", "needs": {"farmhouse": 1}, "else": "farmyard", "inside": true},
+    "farmyard": {"map": "farm", "at": [46.4, 16.2], "face": "s e w"},
+    "porch_tea_tharr": {"map": "farm", "at": [51.0, 15.4], "face": "e"},
+    "porch_tea_guest": {"map": "farm", "at": [52.4, 15.4], "face": "w"},
+    "porch_talk": {"map": "farm", "at": [49.6, 15.4], "face": "e s"},
+    "chop": {"map": "wood", "at": [20.4, 10.6], "face": "n", "else": "chopping_block"},
+    "wood_plants": {"map": "wood", "at": [10.0, 25.2], "face": "s e", "else": "birches"},
+    "wood_deep": {"map": "wood", "at": [18.4, 22.8], "face": "e s", "else": "west_trees"},
+    "rotten_log": {"map": "wood", "at": [16.8, 10.9], "face": "n", "else": "west_trees"},
+    "berries": {"map": "wood", "at": [17.0, 25.6], "face": "s w", "else": "camp_berries"},
+    "river": {"map": "wood", "at": [24.2, 21.4], "face": "e", "else": "alone_arkus"},
+    "smithy": {"map": "quarry", "at": [30.5, 15.5], "face": "ne n", "needs": {"smithy": 1}, "else": "wood_stack"},
+    "quarry_face": {"map": "quarry", "at": [37.0, 16.5], "face": "e", "else": "chop"},
+    "quarry_sing": {"map": "quarry", "at": [9.0, 14.6], "face": "s sw", "else": "alone_arkus"},
+    "dock": {"map": "lake", "at": [19.7, 15.6], "face": "e", "else": "stream_fish"},
+    "race_elara": {"map": "lake", "at": [12.5, 17.5], "face": "w e", "else": "stream_race_elara"},
+    "race_a": {"map": "lake", "at": [10.7, 17.1], "face": "e", "else": "stream_race_a"},
+    "race_b": {"map": "lake", "at": [10.4, 18.4], "face": "e", "else": "stream_race_b"},
+    "race_c": {"map": "lake", "at": [10.7, 19.6], "face": "e", "else": "stream_race_c"},
+    "race_d": {"map": "lake", "at": [9.2, 17.7], "face": "e", "else": "stream_race_d"},
+    "race_e": {"map": "lake", "at": [9.1, 19.1], "face": "e", "else": "stream_race_e"},
+    "race_back": {"map": "lake", "at": [7.0, 18.5], "face": "e", "else": "stream_race_back"},
+    "lake_shore": {"map": "lake", "at": [12.5, 13.4], "face": "e se", "else": "stream_race_b"},
+    "lake_frogs": {"map": "lake", "at": [11.9, 21.6], "face": "e s", "else": "stream_race_c"},
+    "lake_plants": {"map": "lake", "at": [11.9, 24.0], "face": "s e", "else": "birches"},
+    "lake_dusk": {"map": "lake", "at": [11.4, 11.2], "face": "e", "else": "stream_race_a"},
+    "by_smithy": {"map": "quarry", "at": [32.8, 15.8], "face": "w", "needs": {"smithy": 1}, "else": "by_wood_stack"},
+    "by_wood_stack": {"map": "camp", "at": [42.0, 23.0], "face": "e"},
+    "by_post": {"map": "camp", "at": [13.0, 25.0], "face": "w nw", "needs": {"trading_post": 1}, "else": "by_goods"},
+    "by_goods": {"map": "camp", "at": [18.2, 19.9], "face": "e"},
+    "by_kitchen": {"map": "camp", "at": [42.4, 16.3], "face": "w", "needs": {"kitchen": 1}, "else": "fire_josen"},
+    "yard_a": {"map": "camp", "at": [33.4, 17.2], "face": "s w"},
+    "yard_b": {"map": "camp", "at": [29.6, 24.0], "face": "n e"}
+  },
+  "heroes": {
+    "player": {
+      "daily": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "06:40", "spot": "fire_aldric"},
+        {"at": "07:20", "spot": "fence"},
+        {"at": "09:40", "spot": "farm_edge", "does": "hoe"},
+        {"at": "12:10", "spot": "lunch_aldric"},
+        {"at": "13:15", "spot": "chop", "does": "axe"},
+        {"at": "16:50", "spot": "fence"},
+        {"at": "18:30", "spot": "fire_aldric"},
+        {"at": "21:40", "spot": "bunk"}
+      ],
+      "wed": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "06:40", "spot": "fire_aldric"},
+        {"at": "07:20", "spot": "fence"},
+        {"at": "09:30", "spot": "yard_swords", "does": "swords"},
+        {"at": "12:10", "spot": "lunch_aldric"},
+        {"at": "13:10", "spot": "fence"},
+        {"at": "16:00", "spot": "tea_guest"},
+        {"at": "17:10", "spot": "fence"},
+        {"at": "18:30", "spot": "fire_aldric"},
+        {"at": "21:40", "spot": "bunk"}
+      ],
+      "fri": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "06:40", "spot": "fire_aldric"},
+        {"at": "07:20", "spot": "fence"},
+        {"at": "09:40", "spot": "farm_edge", "does": "hoe"},
+        {"at": "12:10", "spot": "lunch_aldric"},
+        {"at": "13:15", "spot": "chop", "does": "axe"},
+        {"at": "16:50", "spot": "fence"},
+        {"at": "18:30", "spot": "fire_aldric"},
+        {"at": "23:10", "spot": "bunk"}
+      ],
+      "sat": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "06:40", "spot": "fire_aldric"},
+        {"at": "07:20", "spot": "fence"},
+        {"at": "09:40", "spot": "farm_edge", "does": "hoe"},
+        {"at": "11:40", "spot": "lunch_aldric"},
+        {"at": "13:50", "spot": "race_a"},
+        {"at": "17:20", "spot": "fence"},
+        {"at": "18:30", "spot": "fire_aldric"},
+        {"at": "21:40", "spot": "bunk"}
+      ],
+      "sun": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "08:45", "spot": "fire_aldric"},
+        {"at": "11:00", "spot": "dock", "does": "fish"},
+        {"at": "16:50", "spot": "fence"},
+        {"at": "18:30", "spot": "fire_aldric"},
+        {"at": "21:40", "spot": "bunk"}
+      ]
+    },
+    "elara": {
+      "daily": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "08:10", "spot": "fire_elara"},
+        {"at": "09:00", "spot": "trading_post"},
+        {"at": "12:40", "spot": "lunch_elara"},
+        {"at": "13:30", "spot": "trading_post"},
+        {"at": "18:00", "spot": "lake_shore"},
+        {"at": "19:20", "spot": "fire_elara"},
+        {"at": "23:00", "spot": "bunk"}
+      ],
+      "wed": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "07:30", "spot": "fire_elara"},
+        {"at": "09:00", "spot": "lake_frogs"},
+        {"at": "12:00", "spot": "trading_post"},
+        {"at": "12:40", "spot": "lunch_elara"},
+        {"at": "13:30", "spot": "trading_post"},
+        {"at": "17:10", "spot": "fence_talk"},
+        {"at": "19:00", "spot": "fire_elara"},
+        {"at": "23:00", "spot": "bunk"}
+      ],
+      "fri": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "08:10", "spot": "fire_elara"},
+        {"at": "09:00", "spot": "trading_post"},
+        {"at": "12:40", "spot": "lunch_elara"},
+        {"at": "13:30", "spot": "trading_post"},
+        {"at": "18:00", "spot": "lake_shore"},
+        {"at": "19:20", "spot": "fire_elara"},
+        {"at": "20:00", "spot": "cards_elara"},
+        {"at": "23:30", "spot": "bunk"}
+      ],
+      "sat": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "08:10", "spot": "fire_elara"},
+        {"at": "09:00", "spot": "trading_post"},
+        {"at": "11:00", "spot": "race_elara"},
+        {"at": "19:20", "spot": "fire_elara"},
+        {"at": "23:00", "spot": "bunk"}
+      ],
+      "sun": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "10:00", "spot": "fire_elara"},
+        {"at": "11:40", "spot": "lunch_elara"},
+        {"at": "13:00", "spot": "west_road"},
+        {"at": "14:30", "spot": "trading_post"},
+        {"at": "17:00", "spot": "fence_talk"},
+        {"at": "19:00", "spot": "fire_elara"},
+        {"at": "23:00", "spot": "bunk"}
+      ]
+    },
+    "fenwick": {
+      "daily": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "06:50", "spot": "wood_plants"},
+        {"at": "09:20", "spot": "kitchen"},
+        {"at": "14:20", "spot": "nap_cart"},
+        {"at": "16:30", "spot": "kitchen"},
+        {"at": "19:05", "spot": "fire_fenwick"},
+        {"at": "22:40", "spot": "bunk"}
+      ],
+      "tue": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "07:00", "spot": "lake_plants"},
+        {"at": "09:40", "spot": "kitchen"},
+        {"at": "14:20", "spot": "nap_logs"},
+        {"at": "16:00", "spot": "tea_guest"},
+        {"at": "17:00", "spot": "kitchen"},
+        {"at": "19:05", "spot": "fire_fenwick"},
+        {"at": "22:40", "spot": "bunk"}
+      ],
+      "fri": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "06:50", "spot": "wood_plants"},
+        {"at": "09:20", "spot": "kitchen"},
+        {"at": "14:20", "spot": "nap_cart"},
+        {"at": "16:30", "spot": "kitchen"},
+        {"at": "19:05", "spot": "fire_fenwick"},
+        {"at": "23:20", "spot": "bunk"}
+      ],
+      "sat": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "06:50", "spot": "wood_plants"},
+        {"at": "09:20", "spot": "kitchen"},
+        {"at": "14:00", "spot": "race_c"},
+        {"at": "17:35", "spot": "kitchen"},
+        {"at": "19:05", "spot": "fire_fenwick"},
+        {"at": "22:40", "spot": "bunk"}
+      ],
+      "sun": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "07:20", "spot": "wood_plants"},
+        {"at": "12:10", "spot": "kitchen"},
+        {"at": "14:30", "spot": "shade"},
+        {"at": "16:30", "spot": "kitchen"},
+        {"at": "19:05", "spot": "fire_fenwick"},
+        {"at": "22:40", "spot": "bunk"}
+      ]
+    },
+    "tharr": {
+      "daily": [
+        {"at": "06:00", "spot": "farmhouse_bed"},
+        {"at": "06:05", "spot": "porch"},
+        {"at": "08:30", "spot": "farmhouse"},
+        {"at": "10:30", "spot": "farmyard"},
+        {"at": "12:00", "spot": "lunch_tharr"},
+        {"at": "13:30", "spot": "porch"},
+        {"at": "14:40", "spot": "farmhouse"},
+        {"at": "16:00", "spot": "farmyard"},
+        {"at": "18:20", "spot": "fire_tharr"},
+        {"at": "20:00", "spot": "alone_tharr"},
+        {"at": "22:00", "spot": "farmhouse_bed"}
+      ],
+      "mon": [
+        {"at": "06:00", "spot": "farmhouse_bed"},
+        {"at": "06:05", "spot": "porch"},
+        {"at": "08:30", "spot": "farmhouse"},
+        {"at": "10:30", "spot": "farmyard"},
+        {"at": "12:00", "spot": "lunch_tharr"},
+        {"at": "13:30", "spot": "porch"},
+        {"at": "14:40", "spot": "farmhouse"},
+        {"at": "16:00", "spot": "tea_guest"},
+        {"at": "18:20", "spot": "fire_tharr"},
+        {"at": "20:00", "spot": "alone_tharr"},
+        {"at": "22:00", "spot": "farmhouse_bed"}
+      ],
+      "fri": [
+        {"at": "06:00", "spot": "farmhouse_bed"},
+        {"at": "06:05", "spot": "porch"},
+        {"at": "08:30", "spot": "farmhouse"},
+        {"at": "10:30", "spot": "farmyard"},
+        {"at": "12:00", "spot": "lunch_tharr"},
+        {"at": "13:30", "spot": "porch"},
+        {"at": "14:40", "spot": "farmhouse"},
+        {"at": "16:00", "spot": "farmyard"},
+        {"at": "18:20", "spot": "fire_tharr"},
+        {"at": "22:55", "spot": "farmhouse_bed"}
+      ],
+      "sat": [
+        {"at": "06:00", "spot": "farmhouse_bed"},
+        {"at": "06:05", "spot": "porch"},
+        {"at": "08:30", "spot": "farmhouse"},
+        {"at": "10:30", "spot": "farmyard"},
+        {"at": "11:50", "spot": "lunch_tharr"},
+        {"at": "13:55", "spot": "race_b"},
+        {"at": "17:40", "spot": "porch"},
+        {"at": "18:20", "spot": "fire_tharr"},
+        {"at": "20:00", "spot": "alone_tharr"},
+        {"at": "22:00", "spot": "farmhouse_bed"}
+      ],
+      "sun": [
+        {"at": "06:00", "spot": "farmhouse_bed"},
+        {"at": "06:20", "spot": "porch"},
+        {"at": "11:15", "spot": "farmyard"},
+        {"at": "12:15", "spot": "lunch_tharr"},
+        {"at": "13:40", "spot": "porch"},
+        {"at": "15:00", "spot": "porch_tea_tharr"},
+        {"at": "16:30", "spot": "farmyard"},
+        {"at": "18:20", "spot": "fire_tharr"},
+        {"at": "20:00", "spot": "alone_tharr"},
+        {"at": "22:00", "spot": "farmhouse_bed"}
+      ]
+    },
+    "arkus": {
+      "daily": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "07:10", "spot": "fire_arkus"},
+        {"at": "08:40", "spot": "smithy"},
+        {"at": "12:35", "spot": "alone_arkus"},
+        {"at": "14:10", "spot": "smithy"},
+        {"at": "18:50", "spot": "fire_arkus"},
+        {"at": "19:40", "spot": "wood_stack"},
+        {"at": "23:10", "spot": "bunk"}
+      ],
+      "thu": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "07:10", "spot": "fire_arkus"},
+        {"at": "08:40", "spot": "smithy"},
+        {"at": "12:35", "spot": "alone_arkus"},
+        {"at": "16:00", "spot": "tea_guest"},
+        {"at": "17:20", "spot": "wood_stack"},
+        {"at": "18:50", "spot": "fire_arkus"},
+        {"at": "21:00", "spot": "quarry_sing"},
+        {"at": "23:55", "spot": "bunk"}
+      ],
+      "fri": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "07:10", "spot": "fire_arkus"},
+        {"at": "08:40", "spot": "smithy"},
+        {"at": "12:35", "spot": "alone_arkus"},
+        {"at": "14:10", "spot": "smithy"},
+        {"at": "18:50", "spot": "fire_arkus"},
+        {"at": "23:05", "spot": "bunk"}
+      ],
+      "sat": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "07:10", "spot": "fire_arkus"},
+        {"at": "08:40", "spot": "smithy"},
+        {"at": "14:10", "spot": "race_back"},
+        {"at": "18:50", "spot": "fire_arkus"},
+        {"at": "21:00", "spot": "quarry_sing"},
+        {"at": "23:55", "spot": "bunk"}
+      ],
+      "sun": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "09:00", "spot": "fire_arkus"},
+        {"at": "11:10", "spot": "river"},
+        {"at": "14:50", "spot": "wood_deep"},
+        {"at": "18:50", "spot": "fire_arkus"},
+        {"at": "19:40", "spot": "alone_arkus"},
+        {"at": "23:10", "spot": "bunk"}
+      ]
+    },
+    "josen": {
+      "daily": [
+        {"at": "06:00", "spot": "infirmary_yard"},
+        {"at": "08:30", "spot": "infirmary"},
+        {"at": "12:30", "spot": "lunch_josen"},
+        {"at": "13:40", "spot": "by_post"},
+        {"at": "15:00", "spot": "infirmary"},
+        {"at": "18:40", "spot": "fire_josen"},
+        {"at": "22:20", "spot": "bunk"}
+      ],
+      "fri": [
+        {"at": "06:00", "spot": "infirmary_yard"},
+        {"at": "08:30", "spot": "infirmary"},
+        {"at": "12:30", "spot": "lunch_josen"},
+        {"at": "13:40", "spot": "porch_talk"},
+        {"at": "14:40", "spot": "by_post"},
+        {"at": "16:00", "spot": "tea_guest"},
+        {"at": "17:15", "spot": "infirmary"},
+        {"at": "18:40", "spot": "fire_josen"},
+        {"at": "20:05", "spot": "cards_josen"},
+        {"at": "23:25", "spot": "bunk"}
+      ],
+      "sat": [
+        {"at": "06:00", "spot": "infirmary_yard"},
+        {"at": "08:30", "spot": "infirmary"},
+        {"at": "12:10", "spot": "lunch_josen"},
+        {"at": "14:05", "spot": "race_d"},
+        {"at": "17:40", "spot": "infirmary"},
+        {"at": "18:40", "spot": "fire_josen"},
+        {"at": "22:20", "spot": "bunk"}
+      ],
+      "sun": [
+        {"at": "06:00", "spot": "infirmary_yard"},
+        {"at": "09:30", "spot": "berries"},
+        {"at": "12:15", "spot": "lunch_josen"},
+        {"at": "13:10", "spot": "by_kitchen"},
+        {"at": "15:00", "spot": "porch_tea_guest"},
+        {"at": "16:40", "spot": "infirmary"},
+        {"at": "18:40", "spot": "fire_josen"},
+        {"at": "22:20", "spot": "bunk"}
+      ]
+    },
+    "spore": {
+      "daily": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "06:50", "spot": "rotten_log"},
+        {"at": "09:40", "spot": "apothecary"},
+        {"at": "12:30", "spot": "shade"},
+        {"at": "14:00", "spot": "apothecary"},
+        {"at": "15:55", "spot": "tea_spore"},
+        {"at": "18:15", "spot": "fire_spore"},
+        {"at": "20:30", "spot": "lake_dusk"},
+        {"at": "22:40", "spot": "bunk"}
+      ],
+      "fri": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "06:50", "spot": "rotten_log"},
+        {"at": "09:40", "spot": "apothecary"},
+        {"at": "12:30", "spot": "shade"},
+        {"at": "14:00", "spot": "apothecary"},
+        {"at": "15:55", "spot": "tea_spore"},
+        {"at": "18:15", "spot": "fire_spore"},
+        {"at": "23:00", "spot": "bunk"}
+      ],
+      "sat": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "06:50", "spot": "rotten_log"},
+        {"at": "09:40", "spot": "apothecary"},
+        {"at": "12:10", "spot": "shade"},
+        {"at": "14:00", "spot": "race_e"},
+        {"at": "17:30", "spot": "apothecary"},
+        {"at": "18:15", "spot": "fire_spore"},
+        {"at": "20:30", "spot": "lake_dusk"},
+        {"at": "22:40", "spot": "bunk"}
+      ],
+      "sun": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "07:20", "spot": "rotten_log"},
+        {"at": "14:50", "spot": "apothecary"},
+        {"at": "15:55", "spot": "tea_spore"},
+        {"at": "18:15", "spot": "fire_spore"},
+        {"at": "20:30", "spot": "lake_dusk"},
+        {"at": "22:40", "spot": "bunk"}
+      ]
+    },
+    "anyone": {
+      "daily": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "07:50", "spot": "yard_a"},
+        {"at": "10:00", "spot": "birches"},
+        {"at": "12:20", "spot": "yard_b"},
+        {"at": "14:10", "spot": "wood_stack"},
+        {"at": "17:00", "spot": "yard_a"},
+        {"at": "18:45", "spot": "yard_b"},
+        {"at": "22:30", "spot": "bunk"}
+      ],
+      "sat": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "08:20", "spot": "yard_a"},
+        {"at": "12:00", "spot": "yard_b"},
+        {"at": "14:05", "spot": "race_d"},
+        {"at": "18:45", "spot": "yard_b"},
+        {"at": "22:30", "spot": "bunk"}
+      ],
+      "sun": [
+        {"at": "06:00", "spot": "bunk"},
+        {"at": "09:30", "spot": "yard_a"},
+        {"at": "12:30", "spot": "birches"},
+        {"at": "16:00", "spot": "yard_b"},
+        {"at": "22:30", "spot": "bunk"}
+      ]
+    }
+  }
+}

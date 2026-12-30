@@ -74,7 +74,7 @@ Places = Array[Transform3D]([Transform3D(1.5035, 0, 0.5472, 0, 1.6, 0, -0.5472, 
 [sub_resource type="Resource" id="s8"]
 script = ExtResource("r1")
 Mesh = ExtResource("r14")
-Places = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 0, 5.25)])
+Places = Array[Transform3D]([Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 14.3)])
 
 [sub_resource type="Resource" id="s9"]
 script = ExtResource("r1")
@@ -174,6 +174,7 @@ script = ExtResource("r3")
 Id = "look"
 Name = "Long pole"
 Kind = 0
+Model = "long_pole"
 Place = Vector3(6.4, 0, 5.7)
 MirroredPlace = Vector3(6.4, 0, 5.7)
 Line = "To pull people out. The end's been gripped a lot."
@@ -212,5 +213,5 @@ script = ExtResource("r0")
 Pieces = Array[ExtResource("r1")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22")])
 Lamps = Array[ExtResource("r2")]([SubResource("s23")])
 Finds = Array[ExtResource("r3")]([SubResource("s24"), SubResource("s25"), SubResource("s28")])
-Bare = Array[Vector2i]([Vector2i(1, 12), Vector2i(2, 3), Vector2i(3, 10), Vector2i(4, 3), Vector2i(4, 4), Vector2i(4, 5), Vector2i(4, 6), Vector2i(5, 3), Vector2i(5, 4), Vector2i(5, 5), Vector2i(5, 6), Vector2i(5, 9), Vector2i(6, 3), Vector2i(6, 4), Vector2i(6, 5), Vector2i(6, 6), Vector2i(6, 8), Vector2i(6, 9), Vector2i(7, 3), Vector2i(7, 4), Vector2i(7, 5), Vector2i(7, 6), Vector2i(7, 8), Vector2i(7, 9), Vector2i(7, 11), Vector2i(8, 5), Vector2i(8, 8), Vector2i(8, 9), Vector2i(9, 9), Vector2i(13, 4), Vector2i(13, 5), Vector2i(14, 4), Vector2i(14, 5), Vector2i(14, 9), Vector2i(21, 4), Vector2i(22, 2)])
+Bare = Array[Vector2i]([Vector2i(1, 12), Vector2i(2, 3), Vector2i(2, 12), Vector2i(2, 13), Vector2i(2, 14), Vector2i(2, 15), Vector2i(3, 10), Vector2i(3, 12), Vector2i(3, 13), Vector2i(3, 14), Vector2i(3, 15), Vector2i(4, 4), Vector2i(4, 5), Vector2i(4, 12), Vector2i(4, 13), Vector2i(4, 14), Vector2i(4, 15), Vector2i(5, 9), Vector2i(5, 12), Vector2i(5, 13), Vector2i(5, 14), Vector2i(5, 15), Vector2i(6, 8), Vector2i(6, 9), Vector2i(7, 3), Vector2i(7, 8), Vector2i(7, 9), Vector2i(7, 11), Vector2i(8, 5), Vector2i(8, 8), Vector2i(8, 9), Vector2i(9, 9), Vector2i(13, 4), Vector2i(13, 5), Vector2i(14, 4), Vector2i(14, 5), Vector2i(14, 9), Vector2i(21, 4), Vector2i(22, 2)])
 Own = Array[Vector2i]([])

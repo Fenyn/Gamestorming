@@ -126,7 +126,7 @@ Places = Array[Transform3D]([Transform3D(1.0392, 0, 0.6, 0, 1.2, 0, -0.6, 0, 1.0
 script = ExtResource("r1")
 Mesh = ExtResource("r20")
 Find = "rubble"
-Places = Array[Transform3D]([Transform3D(0.8248, 0, 0.2056, 0, 0.85, 0, -0.2056, 0, 0.8248, 12.35, -0.1, 11.5)])
+Places = Array[Transform3D]([Transform3D(0.8248, 0, 0.2056, 0, 0.85, 0, -0.2056, 0, 0.8248, 12.35, -0.1, 11.45)])
 
 [sub_resource type="Resource" id="s18"]
 script = ExtResource("r1")
@@ -139,7 +139,7 @@ script = ExtResource("r1")
 Mesh = ExtResource("r21")
 Find = "rubble"
 After = true
-Places = Array[Transform3D]([Transform3D(0.8248, 0, 0.2056, 0, 0.85, 0, -0.2056, 0, 0.8248, 12.35, 0, 11.5)])
+Places = Array[Transform3D]([Transform3D(0.8248, 0, 0.2056, 0, 0.85, 0, -0.2056, 0, 0.8248, 12.35, 0, 11.45)])
 
 [sub_resource type="Resource" id="s20"]
 script = ExtResource("r1")
@@ -231,6 +231,7 @@ script = ExtResource("r3")
 Id = "look"
 Name = "Half a painting"
 Kind = 0
+Model = "mural"
 Place = Vector3(3.2, 0, 2.8)
 MirroredPlace = Vector3(3.2, 0, 2.8)
 Line = "The king has no face. They never got that far."
@@ -269,5 +270,5 @@ script = ExtResource("r0")
 Pieces = Array[ExtResource("r1")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("s23"), SubResource("s24"), SubResource("s25"), SubResource("s26"), SubResource("s27"), SubResource("s28"), SubResource("s29"), SubResource("s30")])
 Lamps = Array[ExtResource("r2")]([SubResource("s31"), SubResource("s32"), SubResource("s33")])
 Finds = Array[ExtResource("r3")]([SubResource("s34"), SubResource("s35"), SubResource("s38")])
-Bare = Array[Vector2i]([Vector2i(1, 2), Vector2i(1, 5), Vector2i(2, 2), Vector2i(2, 3), Vector2i(3, 2), Vector2i(4, 1), Vector2i(4, 2), Vector2i(5, 1), Vector2i(5, 2), Vector2i(6, 1), Vector2i(6, 2), Vector2i(6, 3), Vector2i(7, 2), Vector2i(8, 1), Vector2i(8, 2), Vector2i(9, 1), Vector2i(9, 2), Vector2i(10, 8), Vector2i(10, 9), Vector2i(10, 10), Vector2i(11, 4), Vector2i(11, 8), Vector2i(11, 9), Vector2i(11, 10), Vector2i(12, 7), Vector2i(12, 8), Vector2i(12, 9), Vector2i(12, 10), Vector2i(12, 11), Vector2i(13, 9), Vector2i(13, 10), Vector2i(13, 11), Vector2i(14, 7), Vector2i(14, 9), Vector2i(14, 10), Vector2i(14, 11), Vector2i(15, 9), Vector2i(15, 10), Vector2i(15, 11), Vector2i(16, 9), Vector2i(16, 10), Vector2i(18, 7), Vector2i(18, 9), Vector2i(19, 8), Vector2i(23, 3), Vector2i(23, 4), Vector2i(23, 5), Vector2i(24, 3), Vector2i(24, 4), Vector2i(24, 5), Vector2i(24, 12), Vector2i(25, 3), Vector2i(25, 4), Vector2i(25, 5), Vector2i(25, 13), Vector2i(26, 4), Vector2i(26, 6), Vector2i(26, 7), Vector2i(28, 10)])
+Bare = Array[Vector2i]([Vector2i(1, 2), Vector2i(1, 5), Vector2i(2, 2), Vector2i(2, 3), Vector2i(3, 2), Vector2i(4, 1), Vector2i(4, 2), Vector2i(5, 1), Vector2i(5, 2), Vector2i(6, 1), Vector2i(6, 2), Vector2i(6, 3), Vector2i(7, 2), Vector2i(8, 1), Vector2i(8, 2), Vector2i(9, 1), Vector2i(9, 2), Vector2i(10, 9), Vector2i(10, 10), Vector2i(11, 4), Vector2i(11, 8), Vector2i(11, 9), Vector2i(11, 10), Vector2i(12, 7), Vector2i(12, 8), Vector2i(12, 9), Vector2i(12, 11), Vector2i(13, 9), Vector2i(13, 10), Vector2i(13, 11), Vector2i(14, 10), Vector2i(14, 11), Vector2i(15, 10), Vector2i(15, 11), Vector2i(16, 9), Vector2i(16, 10), Vector2i(18, 7), Vector2i(18, 9), Vector2i(19, 8), Vector2i(23, 3), Vector2i(23, 4), Vector2i(23, 5), Vector2i(24, 3), Vector2i(24, 4), Vector2i(24, 5), Vector2i(24, 12), Vector2i(25, 3), Vector2i(25, 4), Vector2i(25, 5), Vector2i(25, 13), Vector2i(26, 4), Vector2i(26, 6), Vector2i(26, 7), Vector2i(28, 10)])
 Own = Array[Vector2i]([Vector2i(6, 2)])

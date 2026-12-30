@@ -1,8 +1,8 @@
 """Marks squares of a room as blocked in Pf2e.Core, for scenery that stands on them:  python shut.py <room> x,y [x,y...]
-H on plain ground, D on dirt, X on water. Nothing else can be blocked. Row 0 is the far side."""
+H on plain ground, D on dirt, X on water, h on planks. Nothing else can be blocked. Row 0 is the far side."""
 import glob, re, sys
 import catalog
-BLOCKED = {".": "H", ":": "D", "~": "X", "w": "X"}
+BLOCKED = {".": "H", ",": "H", '"': "H", ":": "D", "~": "X", "w": "X", "p": "h"}
 
 
 def shut(key, squares):
@@ -13,7 +13,7 @@ def shut(key, squares):
         rows = re.findall(r'"((?:[^"\\]|\\.)*)"', block); plain = [r.replace('\\"', '"') for r in rows]; new = [list(r) for r in plain]
         for x, y in squares:
             i = len(rows) - 1 - y; c = new[i][x]
-            if c in "HXD": continue
+            if c in "hHXD": continue
             if c not in BLOCKED: raise SystemExit(f"{key} {x},{y} is '{c}'")
             new[i][x] = BLOCKED[c]
         # Two rows can read the same, so each is put back at its own place.

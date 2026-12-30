@@ -26,7 +26,7 @@ dress("oasis",
 
 dress("canyon_pass",
       # The caravan, as the bandits left it.
-      p("r/outer_cart", 7.0, 8.85, 8, 0.72), p("broken_axle", 9.0, 9.7, 30, solid=False), p("w/cart_wheel", 8.9, 8.2, 20, 1.2, 0.04, tip=86), p("bale_open", 5.2, 10.4, 25), many("bale", [(8.6, 10.6, 60, 0.93), (4.9, 9.3, 100, 0.93)]), p("w/basket_a", 6.0, 10.7, 0, 1.3), many("urn_smashed", [(9.7, 10.4, 20, 0.8), (4.6, 8.4, 0, 0.8)]),
+      p("r/outer_cart", 7.0, 8.85, 8, 0.72), p("broken_axle", 9.0, 9.7, 30), p("w/cart_wheel", 9.0, 8.05, 20, 1.2, 0.04, tip=86), p("bale_open", 5.2, 10.4, 25), many("bale", [(8.6, 10.6, 60, 0.93), (4.9, 9.3, 100, 0.93)]), p("w/basket_a", 6.0, 10.7, 0, 1.3), many("urn_smashed", [(9.7, 10.4, 20, 0.8), (4.6, 8.4, 0, 0.8)]),
       p("w/sack_b", 6.6, 10.35, 20, 0.95, find="cart"), p("s/scrap_rag", 6.7, 10.4, 0, 1.6, 0.01, find="cart", after=True), many("s/scrap_rag", [(7.7, 7.4, 0, 1.6, 0.01), (10.2, 9.0, 60, 1.5, 0.01), (3.9, 9.8, 100, 1.5, 0.01)]),
       # The rocks that did it.
       many("r/rooms_desert_rock_b", [(9.6, 7.4, 20, 0.8), (5.3, 7.3, 100, 0.75), (11.3, 9.8, 60, 0.8), (13.4, 9.4, 140, 0.75), (8.0, 6.6, 0, 0.7)]), many("r/rooms_desert_stone_a", [(8.5, 7.3), (6.2, 7.2, 60), (10.4, 8.0, 100), (12.0, 10.6, 80), (14.6, 9.0, 0)]),
@@ -43,7 +43,7 @@ dress("caravan_stop",
       # The cart that was half loaded.
       many("bale", [(19.2, 7.4, 20, 0.93), (18.6, 5.3, 80, 0.93), (21.7, 6.8, 95, 0.93), (22.3, 5.6, 10, 0.93)]), p("bale_open", 19.8, 8.5, 160, 0.9), p("w/rope_coil", 21.0, 7.6, 0, 1.1), p("w/basket_a", 18.4, 6.7, 0, 1.3),
       # A trader's box behind the stall.
-      p("w/strongbox", 13.6, 5.6, 0, 0.86, find="till"), p("w/strongbox_open", 13.6, 5.6, 0, 0.86, find="till", after=True), p("cloth_rolls", 10.5, 4.6, 10, 0.86), p("w/bowl_set", 14.3, 6.3, 0, 1.3), p("t/jug", 11.8, 6.4, 0, 1.4), p("salt_heap", 5.6, 8.2, 20, 0.8), p("mail_bag", 16.2, 10.8, 20),
+      p("w/strongbox", 13.75, 5.45, 0, 0.86, find="till"), p("w/strongbox_open", 13.75, 5.45, 0, 0.86, find="till", after=True), p("cloth_rolls", 10.5, 4.6, 10, 0.86), p("w/bowl_set", 14.3, 6.3, 0, 1.3), p("t/jug", 11.8, 6.4, 0, 1.4), p("salt_heap", 5.6, 8.2, 20, 0.8), p("mail_bag", 16.2, 10.8, 20),
       p("s/scrap_straw", 5.2, 13.3, 20, 1.8, 0.01), many("s/scrap_straw", [(3.6, 13.6, 80, 1.7, 0.01), (4.6, 14.2, 10, 1.6, 0.01)]), p("w/rubbish_sack_a", 4.6, 13.3, 30, 0.7, find="hay"), p("w/blanket_thrown", 4.6, 13.4, 60, 0.9, find="hay", after=True), p("w/bucket", 5.9, 12.2, 30),
       many("w/bucket", [(13.4, 9.9, 60), (13.7, 9.1, 0, 0.9)]), p("w/puddle_c", 13.3, 10.4, 0, 1.2, 0.012),
       track((11.0, 9.9, -4), (14.6, 10.6, -2), (17.4, 10.6, 4), (20.0, 10.3, 0), (22.4, 10.2, 3), (22.0, 9.6, -6)), p("w/boots", 10.9, 8.6, 40, 1.1), scatter("caravan_stop", STONES, 22), scatter("caravan_stop", STONES, 10, "_", 2),

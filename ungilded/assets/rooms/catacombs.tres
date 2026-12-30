@@ -119,22 +119,22 @@ MirroredPlaces = Array[Transform3D]([Transform3D(-1.0337, 0, 0.3762, 0, 1.1, 0, 
 script = ExtResource("r1")
 Mesh = ExtResource("r15")
 Find = "case"
-Places = Array[Transform3D]([Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 15.4, 0, 11.4)])
-MirroredPlaces = Array[Transform3D]([Transform3D(-0.8, 0, 0, 0, 0.8, 0, 0, 0, -0.8, 15.4, 0, 5.6)])
+Places = Array[Transform3D]([Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 15.35, 0, 11.35)])
+MirroredPlaces = Array[Transform3D]([Transform3D(-0.8, 0, 0, 0, 0.8, 0, 0, 0, -0.8, 15.35, 0, 5.65)])
 
 [sub_resource type="Resource" id="s13"]
 script = ExtResource("r1")
 Mesh = ExtResource("r16")
 Find = "case"
 After = true
-Places = Array[Transform3D]([Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 15.4, 0, 11.4)])
-MirroredPlaces = Array[Transform3D]([Transform3D(-0.8, 0, 0, 0, 0.8, 0, 0, 0, -0.8, 15.4, 0, 5.6)])
+Places = Array[Transform3D]([Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 15.35, 0, 11.35)])
+MirroredPlaces = Array[Transform3D]([Transform3D(-0.8, 0, 0, 0, 0.8, 0, 0, 0, -0.8, 15.35, 0, 5.65)])
 
 [sub_resource type="Resource" id="s14"]
 script = ExtResource("r1")
 Mesh = ExtResource("r17")
-Places = Array[Transform3D]([Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, 10.35, 0, 5.5)])
-MirroredPlaces = Array[Transform3D]([Transform3D(0, 0, 0.8, 0, 0.8, 0, -0.8, 0, 0, 10.35, 0, 11.5)])
+Places = Array[Transform3D]([Transform3D(0.4, 0, 0.6928, 0, 0.8, 0, -0.6928, 0, 0.4, 10.55, 0, 5.55)])
+MirroredPlaces = Array[Transform3D]([Transform3D(-0.4, 0, 0.6928, 0, 0.8, 0, -0.6928, 0, -0.4, 10.55, 0, 11.45)])
 
 [sub_resource type="Resource" id="s15"]
 script = ExtResource("r1")
@@ -306,6 +306,7 @@ script = ExtResource("r3")
 Id = "look"
 Name = "Marked shelf"
 Kind = 0
+Model = "bone_shelf"
 Place = Vector3(10.5, 0, 7)
 MirroredPlace = Vector3(10.5, 0, 10)
 Line = "A street and a year. So their families could find them."

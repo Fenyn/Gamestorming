@@ -187,6 +187,7 @@ script = ExtResource("r3")
 Id = "look"
 Name = "Coffin"
 Kind = 0
+Model = "rooms_coffin_open"
 Place = Vector3(9.6, 0, 3.2)
 MirroredPlace = Vector3(9.6, 0, 3.2)
 Line = "There's someone in this one. They never got as far as the grave."

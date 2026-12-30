@@ -24,6 +24,9 @@ public partial class RoomFind : Resource
     [Export] public string Id { get; set; } = "";
     [Export] public string Name { get; set; } = "";
     [Export] public RoomFindKind Kind { get; set; }
+    /// <summary>The file name, without its ending, of the piece this is about. The nearest one gets the light. Empty where a piece names
+    /// this find itself (<see cref="RoomPieces.Find"/>), or the thing is part of the floor, a wall or the theme.</summary>
+    [Export] public string Model { get; set; } = "";
     [Export] public Vector3 Place { get; set; }
     [Export] public Vector3 MirroredPlace { get; set; }
 

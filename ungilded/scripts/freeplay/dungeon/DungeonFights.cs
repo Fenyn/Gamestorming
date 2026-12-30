@@ -76,6 +76,8 @@ public static class DungeonFights
         IReadOnlyList<(ICharacter Rider, ICharacter Mount)> mounts)
     {
         var dungeon = run.Dungeon!;
+        // An old save can hold a square that scenery has since been put on.
+        if (!layout.IsWalkable(dungeon.FightAt.x, dungeon.FightAt.y)) dungeon.FightAt = Open(layout).OrderBy(at => Square(at - dungeon.FightAt)).First();
         var foes = dungeon.Here.Foes.Select(name => Find(data, name)).OfType<EnemyDefinition>().ToArray();
         if (foes.Length == 0) throw new InvalidOperationException("The room has no monsters.");
         // Nobody starts on a trap or in a column.
@@ -97,6 +99,9 @@ public static class DungeonFights
         if (places.Count == 0) places.Add(middle);
         return FreeplayEncounters.Field(data, run, run.Current!, party, mounts, layout, allies, foes, places, run.Threat);
     }
+
+    private static IEnumerable<Vector2Int> Open(MapLayout layout) =>
+        from y in Enumerable.Range(0, layout.Height) from x in Enumerable.Range(0, layout.Width) where layout.IsWalkable(x, y) select new Vector2Int(x, y);
 
     private static int Square(Vector2Int at) => at.x * at.x + at.y * at.y;
 }

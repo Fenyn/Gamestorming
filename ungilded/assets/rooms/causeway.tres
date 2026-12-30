@@ -230,6 +230,7 @@ script = ExtResource("r3")
 Id = "rushes"
 Name = "Bent rushes"
 Kind = 1
+Model = "life_rush_a"
 Place = Vector3(13.4, 0, 4.5)
 MirroredPlace = Vector3(13.4, 0, 4.5)
 Sound = "pickup"

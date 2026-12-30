@@ -43,7 +43,7 @@ dress("dump",
       p("s/nest", 3.6, 12.6, 20, 0.9), p("s/rat_hole", 2.02, 12.6, 90, 1.3), p("s/rag_crumbs", 2.6, 12.4, 90, y=0.012), many("s/scrap_straw", [(4.8, 12.2, 20, 1.4), (4.6, 13.0, 80, 1.3)]), p("bone_a", 4.2, 12.3, 40, 0.8, 0.08), p("w/rubbish_sack_c", 3.5, 11.45, 10),
       # The raker's box behind the last heaps, and what fills the other corners.
       p("w/strongbox", 14.5, 3.5, 20, 1.15, find="box"), p("w/strongbox_open", 14.5, 3.5, 20, 1.15, find="box", after=True), p("w/loft_boards", 14.4, 4.2, 8, 0.7),
-      p("w/junk_pile_a", 11.5, 7.5, 20, 0.7), p("w/refuse_heap", 16.5, 8.5, 60), p("w/crate_c", 16.5, 12.5, 10), p("w/cart_wheel", 16.45, 12.55, 20, 1.0, 0.36, tip=78), p("w/iron_scrap", 16.4, 7.9, 200, 0.55, solid=False),
+      p("w/junk_pile_a", 11.5, 7.5, 20, 0.7), p("w/refuse_heap", 16.5, 8.5, 60), p("w/crate_c", 16.5, 12.5, 10), p("w/cart_wheel", 16.45, 12.55, 20, 1.0, 0.36, tip=78), p("w/iron_scrap", 16.4, 7.9, 200, 0.55),
       moss("dump", ".", "#", 0.3), many("s/scrap_rag", [(8.8, 6.3, 0, 1.3), (12.6, 9.0, 70, 1.4), (6.7, 10.9, 120, 1.3)]), many("s/scrap_bark", [(11.2, 11.9, 0, 1.5), (13.3, 5.6, 60, 1.5)]), cracks("dump", 6),
       many("tideline", [(2.02, 12.0, 90, 0.8, 0.42)]), p("gap", 13.5, 7.5, 0, 1, 0.011),
       lamps=[(7.3, 2.9, 1.6, PALE, 1.6, 5.5), (14.4, 4.0, 1.3, PALE, 0.9, 4.0), (9.2, 12.6, 1.4, PALE, 1.0, 4.0)],
@@ -51,7 +51,7 @@ dress("dump",
 
 dress("junction",
       # Where each crew's take was counted.
-      p("s/tally", 2.4, 0.01, size=1.15, y=-0.35, back=True), p("w/rakes", 3.7, 0.06, back=True), p("w/bucket", 4.4, 0.4, 20, back=True), p("w/loft_stool", 1.6, 0.6, 30, 1.1, back=True), p("w/rubbish_sack_a", 1.4, 0.35, 0, 0.8, back=True, solid=False),
+      p("s/tally", 2.4, 0.01, size=1.15, y=-0.35, back=True), p("w/rakes", 3.7, 0.01, back=True), p("w/bucket", 4.4, 0.4, 20, back=True), p("w/loft_stool", 1.6, 0.6, 30, 1.1, back=True), p("w/rubbish_sack_a", 1.4, 0.35, 0, 0.8, back=True),
       p("w/crate_c", 6.5, 9.5, 90), p("w/strongbox", 6.5, 9.5, 80, 0.9, 0.36, find="box"), p("w/strongbox_open", 6.5, 9.5, 80, 0.9, 0.36, find="box", after=True), p("w/loft_stool", 5.6, 9.9, 0, 1.1), p("w/loft_stool", 5.7, 8.9, 50, 1.1), p("lantern_out", 5.2, 9.4, 0, 1.2),
       p("w/barrel_a", 6.5, 12.5), p("w/mug_a", 6.4, 12.45, 0, 1.4, 0.84), p("w/mug_b", 6.65, 12.6, 90, 1.4, 0.84),
       p("w/refuse_heap", 15.5, 9.5, 40, 0.95), p("w/rag_heap", 15.5, 12.5, 10, 1.15), p("w/rubbish_sack_b", 15.6, 12.7, 60, 0.9), p("w/basket_b", 16.4, 12.9, 0, 1.2),
@@ -88,11 +88,11 @@ dress("smugglers_den",
 
 dress("long_drain",
       # The lime, and where he threw it last.
-      p("s/lime_tub", 15.5, 2.45, 10, 1.5), many("w/sack_a", [(14.6, 1.35, 20, 0.9), (15.1, 1.25, 80, 0.85)]), many("s/lime_wall", [(13.7, 0.01, 0, 1.1), (15.9, 0.01, 0, 1.3), (17.0, 0.01, 0, 1.0)], back=True), p("s/shovel", 16.3, 2.3, 20),
+      p("s/lime_tub", 15.5, 2.45, 10, 1.5), many("w/sack_a", [(14.6, 1.35, 20, 0.9), (15.1, 1.25, 80, 0.85)]), many("s/lime_wall", [(13.7, 0.01, 0, 1.1), (15.9, 0.01, 0, 1.3), (17.0, 0.01, 0, 1.0)], back=True), p("s/shovel", 16.2, 2.15, 20),
       many("s/lime_floor", [(14.9, 3.3, 20, 1.6), (16.2, 3.0, 80, 1.5), (12.6, 4.4, 0, 1.7), (18.6, 4.5, 10, 1.6), (10.7, 4.3, 90, 1.4), (5.2, 4.4, 0, 1.6), (12.0, 7.4, 0, 1.6), (17.2, 7.5, 20, 1.5), (25.0, 7.4, 0, 1.6)]),
       p("toolbox", 18.3, 1.5, 0, 1.15, find="tools"), p("w/tool_roll", 18.2, 1.9, 20, 1.2, find="tools", after=True),
       # He dams one side to clean the other.
-      p("s/stop_boards", 14.05, 6.0, 90, (1.75, 0.8, 1), y=-0.25, mt=90, find="boards"), p("s/stop_boards", 14.2, 7.3, 0, 0.8, find="boards", after=True), many("w/loft_boards", [(15.7, 7.45, 4, 0.9), (15.8, 7.7, -3, 0.9, 0.02)]),
+      p("s/stop_boards", 14.05, 6.0, 90, (1.75, 0.8, 1), y=-0.25, mt=90, find="boards"), p("s/stop_boards", 14.4, 7.05, 0, 0.8, find="boards", after=True), many("w/loft_boards", [(15.7, 7.45, 4, 0.9), (15.8, 7.7, -3, 0.9, 0.02)]),
       # His own corner: a crate, a lantern and a meal.
       p("w/crate_c", 23.5, 9.5, 8), p("w/hand_lantern", 23.25, 9.45, 0, 1.0, 0.36), p("w/meal", 23.7, 9.5, 0, 1.1, 0.36), p("w/loft_stool", 22.6, 9.6, 0, 1.1), p("w/barrel_a", 7.5, 9.5, 0, 0.95), p("w/bucket", 8.3, 9.4, 40), p("s/shovel", 7.0, 9.1, 200),
       many("s/rubbish_wad", [(7.75, 5.4, 80, 1.0, -0.03), (20.8, 6.5, 100, 1.1, -0.03), (20.8, 5.3, 70, 0.9, -0.03)]), many("s/scrap_rag", [(8.05, 5.6, 0, 1.4, 0.05), (21.1, 6.1, 60, 1.4, 0.05)]), p("s/drift_branch", 19.7, 5.8, 70, 0.9),
@@ -120,7 +120,7 @@ dress(BEDS,
       scatter(BEDS, ["r/pebble", "r/rock", "chips"], 60, ",", 1, (0.7, 1.1)), scatter(BEDS, ["c/rooms_sewer_stones"], 14, ",", 2, (0.6, 0.9)),
       # What they took out of the beds, and the planks they stood on.
       many("s/silt_heap", [(5.5, 14.5, 10, 0.9), (4.9, 7.4, 60, 1.1), (15.5, 7.5, 20, 0.85), (4.5, 6.6, 0, 0.7), (13.0, 5.5, 100, 1.1), (7.0, 4.5, 0, 1.0)]),
-      many("w/plank_walk", [(4.0, 4.4, 0), (13.4, 7.1, 90, 0.9), (6.5, 12.4, 0, 1.0)]), p("s/shovel", 5.9, 7.2, 40), p("s/old_barrow", 9.9, 5.7, 78, solid=False), p("w/bucket", 7.7, 5.2, 0),
+      many("w/plank_walk", [(4.0, 4.4, 0), (13.4, 7.1, 90, 0.9), (6.5, 12.4, 0, 1.0)]), p("s/shovel", 5.9, 7.2, 40), p("s/old_barrow", 10.95, 1.5, 0), p("w/bucket", 7.7, 5.2, 0),
       # The crew's wall.
       p("w/tool_rack", 5.5, 0.03, back=True, size=1.1, y=0.05), p("s/scoops", 7.1, 0.05, back=True), p("w/bucket", 6.5, 0.4, 30, back=True),
       p("w/barrel_a", 9.5, 1.5), p("s/sieve", 9.5, 1.5, 10, 1.2, 0.87, find="sieve"), p("s/sieve", 10.3, 1.4, 10, 1.2, find="sieve", after=True), p("s/silt_heap", 10.6, 1.7, 10, 0.45),

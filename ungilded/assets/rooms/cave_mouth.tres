@@ -152,6 +152,7 @@ script = ExtResource("r3")
 Id = "look"
 Name = "Dry wood"
 Kind = 0
+Model = "life_log_pile"
 Place = Vector3(12.4, 0, 3.7)
 MirroredPlace = Vector3(12.4, 0, 3.7)
 Line = "Shepherds left this for whoever came next."

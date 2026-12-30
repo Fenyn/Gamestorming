@@ -229,6 +229,7 @@ script = ExtResource("r3")
 Id = "look"
 Name = "Depth post"
 Kind = 0
+Model = "depth_post"
 Place = Vector3(6.6, 0, 10.5)
 MirroredPlace = Vector3(6.6, 0, 10.5)
 Line = "The top mark is over my head."

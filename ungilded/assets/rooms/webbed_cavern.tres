@@ -165,8 +165,8 @@ MirroredPlaces = Array[Transform3D]([Transform3D(-0.766, 0, 0.6428, 0, 1, 0, -0.
 script = ExtResource("r1")
 Mesh = ExtResource("r25")
 Find = "hardwood"
-Places = Array[Transform3D]([Transform3D(0.9986, 0, 0.3245, 0, 1.05, 0, -0.3245, 0, 0.9986, 12.5, 0, 7.5)])
-MirroredPlaces = Array[Transform3D]([Transform3D(-0.9986, 0, 0.3245, 0, 1.05, 0, -0.3245, 0, -0.9986, 12.5, 0, 8.5)])
+Places = Array[Transform3D]([Transform3D(0.9986, 0, 0.3245, 0, 1.05, 0, -0.3245, 0, 0.9986, 12.65, 0, 7.15)])
+MirroredPlaces = Array[Transform3D]([Transform3D(-0.9986, 0, 0.3245, 0, 1.05, 0, -0.3245, 0, -0.9986, 12.65, 0, 8.85)])
 
 [sub_resource type="Resource" id="s21"]
 script = ExtResource("r1")
@@ -174,8 +174,8 @@ Mesh = ExtResource("r26")
 Shadow = false
 Find = "hardwood"
 After = true
-Places = Array[Transform3D]([Transform3D(1.6853, 0, 1.4141, 0, 2.2, 0, -1.4141, 0, 1.6853, 12.7, 0.012, 8.1)])
-MirroredPlaces = Array[Transform3D]([Transform3D(-1.6853, 0, 1.4141, 0, 2.2, 0, -1.4141, 0, -1.6853, 12.7, 0.012, 7.9)])
+Places = Array[Transform3D]([Transform3D(1.6853, 0, 1.4141, 0, 2.2, 0, -1.4141, 0, 1.6853, 12.85, 0.012, 7.75)])
+MirroredPlaces = Array[Transform3D]([Transform3D(-1.6853, 0, 1.4141, 0, 2.2, 0, -1.4141, 0, -1.6853, 12.85, 0.012, 8.25)])
 
 [sub_resource type="Resource" id="s22"]
 script = ExtResource("r1")
@@ -220,6 +220,7 @@ script = ExtResource("r3")
 Id = "look"
 Name = "Wrapped bundle"
 Kind = 0
+Model = "cocoon"
 Place = Vector3(8.8, 0, 3.2)
 MirroredPlace = Vector3(8.8, 0, 12.8)
 Line = "There's a boot in there."

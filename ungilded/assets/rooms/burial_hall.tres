@@ -159,15 +159,15 @@ MirroredPlaces = Array[Transform3D]([Transform3D(0.9962, 0, -0.0872, 0, 1, 0, 0.
 [sub_resource type="Resource" id="s18"]
 script = ExtResource("r1")
 Mesh = ExtResource("r23")
-Places = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.02, 0, 4.5)])
-MirroredPlaces = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.02, 0, 10.5)])
+Places = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.02, 0, 4.75)])
+MirroredPlaces = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.02, 0, 10.75)])
 
 [sub_resource type="Resource" id="s19"]
 script = ExtResource("r1")
 Mesh = ExtResource("r24")
 Find = "niche"
-Places = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.02, 0, 4.5)])
-MirroredPlaces = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.02, 0, 10.5)])
+Places = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.02, 0, 4.75)])
+MirroredPlaces = Array[Transform3D]([Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 1.02, 0, 10.75)])
 
 [sub_resource type="Resource" id="s20"]
 script = ExtResource("r1")
@@ -331,6 +331,7 @@ script = ExtResource("r3")
 Id = "look"
 Name = "Coffin lid"
 Kind = 0
+Model = "lid_thrown"
 Place = Vector3(5.5, 0, 6.6)
 MirroredPlace = Vector3(5.5, 0, 8.4)
 Line = "These scratches are on the inside."
@@ -369,6 +370,7 @@ script = ExtResource("r3")
 Id = "urns"
 Name = "Broken urns"
 Kind = 1
+Model = "urn_smashed"
 Place = Vector3(17, 0, 2.8)
 MirroredPlace = Vector3(17, 0, 2.8)
 Sound = "pickup"
@@ -398,6 +400,6 @@ script = ExtResource("r0")
 Pieces = Array[ExtResource("r1")]([SubResource("s0"), SubResource("s1"), SubResource("s2"), SubResource("s3"), SubResource("s4"), SubResource("s5"), SubResource("s6"), SubResource("s7"), SubResource("s8"), SubResource("s9"), SubResource("s10"), SubResource("s11"), SubResource("s12"), SubResource("s13"), SubResource("s14"), SubResource("s15"), SubResource("s16"), SubResource("s17"), SubResource("s18"), SubResource("s19"), SubResource("s20"), SubResource("s21"), SubResource("s22"), SubResource("s23"), SubResource("s24"), SubResource("s25"), SubResource("s26"), SubResource("s27"), SubResource("s28"), SubResource("s29"), SubResource("s30"), SubResource("s31"), SubResource("s32"), SubResource("s33"), SubResource("s34"), SubResource("s35"), SubResource("s36"), SubResource("s37"), SubResource("s38"), SubResource("s39"), SubResource("s40")])
 Lamps = Array[ExtResource("r2")]([SubResource("s41"), SubResource("s42")])
 Finds = Array[ExtResource("r3")]([SubResource("s43"), SubResource("s44"), SubResource("s47"), SubResource("s48"), SubResource("s49"), SubResource("s50")])
-Bare = Array[Vector2i]([Vector2i(0, 3), Vector2i(0, 4), Vector2i(0, 5), Vector2i(0, 10), Vector2i(0, 11), Vector2i(1, 3), Vector2i(1, 4), Vector2i(1, 5), Vector2i(1, 10), Vector2i(1, 11), Vector2i(2, 4), Vector2i(2, 5), Vector2i(2, 10), Vector2i(3, 10), Vector2i(4, 1), Vector2i(4, 2), Vector2i(4, 3), Vector2i(4, 4), Vector2i(4, 5), Vector2i(4, 6), Vector2i(4, 7), Vector2i(4, 13), Vector2i(5, 2), Vector2i(5, 3), Vector2i(5, 4), Vector2i(5, 5), Vector2i(5, 6), Vector2i(5, 7), Vector2i(6, 1), Vector2i(6, 2), Vector2i(6, 3), Vector2i(6, 4), Vector2i(6, 5), Vector2i(6, 6), Vector2i(6, 13), Vector2i(7, 1), Vector2i(7, 2), Vector2i(7, 3), Vector2i(7, 4), Vector2i(7, 5), Vector2i(7, 6), Vector2i(8, 1), Vector2i(8, 2), Vector2i(8, 5), Vector2i(8, 6), Vector2i(8, 7), Vector2i(8, 8), Vector2i(9, 1), Vector2i(9, 8), Vector2i(9, 9), Vector2i(9, 13), Vector2i(10, 9), Vector2i(10, 10), Vector2i(11, 8), Vector2i(11, 9), Vector2i(11, 10), Vector2i(11, 11), Vector2i(11, 12), Vector2i(12, 8), Vector2i(12, 9), Vector2i(12, 10), Vector2i(15, 1), Vector2i(15, 8), Vector2i(15, 9), Vector2i(15, 10), Vector2i(15, 13), Vector2i(16, 1), Vector2i(16, 2), Vector2i(16, 3), Vector2i(16, 4), Vector2i(16, 5), Vector2i(16, 6), Vector2i(16, 8), Vector2i(16, 9), Vector2i(16, 10), Vector2i(17, 1), Vector2i(17, 2), Vector2i(17, 3), Vector2i(17, 4), Vector2i(17, 5), Vector2i(17, 6), Vector2i(17, 8), Vector2i(17, 9), Vector2i(17, 10), Vector2i(18, 1), Vector2i(18, 2), Vector2i(18, 4), Vector2i(18, 5), Vector2i(18, 6), Vector2i(18, 8), Vector2i(18, 9), Vector2i(18, 10), Vector2i(18, 11), Vector2i(18, 13), Vector2i(19, 10), Vector2i(19, 11), Vector2i(20, 1), Vector2i(20, 13), Vector2i(21, 2), Vector2i(21, 3), Vector2i(22, 1), Vector2i(22, 2), Vector2i(22, 3), Vector2i(22, 10), Vector2i(22, 11), Vector2i(22, 12), Vector2i(22, 13), Vector2i(23, 1), Vector2i(23, 2), Vector2i(23, 3), Vector2i(23, 4), Vector2i(23, 10), Vector2i(23, 11), Vector2i(23, 12), Vector2i(23, 13), Vector2i(24, 4)])
+Bare = Array[Vector2i]([Vector2i(0, 4), Vector2i(0, 5), Vector2i(0, 10), Vector2i(0, 11), Vector2i(1, 4), Vector2i(1, 5), Vector2i(1, 10), Vector2i(1, 11), Vector2i(2, 4), Vector2i(2, 5), Vector2i(2, 10), Vector2i(3, 10), Vector2i(4, 1), Vector2i(4, 2), Vector2i(4, 3), Vector2i(4, 4), Vector2i(4, 5), Vector2i(4, 6), Vector2i(4, 7), Vector2i(4, 13), Vector2i(5, 2), Vector2i(5, 3), Vector2i(5, 4), Vector2i(5, 5), Vector2i(5, 6), Vector2i(5, 7), Vector2i(6, 1), Vector2i(6, 2), Vector2i(6, 3), Vector2i(6, 4), Vector2i(6, 5), Vector2i(6, 6), Vector2i(6, 13), Vector2i(7, 1), Vector2i(7, 2), Vector2i(7, 3), Vector2i(7, 4), Vector2i(7, 5), Vector2i(7, 6), Vector2i(8, 1), Vector2i(8, 2), Vector2i(8, 5), Vector2i(8, 6), Vector2i(8, 7), Vector2i(8, 8), Vector2i(9, 1), Vector2i(9, 8), Vector2i(9, 9), Vector2i(9, 13), Vector2i(10, 9), Vector2i(10, 10), Vector2i(11, 8), Vector2i(11, 9), Vector2i(11, 10), Vector2i(11, 11), Vector2i(11, 12), Vector2i(12, 8), Vector2i(12, 9), Vector2i(12, 10), Vector2i(15, 1), Vector2i(15, 8), Vector2i(15, 9), Vector2i(15, 10), Vector2i(15, 13), Vector2i(16, 1), Vector2i(16, 2), Vector2i(16, 3), Vector2i(16, 4), Vector2i(16, 5), Vector2i(16, 6), Vector2i(16, 8), Vector2i(16, 9), Vector2i(16, 10), Vector2i(17, 1), Vector2i(17, 2), Vector2i(17, 3), Vector2i(17, 4), Vector2i(17, 5), Vector2i(17, 6), Vector2i(17, 8), Vector2i(17, 9), Vector2i(17, 10), Vector2i(18, 1), Vector2i(18, 2), Vector2i(18, 4), Vector2i(18, 5), Vector2i(18, 6), Vector2i(18, 8), Vector2i(18, 9), Vector2i(18, 10), Vector2i(18, 11), Vector2i(18, 13), Vector2i(19, 10), Vector2i(19, 11), Vector2i(20, 1), Vector2i(20, 13), Vector2i(21, 2), Vector2i(21, 3), Vector2i(22, 1), Vector2i(22, 2), Vector2i(22, 3), Vector2i(22, 10), Vector2i(22, 11), Vector2i(22, 12), Vector2i(22, 13), Vector2i(23, 1), Vector2i(23, 2), Vector2i(23, 3), Vector2i(23, 4), Vector2i(23, 10), Vector2i(23, 11), Vector2i(23, 12), Vector2i(23, 13), Vector2i(24, 4)])
 Own = Array[Vector2i]([Vector2i(4, 1), Vector2i(4, 13), Vector2i(5, 3), Vector2i(6, 1), Vector2i(6, 5), Vector2i(6, 13), Vector2i(9, 1), Vector2i(9, 13), Vector2i(11, 9), Vector2i(15, 1), Vector2i(15, 13), Vector2i(16, 5), Vector2i(16, 9), Vector2i(17, 5), Vector2i(17, 9), Vector2i(18, 1), Vector2i(18, 13), Vector2i(20, 1), Vector2i(20, 13)])
 Tidy = true

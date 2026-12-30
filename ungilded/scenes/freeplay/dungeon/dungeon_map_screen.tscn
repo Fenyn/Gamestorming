@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+; The floor map of a walked dungeon on the whole screen (scripts/freeplay/dungeon/DungeonMapScreen.cs), and the key hint for it at the
+; top right of the field. Laid out as scenes/ui/ward_map.tscn.
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonMapScreen.cs" id="screen"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+[ext_resource type="Shader" path="res://assets/shaders/party_menu_backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="backdrop_mat"]
+shader = ExtResource("backdrop")
+shader_parameter/blur_level = 3.0
+shader_parameter/keep = 0.06
+
+[node name="DungeonMapScreen" type="Node"]
+process_mode = 3
+script = ExtResource("screen")
+
+[node name="Hint" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 17
+visible = false
+
+[node name="Open" parent="Hint" instance=ExtResource("key")]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 20.0
+grow_horizontal = 0
+theme = ExtResource("theme")
+Action = &"field_map"
+Caption = "Map"
+
+[node name="Screen" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 24
+visible = false
+
+[node name="Root" type="Control" parent="Screen"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Backdrop" type="ColorRect" parent="Screen/Root"]
+unique_name_in_owner = true
+material = SubResource("backdrop_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Control" parent="Screen/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Map" parent="Screen/Root/Panel" instance=ExtResource("map")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 72.0
+offset_top = 96.0
+offset_right = -72.0
+offset_bottom = -88.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+CellSize = Vector2(222, 144)
+Gap = 20.0
+DoorWidth = 36.0
+NameSize = 20
+IconZoom = 3
+WordSize = 20
+
+[node name="Place" type="Label" parent="Screen/Root/Panel" groups=["upper_left_text"]]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 96.0
+offset_top = 9.0
+offset_right = 900.0
+offset_bottom = 57.0
+theme_type_variation = &"PartyTitle"
+
+[node name="Floor" type="Label" parent="Screen/Root/Panel" groups=["upper_left_text"]]
+unique_name_in_owner = true
+layout_mode = 1
+offset_left = 96.0
+offset_top = 54.0
+offset_right = 720.0
+offset_bottom = 84.0
+theme_type_variation = &"PartyText"
+
+[node name="HintPanel" type="PanelContainer" parent="Screen/Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -76.0
+offset_right = 96.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_type_variation = &"PartyHints"
+
+[node name="Back" parent="Screen/Root/HintPanel" instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 2
+Action = &"ui_cancel"
+Caption = "Back"

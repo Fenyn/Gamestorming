@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_spot.tscn" id="spot"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_bars.tscn" id="bars"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_map.tscn" id="map"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_corner_map.tscn" id="corner_map"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_map_screen.tscn" id="map_screen"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_chest.tscn" id="chest"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_lever.tscn" id="lever"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/model_camp.tscn" id="camp"]
@@ -39,6 +41,8 @@ DoorScene = ExtResource("door")
 SpotScene = ExtResource("spot")
 BarsScene = ExtResource("bars")
 MapScene = ExtResource("map")
+CornerMapScene = ExtResource("corner_map")
+MapScreenScene = ExtResource("map_screen")
 FindPanelScene = ExtResource("find")
 SpeechScene = ExtResource("speech")
 SpeechPlace = SubResource("SpeechPlace")

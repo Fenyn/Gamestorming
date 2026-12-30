@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+; The floor map in a corner. Walk has the place of the story's minimap (scenes/ui/minimap.tscn). Fight is above the timeline, whose
+; heading never rises past 264 pixels from the top (TurnOrderBar.MaxHeight and RestBottom). Its layer is under the fight's HUD.
+
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/DungeonCornerMap.cs" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/dungeon/dungeon_map.tscn" id="map"]
+
+[node name="DungeonCornerMap" type="Node"]
+script = ExtResource("1")
+
+[node name="WalkLayer" type="CanvasLayer" parent="."]
+layer = 17
+
+[node name="Walk" parent="WalkLayer" instance=ExtResource("map")]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(0, 0)
+clip_contents = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -364.0
+offset_top = -244.0
+offset_right = -21.0
+offset_bottom = -21.0
+mouse_filter = 2
+Corner = true
+Align = Vector2(1, 1)
+Margin = 3.0
+MostZoom = 3.0
+CellSize = Vector2(48, 40)
+Gap = 6.0
+DoorWidth = 12.0
+
+[node name="FightLayer" type="CanvasLayer" parent="."]
+layer = 0
+
+[node name="Fight" parent="FightLayer" instance=ExtResource("map")]
+unique_name_in_owner = true
+texture_filter = 1
+custom_minimum_size = Vector2(0, 0)
+clip_contents = true
+offset_left = 13.0
+offset_top = 13.0
+offset_right = 356.0
+offset_bottom = 236.0
+mouse_filter = 2
+Corner = true
+Align = Vector2(0, 0)
+Margin = 3.0
+MostZoom = 3.0
+CellSize = Vector2(48, 40)
+Gap = 6.0
+DoorWidth = 12.0

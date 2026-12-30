@@ -20,6 +20,10 @@ public partial class DungeonKit : Resource
     /// <see cref="DungeonRun.Up"/>.</summary>
     [Export] public Godot.Collections.Dictionary<string, PackedScene> Models { get; set; } = new();
     [Export] public PackedScene MapScene { get; set; } = null!;
+    /// <summary>The map in the corner while the party walks and fights, a <see cref="DungeonCornerMap"/>.</summary>
+    [Export] public PackedScene CornerMapScene { get; set; } = null!;
+    /// <summary>The map on the whole screen, a <see cref="DungeonMapScreen"/>.</summary>
+    [Export] public PackedScene MapScreenScene { get; set; } = null!;
     /// <summary>A <see cref="FindPanel"/>.</summary>
     [Export] public PackedScene FindPanelScene { get; set; } = null!;
     /// <summary>A <see cref="Ungilded.Story.DialogueBox"/> for what a hero says about a room.</summary>

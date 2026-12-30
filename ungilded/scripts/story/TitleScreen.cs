@@ -1,10 +1,11 @@
 using Godot;
+using Ungilded.Homestead;
 using Ungilded.UI;
 
 namespace Ungilded.Story;
 
 /// <summary>Title screen: the title art over the main page (Continue while there is a
-/// save, Story, Load while there is a save, Options and Quit) or the chapter list, and the options, which take the whole screen. Esc goes back.</summary>
+/// save, Story, Freeplay once it is open, Load while there is a save, Options and Quit) or the chapter list or the Freeplay pages, and the options, which take the whole screen. Esc goes back.</summary>
 public partial class TitleScreen : Control
 {
     public enum Backgrounds { Chapel, Black }
@@ -45,6 +46,7 @@ public partial class TitleScreen : Control
         _saves.Cancelled += () => UiFocus.Grab(_load);
         GetNode<Label>("%Version").Text = $"v{ProjectSettings.GetSetting("application/config/version").AsString()}";
         _story.Pressed += OpenChapters;
+        WireFreeplay();
         _prologue.Pressed += StartPrologue;
         _optionsButton.Pressed += OpenOptions;
         GetNode<Button>("%Quit").Pressed += Quit;
@@ -64,7 +66,7 @@ public partial class TitleScreen : Control
         GetNode<Control>("%Art").Reparent(GetNode("%ArtPlace"), false);
         var menu = GetNode("%MenuPlace");
         _main.Reparent(menu, false);
-        _chapters.Reparent(menu, false);
+        foreach (var page in new[] { _chapters, _freeplayPage, _replacePage }) page.Reparent(menu, false);
         _backdrop.Open();
     }
 
@@ -93,14 +95,19 @@ public partial class TitleScreen : Control
 
     private void Back()
     {
-        var from = _options.Visible ? _optionsButton : _story;
+        if (_replacePage.Visible)
+        {
+            ShowFreeplay(_newGame);
+            return;
+        }
+        var from = _options.Visible ? _optionsButton : _freeplayPage.Visible ? _freeplay : _story;
         ShowPage(_main);
         UiFocus.Grab(from);
     }
 
     private void ShowPage(Control page)
     {
-        foreach (var each in new[] { _main, _chapters, _options }) each.Visible = each == page;
+        foreach (var each in new[] { _main, _chapters, _freeplayPage, _replacePage, _options }) each.Visible = each == page;
         _stack.Visible = page != _options;
         _backdrop?.Dim(page == _options);
     }

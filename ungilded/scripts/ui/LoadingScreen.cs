@@ -35,12 +35,32 @@ public partial class LoadingScreen : CanvasLayer
     private ProgressBar _bar = null!;
 
     /// <summary>Change to the scene at <paramref name="path"/> behind a new <paramref name="screen"/>.
-    /// Does nothing while another load is up.</summary>
+    /// Does nothing while another load is up. Wait for <see cref="Gone"/> first where one can be.</summary>
     public static void Change(PackedScene screen, SceneTree tree, string path, string wayBack)
     {
-        if (Current != null) return;
+        if (Current != null)
+        {
+            GD.PushWarning($"[Loading] {path} was not opened, because another load is up.");
+            return;
+        }
         var loading = Open(screen, tree);
         _ = loading.Run(tree, path, wayBack);
+    }
+
+    /// <summary>Wait until no loading screen is up. False when <paramref name="waiting"/> left the tree first. Throws when the screen
+    /// stays up too long.</summary>
+    public static async Task<bool> Gone(Node waiting)
+    {
+        const ulong LimitMs = 60_000;
+        var tree = waiting.GetTree();
+        ulong start = Time.GetTicksMsec();
+        while (Current != null)
+        {
+            if (Time.GetTicksMsec() - start > LimitMs) throw new TimeoutException("the loading screen stayed up");
+            await NextFrame(tree);
+            if (!IsInstanceValid(waiting) || !waiting.IsInsideTree()) return false;
+        }
+        return true;
     }
 
     /// <summary>Run <paramref name="work"/> behind a new <paramref name="screen"/>, with no change of scene.

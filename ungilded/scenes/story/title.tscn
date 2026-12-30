@@ -189,6 +189,13 @@ layout_mode = 2
 theme_type_variation = &"StoryAccentButton"
 text = "Story"
 
+[node name="Freeplay" type="Button" parent="Center/Stack/MainPage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_type_variation = &"StoryAccentButton"
+text = "Freeplay"
+
 [node name="Load" type="Button" parent="Center/Stack/MainPage"]
 unique_name_in_owner = true
 visible = false
@@ -233,6 +240,71 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"StoryButton"
 text = "Back"
+
+[node name="FreeplayPage" type="VBoxContainer" parent="Center/Stack"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(324, 264)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"StoryButtons"
+
+[node name="Heading" type="Label" parent="Center/Stack/FreeplayPage"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Freeplay"
+horizontal_alignment = 1
+
+[node name="FreeplayNote" type="Label" parent="Center/Stack/FreeplayPage"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="FreeplayContinue" type="Button" parent="Center/Stack/FreeplayPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StoryButton"
+text = "Continue"
+
+[node name="FreeplayNew" type="Button" parent="Center/Stack/FreeplayPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StoryButton"
+text = "New game"
+
+[node name="FreeplayBack" type="Button" parent="Center/Stack/FreeplayPage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StoryButton"
+text = "Back"
+
+[node name="ReplacePage" type="VBoxContainer" parent="Center/Stack"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(324, 264)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"StoryButtons"
+
+[node name="Heading" type="Label" parent="Center/Stack/ReplacePage"]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Replace your save?"
+horizontal_alignment = 1
+
+[node name="ReplaceYes" type="Button" parent="Center/Stack/ReplacePage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StoryButton"
+text = "New game"
+
+[node name="ReplaceNo" type="Button" parent="Center/Stack/ReplacePage"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"StoryButton"
+text = "Cancel"
 
 [node name="Version" type="Label" parent="."]
 unique_name_in_owner = true

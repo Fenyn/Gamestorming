@@ -75,13 +75,14 @@ public partial class FieldSegment
     {
         _talkView = _closeTalk = false;
         if (_scene != null) return;
-        foreach (var hero in new[] { ActorOf(Walker), ActorOf(Companion) })
+        foreach (var hero in _followers.Select(ActorOf).Prepend(ActorOf(Walker)))
             if (hero != null && !HeldInMoment(hero.Sprite.HeldPose)) hero.Sprite.HeldPose = "";
         if (PartyHp is { } rows) rows.Quiet = false;
         Camera.ReleaseHold();
         Camera.ReleaseDialogue();
         HardenCamera(SoftBlendSeconds);
-        ContactCut.Clear();
+        // A field without fights has no cut.
+        GetNodeOrNull<BattleCut>("%BattleCut")?.Clear();
     }
 
     /// <summary>The contact before a roamer fight: where the leader and the roamer that touched meet.</summary>

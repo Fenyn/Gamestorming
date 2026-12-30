@@ -15,7 +15,6 @@ public partial class FreeplayDirector
 {
     private FindPanel? _findPanel;
     private DialogueBox? _findSpeech;
-    private bool _doorShows;
 
     /// <summary>The panel of the find the party is trying, or null.</summary>
     public FindPanel? OpenFind => _findPanel;
@@ -47,19 +46,11 @@ public partial class FreeplayDirector
                 AddChild(_findSpeech);
             }
             string speaker = Session.Heroes.FirstOrDefault(hero => hero.Id == field.HeroIds[0])?.Name ?? "";
-            _findSpeech.Portraits = new() { HeroFace(speaker, field.HeroIds[0]) };
+            _findSpeech.Portraits = new() { SpeakerPortraits.OfHero(speaker, field.HeroIds[0]) };
             await _findSpeech.Say(new Ungilded.Story.DialogueLine { Speaker = speaker, Text = Session.Place != null && find.TripLine.Length > 0 ? find.TripLine : find.Line, TextPlace = Dungeon!.SpeechPlace });
         }
         catch (Exception e) { ShowFault(e); }
         finally { if (IsInstanceValid(field)) field.Held = false; }
-    }
-
-    /// <summary>The face the hero has everywhere else in Freeplay, as the talking box takes it.</summary>
-    private static SpeakerPortraits HeroFace(string name, StringName hero)
-    {
-        var frames = new SpriteFrames();
-        if (Ungilded.UI.UnitPortraits.For(hero, "") is { } face) frames.AddFrame("default", face);
-        return new SpeakerPortraits { Speaker = name, Frames = frames, Resting = new() { [Ungilded.Story.Emotion.Neutral] = "default" } };
     }
 
     private void OfferFind(RoomFind find, DungeonFindState state)
@@ -89,7 +80,7 @@ public partial class FreeplayDirector
             var result = await Session.TryFind(state, hero, skill);
             // Saved before the dice show, so that leaving the game does not take the roll back.
             bool won = result.Degree is DegreeOfSuccess.Success or DegreeOfSuccess.CriticalSuccess;
-            string got = won ? TakeFrom(state, result.Degree == DegreeOfSuccess.CriticalSuccess) : "";
+            string got = won ? Session.TakeFind(state, result.Degree == DegreeOfSuccess.CriticalSuccess) : "";
             Save();
             Ungilded.Audio.SoundBoard.Instance?.Play("dice");
             await panel.Roll(find, hero, result);
@@ -110,24 +101,9 @@ public partial class FreeplayDirector
 
     private void Take(RoomFind find, DungeonFindState state, bool critical)
     {
-        string got = TakeFrom(state, critical);
+        string got = Session.TakeFind(state, critical);
         Save();
         ShowTaken(find, got);
-    }
-
-    /// <summary>Take what a find holds. It can tell of a secret door in this very room, whose wall then has to go.</summary>
-    private string TakeFrom(DungeonFindState state, bool critical)
-    {
-        int hidden = HiddenDoors();
-        string got = Session.TakeFind(state, critical);
-        _doorShows = HiddenDoors() < hidden;
-        return got;
-    }
-
-    private int HiddenDoors()
-    {
-        var dungeon = Session.Run.Dungeon!;
-        return dungeon.CurrentRoom.Doors.Count(door => door.Link >= 0 && dungeon.IsHidden(dungeon.Floor, door.Link));
     }
 
     private void ShowTaken(RoomFind find, string got)
@@ -136,8 +112,8 @@ public partial class FreeplayDirector
         Ungilded.Audio.SoundBoard.Instance?.Play(find.Sound);
         field.ScreenNodes[field.ActiveScreen].Spots.GetNode<DungeonSpot>(find.Id).ShowGlint(false);
         field.UseRoomThing(find.Id);
-        if (_doorShows) field.Refresh();
-        _doorShows = false;
+        // It can tell of a secret door in this very room.
+        MarkSecrets(field);
         field.Say(got);
     }
 

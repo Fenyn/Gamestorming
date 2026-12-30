@@ -1,3 +1,4 @@
+using System.Linq;
 using Godot;
 using Godot.Collections;
 
@@ -35,6 +36,28 @@ public partial class SpeakerPortraits : Resource
 
     /// <summary>Overlay frames per accessory id, with the same animation names as <see cref="Frames"/>.</summary>
     [Export] public Dictionary<StringName, SpriteFrames> Accessories { get; set; } = new();
+
+    /// <summary>The still face the hero has everywhere in Freeplay, for every mood.</summary>
+    public static SpeakerPortraits OfHero(string name, StringName hero) => Still(name, UI.UnitPortraits.For(hero, ""));
+
+    /// <summary>The still faces of everyone who speaks in <paramref name="lines"/>.</summary>
+    /// <param name="heroes">The hero id of a speaker who is a hero.</param>
+    /// <param name="folders">The sprite folder of any other speaker. It comes first.</param>
+    public static Array<SpeakerPortraits> OfTalk(DialogueSequence lines, Dictionary<string, StringName> heroes, Dictionary<string, string> folders)
+    {
+        var faces = new Array<SpeakerPortraits>();
+        foreach (string name in lines.Lines.Select(line => line.Speaker).Distinct())
+            if (folders.TryGetValue(name, out var folder)) faces.Add(Still(name, UI.UnitPortraits.For("", folder)));
+            else if (heroes.TryGetValue(name, out var hero)) faces.Add(OfHero(name, hero));
+        return faces;
+    }
+
+    private static SpeakerPortraits Still(string name, Texture2D? face)
+    {
+        var frames = new SpriteFrames();
+        if (face != null) frames.AddFrame("default", face);
+        return new SpeakerPortraits { Speaker = name, Frames = frames, Resting = new() { [Emotion.Neutral] = "default" } };
+    }
 
     public StringName For(Emotion emotion) =>
         Resting.TryGetValue(emotion, out var name) && !string.IsNullOrEmpty(name) ? name

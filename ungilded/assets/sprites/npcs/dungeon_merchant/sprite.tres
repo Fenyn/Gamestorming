@@ -15,3 +15,4 @@ PixelSize = 0.02
 FootMarginPixels = 6.0
 GroundAnchorX = 64.0
 FacesRight = true
+FaceRect = Rect2i(58, 41, 18, 18)

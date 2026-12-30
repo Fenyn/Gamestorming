@@ -9,7 +9,7 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_b.res" id="ward_sack_b"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/apple.res" id="homestead_apple"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/basket_a.res" id="ward_basket_a"]
-[ext_resource type="Resource" path="res://assets/sprites/npcs/ward_rope_trader/sprite.tres" id="trader_art"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/dungeon_merchant/sprite.tres" id="trader_art"]
 [ext_resource type="PackedScene" path="res://scenes/world/ward_person.tscn" id="ward_person"]
 [ext_resource type="Script" path="res://scripts/homestead/FarmPlace.cs" id="place"]
 

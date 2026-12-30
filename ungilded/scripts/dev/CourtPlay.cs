@@ -50,7 +50,13 @@ public partial class CourtPlay : Node
         StagingSeconds = Argument("still", $"{StagingSeconds}").ToFloat();
         _director = PrologueScene.Instantiate<PrologueDirector>();
         _director.AutoStart = false;
-        if (_shots.Length > 0) _director.TitleScenePath = "";
+        if (_shots.Length > 0)
+        {
+            _director.TitleScenePath = "";
+            // Earned already, so no notice stops the pictures.
+            Unlocks.FilePath = "user://court_play_unlocks.json";
+            Unlocks.EarnFreeplay();
+        }
         AddChild(_director);
         int start = _director.Beats.ToList().FindIndex(b => b.Sequence?.Id == from);
         if (start < 0)

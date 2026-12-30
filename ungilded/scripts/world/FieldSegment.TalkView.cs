@@ -70,8 +70,9 @@ public partial class FieldSegment
         if (Walker is not { } leader) yield break;
         var from = leader.GlobalPosition;
         yield return from;
-        if (Companion is { Posted: false } friend && Near(friend.GlobalPosition)) yield return friend.GlobalPosition;
+        foreach (var friend in _followers.Where(f => !f.Posted && Near(f.GlobalPosition))) yield return friend.GlobalPosition;
         foreach (var at in TalkerInFrame()) yield return at;
+        foreach (var guest in _guests.Where(g => Near(g.GlobalPosition))) yield return guest.GlobalPosition;
         foreach (var speaker in _talk?.Entry.Sequence?.Lines.Select(line => line.Speaker).Distinct() ?? Enumerable.Empty<string>())
             if (HeroOf(speaker) is { Visible: true } actor && Near(actor.GlobalPosition)) yield return actor.GlobalPosition;
 

@@ -43,6 +43,28 @@ StartExit = "A"
 PartyLayers = 2
 WalkerScene = ExtResource("walker")
 CueScene = ExtResource("cue")
+Speakers = Dictionary[String, StringName]({
+"Mags": &"homestead_trader",
+"Aldric": &"player",
+"Elara": &"elara",
+"Fenwick": &"fenwick",
+"Tharr": &"tharr",
+"Arkus": &"arkus",
+"Spore": &"spore",
+"Josen": &"josen",
+"Grub": &"grub",
+"Oskar": &"oskar",
+"Hazel": &"hazel",
+"Sera": &"sera",
+"Wynn": &"wynn",
+"Vasska": &"vasska",
+"Hilde": &"hilde",
+"Flick": &"flick",
+"Raven": &"raven",
+"Thistle": &"thistle",
+"Sir Garran": &"aldric"
+})
+MarksThings = true
 RoomDarken = 0.0
 RoomDesaturate = 0.0
 LanternLit = false

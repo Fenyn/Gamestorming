@@ -1,6 +1,6 @@
 @tool
 extends EditorExportPlugin
-## Release exports leave out the developer scenes and Freeplay, which a command line could open.
+## Release exports leave out the developer scenes, which a command line could open. The tester build also leaves out Freeplay.
 ## A preset with the "tester" feature also gets res://tester_build.json with the feedback address.
 ## The address is read from a file outside the repo and goes only into the pack.
 ## Never print it.
@@ -78,5 +78,4 @@ func _is_dev(path: String) -> bool:
 	if path in KEPT:
 		return false
 	return (path.begins_with("res://scenes/dev/")
-		or path == "res://scenes/freeplay/freeplay.tscn"
 		or (path.begins_with("res://scripts/dev/") and path.get_extension() == "gd"))

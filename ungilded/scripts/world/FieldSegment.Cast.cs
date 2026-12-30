@@ -9,7 +9,7 @@ namespace Ungilded.World;
 
 /// <summary>
 /// The field's actors as a dialogue line's stage cues name them (<see cref="IFieldCast"/>). A hero id
-/// is the walker or the follower that draws that hero; <see cref="Speakers"/> maps a line's speaker
+/// is the walker or the one of the <see cref="Followers"/> that draws that hero; <see cref="Speakers"/> maps a line's speaker
 /// to a hero id. A <see cref="FieldFigure"/> of the map
 /// plays its own id. Any other id is a creature of the pack that stepped out last: each new id takes the
 /// next of its creatures in line order and keeps it until the next pack steps out.
@@ -109,7 +109,7 @@ public partial class FieldSegment : IFieldCast
     {
         if (_doubles.TryGetValue(id, out var other)) id = other;
         if (Walker != null && Walker.HeroId == id) return Walker;
-        if (Companion != null && Companion.HeroId == id) return Companion;
+        if (_followers.FirstOrDefault(f => f.HeroId == id) is { } follower) return follower;
         if (_figures.Any(f => IsInstanceValid(f) && f.ActorId == id)) return FigureOf(id);
         if (_castCreatures.TryGetValue(id, out var bound) && IsInstanceValid(bound)) return bound;
         var next = SteppedOutPacks.FirstOrDefault(p => !_castCreatures.Values.Contains(p));

@@ -158,6 +158,7 @@ public partial class PrologueDirector : Node
                     continue;
                 }
                 await PlayBeat(i, beat);
+                if (beat.UnlocksFreeplay) await EarnFreeplay();
                 i++;
             }
             await Fade.Darken(EndDarkenSeconds);

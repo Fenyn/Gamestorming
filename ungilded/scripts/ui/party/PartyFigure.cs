@@ -69,6 +69,13 @@ public partial class PartyFigure : Control
         RefreshPose();
     }
 
+    /// <summary>Draw the plate, and the body in gray for a dead hero.</summary>
+    public void ShowPlate(int gain, Texture2D? icon, string? count, string mark)
+    {
+        Plate.Show(Hero, gain, icon, count, mark);
+        Plate.Drain(_body);
+    }
+
     /// <summary>Stand, or lie at 0 HP.</summary>
     public void RefreshPose()
     {

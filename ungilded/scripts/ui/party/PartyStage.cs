@@ -123,7 +123,7 @@ public partial class PartyStage : Control
         for (int i = 0; i < _figures.Count; i++)
         {
             _figures[i].RefreshPose();
-            _figures[i].Plate.Show(_figures[i].Hero, gain?.Invoke(i) ?? 0, icon, count?.Invoke(i), mark?.Invoke(i) ?? "");
+            _figures[i].ShowPlate(gain?.Invoke(i) ?? 0, icon, count?.Invoke(i), mark?.Invoke(i) ?? "");
         }
     }
 }

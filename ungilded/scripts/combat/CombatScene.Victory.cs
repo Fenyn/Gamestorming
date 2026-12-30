@@ -33,6 +33,6 @@ public partial class CombatScene
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         }
         token.ThrowIfCancellationRequested();
-        await _victoryBanner.Flash(VictoryText, UiColors.Victory, token);
+        await _victoryBanner.Flash(VictoryText, UiColors.Victory, token, DiedHere);
     }
 }

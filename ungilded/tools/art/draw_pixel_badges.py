@@ -355,8 +355,26 @@ def split(im):
             if x<cut[y]-1 and x>0: o.putpixel((x-1,y),c)
             elif x>cut[y] and x<15: o.putpixel((x+1,y),c)
     return o
+skull=rows('''
+.....ooooooo....
+....oeeeeeeeo...
+...oewwwwweelo..
+..oewwwwwweeelo.
+..oewwwwweeeelo.
+..oeeeeeeeeeelo.
+..oeoooeeeoooko.
+..oeoooeeeoooko.
+..oeoooeoeoooko.
+..oeeoeeoeeokko.
+...oeeeeeeelko..
+....oeoeoeoko...
+....oeoeoeoko...
+....oleleklko...
+.....ooooooo....
+................
+''',line=False)
 F=lambda *q:('R',rav(*q),q)
-S=dict(Dying=F(62,3),Wounded=('O',plaster,0),Doomed=('O',tomb,0),Petrified=F(28,1),Unconscious=F(225,14),Paralyzed=('O',bust,0),Grabbed=F(211,15),Immobilized=F(227,1),Restrained=('O',cuffs,0),Undetected=('O',feet,0),Stunned=('O',stars,0),Prone=('O',prone,0),
+S=dict(Dead=('O',skull,0),Dying=F(62,3),Wounded=('O',plaster,0),Doomed=('O',tomb,0),Petrified=F(28,1),Unconscious=F(225,14),Paralyzed=('O',bust,0),Grabbed=F(211,15),Immobilized=F(227,1),Restrained=('O',cuffs,0),Undetected=('O',feet,0),Stunned=('O',stars,0),Prone=('O',prone,0),
  Blinded=('O',bar(bigeye),0),Clumsy=('O',slip,0),Concealed=F(189,6),Confused=F(0,12),Controlled=('O',puppet,0),Dazzled=F(195,12),Deafened=('O',bar(bigear),0),Drained=('O',fang,0),Encumbered=F(16,9),Enfeebled=('M',lowered(rav(162,0)),(162,0)),
  Fascinated=F(193,4),Fatigued=('O',flower,0),Fleeing=F(204,10),Frightened=F(429,15),Hidden=F(406,3),Invisible=F(225,6),OffGuard=('M',bar(rav(162,7)),(162,7)),Quickened=F(498,3),Sickened=('O',stomach,0),Slowed=('O',snail,0),Stupefied=('M',split(rav(162,3)),(162,3)),
  BrokenArmor=('M',crack(half(226,10)),(226,10)),Bleed=F(184,5),Acid=('O',acid,0),Fire=F(218,5),Cold=F(219,5),Electricity=F(220,0),Poison=F(101,8),Mental=F(162,9),Sonic=F(222,9),Force=F(192,12),Other=F(187,4))

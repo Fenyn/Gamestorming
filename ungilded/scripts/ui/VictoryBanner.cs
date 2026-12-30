@@ -12,6 +12,8 @@ public partial class VictoryBanner : Control
     [Export] public PackedScene? FigureScene { get; set; }
     [Export] public PackedScene? SummaryFigureScene { get; set; }
     [Export] public PackedScene? RowScene { get; set; }
+    [Export] public PackedScene? XpRowScene { get; set; }
+    [Export] public PackedScene FallenScene { get; set; } = null!;
     [Export] public double RevealSeconds { get; set; } = 0.3;
     [Export] public float MaximumFrameWidth { get; set; } = 760;
     [Export] public float ScreenMargin { get; set; } = 32;
@@ -33,6 +35,7 @@ public partial class VictoryBanner : Control
     private VBoxContainer _levelChanges = null!;
     private HFlowContainer _summary = null!;
     private VBoxContainer _members = null!;
+    private VBoxContainer _heroXp = null!;
     private Label _notes = null!;
     private ProgressBar _progress = null!;
     private Tween? _reveal;
@@ -51,6 +54,7 @@ public partial class VictoryBanner : Control
         _levelChanges = GetNode<VBoxContainer>("%LevelChanges");
         _summary = GetNode<HFlowContainer>("%Summary");
         _members = GetNode<VBoxContainer>("%Members");
+        _heroXp = GetNode<VBoxContainer>("%HeroXp");
         _notes = GetNode<Label>("%Notes");
         _progress = GetNode<ProgressBar>("%XpProgress");
         _continueButton.Pressed += Continue;
@@ -159,7 +163,7 @@ public partial class VictoryBanner : Control
 
     public void ShowRewards(CombatResultsView view)
     {
-        RenderRows(view with { Summary = view.Summary.Count > 0 ? view.Summary : _view.Summary });
+        RenderRows(view with { Summary = view.Summary.Count > 0 ? view.Summary : _view.Summary, Dead = view.Dead.Count > 0 ? view.Dead : _view.Dead });
         _continueButton.Visible = true;
         _continueButton.Disabled = false;
         _continueButton.GrabFocus();

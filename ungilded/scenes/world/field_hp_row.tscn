@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="PackedScene" path="res://scenes/ui/fate_mark.tscn" id="fate"]
+
 ; One hero's row in the field's party HP: the name in the card face, then HP x/y, on the combat
 ; hero card's slate panel (UnitCard).
 
@@ -21,6 +23,11 @@ mouse_filter = 2
 theme_type_variation = &"CardName"
 theme_override_font_sizes/font_size = 24
 text_overrun_behavior = 3
+
+[node name="Fate" parent="Row" instance=ExtResource("fate")]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
 
 [node name="Hp" type="Label" parent="Row"]
 unique_name_in_owner = true

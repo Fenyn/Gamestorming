@@ -1,13 +1,16 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/freeplay/RunHeroCard.cs" id="1_card"]
 [ext_resource type="Resource" path="res://assets/ui/conditions/condition_icons.tres" id="2_icons"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fate_mark.tscn" id="fate"]
 
 [node name="RunHeroCard" type="PanelContainer"]
 size_flags_horizontal = 3
 theme_type_variation = &"SquadGear"
 script = ExtResource("1_card")
 Icons = ExtResource("2_icons")
+DeadInk = Color(0.62, 0.63, 0.65, 1)
+DeadPanel = Color(0.7, 0.7, 0.7, 1)
 
 [node name="Col" type="VBoxContainer" parent="."]
 layout_mode = 2
@@ -34,6 +37,12 @@ horizontal_alignment = 2
 [node name="HealthRow" type="HBoxContainer" parent="Col"]
 layout_mode = 2
 theme_override_constants/separation = 12
+
+[node name="Fate" parent="Col/HealthRow" instance=ExtResource("fate")]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+WordSize = 30
 
 [node name="HealthText" type="Label" parent="Col/HealthRow"]
 unique_name_in_owner = true

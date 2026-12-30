@@ -1,0 +1,36 @@
+[gd_scene format=3]
+
+; One dead hero on the results screen.
+
+[ext_resource type="Script" path="res://scripts/ui/FallenHeroCard.cs" id="card"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hero_face.tscn" id="face"]
+[ext_resource type="FontFile" uid="uid://bxrrn1mpgddao" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="bold"]
+
+[node name="FallenHeroCard" type="VBoxContainer" node_paths=PackedStringArray("Face", "HeroName", "Cause")]
+custom_minimum_size = Vector2(160, 0)
+mouse_filter = 2
+theme_override_constants/separation = 6
+script = ExtResource("card")
+Face = NodePath("Face")
+HeroName = NodePath("HeroName")
+Cause = NodePath("Cause")
+
+[node name="Face" parent="." instance=ExtResource("face")]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+
+[node name="HeroName" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.83, 0.86, 1)
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Cause" type="Label" parent="."]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 2

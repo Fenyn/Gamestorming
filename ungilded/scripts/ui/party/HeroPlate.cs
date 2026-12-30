@@ -13,6 +13,12 @@ public partial class HeroPlate : PanelContainer
     private ICharacter? _shown;
     private TextureRect _icon = null!;
     private ProgressBar _bar = null!, _gain = null!;
+    private FateMark _fate = null!;
+
+    public HeroFate Fate { get; private set; }
+
+    /// <summary>Takes the color out of a dead hero's body.</summary>
+    public void Drain(CanvasItem body) => _fate.Drain(body, Fate);
 
     public string MarkText => _mark.Text;
     public string LeftText => _left.Text;
@@ -22,6 +28,7 @@ public partial class HeroPlate : PanelContainer
     public override void _Ready()
     {
         _name = GetNode<Label>("%Name");
+        _fate = GetNode<FateMark>("%Fate");
         _mark = GetNode<Label>("%Mark");
         _left = GetNode<Label>("%Left");
         _hp = GetNode<RollLabel>("%Hp");
@@ -42,11 +49,17 @@ public partial class HeroPlate : PanelContainer
         _shown = hero;
         int dying = hero.Conditions?.GetConditionValue(Condition.Dying) ?? 0;
         _name.Text = hero.Name;
+        Fate = FateMark.Of(hero);
+        bool dead = Fate == HeroFate.Dead;
+        _fate.Present(Fate == HeroFate.Down && count != null ? HeroFate.Well : Fate, dying > 0 && !dead ? $"Dying {dying}" : null);
+        _left.Visible = !_fate.Visible;
+        _hp.Visible = !dead;
+        _gain.SelfModulate = _bar.SelfModulate = dead ? Colors.Transparent : Colors.White;
         _mark.Text = mark;
-        _left.Text = count ?? (dying > 0 ? $"Dying {dying}" : "HP");
-        _left.ThemeTypeVariation = count == null && dying > 0 ? ThemeNames.PartyAlert : count == null ? ThemeNames.PartyMuted : ThemeNames.PartyText;
+        _left.Text = count ?? "HP";
+        _left.ThemeTypeVariation = count == null ? ThemeNames.PartyMuted : ThemeNames.PartyText;
         _icon.Texture = icon;
-        _icon.Visible = count != null && icon != null;
+        _icon.Visible = count != null && icon != null && !dead;
         _hp.Set($"{hp}/{max}", roll);
         _bar.MaxValue = _gain.MaxValue = max;
         MenuMotion.Fill(_bar, hp, roll);

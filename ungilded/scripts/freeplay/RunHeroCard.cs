@@ -19,6 +19,9 @@ public partial class RunHeroCard : PanelContainer
     /// <summary>Buttons before the second row; a fifth cuts the words on all of them.</summary>
     [Export] public int ActionsPerRow { get; set; } = 4;
 
+    [Export] public Color DeadInk { get; set; } = Colors.White;
+    [Export] public Color DeadPanel { get; set; } = Colors.White;
+
     private Label _name = null!, _class = null!, _health = null!, _casting = null!, _light = null!, _diseases = null!;
     private ProgressBar _bar = null!;
     private HBoxContainer _marks = null!;
@@ -75,10 +78,16 @@ public partial class RunHeroCard : PanelContainer
     /// <paramref name="light"/> hides the light line; <paramref name="lightTip"/> is its hover. <paramref name="marks"/>
     /// are the hero's conditions as the combat chips show them (<see cref="ConditionMarks.For(PF2e.Core.ICharacter)"/>),
     /// with the chips' hover: each mark's label and description. <paramref name="diseases"/> has a line for each disease, and an
-    /// empty one hides it.</summary>
+    /// empty one hides it. A dead hero's card has the mark, with <paramref name="fateHover"/>, in place of the rest.</summary>
     public void Present(string name, string heroClass, int hp, int maxHp, string casting, string light = "", string lightTip = "",
-        IReadOnlyList<ConditionMarkView>? marks = null, string diseases = "", string diseasesTip = "")
+        IReadOnlyList<ConditionMarkView>? marks = null, string diseases = "", string diseasesTip = "", HeroFate fate = HeroFate.Well, string fateHover = "")
     {
+        bool dead = fate == HeroFate.Dead;
+        if (dead) (casting, light, diseases, marks) = ("", "", "", null);
+        GetNode<FateMark>("%Fate").Present(fate, hover: fateHover);
+        _health.Visible = _bar.Visible = Actions.Visible = !dead;
+        _name.Modulate = _class.Modulate = dead ? DeadInk : Colors.White;
+        SelfModulate = dead ? DeadPanel : Colors.White;
         _name.Text = name;
         _class.Text = heroClass;
         _health.Text = $"{hp} / {maxHp} HP";

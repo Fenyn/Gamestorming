@@ -29,6 +29,12 @@ public partial class BoardPlates : Node
     private readonly List<NamePlate3D> _visiblePlates = new();
     private readonly List<(float Depth, WorldHpBar Bar)> _hpPlates = new();
 
+    private readonly List<(float Depth, UnitVisual3D Unit)> _badgeRows = new();
+    private static readonly BadgeSpot[] BadgeSpots = { BadgeSpot.Right, BadgeSpot.Above };
+
+    private static readonly System.Comparison<(float Depth, UnitVisual3D Unit)> NearestRowFirst =
+        (a, b) => a.Depth.CompareTo(b.Depth);
+
     private static readonly System.Comparison<NamePlate3D> ByLane = (a, b) => ((int)a.Lane).CompareTo((int)b.Lane);
 
     private static readonly System.Comparison<(float Depth, WorldHpBar Bar)> NearestFirst =
@@ -42,12 +48,12 @@ public partial class BoardPlates : Node
         foreach (var (id, visual) in Board.Units)
         {
             bool target = id == Selection.PlayerTargetId || id == Selection.ActionTargetId;
-            // FFT style: the crystal, the card and the timeline mark the actor, and the board card or tag
+            // FFT style: the outline, the lit tile, the card and the timeline mark the actor, and the board card or tag
             // names a target or the trigger of a reaction prompt, so only a reactor carries its name over the board.
             bool plate = id == Selection.ReactorId;
             // The enemy letter rides with the timeline number beside the HP bar ("3C"); the separate
             // badge shows only when the unit has no number (off the timeline).
-            bool badge = visual.Character.TeamId != 1 && visual.Character.Health?.IsAlive == true
+            bool badge = visual.Character.TeamId != 1 && !visual.ShownDead
                 && visual.TimelineNumberText.Length == 0;
             var lane = id == actor ? PlateLane.Head : id == Selection.ReactorId && !target ? PlateLane.Crown : PlateLane.Foot;
             visual.Plate.SetMode(plate && !Selection.Finished, badge && !Selection.Finished, lane);
@@ -55,8 +61,8 @@ public partial class BoardPlates : Node
         Layout();
     }
 
-    /// <summary>Each visible plate keeps its lane; one that would cover an earlier plate or a Dying
-    /// badge moves further along its lane until it is clear.</summary>
+    /// <summary>Each visible plate keeps its lane; one that would cover an earlier plate or a row of
+    /// badges moves further along its lane until it is clear.</summary>
     public void Layout()
     {
         var camera = CameraRig.Camera;
@@ -74,8 +80,7 @@ public partial class BoardPlates : Node
         }
         ShareSpaces(camera);
         LayoutHpPlates(camera);
-        foreach (var visual in Board.Units.Values)
-            if (visual.Dying.ScreenRect(camera) is { } badge) _taken.Add(badge);
+        LayoutBadges(camera);
         if (_visiblePlates.Count == 0) return;
         _visiblePlates.Sort(ByLane);
         foreach (var plate in _visiblePlates)
@@ -119,6 +124,32 @@ public partial class BoardPlates : Node
         }
     }
 
+    /// <summary>Condition badges go right of their HP bar. A row that would cover another unit's number, bar or
+    /// badges goes over its own bar instead, and drops badges into its "+N" while neither spot is clear. The
+    /// nearest unit picks first.</summary>
+    private void LayoutBadges(Camera3D camera)
+    {
+        _badgeRows.Clear();
+        foreach (var visual in Board.Units.Values)
+            if (visual.Badges.Wanted(camera)) _badgeRows.Add((ZoomScale.Depth(camera, visual.HpPlate.GlobalPosition), visual));
+        _badgeRows.Sort(NearestRowFirst);
+        foreach (var (_, visual) in _badgeRows)
+        {
+            var own = visual.HpPlate.ScreenRect(camera, visual.HpPlate.Nudge);
+            var (spot, count) = ClearSpot(camera, visual.Badges, own);
+            visual.Badges.Place(spot, count);
+            _taken.Add(visual.Badges.ScreenRect(camera, spot, count));
+        }
+    }
+
+    private (BadgeSpot Spot, int Count) ClearSpot(Camera3D camera, ConditionBadges badges, Rect2 own)
+    {
+        for (int count = badges.Most; count > 0; count--)
+            foreach (var spot in BadgeSpots)
+                if (!Overlaps(badges.ScreenRect(camera, spot, count), own)) return (spot, count);
+        return (BadgeSpot.Above, 1);
+    }
+
     /// <summary>A swarm with others in its space shows its HP plate under the space, clear of their bodies and plates.
     /// The swarm and the others are told of each other, for the look of the crowd.</summary>
     private void ShareSpaces(Camera3D camera)
@@ -150,10 +181,11 @@ public partial class BoardPlates : Node
         foreach (var visual in Board.Units.Values) visual.SetInSwarm(_inSwarm.Contains(visual));
     }
 
-    private bool Overlaps(Rect2 rect)
+    /// <param name="own">The unit's own plate, which its badges may sit against.</param>
+    private bool Overlaps(Rect2 rect, Rect2? own = null)
     {
         foreach (var taken in _taken)
-            if (taken.Intersects(rect)) return true;
+            if (taken.Intersects(rect) && !(own is { } plate && taken.IsEqualApprox(plate))) return true;
         return false;
     }
 }

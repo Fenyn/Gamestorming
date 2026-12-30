@@ -66,9 +66,10 @@ public partial class HeroFaceStrip : HBoxContainer
             _faces.Add(face);
         }
         for (int i = 0; i < _heroes.Count; i++) _faces[i].Render(_heroes[i], _locked);
-        bool all = _heroes.Count > 0 && _heroes.All(hero => hero.Autobattle);
+        var living = _heroes.Where(hero => !hero.Fallen).ToList();
+        bool all = living.Count > 0 && living.All(hero => hero.Autobattle);
         AutobattleAll.SetPressedNoSignal(all);
-        AutobattleAll.Disabled = _locked || _heroes.Count == 0;
+        AutobattleAll.Disabled = _locked || living.Count == 0;
         AutobattleAll.TooltipText = all ? "Stop autobattle for all heroes" : "Autobattle for all heroes";
     }
 }

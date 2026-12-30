@@ -171,15 +171,6 @@ public partial class UnitVisual3D
         _spriteMoveTween = CreateTween();
     }
 
-    /// <summary>A hero's death: the body stays and darkens to the corpse tint.</summary>
-    public void PlayDeath()
-    {
-        RefreshLying();
-        _sprite.FinishDrop();
-        Retire();
-        TintCorpse();
-    }
-
     /// <summary>A creature's death: the body breaks into its own pixels over <paramref name="seconds"/>
     /// (<see cref="BillboardSpriteAnimator.BeginErosion"/>) and hides at the end. Returns the erosion
     /// for the <see cref="Ungilded.Fx.DeathDust"/> that lets the texels go, or null when the sprite cannot
@@ -223,14 +214,13 @@ public partial class UnitVisual3D
         _sprite.Position = _spriteRest + Vector3.Up * (ShadowNudgeMetres * (_erodedFrames++ & 1));
     }
 
-    /// <summary>The death beat both deaths share: the bar, badge, plate, ring, shadow, crystal and
+    /// <summary>The death beat both deaths share: the bar, badges, plate, ring, shadow and
     /// picking go, and the pose freezes.</summary>
     private void Retire()
     {
         _dead = true;
         _hpBar.Visible = false;
-        _dying.ProcessMode = ProcessModeEnum.Disabled;
-        _dying.Hide();
+        _badges.Retire();
         _plate.Retire();
         _sprite.Frozen = true;
         // The death takes the modulate handle over from any flash still running (a killing blow
@@ -244,7 +234,6 @@ public partial class UnitVisual3D
         _sprite.Position = _spriteRest;
         _ring.FadeOut(DeathRingFadeDuration);
         FadeShadow(DeathRingFadeDuration);
-        ShowCrystal(false);
         _pick.SetPickable(false);
     }
 

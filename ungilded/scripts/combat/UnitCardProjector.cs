@@ -43,11 +43,11 @@ public partial class UnitCardProjector : Node
         ICharacter? shown = null;
         if (Selection.PinnedHero != null)
             shown = Selection.PinnedHero;
-        else if (ActionBar.Visible && session.CurrentActor is { TeamId: 1 } commanded && commanded.Health?.IsAlive == true)
+        else if (ActionBar.Visible && session.CurrentActor is { TeamId: 1 } commanded && !Board.Units.ShownDead(commanded))
             shown = commanded;
         else if (Selection.FocusedMember is { } focused && Board.Units.TryGetValue(focused, out var focusedUnit))
             shown = focusedUnit.Character;
-        else if (session.CurrentActor is { TeamId: 1 } actor && actor.Health?.IsAlive == true)
+        else if (session.CurrentActor is { TeamId: 1 } actor && !Board.Units.ShownDead(actor))
             shown = actor;
         bool hidden = Selection.PinnedHero == null && (EnemyTurnShowing || Selection.PromptOpen);
         HeroCard.Render(shown == null || hidden ? null : InspectFor(session, shown));
@@ -64,7 +64,7 @@ public partial class UnitCardProjector : Node
         // card and the creature that set it off the right.
         ICharacter? reactor = Selection.PromptOpen && !Selection.Finished && Selection.ReactorId is { } rid
             && Board.Units.TryGetValue(rid, out var r) ? r.Character : null;
-        bool band = reactor != null || EnemyTurnShowing && actor?.Health?.IsAlive == true;
+        bool band = reactor != null || EnemyTurnShowing && actor != null && !Board.Units.ShownDead(actor);
         var left = reactor ?? actor;
         // A pinned hero card takes the left corner from the band's attacker card.
         ActorCardUnit = band && Selection.PinnedHero == null ? left : null;
@@ -112,13 +112,15 @@ public partial class UnitCardProjector : Node
     /// shield and, for the acting hero, the action economy.</summary>
     private UnitInspectView InspectFor(CombatSession session, ICharacter character)
     {
-        var view = WithDefenceReadouts(character, UnitInspectFactory.BuildInspectView(character, session.Knowledge, Board.Units.ShownHp(character)) with
+        var view = WithDefenceReadouts(character, UnitInspectFactory.BuildInspectView(character, session.Knowledge, Board.Units.ShownHp(character),
+            Board.Units.Shown(character.UniqueId)?.Badges.Marks) with
         {
             Letter = session.Letters.LetterFor(character),
             BaseName = session.Letters.BaseNameFor(character),
             SpriteFolder = Board.Units.Shown(character.UniqueId)?.ShapeFolder ?? CombatBoard.EnemyFolderFor(session, character) ?? "",
             SharingText = session.Grid.SharingWith(character) is { Count: > 0 } others ? $"Same square: {string.Join(", ", others.Select(o => o.Name))}" : "",
         });
+        view = AcInStep(character, view);
         // The command menu's top row shows the commanded hero's actions and reaction.
         if (character == session.CurrentActor && ActionBar.Visible)
             view = view with { Reaction = ReactionMark.None };
@@ -131,14 +133,25 @@ public partial class UnitCardProjector : Node
         return TutorialBridge.WithKnowledgeRows(session.Tutorial, session.Knowledge, character, view);
     }
 
-    /// <summary>The card's temporary HP and shield lines read the live engine values, as the rest
-    /// of the card does.</summary>
-    private static UnitInspectView WithDefenceReadouts(ICharacter character, UnitInspectView view)
+    private readonly Dictionary<int, (int Ac, string Text)> _ac = new();
+
+    /// <summary>A condition changes the AC as the action resolves. The card keeps the old AC until the board has shown
+    /// the condition.</summary>
+    private UnitInspectView AcInStep(ICharacter character, UnitInspectView view)
+    {
+        bool shown = Board.Units.Shown(character.UniqueId)?.Badges.Marks is not { } marks || marks.Select(mark => mark.Label).SequenceEqual(ConditionMarks.Labels(character));
+        if (!shown && _ac.TryGetValue(character.UniqueId, out var ac)) return view with { Ac = ac.Ac, AcText = ac.Text };
+        _ac[character.UniqueId] = (view.Ac, view.AcText);
+        return view;
+    }
+
+    /// <summary>The card's temporary HP follows the board. The shield line reads the live engine values.</summary>
+    private UnitInspectView WithDefenceReadouts(ICharacter character, UnitInspectView view)
     {
         var shield = character.Equipment?.EquippedShield;
         return view with
         {
-            TempHp = character.Health?.TempHP ?? 0,
+            TempHp = Board.Units.Shown(character.UniqueId)?.ShownTempHp ?? character.Health?.TempHP ?? 0,
             ShieldText = shield == null ? ""
                 : shield.IsDestroyed ? "Shield Destroyed"
                 : shield.IsBroken ? $"Shield {shield.CurrentHP}/{shield.MaxHP} Broken"

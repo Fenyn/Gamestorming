@@ -153,13 +153,25 @@ public partial class HudProjector : Node
         }
         float units = layout.GetCornerHeights(p.x, p.y).SampleSurfaceHeight(0.5f, 0.5f);
         int feet = Mathf.RoundToInt(units / PF2e.Grid.TileCornerHeights.UnitsPerElevation * PF2e.Grid.TileCornerHeights.FeetPerElevation);
-        TileReadout.Render(feet, layout.GetSurface(p.x, p.y).ToString(), FlatCheckText.Light(Session.LightAt(p)));
+        TileReadout.Render(feet, GroundText.Name(layout, p), GroundText.Cost(Session.Grid.GetTile(p), Encounter.Controller?.WalksAsDifficultInto(p) == true), FlatCheckText.Light(Session.LightAt(p)));
+    }
+
+    /// <summary>Dev use: every event of a turn has played, and what is left of a difference between the board and the
+    /// rules is about to be copied over.</summary>
+    public event System.Action? TurnEdge;
+
+    /// <summary>The unit's bar has moved in the middle of an event: the timeline and the cards move with it.</summary>
+    public void HpShown(ICharacter unit, bool falls)
+    {
+        Strip.HpShown(unit, falls);
+        Cards.Refresh();
     }
 
     /// <summary>Bars, strip and pulse flags after the presenter played <paramref name="evt"/>.
     /// The bars move to the HP the event's typed outcomes recorded.</summary>
     public void Presented(BattleEvent evt)
     {
+        if (evt.Type is BattleEventType.TurnStarted or BattleEventType.TurnEnded) TurnEdge?.Invoke();
         ShownHealth.AfterPresented(Board.Units, evt);
         AfterPresented(evt);
     }
@@ -214,7 +226,7 @@ public partial class HudProjector : Node
         RefreshBoardMarkers();
     }
 
-    /// <summary>Through the intro and after the result the board shows no turn crystal, no hover
+    /// <summary>Through the intro and after the result the board shows no turn marker, no hover
     /// frame and no tile readout.</summary>
     private void RefreshBoardMarkers()
     {

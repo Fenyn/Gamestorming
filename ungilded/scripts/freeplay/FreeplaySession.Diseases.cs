@@ -22,6 +22,7 @@ public sealed partial class FreeplaySession
         get => _notice;
         private set
         {
+            if (_notice.Length == 0 || !value.StartsWith(_notice, System.StringComparison.Ordinal)) Died = "";
             _notice = string.Join(" · ", _diseaseNews.Prepend(value).Where(text => text.Length > 0));
             _diseaseNews.Clear();
         }

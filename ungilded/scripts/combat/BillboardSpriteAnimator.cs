@@ -195,6 +195,9 @@ public partial class BillboardSpriteAnimator : Sprite3D
     /// <summary>Hide the drawing from the feet up; 0 shows all of it and 1 none.</summary>
     public void SetUnseen(float share) => SetLit("unseen", share);
 
+    /// <summary>Take the color out of the drawing; 0 leaves all of it and 1 none.</summary>
+    public void SetDrained(float share) => SetLit("drained", share);
+
     private float _keyRimShare = 1f;
 
     /// <summary>Hold pale colours back in a strong light by <paramref name="ease"/>, and take <paramref name="rimShare"/> of the look's rim. 0 and 1 draw it as authored.</summary>

@@ -805,6 +805,12 @@ script = ExtResource("SoundSet")
 Takes = Array[AudioStream]([ExtResource("t189"), ExtResource("t190"), ExtResource("t191"), ExtResource("t192"), ExtResource("t193")])
 VolumeDb = 0.0
 
+[sub_resource type="Resource" id="s_hero_dies"]
+script = ExtResource("SoundSet")
+Takes = Array[AudioStream]([ExtResource("t148")])
+VolumeDb = 1.0
+PitchSpread = 0.0
+
 [sub_resource type="Resource" id="s_hurt_rat"]
 script = ExtResource("SoundSet")
 Takes = Array[AudioStream]([ExtResource("t278"), ExtResource("t276")])
@@ -2086,6 +2092,7 @@ Sounds = Dictionary[String, ExtResource("SoundSet")]({
 "heal": SubResource("s_heal"),
 "shield": SubResource("s_shield"),
 "downed": SubResource("s_downed"),
+"hero_dies": SubResource("s_hero_dies"),
 "hurt_rat": SubResource("s_hurt_rat"),
 "death_rat": SubResource("s_death_rat"),
 "hurt_goblin": SubResource("s_hurt_goblin"),

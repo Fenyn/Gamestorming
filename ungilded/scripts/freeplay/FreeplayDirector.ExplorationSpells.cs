@@ -53,9 +53,9 @@ public partial class FreeplayDirector
             Save();
             if (Session.Run.Defeated) { ShowRun(); return; }
             ShowExplorationSpells(heroId, spellId);
-            if (result.Outcome != PF2e.Actions.ActionExecutionResult.Completed) _notice.Text = result.Reason ?? "";
+            if (result.Outcome != PF2e.Actions.ActionExecutionResult.Completed) _notice.Present(result.Reason ?? "");
         }
-        catch (Exception e) { GD.PushError($"[Freeplay] {e}"); _notice.Text = e.Message; }
+        catch (Exception e) { GD.PushError($"[Freeplay] {e}"); _notice.Present(e.Message); }
     }
 
     /// <summary>The party's running exploration records as name and time-left pairs. Nothing when none run.</summary>

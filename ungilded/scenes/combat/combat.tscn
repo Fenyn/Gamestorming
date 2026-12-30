@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://bjtg3pssqsbl7" path="res://scripts/combat/CombatScene.cs" id="1_scene"]
 [ext_resource type="Resource" path="res://scenes/fx/spells/spell_effects.tres" id="spell_effects"]
+[ext_resource type="Script" path="res://scripts/combat/FighterPop.cs" id="fighter_pop"]
+[ext_resource type="PackedScene" path="res://scenes/combat/fallen_moment.tscn" id="fallen_moment"]
 [ext_resource type="Script" uid="uid://c76m1vlod31d0" path="res://scripts/combat/MoveBandOverlay3D.cs" id="2_bands"]
 [ext_resource type="Script" uid="uid://ch85xfjhpoypy" path="res://scripts/combat/GridOverlay3D.cs" id="2_overlay"]
 [ext_resource type="Script" uid="uid://bf0pbjwkiohre" path="res://scripts/combat/OrbitCameraRig.cs" id="3_camera"]
@@ -22,7 +24,9 @@
 [ext_resource type="PackedScene" path="res://scenes/props/tree_bush.tscn" id="17_tree_bush"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_dead.tscn" id="18_tree_dead"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_giant.tscn" id="19_tree_giant"]
-[ext_resource type="PackedScene" path="res://scenes/ui/roll_tray.tscn" id="dice_roll"]
+[ext_resource type="PackedScene" path="res://scenes/ui/center_roll.tscn" id="dice_roll"]
+[ext_resource type="Script" path="res://scripts/ui/RollFlights.cs" id="roll_flights"]
+[ext_resource type="Script" path="res://scripts/combat/RollPlacement.cs" id="roll_placement"]
 [ext_resource type="Shader" uid="uid://brto6821irko8" path="res://assets/shaders/combat_outskirts_mist.gdshader" id="outskirts_mist"]
 
 [ext_resource type="PackedScene" path="res://scenes/combat/destination_preview.tscn" id="destination"]
@@ -198,6 +202,22 @@ unique_name_in_owner = true
 [node name="AuraFields" parent="." instance=ExtResource("aura_fields")]
 unique_name_in_owner = true
 
+[node name="FallenMoment" parent="." instance=ExtResource("fallen_moment")]
+unique_name_in_owner = true
+
+[node name="FighterPop" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("fighter_pop")
+GroundDarken = 0.55
+GroundGrey = 0.1
+GroundFlatten = 0.9
+DarkEdge = 1.0
+SpriteDeepen = 0.4
+LampGround = 0.3
+SpriteLift = 0.45
+SpriteColour = 0.2
+KeyRim = 2.0
+
 [node name="BoardLights" parent="." instance=ExtResource("board_lights")]
 unique_name_in_owner = true
 
@@ -306,11 +326,6 @@ offset_top = 108.0
 offset_right = -560.0
 grow_horizontal = 0
 
-[node name="DiceRoll" parent="HUD/HudRoot" unique_id=2036442695 node_paths=PackedStringArray("Log") instance=ExtResource("dice_roll")]
-unique_name_in_owner = true
-layout_mode = 0
-Log = NodePath("../CombatLog")
-
 [node name="UnitInspect" parent="HUD/HudRoot" unique_id=1867311933 instance=ExtResource("11_inspect")]
 unique_name_in_owner = true
 layout_mode = 1
@@ -353,6 +368,23 @@ mouse_filter = 2
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
+
+[node name="DiceRoll" parent="HUD/HudRoot" unique_id=2036442695 node_paths=PackedStringArray("Log", "Flights") instance=ExtResource("dice_roll")]
+unique_name_in_owner = true
+layout_mode = 0
+Log = NodePath("../CombatLog")
+Flights = NodePath("../RollFlights")
+
+[node name="RollFlights" type="Control" parent="HUD/HudRoot" node_paths=PackedStringArray("Log")]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("roll_flights")
+Log = NodePath("../CombatLog")
 
 [node name="CommandPrompt" parent="HUD/HudRoot" instance=ExtResource("command_prompt")]
 unique_name_in_owner = true
@@ -510,6 +542,13 @@ CameraRig = NodePath("../CameraRig")
 Encounter = NodePath("../EncounterOwner")
 Board = NodePath("../CombatBoard")
 UnitPadding = 6.0
+
+[node name="RollPlacement" type="Node" parent="." node_paths=PackedStringArray("Dice", "Geometry", "HeroFaces")]
+unique_name_in_owner = true
+script = ExtResource("roll_placement")
+Dice = NodePath("../HUD/HudRoot/DiceRoll")
+Geometry = NodePath("../HudGeometry")
+HeroFaces = NodePath("../HUD/HudRoot/HeroFaces")
 
 [node name="ReactionPromptPlacement" type="Node" parent="." node_paths=PackedStringArray("Prompt", "Hud", "HeroFaces", "Dice", "CameraRig", "Geometry", "Selection", "Board")]
 unique_name_in_owner = true

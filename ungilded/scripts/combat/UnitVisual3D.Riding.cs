@@ -25,7 +25,7 @@ public partial class UnitVisual3D
         if (Ridden == ridden) return;
         Ridden = ridden;
         PushShadow();
-        if (!ridden) _hpBar.RestPosition = new Vector3(0f, _hpBarY + BoardPlateLift, 0f);
+        if (!ridden) PlacePlates();
         // A ridden creature has no timeline entry, so its plate carries the letter alone.
         if (_hpBar.NumberText.Length == 0 || !char.IsDigit(_hpBar.NumberText[0])) SetTimelineNumber(0);
     }
@@ -35,6 +35,7 @@ public partial class UnitVisual3D
     public Vector3 SeatFor(UnitVisual3D rider, float behind)
     {
         if (GetViewport().GetCamera3D() is not { } camera || _sprite.SaddlePoint is not { } saddle) return GlobalPosition;
+        rider._sprite.Nearer = _sprite.Nearer;
         var basis = camera.GlobalBasis.Orthonormalized();
         float middle = rider._sprite.Position.Y, seat = rider.GlowBodyHeight * rider.SeatShareOfBody;
         if (_sprite.RiderInFront) behind = -behind;

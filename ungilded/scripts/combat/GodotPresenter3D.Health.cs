@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using PF2e.CharacterComponents;
 using PF2e.Core;
@@ -21,6 +22,8 @@ public sealed partial class GodotPresenter3D
     /// hit of the same action.</summary>
     public static int? HpAfter(BattleEvent evt)
     {
+        if (evt.Type == BattleEventType.Healed)
+            return evt.Outcomes.OfType<HealingOutcome>().LastOrDefault(healing => ReferenceEquals(healing.Pool, evt.Target?.Health))?.HpAfter;
         if (evt.Type != BattleEventType.DamageDealt || evt.Damage is not { } damage) return null;
         if (damage.HpBefore <= 0 && damage.HpAfter <= 0 && evt.Target?.Health?.CurrentHP > 0) return null;
         return damage.HpAfter;

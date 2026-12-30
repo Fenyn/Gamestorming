@@ -75,12 +75,23 @@ public partial class SoundBoard : Node
         SetVolume("Ambience", UserSettings.AmbienceVolume);
     }
 
+    private static float _dip = 1f;
+
+    /// <summary>Leave <paramref name="share"/> of the music and the ambience, over the player's own volumes. 1 is all of it.</summary>
+    public void Dip(float share)
+    {
+        if (Mathf.IsEqualApprox(_dip, share)) return;
+        _dip = share;
+        SetVolume("Music", UserSettings.MusicVolume, share);
+        SetVolume("Ambience", UserSettings.AmbienceVolume, share);
+    }
+
     /// <summary>Squared, so each step of the option sounds about as big as the last.</summary>
-    private static void SetVolume(StringName bus, int percent)
-        => AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex(bus), Mathf.LinearToDb(Mathf.Max(0.0001f, percent * percent / 10000f)));
+    private static void SetVolume(StringName bus, int percent, float share = 1f)
+        => AudioServer.SetBusVolumeDb(AudioServer.GetBusIndex(bus), Mathf.LinearToDb(Mathf.Max(0.0001f, percent * percent / 10000f * share)));
 
     /// <summary>Play one take of <paramref name="name"/>. False when the bank has no such sound.</summary>
-    public bool Play(string name, float volumeDb = 0f)
+    public bool Play(string name, float volumeDb = 0f, float pitch = 1f)
     {
         if (!Bank.Sounds.TryGetValue(name, out var set) || set.Takes.Count == 0) return false;
         ulong now = Time.GetTicksMsec();
@@ -89,7 +100,7 @@ public partial class SoundBoard : Node
         var player = FreePlayer();
         player.Stream = set.Takes[NextTake(name, set.Takes.Count)];
         player.VolumeDb = set.VolumeDb + volumeDb - Random.Shared.NextSingle() * set.VolumeSpread;
-        player.PitchScale = 1f + (Random.Shared.NextSingle() * 2f - 1f) * set.PitchSpread;
+        player.PitchScale = pitch * (1f + (Random.Shared.NextSingle() * 2f - 1f) * set.PitchSpread);
         player.Play();
         Played?.Invoke(name);
         return true;

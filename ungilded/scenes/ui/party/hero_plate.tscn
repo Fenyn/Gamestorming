@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/ui/party/RollLabel.cs" id="roll"]
 [ext_resource type="Script" path="res://scripts/ui/party/HeroPlate.cs" id="1_plate"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fate_mark.tscn" id="fate"]
 
 [sub_resource type="StyleBoxEmpty" id="clear"]
 
@@ -43,6 +44,11 @@ layout_mode = 2
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="Fate" parent="Rows/Line" instance=ExtResource("fate")]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
 
 [node name="Left" type="Label" parent="Rows/Line"]
 unique_name_in_owner = true

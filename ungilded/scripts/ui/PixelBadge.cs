@@ -10,7 +10,17 @@ public partial class PixelBadge : TextureRect
     public const int Art = 16;
 
     /// <summary>The side to aim for, in interface pixels.</summary>
-    public int Side { get; init; } = 2 * Art;
+    public int Side
+    {
+        get => _side;
+        set
+        {
+            _side = value;
+            if (IsInsideTree()) Fit();
+        }
+    }
+
+    private int _side = 2 * Art;
 
     public PixelBadge()
     {

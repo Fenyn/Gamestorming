@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3]
 
 ; One hero in the corner strip: the portrait, an HP bar along the bottom edge, and a badge while
 ; the AI plays the hero. The pressed style is the lit frame.
 
 [ext_resource type="Script" path="res://scripts/ui/HeroFace.cs" id="1_face"]
 [ext_resource type="Texture2D" path="res://assets/ui/hud_icons/fast_forward.png" id="2_auto"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fate_mark.tscn" id="fate"]
 
 [sub_resource type="StyleBoxFlat" id="frame"]
 bg_color = Color(0.078431, 0.101961, 0.121569, 1)
@@ -33,9 +34,28 @@ border_color = Color(1, 0.980392, 0.921569, 1)
 [sub_resource type="StyleBoxFlat" id="badge"]
 bg_color = Color(1, 0.980392, 0.921569, 1)
 
+[sub_resource type="StyleBoxFlat" id="frame_dead"]
+bg_color = Color(0.1, 0.105, 0.115, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="StyleBoxFlat" id="frame_down"]
+bg_color = Color(0.078431, 0.101961, 0.121569, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.878, 0.443, 0.412, 1)
+
+[sub_resource type="StyleBoxFlat" id="strip"]
+bg_color = Color(0.054902, 0.070588, 0.082353, 0.88)
+
 [sub_resource type="StyleBoxEmpty" id="none"]
 
-[node name="HeroFace" type="Button" node_paths=PackedStringArray("Portrait", "HpBar", "Badge")]
+[node name="HeroFace" type="Button" node_paths=PackedStringArray("Portrait", "HpBar", "Badge", "Mark", "MarkStrip")]
 custom_minimum_size = Vector2(106, 106)
 focus_mode = 0
 toggle_mode = true
@@ -49,6 +69,10 @@ script = ExtResource("1_face")
 Portrait = NodePath("Portrait")
 HpBar = NodePath("HpBar")
 Badge = NodePath("Badge")
+Mark = NodePath("MarkStrip/Mark")
+MarkStrip = NodePath("MarkStrip")
+DeadFrame = SubResource("frame_dead")
+DownFrame = SubResource("frame_down")
 
 [node name="Portrait" type="TextureRect" parent="."]
 texture_filter = 1
@@ -81,6 +105,29 @@ grow_vertical = 0
 mouse_filter = 2
 theme_type_variation = &"HpBarAlly"
 show_percentage = false
+
+[node name="MarkStrip" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -36.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("strip")
+
+[node name="Mark" parent="MarkStrip" instance=ExtResource("fate")]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+WordSize = 20
 
 [node name="Badge" type="PanelContainer" parent="."]
 visible = false

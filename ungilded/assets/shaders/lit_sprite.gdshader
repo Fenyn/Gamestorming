@@ -104,6 +104,9 @@ uniform float death_edge_lead = 0.1;
 uniform float rim_light = 0.0;
 // The same for a directional light, such as a moon behind the body. The look sets it (LookScene.KeyRim).
 uniform float rim_key = 0.0;
+// In a fight, so that the fighters stand out (FighterPop.cs): x the share the darkest colours lose, y the light the middle
+// colours gain, z the least rim_key. All 0 outside one.
+global uniform vec4 fight_sprite;
 // Share of the ambient light the sprite takes. Below 1 a body away from the lamps sinks into the dusk, and a lamp lifts it out. The look sets it
 // (LookScene.SpriteAmbient).
 uniform float ambient_share : hint_range(0.0, 1.0) = 1.0;
@@ -113,6 +116,8 @@ uniform float lamp_share : hint_range(0.0, 1.0) = 1.0;
 uniform vec4 struck = vec4(0.0);
 // Share of the body gone from sight, from the feet up. For a spell that hides its target.
 uniform float unseen : hint_range(0.0, 1.0) = 0.0;
+// Share of the color gone, for a dead hero.
+uniform float drained : hint_range(0.0, 1.0) = 0.0;
 // Second colouring (coat above 0): each of the listed colours becomes its partner. The change crosses
 // the page from its left edge, the back of the body, texel by texel. Colours are linear.
 uniform float coat : hint_range(0.0, 1.0) = 0.0;
@@ -482,7 +487,7 @@ void fragment() {
 	// The page's x points left on a flipped sprite. Read outside any branch, so the derivative is defined.
 	float screen_x = dFdx(UV.x) < 0.0 ? -1.0 : 1.0;
 	rim_edges = vec3(0.0);
-	if (rim_light + rim_key > 0.0 && tex.a >= 0.5 && heights.x - heights.y + feet_lift >= rim_floor) {
+	if (rim_light + rim_key + fight_sprite.z > 0.0 && tex.a >= 0.5 && heights.x - heights.y + feet_lift >= rim_floor) {
 		vec2 texel = 1.0 / vec2(textureSize(sprite_tex, 0));
 		float clear_right = step(texture(sprite_tex, UV + vec2(texel.x * screen_x, 0.0)).a, 0.5);
 		float clear_left = step(texture(sprite_tex, UV - vec2(texel.x * screen_x, 0.0)).a, 0.5);
@@ -506,6 +511,10 @@ void fragment() {
 	if (light_on_axis) {
 		LIGHT_VERTEX = anchor + up * max(heights.x, heights.y);
 	}
+	float luma = dot(ALBEDO, vec3(0.299, 0.587, 0.114));
+	ALBEDO *= mix(1.0 - fight_sprite.x, 1.0 + fight_sprite.y * (1.0 - smoothstep(0.08, 0.35, luma)), smoothstep(0.004, 0.045, luma));
+	ALBEDO = max(mix(vec3(dot(ALBEDO, vec3(0.299, 0.587, 0.114))), ALBEDO, 1.0 + fight_sprite.w), 0.0);
+	ALBEDO = mix(ALBEDO, vec3(dot(ALBEDO, vec3(0.299, 0.587, 0.114))) * vec3(0.92, 1.0, 1.1), drained);
 	ROUGHNESS = 1.0;
 	AO = ambient_share;
 }
@@ -520,7 +529,7 @@ void light() {
 		incoming *= held / peak;
 	}
 	DIFFUSE_LIGHT += clamp(facing, 0.0, 1.0) * incoming;
-	float rim = LIGHT_IS_DIRECTIONAL ? rim_key : rim_light;
+	float rim = LIGHT_IS_DIRECTIONAL ? max(rim_key, fight_sprite.z) : rim_light;
 	if (rim > 0.0) {
 		vec3 to_light = normalize(LIGHT);
 		float reach = length(to_light.xy);

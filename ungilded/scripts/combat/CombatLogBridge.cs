@@ -38,6 +38,14 @@ internal sealed partial class CombatLogBridge : IDisposable
 
     private (ICharacter Target, LogSpot? Owner)? _lastHurt;
 
+    /// <summary>The last damage of the turn and the creature that dealt it, or null for persistent damage and the like.</summary>
+    private (ICharacter Target, ICharacter? By)? _lastBlow;
+
+    private readonly Dictionary<ICharacter, string> _killers = new();
+
+    /// <summary>The creature the log named as the hero's killer, or empty.</summary>
+    internal string KillerOf(ICharacter hero) => _killers.GetValueOrDefault(hero, "");
+
     /// <param name="events">The session runtime's event channel.</param>
     /// <param name="knowledge">The session's journal, which masks unrevealed facts; null shows them all.</param>
     /// <param name="round">The round being played.</param>
@@ -84,8 +92,10 @@ internal sealed partial class CombatLogBridge : IDisposable
             if (entry.Roll != null) breakdown = ModifierBreakdown.FromLog(entry.Roll);
             message = CombatLogMasks.Mask(line, _subject, _enemies, _knowledge);
         }
-        if (message != null) _panel.AppendEntry(message, (int)entry.Severity, entry.IsDetail, breakdown, EnemyRoller(line),
-            entry.Roll?.BonusBeforeModifiers);
+        if (message == null) return;
+        var spot = _panel.AppendEntry(message, (int)entry.Severity, entry.IsDetail, breakdown, EnemyRoller(line),
+            entry.Roll?.BonusBeforeModifiers, against: entry.IsDetail ? SavedAgainst(line) : "");
+        if (!entry.IsDetail && entry.Severity is (CombatLogSeverity.ActionHeader or CombatLogSeverity.Reaction)) WaitForBoard(spot.Row);
     }
 
     /// <summary>A failed targeting flat check waiting for the attack it stopped. The engine logs no
@@ -136,10 +146,13 @@ internal sealed partial class CombatLogBridge : IDisposable
         if (evt.Type == BattleEventType.AttackRolled && _flatCheck != null && evt.Description is { } attack)
             _panel.AppendEntry(AttackOutcome.Replace(attack, ""), (int)CombatLogSeverity.ActionHeader, false);
         if (evt.Type is BattleEventType.AttackRolled or BattleEventType.TurnStarted or BattleEventType.TurnEnded) FlushFlatCheck();
+        if (evt.Type is BattleEventType.TurnStarted or BattleEventType.TurnEnded) (_lastHurt, _lastBlow) = (null, null);
+        if (evt is { Type: BattleEventType.DamageDealt, Target: { } hurt })
+            _lastBlow = (hurt, evt.Damage?.Cause == DamageCause.Persistent || evt.Source == hurt ? null : evt.Source);
         switch (evt.Type)
         {
             case BattleEventType.TurnStarted when evt.Source != null:
-                _panel.BeginTurn(evt.Source.Name, _round(), _face(evt.Source));
+                BeginTurn(evt.Source);
                 break;
             case BattleEventType.TurnDelayed when evt.Source != null && evt.Target != null:
                 _panel.AppendEntry($"{evt.Source.Name} delays until after {evt.Target.Name}.", 8, false);
@@ -155,8 +168,14 @@ internal sealed partial class CombatLogBridge : IDisposable
             case BattleEventType.Healed when evt.Target != null && evt.IntValue is int healing:
                 _panel.AppendEntry($"{evt.Target.Name} regains {healing} HP.", 5, true);
                 break;
+            case BattleEventType.CreatureDied when evt.Source is { TeamId: 1, CreatureStats: null } hero:
+                if (_lastBlow is { By: { } killer } blow && blow.Target == hero) _killers[hero] = killer.Name;
+                _panel.AppendDeath(KillerOf(hero) is { Length: > 0 } by ? $"{by} kills {hero.Name}." : $"{hero.Name} dies.");
+                break;
             case BattleEventType.CreatureDied when evt.Source != null:
-                _panel.AppendEntry($"{evt.Source.Name} dies.", 0, true, under: _lastHurt is { } hurt && hurt.Target == evt.Source ? hurt.Owner : null);
+                bool struck = _lastHurt?.Target == evt.Source;
+                // A death with another cause than the newest action gets a line of its own.
+                _panel.AppendEntry($"{evt.Source.Name} dies.", 0, struck || _panel.NewestNames(evt.Source.Name), under: struck ? _lastHurt?.Owner : null);
                 break;
             case BattleEventType.MovementStarted when evt.Path == null && !string.IsNullOrWhiteSpace(evt.Description):
                 _panel.AppendEntry(InFeet(evt), 8, false);

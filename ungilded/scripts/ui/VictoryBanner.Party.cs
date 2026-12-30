@@ -36,11 +36,13 @@ public partial class VictoryBanner
     private void RenderRows(CombatResultsView view)
     {
         _view = view;
+        RenderDead();
         RenderFigures(_summary, view.Summary, SummaryFigureScene);
         RenderFigures(_figures, view.Figures);
         RenderFigures(_levelChanges, view.LevelChanges);
+        RenderHeroXp();
         GetNode<Control>("%RewardsSection").Visible = _figures.Visible;
-        GetNode<Control>("%ProgressSection").Visible = _levelChanges.Visible || view.Progress != null;
+        GetNode<Control>("%ProgressSection").Visible = _levelChanges.Visible || _heroXp.Visible || view.Progress != null;
         _progress.Visible = view.Progress != null;
         var progressLabel = GetNode<Label>("%ProgressLabel");
         progressLabel.Text = view.ProgressLabel;
@@ -52,6 +54,20 @@ public partial class VictoryBanner
         GetNode<Control>("%UnlocksSection").Visible = _notes.Visible || view.Unlocks.Count > 0;
         RenderMembers();
         GetNode<Control>("%MembersSection").Visible = _members.Visible;
+    }
+
+    /// <summary>The heroes who died, in a section of their own below the win.</summary>
+    private void RenderDead()
+    {
+        var cards = GetNode<Container>("%Dead");
+        foreach (var child in cards.GetChildren()) { cards.RemoveChild(child); child.QueueFree(); }
+        foreach (var hero in _view.Dead)
+        {
+            var card = FallenScene.Instantiate<FallenHeroCard>();
+            cards.AddChild(card);
+            card.Render(hero);
+        }
+        GetNode<Control>("%DeadSection").Visible = _view.Dead.Count > 0;
     }
 
     private void RenderFigures(Container parent, IReadOnlyList<FigureView> figures, PackedScene? scene = null)
@@ -66,6 +82,19 @@ public partial class VictoryBanner
                 label.Render(figure);
             }
         parent.Visible = figures.Count > 0;
+    }
+
+    private void RenderHeroXp()
+    {
+        foreach (var child in _heroXp.GetChildren()) { _heroXp.RemoveChild(child); child.QueueFree(); }
+        if (XpRowScene != null)
+            foreach (var hero in _view.HeroXp)
+            {
+                var row = XpRowScene.Instantiate<ResultXpRowView>();
+                _heroXp.AddChild(row);
+                row.Render(hero);
+            }
+        _heroXp.Visible = _heroXp.GetChildCount() > 0;
     }
 
     private void RenderMembers()

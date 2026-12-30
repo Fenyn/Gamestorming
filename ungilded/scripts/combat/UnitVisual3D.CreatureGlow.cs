@@ -30,20 +30,29 @@ public partial class UnitVisual3D
     /// <summary>Seconds a painted glow takes to dim or come back.</summary>
     [Export] public float PutOutSeconds { get; set; } = 0.5f;
 
+    /// <summary>The corpse gray, but solid: a creature knocked out is still on the board and can still be hit.</summary>
+    [Export] public Color OutColdTint { get; set; } = new(0.4f, 0.4f, 0.4f);
+
     private bool _putOut;
     private (bool Lit, bool Seen)? _shownLight;
 
     /// <summary>The body's colour between flashes.</summary>
-    private Color RestTint() => _lookTint * (FormShown ? FormTint : Colors.White) * (_putOut ? PutOutTint : Colors.White);
+    private Color RestTint() => _lookTint * (FormShown ? FormTint : Colors.White) * (_putOut ? PutOutTint : Colors.White) * (_outCold ? OutColdTint : Colors.White);
 
     private void DimPaintedGlow(bool lit)
     {
         if (_putOut == !lit) return;
         _putOut = !lit;
+        SettleTint(PutOutSeconds);
+    }
+
+    /// <summary>Move the body to its new colour between flashes.</summary>
+    private void SettleTint(float seconds)
+    {
         _restTint = RestTint();
         _modulateTween?.Kill();
         _modulateTween = CreateTween();
-        _modulateTween.TweenProperty(_sprite, "modulate", _restTint, PutOutSeconds);
+        _modulateTween.TweenProperty(_sprite, "modulate", _restTint, seconds);
     }
 
     /// <summary>Keep the glow in step with the creature's light in the rules. It ends in a flash when the light goes

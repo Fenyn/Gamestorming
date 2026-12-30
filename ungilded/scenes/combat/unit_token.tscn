@@ -1,8 +1,8 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=15 format=3]
 
 ; 2.5D combat token: a thin assembly. The billboard sprite, the team ring and the HP bar are their
 ; own scenes, so any entity can reuse them; this scene only puts them together, adds the name label
-; and the Dying badge, hangs the hand lantern on the sprite (shown only for its carrier), and gives
+; and the condition badges, hangs the hand lantern on the sprite (shown only for its carrier), and gives
 ; the nodes unique names for UnitVisual3D. Everything that varies per unit at runtime
 ; (sprite sheet and size, team colour, bar and name height) is applied in code by
 ; UnitVisual3D.Configure/_Ready, so this scene stays a structural skeleton. PickArea is the unit's
@@ -16,17 +16,16 @@
 [ext_resource type="PackedScene" path="res://scenes/combat/world_hp_bar.tscn" id="4_hpbar"]
 [ext_resource type="Script" path="res://scripts/combat/UnitPickArea.cs" id="5_pick"]
 
-[ext_resource type="Script" path="res://scripts/combat/DyingBadge.cs" id="6_dying"]
+[ext_resource type="Script" path="res://scripts/combat/ConditionBadges.cs" id="6_badges"]
 [ext_resource type="Resource" path="res://assets/ui/conditions/condition_icons.tres" id="7_icons"]
 [ext_resource type="Script" path="res://scripts/combat/NamePlate3D.cs" id="8_plate"]
 [ext_resource type="FontFile" uid="uid://bxrrn1mpgddao" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="9_bold"]
-[ext_resource type="PackedScene" path="res://scenes/combat/active_crystal.tscn" id="10_crystal"]
 [ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_glow.tscn" id="11_glow"]
 [ext_resource type="PackedScene" path="res://scenes/combat/hand_lantern.tscn" id="12_lantern"]
 [ext_resource type="Script" path="res://scripts/combat/AltitudeLift.cs" id="13_lift"]
 [ext_resource type="Script" path="res://scripts/combat/HiddenTag3D.cs" id="14_hidden"]
-
-[sub_resource type="QuadMesh" id="QuadMesh_dying"]
+[ext_resource type="Script" path="res://scripts/combat/DeadMark.cs" id="15_dead"]
+[ext_resource type="Texture2D" path="res://assets/ui/conditions/pixel/own/dead.png" id="16_skull"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dropline"]
 transparency = 1
@@ -67,13 +66,10 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 size = Vector3(0.85, 1.2, 0.85)
 texture_albedo = SubResource("GradientTexture2D_shadow")
-modulate = Color(0, 0, 0, 0.8)
+modulate = Color(0, 0, 0, 0.85)
 upper_fade = 0.2
 lower_fade = 0.2
 cull_mask = 1
-
-[node name="Crystal" parent="Lift" instance=ExtResource("10_crystal")]
-unique_name_in_owner = true
 
 [node name="Glow" parent="Lift" instance=ExtResource("11_glow")]
 unique_name_in_owner = true
@@ -133,34 +129,19 @@ PickThroughTerrain = true
 [node name="PickShape" type="CollisionShape3D" parent="Lift/PickArea"]
 unique_name_in_owner = true
 
-[node name="Dying" type="Node3D" parent="Lift"]
+[node name="Badges" type="Node3D" parent="Lift"]
 unique_name_in_owner = true
-script = ExtResource("6_dying")
+script = ExtResource("6_badges")
 Icons = ExtResource("7_icons")
-IconScale = 1
-NativeIconSize = 32
-Gap = 4.0
-Padding = 3.0
-EdgeHeight = 2.0
 
-[node name="DyingPlate" type="MeshInstance3D" parent="Lift/Dying"]
-unique_name_in_owner = true
-cast_shadow = 0
-mesh = SubResource("QuadMesh_dying")
-
-[node name="DyingEdge" type="MeshInstance3D" parent="Lift/Dying"]
-unique_name_in_owner = true
-cast_shadow = 0
-mesh = SubResource("QuadMesh_dying")
-
-[node name="DyingIcon" type="Sprite3D" parent="Lift/Dying"]
+[node name="BadgeIcon" type="Sprite3D" parent="Lift/Badges"]
 unique_name_in_owner = true
 no_depth_test = true
 fixed_size = true
 render_priority = 1
 texture_filter = 0
 
-[node name="DyingValue" type="Label3D" parent="Lift/Dying"]
+[node name="BadgeValue" type="Label3D" parent="Lift/Badges"]
 unique_name_in_owner = true
 no_depth_test = true
 fixed_size = true
@@ -170,10 +151,22 @@ font = ExtResource("9_bold")
 font_size = 18
 outline_size = 6
 
-[node name="DyingHover" type="Control" parent="Lift/Dying"]
+[node name="BadgeHover" type="Control" parent="Lift/Badges"]
 unique_name_in_owner = true
 visible = false
 mouse_filter = 1
+
+[node name="DeadMark" type="Sprite3D" parent="Lift"]
+unique_name_in_owner = true
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+billboard = 1
+no_depth_test = true
+fixed_size = true
+render_priority = 1
+texture_filter = 0
+texture = ExtResource("16_skull")
+script = ExtResource("15_dead")
 
 [node name="HiddenTag" type="Label3D" parent="."]
 unique_name_in_owner = true

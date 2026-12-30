@@ -1,12 +1,21 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/VictoryBanner.cs" id="1_vb"]
 [ext_resource type="Texture2D" path="res://assets/ui/kenney/rule_ornament.png" id="rule"]
 [ext_resource type="PackedScene" path="res://scenes/ui/result_figure.tscn" id="figure"]
 [ext_resource type="PackedScene" path="res://scenes/ui/result_member_row.tscn" id="row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/result_xp_row.tscn" id="xp_row"]
 [ext_resource type="PackedScene" path="res://scenes/ui/figure_label.tscn" id="summary_figure"]
 [ext_resource type="PackedScene" path="res://scenes/ui/detail_field_group.tscn" id="unlock_fields"]
 [ext_resource type="PackedScene" path="res://scenes/ui/result_unlock_field.tscn" id="unlock_row"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fallen_hero_card.tscn" id="fallen"]
+
+[sub_resource type="StyleBoxFlat" id="cold"]
+content_margin_left = 12.0
+content_margin_top = 16.0
+content_margin_right = 12.0
+content_margin_bottom = 14.0
+bg_color = Color(0.043, 0.05, 0.058, 1)
 
 [node name="VictoryBanner" type="Control"]
 visible = false
@@ -21,9 +30,11 @@ script = ExtResource("1_vb")
 FlashHoldSeconds = 1.0
 FlashFadeSeconds = 0.3
 FlashFrameTop = 200
+FallenScene = ExtResource("fallen")
 FigureScene = ExtResource("figure")
 SummaryFigureScene = ExtResource("summary_figure")
 RowScene = ExtResource("row")
+XpRowScene = ExtResource("xp_row")
 MaximumFrameWidth = 760.0
 ScreenMargin = 32.0
 TwoColumnWidth = 560.0
@@ -98,6 +109,27 @@ alignment = 1
 theme_override_constants/h_separation = 32
 theme_override_constants/v_separation = 12
 
+[node name="DeadSection" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Rule" type="HSeparator" parent="Margin/Scroll/Center/Frame/Box/DeadSection"]
+layout_mode = 2
+
+[node name="Cold" type="PanelContainer" parent="Margin/Scroll/Center/Frame/Box/DeadSection"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("cold")
+
+[node name="Dead" type="HBoxContainer" parent="Margin/Scroll/Center/Frame/Box/DeadSection/Cold"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
 [node name="RewardsSection" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box"]
 unique_name_in_owner = true
 visible = false
@@ -133,6 +165,13 @@ layout_mode = 2
 layout_mode = 2
 text = "Progression"
 theme_type_variation = &"ResultSectionHeading"
+
+[node name="HeroXp" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box/ProgressSection"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 10
 
 [node name="LevelChanges" type="VBoxContainer" parent="Margin/Scroll/Center/Frame/Box/ProgressSection"]
 unique_name_in_owner = true

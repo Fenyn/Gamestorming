@@ -14,6 +14,9 @@ public sealed class UnitTokens : Dictionary<int, UnitVisual3D>
     /// <summary>The HP the board shows for a unit, or null for one without a token.</summary>
     public int? ShownHp(ICharacter character) => Shown(character.UniqueId)?.ShownHp;
 
+    /// <summary>True once the board has shown the unit die.</summary>
+    public bool ShownDead(ICharacter character) => Shown(character.UniqueId)?.ShownDead ?? character.Health?.IsDead == true;
+
     private readonly Dictionary<int, UnitVisual3D> _slain = new();
 
     /// <summary>The unit's token, or the body of one the engine has removed while its last hit still plays. Null for neither.</summary>

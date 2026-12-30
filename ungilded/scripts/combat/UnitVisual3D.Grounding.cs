@@ -30,9 +30,7 @@ public partial class UnitVisual3D
     private void PlaceOverBody()
     {
         _pick.Configure(Character.TileWidth, _hpBarY);
-        _hpBar.RestPosition = new Vector3(0f, _hpBarY + BoardPlateLift, 0f);
-        _plate.Position = new Vector3(0f, _hpBarY, 0f);
-        _dying.Position = new Vector3(0f, _hpBarY + BoardPlateLift, 0f);
+        PlacePlates();
         ConfigureMarkers();
     }
     /// <summary>How far beside its ally a creature with Swarming stands in the square they share.</summary>
@@ -41,9 +39,31 @@ public partial class UnitVisual3D
     /// <summary>Where a creature's body stands in <paramref name="tile"/>.</summary>
     public static Vector3 BodyPlace(ICharacter unit, PF2eVec tile, TerrainHeightMap height)
     {
+        if (BodySquares(unit, tile) is { } squares) return GridSpace.SquaresToWorld(squares, height);
         var place = GridSpace.CreatureBodyToWorld(tile, unit.TileWidth, height);
         if (unit.TileWidth == 1 && height.TreeFootY(tile) is { } foot) place.Y = foot;
         return JoinsAlly(unit, tile) ? place + new Vector3(SharedSquareOffset, 0f, 0f) : place;
+    }
+
+    /// <summary>The open squares of a gap or a narrow path it stands in, or null when it has its whole space.</summary>
+    private static System.Collections.Generic.List<PF2eVec>? BodySquares(ICharacter unit, PF2eVec tile)
+        => unit.TileWidth > 1 && unit.AltitudeFeet == 0 && CharacterEncounter.GridOf(unit) is { } grid
+            ? PF2e.Grid.NarrowPlaces.BodySquares(grid, tile, unit.TileWidth) : null;
+
+    /// <summary>The space in a gap or on a narrow path that the body stands in or walks through, or null.</summary>
+    public PF2eVec? NarrowAt { get; private set; }
+
+    /// <inheritdoc cref="BillboardSpriteAnimator.Nearer"/>
+    public float Nearer
+    {
+        get => _sprite.Nearer;
+        set => _sprite.Nearer = value;
+    }
+
+    /// <summary>Before a step to <paramref name="anchor"/>. A step out of a narrow place keeps the place until it ends.</summary>
+    public void ReadyFor(PF2eVec anchor)
+    {
+        if (BodySquares(Character, anchor) != null) NarrowAt = anchor;
     }
 
     private static bool JoinsAlly(ICharacter unit, PF2eVec tile)
@@ -61,6 +81,8 @@ public partial class UnitVisual3D
         Position = BodyPlace(Character, anchor, height);
         // The board's transform is this token's global transform with its own local one taken out.
         var board = IsInsideTree() ? GlobalTransform * Transform.AffineInverse() : Transform3D.Identity;
-        _ring.SetSurface(anchor, Character.TileWidth, height, board);
+        var squares = BodySquares(Character, anchor);
+        NarrowAt = squares != null ? anchor : null;
+        _ring.SetSurface(anchor, Character.TileWidth, height, board, squares);
     }
 }

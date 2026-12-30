@@ -9,6 +9,7 @@ public partial class CombatScene
     public void EndHostedEncounter()
     {
         ResetEncounter();
+        GetNode<FighterPop>("%FighterPop").Show(false);
         Audio.SoundBoard.Instance?.LeaveFight();
         SetPresentationVisible(false);
         ProcessMode = ProcessModeEnum.Disabled;
@@ -54,6 +55,7 @@ public partial class CombatScene
         _cameraRig?.CancelIntro();
         _cameraRig?.RestorePlanningView(true);
         EndIntro();
+        GetNodeOrNull<FallenMoment>("%FallenMoment")?.Stop();
         _dice?.ClearRoll();
         _inspectPanel?.Render(null);
     }

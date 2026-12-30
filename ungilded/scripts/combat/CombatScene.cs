@@ -179,6 +179,7 @@ public partial class CombatScene : Node3D
         // The HD-2D effects load here, as the board builds, and not in the frame of the first hit.
         Ungilded.Fx.FxLibrary.PreloadEncounterEffects();
         _presenter = new GodotPresenter3D(_popupLayer, heights) { Pace = PresentationPace, StepSound = setup.BiomeId is { } biome && Ungilded.World.OpenAir.Is(biome) ? "step_grass" : "step_stone" };
+        _presenter.HpShown += _projector.HpShown;
         _presenter.SpellEffectPlayed += GodotPresenter3D.SoundEffect;
         Audio.SoundBoard.Instance?.EnterFight(setup.Music);
         // Crits and deaths kick the camera through the rig's shake seam (rig > ShakePivot > Camera3D);
@@ -186,6 +187,7 @@ public partial class CombatScene : Node3D
         _presenter.Shake = _cameraRig.Shake;
         _presenter.Focus = _cameraRig;
         _presenter.Cutaway = borrowedHeights == null ? _terrain.Cutaway : null;
+        WatchFallen(setup);
         WatchRolls(session);
         _strip.Presenter = _presenter;
         _overlay.SetHeightMap(heights, _presenter.Cutaway);
@@ -203,6 +205,7 @@ public partial class CombatScene : Node3D
         _ = Ungilded.Fx.SpellVfxWarmup.PrepareOverFrames(this, SpellEffects, session.Team1.Concat(session.Team2));
         InstallRuleViews(session, heights);
         InstallLighting(setup, borrowedHeights == null);
+        GetNode<FighterPop>("%FighterPop").Show(true);
         NoteIntroFoes();
         NoteEncountered();
 
@@ -213,6 +216,7 @@ public partial class CombatScene : Node3D
         logBridge.SpellRolled += _rolls!.NoteSpell;
         logBridge.SpellHealed += _rolls.NoteHeal;
         logBridge.OwnerOf = _rolls.OwnerOf;
+        logBridge.BoardMoment = () => _presenter.BoardMoment;
         _logBridge = logBridge;
         var presenter = _presenter;
         var tree = GetTree();
@@ -224,7 +228,9 @@ public partial class CombatScene : Node3D
         session.ReactionPromptHandler = async view =>
         {
             if (_rolls is { } rolls) await rolls.BeforePrompt();
-            bool use = await _projector.ShowReactionPrompt(view);
+            bool use;
+            try { use = await _projector.ShowReactionPrompt(view); }
+            finally { _rolls?.AfterPrompt(); }
             if (use) _beforePlayerCommand?.Invoke(new PlayerOrder(PlayerOrderKind.Reaction, CombatantById(view.SourceId)));
             return use;
         };
@@ -259,6 +265,7 @@ public partial class CombatScene : Node3D
     private async Task PresentAsync(BattleEvent evt, CombatSession session, GodotPresenter3D presenter,
         CombatLogBridge logBridge, SceneTree tree)
     {
+        await presenter.BoardSettled(evt);
         var pause = Task.CompletedTask;
         if (evt.Source != null)
         {
@@ -354,5 +361,6 @@ public partial class CombatScene : Node3D
         _presenter.RegisterUnit(character, visual);
         _strip.Track(character);
         visual.ShapeShown += _cards.Refresh;
+        visual.ShowsCondition = condition => _strip.Shows(character, condition);
     }
 }

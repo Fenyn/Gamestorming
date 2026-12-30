@@ -1,0 +1,63 @@
+[gd_scene format=3]
+
+; A party hero goes down or dies (FallenMoment.cs). The shade is under the HUD, so the portraits stay readable. The
+; words are over it.
+
+[ext_resource type="Script" path="res://scripts/combat/FallenMoment.cs" id="moment"]
+[ext_resource type="Shader" path="res://assets/shaders/fallen_light.gdshader" id="light"]
+[ext_resource type="FontFile" path="res://assets/fonts/alagard/alagard.ttf" id="title"]
+[ext_resource type="FontFile" uid="uid://bxrrn1mpgddao" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="bold"]
+
+[sub_resource type="ShaderMaterial" id="light"]
+resource_local_to_scene = true
+shader = ExtResource("light")
+
+[node name="FallenMoment" type="CanvasLayer"]
+layer = 0
+script = ExtResource("moment")
+
+[node name="Shade" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+material = SubResource("light")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="WordsLayer" type="CanvasLayer" parent="."]
+layer = 2
+
+[node name="Words" type="VBoxContainer" parent="WordsLayer"]
+unique_name_in_owner = true
+visible = false
+anchor_top = 0.15
+anchor_right = 1.0
+anchor_bottom = 0.15
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="DeathText" type="Label" parent="WordsLayer/Words"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.93, 0.92, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.03, 0.04, 0.05, 1)
+theme_override_constants/outline_size = 16
+theme_override_fonts/font = ExtResource("title")
+theme_override_font_sizes/font_size = 112
+
+[node name="DownText" type="Label" parent="WordsLayer/Words"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(1, 0.980392, 0.921569, 1)
+theme_override_colors/font_outline_color = Color(0.054902, 0.070588, 0.082353, 1)
+theme_override_constants/outline_size = 12
+theme_override_fonts/font = ExtResource("bold")
+theme_override_font_sizes/font_size = 54

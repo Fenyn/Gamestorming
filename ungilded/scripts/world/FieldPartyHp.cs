@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Godot;
 using Ungilded.Story;
+using Ungilded.UI;
 
 namespace Ungilded.World;
 
@@ -82,7 +83,7 @@ public partial class FieldPartyHp : CanvasLayer
             row.QueueFree();
         }
         _rowLabels.Clear();
-        _hurt = heroes.Any(h => h.Hp < h.MaxHp);
+        _hurt = heroes.Any(h => !h.Dead && h.Hp < h.MaxHp);
         if (RowScene == null) return;
         foreach (var hero in heroes)
         {
@@ -91,6 +92,8 @@ public partial class FieldPartyHp : CanvasLayer
             var labels = (Name: row.GetNode<Label>("%Name"), Hp: row.GetNode<Label>("%Hp"));
             labels.Name.Text = hero.Name;
             labels.Hp.Text = $"HP {hero.Hp}/{hero.MaxHp}";
+            labels.Hp.Visible = !hero.Dead;
+            row.GetNode<FateMark>("%Fate").Present(hero.Dead ? HeroFate.Dead : HeroFate.Well);
             _rowLabels.Add(labels);
         }
     }

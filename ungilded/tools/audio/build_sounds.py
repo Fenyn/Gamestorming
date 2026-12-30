@@ -167,6 +167,7 @@ snd("hit_critical", "hits:hit20.mp3 hits:hit21.mp3 hits:hit22.mp3", 1)
 snd("heal", "cure:Cure2 cure:Cure4", -5)
 snd("shield", "kimpact:impactPlate_medium_00?", -5)
 snd("downed", "kimpact:impactSoft_heavy_00?", 0)
+snd("hero_dies", "kimpact:impactBell_heavy_000", 1, 2.2, PitchSpread=0.0)
 
 # Creature voices
 def voice(name, hurt, death, db=-3):

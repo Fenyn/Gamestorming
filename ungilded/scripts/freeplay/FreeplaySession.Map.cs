@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using PF2e.Core;
 
 namespace Ungilded.Freeplay;
@@ -36,7 +38,20 @@ public sealed partial class FreeplaySession : IDisposable
     }
 
     /// <summary>The party leaves the map before a fight registers it in the fight's runtime.</summary>
-    public void ReleasePartyForCombat() => Exploration.World.Registry.Clear();
+    public void ReleasePartyForCombat()
+    {
+        Exploration.World.Registry.Clear();
+        _living = Heroes.Where(hero => !hero.Health.IsDead).Select(hero => hero.Id).ToHashSet();
+    }
+
+    /// <summary>The heroes who went into the fight alive. Empty after a load.</summary>
+    private HashSet<string> _living = new();
+
+    /// <summary>"Fenwick died", or empty when the last fight killed nobody.</summary>
+    private string DiedInFight => UI.FateMark.Died(Heroes.Where(hero => hero.Health.IsDead && _living.Contains(hero.Id)).Select(hero => hero.Name));
+
+    /// <summary>The death that belongs to <see cref="Notice"/>, or empty. Another notice clears it.</summary>
+    public string Died { get; private set; } = "";
 
     public void Dispose()
     {

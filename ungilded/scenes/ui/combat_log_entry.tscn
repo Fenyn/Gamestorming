@@ -1,8 +1,19 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=3 format=3]
 
 ; One action in the combat log. CombatLogEntryView writes the lines.
 
 [ext_resource type="Script" path="res://scripts/ui/CombatLogEntryView.cs" id="1"]
+
+[sub_resource type="StyleBoxFlat" id="heavy"]
+content_margin_left = 14.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.42, 0.44, 0.47, 0.5)
+border_width_left = 4
+border_color = Color(0.93, 0.92, 0.88, 1)
+expand_margin_top = 3.0
+expand_margin_bottom = 3.0
 
 [node name="CombatLogEntry" type="RichTextLabel"]
 layout_mode = 2
@@ -18,6 +29,8 @@ autowrap_mode = 0
 script = ExtResource("1")
 WrapWidth = 480.0
 IndentSpaces = 3
+HeavyPanel = SubResource("heavy")
+HeavyInk = Color(1, 0.98, 0.94, 1)
 TextInk = Color(0.909804, 0.92549, 0.913725, 1)
 AllyInk = Color(0.662745, 0.811765, 0.603922, 1)
 EnemyInk = Color(0.898039, 0.603922, 0.556863, 1)

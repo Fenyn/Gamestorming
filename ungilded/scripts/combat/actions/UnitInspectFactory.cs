@@ -1,3 +1,4 @@
+using System.Linq;
 using System.Collections.Generic;
 using Ungilded.Knowledge;
 using PF2e.Core;
@@ -96,9 +97,11 @@ internal static class UnitInspectFactory
     /// <param name="knowledge">The encounter's journal; null leaves every field known.</param>
     /// <param name="shownHp">The HP the board shows, which trails the live HP while a roll plays;
     /// null reads the live HP.</param>
-    internal static UnitInspectView BuildInspectView(ICharacter c, ICreatureKnowledgeProvider? knowledge, int? shownHp = null)
+    /// <param name="shownMarks">The conditions the board shows; null reads the live ones.</param>
+    internal static UnitInspectView BuildInspectView(ICharacter c, ICreatureKnowledgeProvider? knowledge, int? shownHp = null,
+        IReadOnlyList<ConditionMarkView>? shownMarks = null)
     {
-        var conditions = new List<string>(ConditionMarks.Labels(c));
+        var conditions = new List<string>(shownMarks?.Select(mark => mark.Label) ?? ConditionMarks.Labels(c));
         if (c.Equipment?.IsShieldRaised == true)
             conditions.Add("Shield Raised");
 

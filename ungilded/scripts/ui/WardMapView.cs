@@ -48,16 +48,7 @@ public partial class WardMapView : Control
 
     private void AddLabel(MapPlace place)
     {
-        var label = new Label
-        {
-            Text = place.Name,
-            ThemeTypeVariation = place.LabelStyle,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            MouseFilter = MouseFilterEnum.Ignore,
-        };
-        label.AddThemeConstantOverride("outline_size", LabelOutline);
-        label.AddThemeColorOverride("font_outline_color", UiColors.Ink);
-        if (place.LabelColor.A > 0f) label.AddThemeColorOverride("font_color", place.LabelColor);
+        var label = MapLabels.Make(place.Name, place.LabelStyle, LabelOutline, place.LabelColor);
         AddChild(label);
         MoveChild(label, 0);
         label.Size = label.GetMinimumSize();

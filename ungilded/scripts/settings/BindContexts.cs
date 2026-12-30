@@ -36,7 +36,7 @@ public static class BindContexts
         [InputNames.WalkLeft] = Outside | Battle, [InputNames.WalkRight] = Outside | Battle,
         [InputNames.RotateLeft] = Outside | Battle, [InputNames.RotateRight] = Outside | Battle,
         [InputNames.Run] = Outside, [InputNames.Interact] = Outside,
-        [InputNames.Map] = BindPlace.Field, [InputNames.FarmRow] = BindPlace.Farm,
+        [InputNames.Map] = BindPlace.Field | BindPlace.Farm, [InputNames.FarmRow] = BindPlace.Farm,
         [InputNames.FarmBuild] = BindPlace.Farm, [InputNames.FarmTurn] = BindPlace.Placing,
         [InputNames.Move] = Battle, [InputNames.EndTurn] = Battle, [InputNames.Delay] = Battle, [InputNames.Autobattle] = Battle,
         [InputNames.Focus] = Battle, [InputNames.Overview] = Battle, [InputNames.LayerUp] = Battle, [InputNames.LayerDown] = Battle,
@@ -50,7 +50,7 @@ public static class BindContexts
 
     private static readonly Dictionary<StringName, BindPlace> Buttons = new()
     {
-        [InputNames.PartyMenu] = BindPlace.Field, [InputNames.Map] = BindPlace.Field,
+        [InputNames.PartyMenu] = BindPlace.Field, [InputNames.Map] = BindPlace.Field | BindPlace.Farm,
         [InputNames.RotateLeft] = BindPlace.Field, [InputNames.RotateRight] = BindPlace.Field,
         [InputNames.ZoomIn] = Outside | Battle, [InputNames.ZoomOut] = Outside | Battle,
         [InputNames.FarmUse] = BindPlace.Farm, [InputNames.FarmSlotPrev] = BindPlace.Farm, [InputNames.FarmSlotNext] = BindPlace.Farm,

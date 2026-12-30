@@ -128,6 +128,7 @@ public partial class CombatScene
         session.TurnChanged += () =>
         {
             if (!_encounter.IsCurrent(session)) return;
+            TurnBegan?.Invoke();
             _projector.TurnChanged();
             RefreshTurnOrder();
         };
@@ -174,6 +175,7 @@ public partial class CombatScene
         if (ResultBannerEnabled && (won ? VictoryBannerEnabled : DefeatBannerEnabled))
             _victoryBanner.ShowResult(text, color, new CombatResultsView
             {
+                Dead = DiedHere,
                 Summary = new FigureView[]
                 {
                     new("Rounds", _session.RoundNumber.ToString()),

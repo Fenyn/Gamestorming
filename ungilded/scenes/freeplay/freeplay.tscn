@@ -1,6 +1,10 @@
 [gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://scripts/freeplay/FreeplayDirector.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/NoticeLine.cs" id="notice"]
+[ext_resource type="Resource" path="res://assets/ui/conditions/condition_icons.tres" id="badges"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="notice_bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans.ttf" id="notice_body"]
 [ext_resource type="PackedScene" path="res://scenes/combat/combat.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/loading_screen.tscn" id="loading"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/choice_button.tscn" id="3"]
@@ -9,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/freeplay/world_map.tscn" id="6"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/squad_assembly.tscn" id="7"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/setup/party_setup.tscn" id="setup"]
+[ext_resource type="PackedScene" path="res://scenes/freeplay/home/library_page.tscn" id="library"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/embedded_action_detail.tscn" id="action_detail"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/embedded_granted_detail.tscn" id="granted_detail"]
 [ext_resource type="PackedScene" path="res://scenes/ui/detail_field_group.tscn" id="detail_fields"]
@@ -139,12 +144,21 @@ size_flags_vertical = 4
 toggle_mode = true
 text = "Menu"
 
-[node name="Notice" type="Label" parent="FreeplayUI/Screen/Margin/Stack"]
+[node name="Notice" type="RichTextLabel" parent="FreeplayUI/Screen/Margin/Stack"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
-theme_override_font_sizes/font_size = 24
+custom_minimum_size = Vector2(0, 32)
+fit_content = true
 autowrap_mode = 2
+theme_override_colors/default_color = Color(0.901961, 0.862745, 0.776471, 1)
+theme_override_fonts/normal_font = ExtResource("notice_body")
+theme_override_font_sizes/normal_font_size = 24
+texture_filter = 1
+scroll_active = false
+script = ExtResource("notice")
+Icons = ExtResource("badges")
+DeathFont = ExtResource("notice_bold")
+DeathInk = Color(0.96, 0.95, 0.91, 1)
 
 [node name="Columns" type="HBoxContainer" parent="FreeplayUI/Screen/Margin/Stack"]
 layout_mode = 2
@@ -276,4 +290,7 @@ text = "Save and quit to title"
 unique_name_in_owner = true
 
 [node name="PartySetup" parent="FreeplayUI" instance=ExtResource("setup")]
+unique_name_in_owner = true
+
+[node name="LibraryPage" parent="FreeplayUI" instance=ExtResource("library")]
 unique_name_in_owner = true

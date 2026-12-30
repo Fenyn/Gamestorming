@@ -45,12 +45,12 @@ public static class GearPage
                 Options = () =>
                 {
                     var rows = choices.Value.ToLookup(c => !c.Starter && !c.Access.Owned ? 2 : c.Missing.Count > 0 ? 1 : 0);
-                    return new[] { ("", 0), ("Requirement not met", 1), ("Not found", 2) }.Where(s => rows[s.Item2].Any())
+                    return new[] { ("", 0), ("Requirement not met", 1), (state.Progress.Home?.Store != null ? "Not owned" : "Not found", 2) }.Where(s => rows[s.Item2].Any())
                         .Select(s => new SetupSection(s.Item1, rows[s.Item2].Select(c => new SetupItem(c.Id, Name(c))
                         {
                             Icon = c.Id == "" ? null : state.ItemIcon(c.Id), Face = User(state, place, c.Id), Tone = s.Item2 == 0 ? SetupTone.Plain : SetupTone.Dim,
                             Ticked = c.Id == chosen && !taken ? true : null, NoteTone = SetupTone.Dim,
-                            Note = s.Item2 switch { 1 => c.Missing[0], 2 => Found, _ => "" },
+                            Note = s.Item2 switch { 1 => c.Missing[0], 2 => Source(state, c.Id), _ => c.Starter ? "" : Stored(state, c.Id) },
                         }).ToArray())).ToArray();
                 },
                 Describe = choice =>
@@ -68,7 +68,11 @@ public static class GearPage
         }
     }
 
-    private const string Found = "Treasure or boss";
+    private const string Found = "Treasure or boss", Planned = "Blueprint";
+
+    private static string Source(SetupState state, string id) => state.Progress.Home?.Store == null ? Found : state.Progress.KnowsBlueprint(id) ? Planned : "";
+
+    private static string Stored(SetupState state, string id) => state.Progress.Home?.Store?.CountOf(id) is > 1 and var count ? $"x{count}" : "";
 
     public static string WeaponName(string id) => RosterFeats.Name(id);
     public static string ArmorName(string id) => id == "" ? NoArmor : RosterFeats.Name(id);

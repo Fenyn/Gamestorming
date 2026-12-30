@@ -11,6 +11,7 @@ flat = true
 script = ExtResource("row")
 LeadWidth = 164.0
 CellWidth = 78.0
+WrapPad = 6.0
 
 [node name="Line" type="HBoxContainer" parent="."]
 layout_mode = 1
@@ -43,8 +44,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 theme_type_variation = &"SetupText"
-clip_text = true
-text_overrun_behavior = 3
+autowrap_mode = 2
 
 [node name="Cost" type="Control" parent="Line"]
 unique_name_in_owner = true
@@ -72,12 +72,13 @@ theme_type_variation = &"SetupHeading"
 
 [node name="Face" type="TextureRect" parent="Line"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(32, 32)
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
 size_flags_vertical = 4
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
+texture_filter = 1
 
 [node name="Tick" type="Label" parent="Line"]
 unique_name_in_owner = true

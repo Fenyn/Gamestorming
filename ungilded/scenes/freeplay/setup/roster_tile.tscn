@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scripts/freeplay/setup/RosterTile.cs" id="tile"]
 [ext_resource type="Script" path="res://scripts/freeplay/setup/ActionPips.cs" id="glyph"]
+[ext_resource type="PackedScene" path="res://scenes/ui/fate_mark.tscn" id="fate"]
+[ext_resource type="FontFile" path="res://assets/fonts/alagard/alagard.ttf" id="title"]
 
 [node name="RosterTile" type="Button"]
 custom_minimum_size = Vector2(142, 138)
@@ -9,6 +11,7 @@ theme_type_variation = &"PartyRow"
 flat = true
 clip_contents = true
 script = ExtResource("tile")
+NarrowFont = ExtResource("title")
 
 [node name="Face" type="TextureRect" parent="."]
 unique_name_in_owner = true
@@ -19,7 +22,7 @@ offset_right = 107.0
 offset_bottom = 78.0
 mouse_filter = 2
 expand_mode = 1
-stretch_mode = 5
+stretch_mode = 0
 
 [node name="Number" type="Label" parent="."]
 unique_name_in_owner = true
@@ -48,9 +51,9 @@ Tint = Color(1, 0.980392, 0.921569, 1)
 [node name="Words" type="VBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 82.0
+offset_top = 80.0
 offset_right = 138.0
-offset_bottom = 136.0
+offset_bottom = 134.0
 mouse_filter = 2
 theme_override_constants/separation = 0
 
@@ -59,9 +62,15 @@ unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"SetupSmall"
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 27
 horizontal_alignment = 1
 clip_text = true
+
+[node name="Fate" parent="Words" instance=ExtResource("fate")]
+unique_name_in_owner = true
+layout_mode = 2
+alignment = 1
+WordSize = 18
 
 [node name="Class" type="Label" parent="Words"]
 unique_name_in_owner = true

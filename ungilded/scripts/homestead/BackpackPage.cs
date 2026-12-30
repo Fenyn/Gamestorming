@@ -16,7 +16,7 @@ public partial class BackpackPage : CanvasLayer
     [Export] public string CloseCaption { get; set; } = "";
 
     /// <summary>Where the moving item stands from the lit slot when the mouse is not used, in pixels.</summary>
-    [Export] public Vector2 LiftedBy { get; set; } = new(14, -14);
+    [Export] public Vector2 LiftedBy { get; set; } = new(10, -18);
 
     /// <summary>An item changed its slot.</summary>
     public event Action? Changed;
@@ -30,6 +30,7 @@ public partial class BackpackPage : CanvasLayer
     private PackView _view = null!;
     private TextureRect _lifted = null!;
     private Label _name = null!;
+    private Button _gameMenu = null!;
     private KeyHintBar _hints = null!;
     private int? _from;
     private int _lit;
@@ -40,8 +41,12 @@ public partial class BackpackPage : CanvasLayer
         _lifted = GetNode<TextureRect>("%Lifted");
         _name = GetNode<Label>("%ItemName");
         _hints = GetNode<KeyHintBar>("%Hints");
-        _hints.Clicked += key => { if (key == InputNames.UiCancel) Close(); else Press(_lit); };
-        GetNode<Button>("%GameMenu").Pressed += () =>
+        _hints.Clicked += key => { if (key == InputNames.UiCancel) Close(); else { _slots[_lit].GrabFocus(); Press(_lit); } };
+        _gameMenu = GetNode<Button>("%GameMenu");
+        UiFocus.FollowMouse(_gameMenu);
+        _gameMenu.FocusEntered += Refresh;
+        _gameMenu.FocusExited += Refresh;
+        _gameMenu.Pressed += () =>
         {
             Close();
             PauseMenu.Instance?.Open();
@@ -88,7 +93,7 @@ public partial class BackpackPage : CanvasLayer
         }
         for (int i = 0; i < (chest?.Length ?? 0); i++) AddSlot("%ChestRow");
         GetNode<Control>("%ChestPart").Visible = chest != null;
-        GetNode<Control>("%GameMenu").Visible = chest == null;
+        _gameMenu.Visible = chest == null;
         ModalStack.Instance?.Push(this);
         GetTree().Paused = true;
         Show();
@@ -123,7 +128,7 @@ public partial class BackpackPage : CanvasLayer
             if (_from == null) Close();
             else { _from = null; Refresh(); }
         }
-        else if (!GetNode<Button>("%GameMenu").HasFocus() && (e.IsActionPressed(InputNames.UiAccept) || e.IsActionPressed(InputNames.FarmPackMove) || e.IsActionPressed(InputNames.Interact))) Press(_lit);
+        else if (!_gameMenu.HasFocus() && (e.IsActionPressed(InputNames.UiAccept) || e.IsActionPressed(InputNames.FarmPackMove) || e.IsActionPressed(InputNames.Interact))) Press(_lit);
         else return;
         GetViewport().SetInputAsHandled();
     }
@@ -169,13 +174,16 @@ public partial class BackpackPage : CanvasLayer
 
     private void Refresh()
     {
+        if (_view == null!) return;
+        bool onMenu = _gameMenu.HasFocus();
         for (int i = 0; i < _slots.Count; i++)
         {
             _slots[i].Show(_view.Of(ItemAt(i)));
-            _slots[i].Lit = i == _lit;
-            _slots[i].Lifted = i == _from;
+            _slots[i].Lit = i == _lit && !onMenu;
+            // The item under the moving one fades too, so the moving one stands out.
+            _slots[i].Lifted = i == _from || _from != null && i == _lit;
         }
-        string? shown = ItemAt(_from ?? _lit);
+        string? shown = onMenu && _from == null ? null : ItemAt(_from ?? _lit);
         _name.Text = _view.NameOf(shown);
         _lifted.Visible = _from != null;
         _lifted.Texture = _view.Of(shown).Icon;

@@ -21,14 +21,17 @@ public sealed partial class FreeplaySession
     /// <summary>The places that are open in this save.</summary>
     public IReadOnlyList<TripPlace> Places => Trip!.Places.Where(place => place.IsOpen(Progress.Stories, Home.Firsts)).ToList();
 
-    public void StartTrip(TripPlace place, int seed, int potions, TripMeal? meal = null)
+    /// <returns>Potions the party can't carry without being encumbered. They stay at home.</returns>
+    public int StartTrip(TripPlace place, int seed, int potions, TripMeal? meal = null)
     {
         StartDungeon(seed, place.Floors, new Random(seed).Next(place.Rooms[0], place.Rooms[1] + 1), place.Theme);
         Run.PlaceLevel = place.Level;
         Run.Haul = new() { Place = place.Id, PotionsBrought = potions, Meal = meal };
         Run.Potions = potions;
         foreach (var hero in Heroes) Home.Of(hero.Id).Kit.Give(hero);
+        int left = PackPotions();
         Capture();
+        return left;
     }
 
     /// <summary>What the meal gives as a fight starts.</summary>
@@ -53,26 +56,19 @@ public sealed partial class FreeplaySession
     public TripEnd EndTrip(bool returned)
     {
         var haul = Run.Haul ?? new();
+        Progress.KeepWornGear(Run);
         foreach (var build in Run.Party)
         {
             var kept = Progress.BuildFor(build.HeroId);
-            if (build.Weapon != kept.Weapon) Own(build.Weapon);
-            if (build.OffHand != kept.OffHand) Own(build.OffHand);
-            (kept.Weapon, kept.OffHand, kept.Armor) = (build.Weapon, build.OffHand, build.Armor);
             if (returned && build.WizardBook != null) kept.WizardBook = build.WizardBook.Copy();
             var standing = Home.Of(build.HeroId);
             if (Heroes.FirstOrDefault(hero => hero.Id == build.HeroId) is { } hero) standing.Kit = HeroKit.Take(hero, standing.Kit, returned);
         }
-        if (returned)
-        {
-            Progress.Blueprints.UnionWith(haul.Weapons);
-            Progress.ArmorBlueprints.UnionWith(haul.Armors);
-            foreach (string story in haul.Stories)
-                if (!Progress.UnlockStory(story, Trip!.Join)) Progress.Stories.Add(story);
-        }
-        var end = new TripEnd(returned, Run.Party.Select(build => build.HeroId).ToArray(), returned ? Run.Gold : 0,
+        if (returned) Progress.KeepFinds(haul, Trip!.Join);
+        var end = new TripEnd(returned, Run.Party.Select(build => build.HeroId).ToArray(),
+            Heroes.Where(hero => hero.Health.IsDead).Select(hero => hero.Id).ToArray(), returned ? Run.Gold : 0,
             returned ? Run.Potions : Math.Min(Run.Potions, haul.PotionsBrought),
-            returned ? haul.Items : new Dictionary<string, int>());
+            returned ? haul.All(Trip!.Potion) : new Dictionary<string, int>());
         Progress.Run = null;
         Heroes.Clear();
         SeatParty();
@@ -80,10 +76,17 @@ public sealed partial class FreeplaySession
         return end;
     }
 
-    /// <summary>A weapon bought on the way and worn home joins the stash.</summary>
-    private void Own(string? id)
+    /// <summary>End a trip that <see cref="EndTrip"/> can't end. The packs of the heroes are as they were before it. The rest comes home
+    /// by the same rules, and what got there already is not counted twice.</summary>
+    public TripEnd SalvageTrip(FreeplayRun run, bool returned)
     {
-        if (id != null && FreeplayEquipment.Blueprints.Any(blueprint => blueprint.Id == id)) Progress.Blueprints.Add(id);
+        var haul = run.Haul ?? new();
+        Progress.KeepWornGear(run);
+        if (returned) Progress.KeepFinds(haul, Trip!.Join);
+        Progress.Run = null;
+        return new(returned, run.Party.Select(build => build.HeroId).Where(FreeplayRoster.Has).ToArray(),
+            Heroes.Where(hero => hero.Health.IsDead).Select(hero => hero.Id).ToArray(), returned ? run.Gold : 0,
+            returned ? run.Potions : Math.Min(run.Potions, haul.PotionsBrought), returned ? haul.All(Trip!.Potion) : new Dictionary<string, int>());
     }
 
     /// <summary>XP for the four who went, and a share of it for everyone at home.</summary>
@@ -151,6 +154,7 @@ public sealed partial class FreeplaySession
         EarnXp(reward.PartyXp);
         if (boss) Home.Firsts.Add(TripPlace.BossFirst(Place!.Id));
         foreach (var (item, count) in reward.Items) Bring(item, count);
+        if (reward.Blueprint is { } plan) BringGear(new(plan.Id, plan.Name, plan.Armor, true));
         if (boss && Place!.Boss?.First is { } once) Run.Haul!.Stories.Add(once.Story);
         if (FloorClearAfter(Run.Dungeon!.Room)) Home.Firsts.Add(FloorFirst);
     }
@@ -160,10 +164,13 @@ public sealed partial class FreeplaySession
         // The XP of each monster against the party's level (GM Core, "Experience Points").
         int xp = Run.Dungeon!.Here.Foes.Select(name => DungeonFights.Find(DataManager.Instance, name)).OfType<PF2e.Data.EnemyDefinition>()
             .Sum(foe => EncounterXPCalculator.GetCreatureXP(foe.StatBlock.CreatureLevel, Run.Level));
-        return new(xp, HomeXp(xp), boss ? Place!.Boss?.Gold ?? 0 : 0, boss ? FindBlueprintReward() : null,
+        var gear = FoeGear(sure: boss);
+        var items = boss && Place!.Boss?.First is { } once && !HasStory(once.Story) ? new Dictionary<string, int>(once.Items) : new();
+        if (gear is { Blueprint: false }) items.Change(new GearLoot(gear.Id).Key, 1);
+        return new(xp, HomeXp(xp), boss ? Place!.Boss?.Gold ?? 0 : 0, gear is { Blueprint: true } ? new(gear.Id, gear.Name, gear.Armor) : null,
             FreeplayAchievements.PreviewVictory(Progress, boss ? Run.Current!.Boss : null))
         {
-            Items = boss && Place!.Boss?.First is { } once && !HasStory(once.Story) ? once.Items : new Dictionary<string, int>(),
+            Items = items,
             Feats = boss && !HasBeatenBoss(Place!) ? FreeplayUnlocks.OpenedBy(TripPlace.BossFirst(Place!.Id), Progress) : [],
         };
     }

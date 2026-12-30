@@ -1,0 +1,99 @@
+[gd_scene format=3]
+
+; The workshop, round its own middle. Written by tools/world/homestead/draw_buildings.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/lean_shed.res" id="ward_lean_shed"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tool_rack.res" id="ward_tool_rack"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/home_bench.res" id="ward_home_bench"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/tool_roll.res" id="ward_tool_roll"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_a.res" id="ward_crate_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_b.res" id="ward_crate_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/shave_horse.res" id="ward_shave_horse"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/grindstone.res" id="ward_grindstone"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_yard_straw_a.res" id="yard_straw_a"]
+
+[sub_resource type="BoxShape3D" id="box_45_20_12"]
+size = Vector3(4.5, 2.0, 1.2)
+
+[sub_resource type="BoxShape3D" id="box_15_09_07"]
+size = Vector3(1.5, 0.9, 0.7)
+
+[sub_resource type="BoxShape3D" id="box_08_08_07"]
+size = Vector3(0.8, 0.8, 0.7)
+
+[node name="Workshop1" type="Node3D" node_paths=PackedStringArray("Night")]
+script = ExtResource("stage")
+Night = [NodePath("Glow1")]
+
+[node name="LeanShed1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -1.12, 0.000, -1.30)
+mesh = ExtResource("ward_lean_shed")
+
+[node name="ToolRack1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -1.12, 0.350, -1.68)
+mesh = ExtResource("ward_tool_rack")
+
+[node name="LeanShed2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 1.12, 0.000, -1.30)
+mesh = ExtResource("ward_lean_shed")
+
+[node name="ToolRack2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 1.12, 0.350, -1.68)
+mesh = ExtResource("ward_tool_rack")
+
+[node name="BlockSheds1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0.00, 0.900, -1.25)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockSheds1"]
+shape = SubResource("box_45_20_12")
+
+[node name="HomeBench1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0000, 0.0000, 1.6000, 0.0000, 1.8000, 0.0000, -1.6000, 0.0000, 0.0000, -1.10, 0.000, -1.10)
+mesh = ExtResource("ward_home_bench")
+
+[node name="ToolRoll1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1761, 0.0000, 0.2384, 0.0000, 1.2000, 0.0000, -0.2384, 0.0000, 1.1761, -1.10, 0.520, -1.10)
+mesh = ExtResource("ward_tool_roll")
+
+[node name="CrateA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1761, 0.0000, 0.2384, 0.0000, 1.2000, 0.0000, -0.2384, 0.0000, 1.1761, 1.50, 0.000, -1.15)
+mesh = ExtResource("ward_crate_a")
+
+[node name="CrateB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9904, 0.0000, 0.6776, 0.0000, 1.2000, 0.0000, -0.6776, 0.0000, 0.9904, 0.75, 0.000, -1.10)
+mesh = ExtResource("ward_crate_b")
+
+[node name="ShaveHorse1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9801, 0.0000, 0.1987, 0.0000, 1.0000, 0.0000, -0.1987, 0.0000, 0.9801, -1.30, 0.000, 0.75)
+mesh = ExtResource("ward_shave_horse")
+
+[node name="BlockHorse1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9801, 0, 0.1987, 0, 1, 0, -0.1987, 0, 0.9801, -1.30, 0.350, 0.75)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockHorse1"]
+shape = SubResource("box_15_09_07")
+
+[node name="Grindstone1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1053, 0.0000, 0.4673, 0.0000, 1.2000, 0.0000, -0.4673, 0.0000, 1.1053, 1.50, 0.000, 0.70)
+mesh = ExtResource("ward_grindstone")
+
+[node name="BlockGrindstone1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9211, 0, 0.3894, 0, 1, 0, -0.3894, 0, 0.9211, 1.50, 0.300, 0.70)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockGrindstone1"]
+shape = SubResource("box_08_08_07")
+
+[node name="YardStrawA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 0.20, 0.000, 0.90)
+mesh = ExtResource("yard_straw_a")
+
+[node name="Glow1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -0.6)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 1.2
+omni_range = 4.0
+omni_attenuation = 1.4

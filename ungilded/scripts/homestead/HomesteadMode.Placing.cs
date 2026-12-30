@@ -27,7 +27,12 @@ public partial class HomesteadMode
     {
         Pieces.Draw(State);
         Pieces.Changing += () => Hands.SetPlaces(Array.Empty<FarmPlace>());
-        Pieces.Changed += () => Hands.SetPlaces(AllPlaces);
+        Pieces.Changed += () =>
+        {
+            Hands.SetPlaces(AllPlaces);
+            if (Pieces.RoofsChanged) Field.WireOverhead();
+            Rounds.ChangeGround();
+        };
         Hud.Books.LayoutAsked += () => Hud.Offers.Leave(OpenLayout);
         Hud.Books.Placing += kind => Hud.Offers.Leave(() => _ = StartPlacing(kind));
         Placing.Shown += ShowPlacing;
@@ -45,7 +50,7 @@ public partial class HomesteadMode
     /// <summary>Open the list of things for the farm, when the party stands on it with free hands.</summary>
     private bool AskLayout()
     {
-        if (_map != FarmMap || _asleep || _leaving || Field.Blocked || Field.Talking || GetTree().Paused || ModalStack.Instance?.IsOpen == true) return false;
+        if (_map != FarmMap || !IsFree) return false;
         OpenLayout();
         return true;
     }
@@ -136,6 +141,8 @@ public partial class HomesteadMode
     {
         if (Pieces.ThingOf(place)?.Holds is not { } slots) return;
         SoundBoard.Instance?.Play(ChestSound);
-        Hud.Page.Open(slots);
+        OpenStorage(() => Hud.Page.Open(slots));
     }
+
+    private void OpenStorage(Action? arrange = null) => Hud.Storage.Open(State, _store.Rules.ItemName, null, arrange);
 }

@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/ui/PauseMenu.cs" id="1_pause"]
 [ext_resource type="PackedScene" path="res://scenes/ui/key_legend.tscn" id="2_legend"]
 [ext_resource type="PackedScene" path="res://scenes/ui/options_panel.tscn" id="3_options"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="4_theme"]
 
 [node name="PauseMenu" type="CanvasLayer"]
 process_mode = 3
@@ -31,136 +32,153 @@ grow_vertical = 2
 [node name="Frame" type="PanelContainer" parent="Center"]
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
-theme_type_variation = &"ModalPanel"
+theme = ExtResource("4_theme")
+theme_type_variation = &"PartyPanel"
 
-[node name="Pages" type="VBoxContainer" parent="Center/Frame"]
+[node name="Margin" type="MarginContainer" parent="Center/Frame"]
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
 
-[node name="MainPage" type="VBoxContainer" parent="Center/Frame/Pages"]
+[node name="Pages" type="VBoxContainer" parent="Center/Frame/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MainPage" type="VBoxContainer" parent="Center/Frame/Margin/Pages"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
-[node name="Title" type="Label" parent="Center/Frame/Pages/MainPage"]
+[node name="Title" type="Label" parent="Center/Frame/Margin/Pages/MainPage"]
 layout_mode = 2
 text = "Paused"
 horizontal_alignment = 1
-theme_type_variation = &"TitleLabel"
+theme_type_variation = &"PartyTitle"
 
-[node name="Resume" type="Button" parent="Center/Frame/Pages/MainPage"]
+[node name="Resume" type="Button" parent="Center/Frame/Margin/Pages/MainPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-theme_type_variation = &"AccentButton"
+theme_type_variation = &"SetupAct"
 text = "Resume"
 
-[node name="Controls" type="Button" parent="Center/Frame/Pages/MainPage"]
+[node name="Controls" type="Button" parent="Center/Frame/Margin/Pages/MainPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_type_variation = &"SetupAct"
 text = "Controls"
 
-[node name="Options" type="Button" parent="Center/Frame/Pages/MainPage"]
+[node name="Options" type="Button" parent="Center/Frame/Margin/Pages/MainPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_type_variation = &"SetupAct"
 text = "Options"
 
-[node name="AbandonRun" type="Button" parent="Center/Frame/Pages/MainPage"]
+[node name="AbandonRun" type="Button" parent="Center/Frame/Margin/Pages/MainPage"]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_type_variation = &"SetupAct"
 tooltip_text = "Run gold and equipment are lost. Roster XP and points banked so far are kept."
 text = "Abandon run"
 
-[node name="Quit" type="Button" parent="Center/Frame/Pages/MainPage"]
+[node name="Quit" type="Button" parent="Center/Frame/Margin/Pages/MainPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_type_variation = &"SetupAct"
 text = "Quit"
 
-[node name="ControlsPage" type="VBoxContainer" parent="Center/Frame/Pages"]
+[node name="ControlsPage" type="VBoxContainer" parent="Center/Frame/Margin/Pages"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
-[node name="Heading" type="Label" parent="Center/Frame/Pages/ControlsPage"]
+[node name="Heading" type="Label" parent="Center/Frame/Margin/Pages/ControlsPage"]
 layout_mode = 2
 text = "Controls"
 horizontal_alignment = 1
-theme_type_variation = &"TitleLabel"
+theme_type_variation = &"PartyTitle"
 
-[node name="Legend" parent="Center/Frame/Pages/ControlsPage" instance=ExtResource("2_legend")]
+[node name="Legend" parent="Center/Frame/Margin/Pages/ControlsPage" instance=ExtResource("2_legend")]
 layout_mode = 2
 
-[node name="ControlsBack" type="Button" parent="Center/Frame/Pages/ControlsPage"]
+[node name="ControlsBack" type="Button" parent="Center/Frame/Margin/Pages/ControlsPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_type_variation = &"SetupAct"
 text = "Back"
 
-[node name="OptionsPage" type="VBoxContainer" parent="Center/Frame/Pages"]
+[node name="OptionsPage" type="VBoxContainer" parent="Center/Frame/Margin/Pages"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
-[node name="OptionsPanel" parent="Center/Frame/Pages/OptionsPage" instance=ExtResource("3_options")]
+[node name="OptionsPanel" parent="Center/Frame/Margin/Pages/OptionsPage" instance=ExtResource("3_options")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="QuitPage" type="VBoxContainer" parent="Center/Frame/Pages"]
+[node name="QuitPage" type="VBoxContainer" parent="Center/Frame/Margin/Pages"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
-[node name="Question" type="Label" parent="Center/Frame/Pages/QuitPage"]
+[node name="Question" type="Label" parent="Center/Frame/Margin/Pages/QuitPage"]
 custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
+theme_type_variation = &"SetupText"
 text = "Quit the game? The expedition in progress is not saved."
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="QuitConfirm" type="Button" parent="Center/Frame/Pages/QuitPage"]
+[node name="QuitConfirm" type="Button" parent="Center/Frame/Margin/Pages/QuitPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
-theme_type_variation = &"AccentButton"
+theme_type_variation = &"SetupAct"
 text = "Quit"
 
-[node name="QuitCancel" type="Button" parent="Center/Frame/Pages/QuitPage"]
+[node name="QuitCancel" type="Button" parent="Center/Frame/Margin/Pages/QuitPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_type_variation = &"SetupAct"
 text = "Cancel"
 
-[node name="AbandonPage" type="VBoxContainer" parent="Center/Frame/Pages"]
+[node name="AbandonPage" type="VBoxContainer" parent="Center/Frame/Margin/Pages"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-theme_override_constants/separation = 12
+theme_override_constants/separation = 10
 
-[node name="Question" type="Label" parent="Center/Frame/Pages/AbandonPage"]
+[node name="Question" type="Label" parent="Center/Frame/Margin/Pages/AbandonPage"]
 custom_minimum_size = Vector2(380, 0)
 layout_mode = 2
+theme_type_variation = &"SetupText"
 text = "Abandon the expedition?"
 horizontal_alignment = 1
 autowrap_mode = 2
 
-[node name="AbandonConfirm" type="Button" parent="Center/Frame/Pages/AbandonPage"]
+[node name="AbandonConfirm" type="Button" parent="Center/Frame/Margin/Pages/AbandonPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_type_variation = &"SetupAct"
 tooltip_text = "Run gold and equipment are lost. Roster XP and points banked so far are kept."
-theme_type_variation = &"AccentButton"
 text = "Abandon"
 
-[node name="AbandonCancel" type="Button" parent="Center/Frame/Pages/AbandonPage"]
+[node name="AbandonCancel" type="Button" parent="Center/Frame/Margin/Pages/AbandonPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
+theme_type_variation = &"SetupAct"
 text = "Cancel"

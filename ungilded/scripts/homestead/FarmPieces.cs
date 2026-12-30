@@ -14,6 +14,9 @@ public partial class FarmPieces : Node3D
     public event Action? Changing;
     public event Action? Changed;
 
+    /// <summary>The last change put up or took away something that opens round whoever stands behind it.</summary>
+    public bool RoofsChanged { get; private set; }
+
     private static readonly (int X, int Y)[] Ways = [(0, -1), (1, 0), (0, 1), (-1, 0)];
 
     /// <summary>All that decides how a piece looks.</summary>
@@ -68,6 +71,7 @@ public partial class FarmPieces : Node3D
         var now = Layout.Things.ToDictionary(thing => thing, LookOf);
         var gone = _drawn.Where(d => !now.TryGetValue(d.Key, out var look) || look != d.Value.Look).Select(d => d.Key).ToList();
         if (gone.Count > 0) Changing?.Invoke();
+        RoofsChanged = gone.Any(thing => Roofs(_drawn[thing].Stage).Any());
         foreach (var thing in gone)
         {
             RemoveChild(_drawn[thing].Stage);
@@ -86,6 +90,7 @@ public partial class FarmPieces : Node3D
             stage.Dark = _dark;
             stage.Visible = thing != _hidden;
             AddChild(stage);
+            RoofsChanged |= Roofs(stage).Any();
             _drawn[thing] = (look, stage);
         }
         ShowWaiting();
@@ -105,6 +110,7 @@ public partial class FarmPieces : Node3D
         ghost.ProcessMode = ProcessModeEnum.Disabled;
         ghost.Dark = false;
         ghost.ShowWaiting(0);
+        foreach (var part in Roofs(ghost)) part.RemoveFromGroup(World.FieldSegment.OverheadPartGroup);
         if (ghost is FarmPiece piece)
         {
             piece.Open = false;
@@ -119,6 +125,8 @@ public partial class FarmPieces : Node3D
         if (ghost is not FarmPiece piece || !kind.Draws) return;
         for (int side = 0; side < Ways.Length; side++) piece.Join(side, Layout.Joins(x, y, Ways[side].X, Ways[side].Y));
     }
+
+    private static IEnumerable<Node> Roofs(BuildingStage stage) => stage.GetChildren().Where(part => part.IsInGroup(World.FieldSegment.OverheadPartGroup));
 
     /// <summary>Stand a scene on squares, turned.</summary>
     public static void Stand(Node3D stage, PlaceableData kind, int x, int y, int turn)

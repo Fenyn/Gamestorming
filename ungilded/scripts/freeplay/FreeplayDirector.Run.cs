@@ -51,6 +51,7 @@ public partial class FreeplayDirector
             return;
         }
         if (ShowField(run)) return;
+        AddPacksButton();
         if (run.Current == null)
         {
             ShowActiveSpells(_right);
@@ -93,6 +94,9 @@ public partial class FreeplayDirector
             CampContext(_left, $"{NodeName(visited.Kind)} · {visited.Biome.Capitalize()}");
     }
 
+    private string DeadHover(string name) => $"{name} can't act or be healed until this expedition ends"
+        + (Home == null ? "." : $", then rests {Home.Rules.RestDays} days at home.");
+
     /// <summary>One card per hero along the bottom, with the hero's out-of-combat actions.</summary>
     private void ShowParty(FreeplayRun run)
     {
@@ -113,7 +117,9 @@ public partial class FreeplayDirector
             card.Present(h.Name, FreeplayRoster.Find(h.Id).Class, h.Health.CurrentHP, h.Health.MaxHP, casting,
                 FreeplayLights.Label(h), FreeplayLights.Tooltip(h), Ungilded.Combat.ConditionMarks.For(h),
                 string.Join("\n", diseases.Select(d => $"{Ungilded.Combat.AfflictionLabels.Name(d)} · {Ungilded.Combat.AfflictionLabels.NextSave(d)}")),
-                string.Join("\n", diseases.Select(d => $"{d.Definition.Name}: {Ungilded.Combat.AfflictionLabels.Hover(d)}")));
+                string.Join("\n", diseases.Select(d => $"{d.Definition.Name}: {Ungilded.Combat.AfflictionLabels.Hover(d)}")),
+                UI.FateMark.Of(h), h.Health.IsDead ? DeadHover(h.Name) : "");
+            if (h.Health.IsDead) continue;
             if (h.Spellcasting != null)
                 Button(card.Actions, "Spells", () => ShowExplorationSpells(h.Id),
                     run.Dungeon == null ? "Cast spells outside combat. Only on the map, before choosing the next node."

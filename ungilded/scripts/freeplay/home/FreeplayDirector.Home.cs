@@ -13,11 +13,12 @@ public partial class FreeplayDirector
     /// <summary>Where trips start and end. Null is Freeplay with its own save.</summary>
     [Export] public FreeplayHome? Home { get; set; }
 
-    private const string StashWord = "Stash", HomeWord = "Homestead", RoadWord = "West road";
+    private const string StashWord = "Storage", HomeWord = "Homestead", RoadWord = "West road";
 
     private void WireHome()
     {
         if (Home == null) return;
+        WirePacks();
         (_setup.LibraryWord, _setup.LeaveWord, _setup.AsksToLeave) = (StashWord, HomeWord, false);
         GetNode<Button>("%AbandonYes").TooltipText = "The party loses the trip's gold and finds, and rests for "
             + $"{Home.Rules.RestDays} days. XP and worn gear stay.";
@@ -38,9 +39,35 @@ public partial class FreeplayDirector
         ShowCamp();
     }
 
+    /// <summary>A trip from home that can't be opened ends as a return, or as a defeat when it was one. Any other fault is shown.</summary>
+    private void GiveUpTrip(Exception e)
+    {
+        if (Home == null || !_loaded || Session.Progress.Run is not { } run) { ShowFault(e); return; }
+        GD.PushError($"[Freeplay] the trip cannot go on, so the party goes home: {e}");
+        Home.KeepTrip();
+        bool returned = !run.Defeated && run.PendingOutcome != false;
+        TripEnd end;
+        try { end = Session.EndTrip(returned); }
+        catch (Exception worse)
+        {
+            GD.PushError($"[Freeplay] the trip did not end by its rules, so only what can be read comes home: {worse}");
+            end = Session.SalvageTrip(run, returned);
+        }
+        Home.End(end);
+    }
+
+    /// <summary>Tell the player what happened to the save. It waits for a screen that can show it, so not behind a load or in a fight.</summary>
+    private void ShowSaveNotice()
+    {
+        if (Home == null || !_loaded || LoadingScreen.Current != null || !_ui.Visible && !FieldIsFree || Home.TakeNotice() is not { } text) return;
+        if (!_ui.Visible) Field!.Say(text);
+        else if (_setup.Visible) _setup.ShowNotice(text);
+        else _notice.Present(text);
+    }
+
     private void EmbarkFromHome()
     {
-        if (Session.Progress.Party.Any(id => Home!.Absence(id) != null)) return;
+        if (Home!.Barred != null || Session.Progress.Party.Any(id => Home.Absence(id) != null)) return;
         var places = Session.Places;
         if (places.Count == 1) SetOut(places[0]);
         else ShowPlaces(places, places[^1]);
@@ -49,42 +76,28 @@ public partial class FreeplayDirector
     /// <summary>Where the road leads.</summary>
     private void ShowPlaces(IReadOnlyList<TripPlace> places, TripPlace picked)
     {
-        CampDetail(RoadWord, "", true);
-        var group = new ButtonGroup();
-        foreach (var place in places)
-            _assembly.AddChoice(_assembly.Left, place.Name, $"Level {place.Level}", "", place == picked, group, () => ShowPlaces(places, place));
-        CampHeading(_assembly.Middle, picked.Name);
-        AddPairs(_assembly.Middle, ("Level", $"{picked.Level}", "The level of the monsters and of the skill checks."),
-            ("Floors", $"{picked.Floors}", ""), ("Rooms", picked.Rooms[0] == picked.Rooms[1] ? $"{picked.Rooms[0]}" : $"{picked.Rooms[0]} to {picked.Rooms[1]}", ""));
-        if (Session.HasBeatenBoss(picked)) AddPairs(_assembly.Middle, ("Boss", "Beaten", ""));
-        CampHeading(_assembly.Middle, "Haul");
-        foreach (string item in picked.Haul.SelectMany(material => material.Items).Distinct()) CampContext(_assembly.Middle, Home!.Rules.ItemName(item));
-        Button(_assembly.Right, "Depart", () => SetOut(picked));
+        OpenLibrary();
+        _library.Open(RoadWord, "", places.Select(place => new LibraryLine(place.Id, place.Name, $"Level {place.Level}")).ToArray(), picked.Id, id =>
+        {
+            var place = places.First(open => open.Id == id);
+            var facts = new List<LibraryFact>
+            {
+                new("Level", $"{place.Level}", "The level of the monsters and of the skill checks."), new("Floors", $"{place.Floors}"),
+                new("Rooms", place.Rooms[0] == place.Rooms[1] ? $"{place.Rooms[0]}" : $"{place.Rooms[0]} to {place.Rooms[1]}"),
+            };
+            if (Session.HasBeatenBoss(place)) facts.Add(new("Boss", "Beaten"));
+            return new(place.Name, "", facts, [new("Haul", string.Join("\n", place.Haul.SelectMany(material => material.Items).Distinct().Select(Home!.Rules.ItemName)))]);
+        }, "Depart", id => Guard(() => SetOut(places.First(place => place.Id == id))));
     }
 
     private void SetOut(TripPlace place)
     {
-        Session.StartTrip(place, Random.Shared.Next(), Home!.TakePotions(), Home.TakeMeal());
+        Home!.KeepPotions(Session.StartTrip(place, Random.Shared.Next(), Home.TakePotions(), Home.TakeMeal()));
         Save();
         ShowRun();
     }
 
-    private void ShowStash()
-    {
-        CampDetail(StashWord, "", true);
-        var groups = Home!.Rules.Stash;
-        for (int n = 0; n < groups.Length; n++)
-        {
-            var side = n * 2 < groups.Length ? _assembly.Left : _assembly.Middle;
-            CampHeading(side, groups[n].Heading);
-            AddPairs(side, groups[n].Items.Where(item => !item.WhenOwned || Home.CountOf(item.Id) > 0).Select(item => (item.Name, $"{Home.CountOf(item.Id)}", "")).ToArray());
-        }
-        CampHeading(_assembly.Right, "Gear");
-        var progress = Session.Progress;
-        foreach (string name in FreeplayEquipment.Blueprints.Where(item => progress.Blueprints.Contains(item.Id)).Select(item => item.Name)
-            .Concat(FreeplayEquipment.ArmorBlueprints.Where(item => progress.ArmorBlueprints.Contains(item.Id)).Select(item => item.Name)).OrderBy(name => name))
-            CampContext(_assembly.Right, name);
-    }
+    private void ShowStash() => Home!.ShowStorage(() => Guard(ShowCamp));
 
     private void PresentTripStats(FreeplayRun run)
     {
@@ -99,12 +112,11 @@ public partial class FreeplayDirector
     {
         AddPairs(_left, ("Victories", $"{run.Wins}", ""), ("XP", $"{run.Experience}", ""));
         if (run.Haul?.Meal is { } meal) AddPairs(_left, ("Meal", meal.Name, meal.Does));
-        if (run.Haul is not { } haul || haul.Items.Count + haul.Weapons.Count + haul.Armors.Count == 0) return;
+        if (run.Haul is not { } haul || haul.All(Home!.Rules.Potion) is var found && found.Count + haul.Weapons.Count + haul.Armors.Count == 0) return;
         CampHeading(_left, "Haul");
-        var gear = FreeplayEquipment.Blueprints.Where(item => haul.Weapons.Contains(item.Id)).Select(item => item.Name)
-            .Concat(FreeplayEquipment.ArmorBlueprints.Where(item => haul.Armors.Contains(item.Id)).Select(item => item.Name));
-        AddPairs(_left, Home!.Rules.Stash.SelectMany(group => group.Items).Where(item => haul.Items.ContainsKey(item.Id))
-            .Select(item => (item.Name, $"{haul.Items[item.Id]}", "")).Concat(gear.Select(name => (name, "", ""))).ToArray());
+        var gear = haul.Weapons.Select(id => GearCatalog.Find(id)?.Name ?? id)
+            .Concat(FreeplayEquipment.ArmorBlueprints.Where(item => haul.Armors.Contains(item.Id)).Select(item => item.Name)).Select(name => $"Blueprint: {name}");
+        AddPairs(_left, found.Select(item => (Home!.Rules.ItemName(item.Key), $"{item.Value}", "")).Concat(gear.Select(name => (name, "", ""))).ToArray());
     }
 
     private CombatResultsView TripRewards(FreeplayCombatReward reward)
@@ -113,21 +125,19 @@ public partial class FreeplayDirector
         if (reward.Gold > 0) figures.Add(new("Gold", $"+{reward.Gold}"));
         figures.AddRange(reward.Items.Select(item => new FigureView(Home!.Rules.ItemName(item.Key), $"+{item.Value}")));
         if (Session.Progress.Heroes.Count > Session.Run.Party.Count) figures.Add(new("XP at home", $"+{reward.RosterXp}"));
-        var levels = Session.Progress.Heroes.Select(id => (Id: id, Was: Session.Progress.LevelOf(id), Now: Session.XpAfter(id, reward.PartyXp).Level))
-            .Where(hero => hero.Now != hero.Was).Select(hero => new FigureView(FreeplayRoster.Find(hero.Id).Name, $"{hero.Now}") { Before = $"{hero.Was}" }).ToArray();
+        var party = Session.Run.Party.Select(build => build.HeroId).ToArray();
+        ResultXpRow After(string id)
+        {
+            var (level, xp) = Session.XpAfter(id, reward.PartyXp);
+            return new(id, FreeplayRoster.Find(id).Name, Session.Progress.LevelOf(id), level, xp, StartingLevelXp, level >= MaximumLevel);
+        }
+        var levels = Session.Progress.Heroes.Except(party).Select(After).Where(hero => hero.Level != hero.Was)
+            .Select(hero => new FigureView(hero.Name, $"{hero.Level}") { Before = $"{hero.Was}" }).ToArray();
         var unlocks = new List<DetailFieldValue>();
-        if (reward.Blueprint is { } found) unlocks.Add(new("Gear", found.Name));
+        if (reward.Blueprint is { } found) unlocks.Add(new("Blueprint", found.Name));
         unlocks.AddRange(reward.Feats.Select(name => new DetailFieldValue("Feat", name)));
         foreach (var achievement in reward.Achievements)
             unlocks.AddRange(achievement.Rewards.Select(name => new DetailFieldValue("Reward", name)));
-        // The bar shows the hero who is nearest to a level.
-        var next = Session.Run.Party.Select(build => (build.HeroId, After: Session.XpAfter(build.HeroId, reward.PartyXp)))
-            .Where(hero => hero.After.Level < MaximumLevel).OrderByDescending(hero => hero.After.Experience).FirstOrDefault();
-        return new()
-        {
-            Figures = figures, LevelChanges = levels, Unlocks = unlocks,
-            Progress = next.HeroId == null ? null : (double)next.After.Experience / StartingLevelXp,
-            ProgressLabel = next.HeroId == null ? "" : $"{FreeplayRoster.Find(next.HeroId).Name} level {next.After.Level}     {next.After.Experience} / {StartingLevelXp} XP",
-        };
+        return new() { Figures = figures, HeroXp = party.Select(After).ToArray(), LevelChanges = levels, Unlocks = unlocks };
     }
 }

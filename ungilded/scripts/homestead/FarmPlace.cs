@@ -2,7 +2,7 @@ using Godot;
 
 namespace Ungilded.Homestead;
 
-public enum FarmPlaceUse { FillCan, Sleep, Plan, Cook, Trade, Collect, Forge, Fell, Gate, Chest }
+public enum FarmPlaceUse { FillCan, Sleep, Plan, Cook, Trade, Collect, Forge, Fell, Gate, Chest, Store }
 
 /// <summary>A spot on the farm the interact key works at, such as the well.</summary>
 public partial class FarmPlace : Node3D

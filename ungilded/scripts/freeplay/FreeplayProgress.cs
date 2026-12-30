@@ -34,6 +34,11 @@ public sealed class FreeplayProgress
     public FreeplayRun? Run { get; set; }
     /// <summary>Heroes with a level each. Null in Freeplay, where the roster shares <see cref="StartingLevel"/>.</summary>
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public HomeRoster? Home { get; set; }
+    /// <summary>The hero the player made. Null in Freeplay, and in a homestead until its trip under way ends.</summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] public OwnHero? Own { get; set; }
+
+    /// <summary>Every build the save keeps outside a run.</summary>
+    [JsonIgnore] public IEnumerable<FreeplayBuild> KeptBuilds => Builds.Values.Concat(Commitments.Values.Select(c => c.Build)).Concat(Own?.Builds.Values.AsEnumerable() ?? []);
 
     public int LevelOf(string heroId) => Home?.Peek(heroId).Level ?? StartingLevel;
 
@@ -56,6 +61,7 @@ public sealed class FreeplayProgress
     {
         if (Run != null || !Heroes.Contains(build.HeroId) || !FreeplayLock.Allows(Commitments.GetValueOrDefault(build.HeroId), build)
             || !FreeplayUnlocks.Used(build).All(key => FreeplayUnlocks.IsOpen(key, build.HeroId, this))) return false;
+        if (Home != null && !Home.Change(build.HeroId, GearOwnership.Worn(PreviewBuild(build.HeroId)).ToArray(), build)) return false;
         Builds[build.HeroId] = build;
         return true;
     }
@@ -68,11 +74,12 @@ public sealed class FreeplayProgress
         return true;
     }
 
-    /// <summary>Confirm a hero's choices up to a level. They cannot change after this.</summary>
+    /// <summary>Confirm a hero's choices up to a level. They cannot change after this. The player's own hero confirms nothing.</summary>
     /// <param name="heroLevel">The level the hero has reached.</param>
     public bool Commit(string heroId, int level, int heroLevel)
     {
         if (Run != null || !Heroes.Contains(heroId)) return false;
+        if (heroId == OwnHero.Id) return true;
         var build = BuildFor(heroId);
         var hero = Presets.PresetCharacters.BuildFreeplay(build, heroLevel);
         Commitments[heroId] = FreeplayLock.Take(Commitments.GetValueOrDefault(heroId), build, hero, Math.Min(level, heroLevel));
@@ -120,34 +127,37 @@ public sealed class FreeplaySave
     private readonly string _path;
     private bool _checked;
     public FreeplaySave(string path) => _path = path;
-    public FreeplayProgress Load()
+    /// <param name="log">Takes a line for each repair.</param>
+    public FreeplayProgress Load(Action<string>? log = null)
     {
         if (!File.Exists(_path)) return new();
         var result = JsonSerializer.Deserialize<FreeplayProgress>(File.ReadAllText(_path), Json)
             ?? throw new InvalidDataException("Freeplay save is empty.");
         if (result.Version is < 1 or > FreeplayProgress.CurrentVersion) throw new InvalidDataException($"Unsupported freeplay save version: {result.Version}");
-        Mend(result);
+        Mend(result, log);
         return result;
     }
 
     /// <summary>Bring what was read up to what the game has now.</summary>
-    public static void Mend(FreeplayProgress result)
+    /// <param name="log">Takes a line for each repair.</param>
+    public static void Mend(FreeplayProgress result, Action<string>? log = null)
     {
+        FreeplaySaveRepair.SeatOwn(result);
         result.Unlocked.UnionWith(FreeplayUnlocks.Starters);
-        FreeplaySaveRepair.Repair(result);
+        FreeplaySaveRepair.Repair(result, log);
         FreeplayPickRepair.Repair(result);
         FreeplayAchievements.Reconcile(result);
         if (result.Version < FreeplayProgress.CurrentVersion) Upgrade(result);
         result.EnforceCommitments();
         // What a hero has chosen stays open when the game later locks it.
-        foreach (var build in result.Builds.Values.Where(build => FreeplayRoster.All.Any(hero => hero.Id == build.HeroId)))
+        foreach (var build in result.Builds.Values.Concat(result.Own?.Builds.Values.AsEnumerable() ?? []).Where(build => FreeplayRoster.Has(build.HeroId)))
             result.Unlocked.UnionWith(FreeplayUnlocks.Used(build));
     }
     /// <summary>A save from before specialties were locked: whatever its builds use stays open, and no choice is confirmed.</summary>
     private static void Upgrade(FreeplayProgress progress)
     {
         foreach (var build in progress.Builds.Values.Concat(progress.Run?.Party ?? new()))
-            if (FreeplayRoster.All.Any(hero => hero.Id == build.HeroId)) progress.Unlocked.UnionWith(FreeplayUnlocks.Used(build).SelectMany(FreeplayUnlocks.Bundle));
+            if (FreeplayRoster.Has(build.HeroId)) progress.Unlocked.UnionWith(FreeplayUnlocks.Used(build).SelectMany(FreeplayUnlocks.Bundle));
         progress.Version = FreeplayProgress.CurrentVersion;
     }
 

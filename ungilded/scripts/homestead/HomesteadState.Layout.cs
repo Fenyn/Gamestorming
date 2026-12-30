@@ -31,8 +31,9 @@ public sealed partial class HomesteadState
         return Farm.Layout.Put(kind, x, y, turn) != null;
     }
 
-    /// <summary>A building can only be moved, and a chest has to be empty.</summary>
-    public bool CanTake(PlacedThing thing) => !Farm.Layout.KindOf(thing).Project && thing.Holds?.Any(item => item != null) != true;
+    /// <summary>A building can only be moved. A chest has to be empty, and the storage has to hold everything without it.</summary>
+    public bool CanTake(PlacedThing thing) => Farm.Layout.KindOf(thing) is { Project: false } kind && thing.Holds?.Any(item => item != null) != true
+        && (kind.Storage == 0 || FitsWithout(kind));
 
     /// <summary>Take a thing off the farm and get back what it cost.</summary>
     public bool Take(PlacedThing thing)

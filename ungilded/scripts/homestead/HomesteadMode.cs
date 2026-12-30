@@ -3,7 +3,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using Godot;
 using Ungilded.Audio;
+using Ungilded.Autoload;
 using Ungilded.Data;
+using Ungilded.Freeplay;
+using Ungilded.Presets;
 using Ungilded.Gathering;
 using Ungilded.Story;
 using Ungilded.UI;
@@ -26,12 +29,12 @@ public partial class HomesteadMode : Node
     [Export] public DayLight Light { get; set; } = null!;
     [Export] public BuildingSites Sites { get; set; } = null!;
     [Export] public Hardwoods Woods { get; set; } = null!;
+    [Export] public HeroRounds Rounds { get; set; } = null!;
 
     /// <summary>What can be used on each map.</summary>
     [Export] public HomesteadMap[] Maps { get; set; } = Array.Empty<HomesteadMap>();
     [Export] public HomesteadMap FarmMap { get; set; } = null!;
     [Export] public HomesteadMap CampMap { get; set; } = null!;
-    [Export] public HomesteadMap QuarryMap { get; set; } = null!;
 
     /// <summary>The bed on the ground until a house has beds, and where it lies while its first place is built over.</summary>
     [Export] public FarmPlace Bedroll { get; set; } = null!;
@@ -54,11 +57,8 @@ public partial class HomesteadMode : Node
     [Export] public PackedScene LoadingScene { get; set; } = null!;
     [Export] public PackedScene FollowerScene { get; set; } = null!;
 
-    /// <summary>What the ids of the settlers on the map start with, before the hero's id.</summary>
+    /// <summary>What the ids of the people start with who are part of a map's scene and make way for <see cref="Rounds"/>, before the hero's id.</summary>
     [Export] public string SettlerPrefix { get; set; } = "";
-
-    /// <summary>The settlers of the map who are there only once their hero has joined, by hero id.</summary>
-    [Export] public string[] Latecomers { get; set; } = Array.Empty<string>();
 
     /// <summary>The ways in the party has come by when a map opens: the farm's lane and the camp's west road.</summary>
     [Export] public string FarmExit { get; set; } = "";
@@ -69,9 +69,6 @@ public partial class HomesteadMode : Node
     [Export] public PackedScene WholeCamp { get; set; } = null!;
     [Export] public string BridgeProject { get; set; } = "";
 
-    /// <summary>The project the smith moves to, and who the smith is.</summary>
-    [Export] public string SmithyProject { get; set; } = "";
-    [Export] public string Smith { get; set; } = "";
     [Export] public string CollectSound { get; set; } = "";
     [Export] public float FadeSeconds { get; set; } = 0.8f;
     [Export] public float NightSeconds { get; set; } = 0.6f;
@@ -79,6 +76,9 @@ public partial class HomesteadMode : Node
     [Export] public string PathOpenText { get; set; } = "";
 
     public HomesteadState State => _store.State;
+
+    /// <summary>The party can walk, and nothing is open over the field.</summary>
+    public bool IsFree => !_asleep && !_leaving && !Placing.Active && !Field.Blocked && !Field.Talking && Fade.IsClear && !GetTree().Paused && ModalStack.Instance?.IsOpen != true;
 
     private (int Day, int Minute) _shown;
     private string _screen = "";
@@ -98,22 +98,34 @@ public partial class HomesteadMode : Node
     /// <summary>The field builds in its own ready call, before this node's, so it learns here who walks.</summary>
     public override void _EnterTree()
     {
-        HeroSpriteMap.BeginFarmOutfit(this);
-        if (_store != null) return;
-        _store = new(DataFile, TripFile, BuildingFile, SaveFile);
+        bool again = _store != null;
+        _store ??= new(DataFile, TripFile, BuildingFile, SaveFile);
+        string player = OwnHeroes.PlayerId(State.Roster);
+        HeroSpriteMap.BeginFarmOutfit(this, player);
+        if (again) return;
+        Field.HeroIds = [new StringName(player)];
         (_arrival, State.Arrival) = (State.Arrival, YardArrival.Camp);
+        _introducing = IntroIsDue;
+        Field.State = State.World;
         (Field.StartScreen, Field.StartExit) = _arrival == YardArrival.Camp ? (FarmMap.Screen, FarmExit) : (CampMap.Screen, CampExit);
         if (_bridged = BridgeStands) Field.Screens = Field.Screens.Select(scene => scene == BrokenCamp ? WholeCamp : scene).ToArray();
-        if (_arrival != YardArrival.Party) return;
+        if (_arrival != YardArrival.Party && !_introducing) return;
         Field.FollowerScene = FollowerScene;
-        Field.HeroIds = State.Roster.Party.Select(id => new StringName(id)).ToArray();
+        if (_introducing)
+        {
+            Field.HeroIds = IntroHeroes.Prepend(player).Select(id => new StringName(id)).ToArray();
+            return;
+        }
+        Field.HeroIds = State.Roster.Party.Where(id => id != player).Prepend(player).Take(FreeplayProgress.PartySize).Select(id => new StringName(id)).ToArray();
     }
 
     public override void _Ready()
     {
         _kept ??= ResourceLoader.Load<PackedScene>(SceneFilePath);
+        if (State.Roster.Own != null) OwnHeroHands.Show(PresetCharacters.BuildFreeplay(State.Roster.PreviewBuild(OwnHero.Id), State.Roster.LevelOf(OwnHero.Id)).Equipment);
         State.DayEnded += _store.Save;
         Plots.Draw(State.Farm);
+        Plots.Dress(this);
         Wild.Draw(State.Farm);
         Wild.Taken += Gather;
         Hands.State = State;
@@ -128,11 +140,13 @@ public partial class HomesteadMode : Node
         foreach (var map in Maps)
             if (map.Spots is { } spots) spots.Taken += Gather;
         WirePlacing();
+        Rounds.Open(State);
         Arrive();
         if (_arrival == YardArrival.Party) Stand(CampSpots);
         else if (_arrival == YardArrival.Camp) Stand(BedSpots);
         Refresh();
-        if (State.Roster.Run != null) GoOut();
+        if (State.Roster.Run != null || OwnHeroes.Creating(State.Roster)) GoOut();
+        else if (_introducing) OpenIntro();
     }
 
     public override void _Process(double delta)
@@ -141,7 +155,7 @@ public partial class HomesteadMode : Node
         if (_asleep || _away || _leaving || Field.Blocked) return;
         State.Clock.Tick(delta);
         Refresh();
-        if (LoadingScreen.Current == null && State.TakeNews() is { } news) Field.Say(news);
+        if (LoadingScreen.Current == null && (HomesteadStore.TakeNotice() ?? State.TakeNews()) is { } news) Field.Say(news);
         if (State.Clock.DayOver) _ = Sleep();
         else if (Field.Walker is { } leader && WestRoad.HasPoint(new(leader.GlobalPosition.X, leader.GlobalPosition.Z))) GoOut();
     }
@@ -166,6 +180,8 @@ public partial class HomesteadMode : Node
             case FarmPlaceUse.Forge: Hud.Offers.Open(Hud.Books.Forge); break;
             case FarmPlaceUse.Gate: Swing(place); break;
             case FarmPlaceUse.Chest: OpenChest(place); break;
+            case FarmPlaceUse.Store: OpenStorage(); break;
+            case FarmPlaceUse.Fell when State.WhyFull is { } full: Field.Say(full); break;
             case FarmPlaceUse.Fell: _ = Fell(place); break;
             case FarmPlaceUse.Collect when State.Collect(place.Project):
                 if (CollectSound.Length > 0) SoundBoard.Instance?.Play(CollectSound);
@@ -202,15 +218,6 @@ public partial class HomesteadMode : Node
         {
             if (IsInstanceValid(this) && IsInsideTree()) Field.Held = false;
         }
-    }
-
-    /// <summary>Open the setup screens, or the trip that is still under way.</summary>
-    private void GoOut()
-    {
-        _leaving = true;
-        Field.Held = true;
-        _store.Save();
-        LoadingScreen.Change(LoadingScene, GetTree(), ExpeditionPath, SceneFilePath);
     }
 
     /// <summary>Put the leader and those with them on the spots, in order.</summary>

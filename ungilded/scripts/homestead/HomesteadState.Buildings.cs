@@ -102,7 +102,7 @@ public sealed partial class HomesteadState
 
     public bool Sell(string item, int count)
     {
-        if (count <= 0 || Count(item) < count || !Market.Buys.TryGetValue(item, out int price)) return false;
+        if (count <= 0 || Count(item) < count || SellPrice(item) is not { } price) return false;
         Add(item, -count);
         Earn(price * count);
         return true;

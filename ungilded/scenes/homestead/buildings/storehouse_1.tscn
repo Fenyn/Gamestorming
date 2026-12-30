@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+; The storehouse, round its own middle. Written by tools/world/homestead/draw_buildings.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/barn.res" id="homestead_barn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/barn_lit.res" id="homestead_barn_lit"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/barrel_a.res" id="ward_barrel_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_a.res" id="ward_crate_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_b.res" id="ward_crate_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_a.res" id="ward_sack_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_yard_straw_a.res" id="yard_straw_a"]
+[ext_resource type="Script" path="res://scripts/homestead/FarmPlace.cs" id="place"]
+
+[sub_resource type="BoxShape3D" id="box_53_30_47"]
+size = Vector3(5.3, 3.0, 4.7)
+
+[sub_resource type="CylinderShape3D" id="post_036_09"]
+radius = 0.36
+height = 0.9
+
+[sub_resource type="BoxShape3D" id="box_08_09_06"]
+size = Vector3(0.8, 0.9, 0.6)
+
+[node name="Storehouse1" type="Node3D" node_paths=PackedStringArray("Places", "Night")]
+script = ExtResource("stage")
+Places = [NodePath("Door")]
+Night = [NodePath("BarnLit1"), NodePath("Glow1")]
+
+[node name="Barn1" type="MeshInstance3D" parent="." groups=["overhead_part"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -2.60, 0.000, -2.95)
+mesh = ExtResource("homestead_barn")
+
+[node name="BarnLit1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -2.60, 0.000, -2.95)
+mesh = ExtResource("homestead_barn_lit")
+
+[node name="BlockBarn1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0.00, 1.400, -0.65)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBarn1"]
+shape = SubResource("box_53_30_47")
+
+[node name="Glow1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 2.25)
+light_color = Color(1, 0.74, 0.42, 1)
+light_energy = 1.6
+omni_range = 5.0
+omni_attenuation = 1.4
+
+[node name="BarrelA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, -2.30, 0.000, 2.15)
+mesh = ExtResource("ward_barrel_a")
+
+[node name="BlockBarrel1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.30, 0.350, 2.15)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockBarrel1"]
+shape = SubResource("post_036_09")
+
+[node name="CrateA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.1940, 0.0000, 0.1198, 0.0000, 1.2000, 0.0000, -0.1198, 0.0000, 1.1940, 2.15, 0.000, 2.10)
+mesh = ExtResource("ward_crate_a")
+
+[node name="CrateB1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9653, 0.0000, 0.5274, 0.0000, 1.1000, 0.0000, -0.5274, 0.0000, 0.9653, 2.10, 0.500, 2.10)
+mesh = ExtResource("ward_crate_b")
+
+[node name="BlockCrates1" type="StaticBody3D" parent="."]
+transform = Transform3D(0.9950, 0, 0.0998, 0, 1, 0, -0.0998, 0, 0.9950, 2.15, 0.350, 2.10)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockCrates1"]
+shape = SubResource("box_08_09_06")
+
+[node name="SackA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5403, 0.0000, 0.8415, 0.0000, 1.0000, 0.0000, -0.8415, 0.0000, 0.5403, -1.65, 0.000, 2.20)
+mesh = ExtResource("ward_sack_a")
+
+[node name="YardStrawA1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.9211, 0.0000, 0.3894, 0.0000, 1.0000, 0.0000, -0.3894, 0.0000, 0.9211, 0.40, 0.000, 2.40)
+mesh = ExtResource("yard_straw_a")
+
+[node name="Door" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.2)
+script = ExtResource("place")
+Use = 10
+Verb = "Storage"
+Reach = 1.4
+WordHeight = 2.0

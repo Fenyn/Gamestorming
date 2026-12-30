@@ -45,7 +45,7 @@ zombie_farmwife zombie_shambler zombie_shepherd zombie_smith
 """.split())
 
 HEROES = set("""
-arkus elara fenwick flick friend_v2 friend_v3 garran grub hazel hilde josen oskar player_farm player_prologue player_v2
+arkus elara fenwick flick friend_v2 friend_v3 garran grub hazel hilde josen oskar own player_farm player_prologue player_v2
 player_v3 raven sera slate_eidolon spore tharr thistle vasska wynn
 """.split())
 
@@ -82,10 +82,10 @@ life_barn_back life_barn_door life_barn_door_flat life_barn_hay_a life_barn_hay_
 life_barn_low life_barn_post life_barn_rafters life_barn_rail life_barn_side life_barn_stall_a life_barn_stall_b
 life_barn_stub life_crop_carrot_1 life_crop_carrot_2 life_crop_carrot_3 life_crop_carrot_4 life_crop_potato_1
 life_crop_potato_2 life_crop_potato_3 life_crop_potato_4 life_crop_turnip_1 life_crop_turnip_2 life_crop_turnip_3
-life_crop_turnip_4 life_mill_house life_mill_stones life_mill_wheel life_soil_dry life_soil_wet life_tunnel_open
+life_crop_turnip_4 life_mill_house life_mill_stones life_look_(branch|path|stone|weeds) life_mill_wheel life_tunnel_open
 life_tunnel_shut life_yard_board life_yard_bridge_east life_yard_bridge_west life_yard_chop life_yard_damp_a
 life_yard_damp_b life_yard_footing_a life_yard_footing_b life_yard_footing_c life_yard_furrow_a life_yard_furrow_b
-life_yard_furrow_c life_yard_gravel_[abc] life_yard_leanto life_yard_plough life_yard_ruts life_yard_scarecrow life_yard_straw_a
+life_yard_furrow_c life_yard_leanto life_yard_plough life_yard_ruts life_yard_scarecrow life_yard_straw_a
 life_yard_straw_b life_yard_stump life_yard_tent
 life_field_mushroom life_wild_berries life_wild_berries_bare life_wild_herb life_wild_leek life_wood_rail
 life_clay_bank life_clay_ground_[ab] life_clay_lump life_quarry_block life_quarry_blocks life_quarry_face_[abc]
@@ -214,14 +214,16 @@ OURS = (
     *(rf"models/scenery/{folder}({'|'.join(names.split())})\.(res|tres|tscn|json|png)" for folder, names in SCENERY.items()),
     r"models/scenery/(palette_\w+\.res|scenery_\w+\.tres|NOTES\.md)",  # colours and materials of the same scripts
     r"models/scenery/ward/(house_[a-z]|outer_wall_[abc])(_far|_foot|_high|_low|_roof|_floor_\d)?\.(res|tscn)",
-    r"homestead/(farm|buildings|trips)\.json",      # the homestead's own rules data, no art
+    r"homestead/(farm|buildings|trips|schedules)\.json",  # the homestead's own rules data, no art
     r"homestead/farm_ground\.txt",                  # tools/world/homestead/draw_farm.py, text only
+    r"homestead/map_marks\.json",                   # the small pictures of the homestead map, drawn as rows of letters
     r"fishing/fishing\.json",                # the numbers of the rod and the fish, text only
     r"fishing/bite_mark\.png",                     # tools/ui/bite_mark.py, drawn from code
     r"fishing/hanging/(fish_(roach|perch|trout|carp|eel|pike)\.png|hang_points\.json)",  # tools/art/farm_tools/hanging_fish.py, drawn from code
     r"gathering/spots\.json",                       # what can be gathered and with which tool, text only
     r"icons/homestead/(fiber|ironwork|grave_moss|pale_mushroom)\.png",  # tools/ui/goods_icons.py, drawn from code
     r"rooms/[a-z_]+\.tres",                         # tools/world/room_life, text only
+    r"story/freeplay/[^/]+\.tres",                  # the talks that open Freeplay, text only
     r"story/outside/[^/]+\.tres",                   # the talks on the outside maps, text only
     r"audio/sfx/bees_hum\.res",                     # tools/art/outer/build_insects.gd, made by code
     r"story/ward/(steps/)?[^/]+\.tres",             # the ward's talks, text only

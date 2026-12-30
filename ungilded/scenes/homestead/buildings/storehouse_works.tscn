@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+; The storehouse on the day it is being built. Written by tools/world/homestead/draw_buildings.py; change that and run it again.
+
+[ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/frame_barn.res" id="homestead_frame_barn"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/lumber.res" id="homestead_lumber"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/cut_stones.res" id="homestead_cut_stones"]
+
+[sub_resource type="BoxShape3D" id="box_52_14_04"]
+size = Vector3(5.2, 1.4, 0.4)
+
+[sub_resource type="BoxShape3D" id="box_04_14_46"]
+size = Vector3(0.4, 1.4, 4.6)
+
+[sub_resource type="BoxShape3D" id="box_58_14_13"]
+size = Vector3(5.8, 1.4, 1.3)
+
+[node name="StorehouseWorks" type="Node3D"]
+script = ExtResource("stage")
+
+[node name="FrameBarn1" type="MeshInstance3D" parent="." groups=["overhead_part"]]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -2.60, 0.000, -2.95)
+mesh = ExtResource("homestead_frame_barn")
+
+[node name="BlockNorth1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0.00, 0.600, -2.95)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockNorth1"]
+shape = SubResource("box_52_14_04")
+
+[node name="BlockWest1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, -2.60, 0.600, -0.65)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockWest1"]
+shape = SubResource("box_04_14_46")
+
+[node name="BlockEast1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.60, 0.600, -0.65)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockEast1"]
+shape = SubResource("box_04_14_46")
+
+[node name="BlockSouth1" type="StaticBody3D" parent="."]
+transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0.00, 0.600, 2.15)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="BlockSouth1"]
+shape = SubResource("box_58_14_13")
+
+[node name="Lumber1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7000, 0.0000, 0.0000, 0.0000, 0.7000, 0.0000, 0.0000, 0.0000, 0.7000, -2.70, 0.000, 2.35)
+mesh = ExtResource("homestead_lumber")
+
+[node name="CutStones1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.7000, 0.0000, 0.0000, 0.0000, 0.7000, 0.0000, 0.0000, 0.0000, 0.7000, 1.20, 0.000, 2.40)
+mesh = ExtResource("homestead_cut_stones")

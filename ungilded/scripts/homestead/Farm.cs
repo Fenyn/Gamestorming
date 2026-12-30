@@ -63,8 +63,14 @@ public sealed class Farm
     /// <summary>The tilled square there, or null.</summary>
     public FarmSquare? At(int x, int y) => _tilled.GetValueOrDefault((x, y));
 
+    /// <summary>Whether something wild stands on the square.</summary>
+    public bool IsWild(int x, int y) => _data.Wild.ContainsKey(Letter(x, y).ToString());
+
     /// <summary>Whether the square is water.</summary>
     public bool IsWater(int x, int y) => Letter(x, y) == FarmGround.Water;
+
+    /// <summary>Whether the map keeps the square for itself, so nothing can ever be done there.</summary>
+    public bool IsShut(int x, int y) => Letter(x, y) == FarmGround.Shut;
 
     /// <summary>Whether the square is open ground with nothing on it.</summary>
     public bool IsBare(int x, int y) => IsClear(x, y) && Layout.At(x, y) == null;
@@ -153,12 +159,13 @@ public sealed class Farm
     public List<string> WildRows() => _ground.Select(row => new string(row.Select(c => _data.Wild.ContainsKey(c.ToString()) ? c : FarmGround.Open).ToArray())).ToList();
 
     /// <summary>Put back what a save kept. Ground the map has shut since then stays shut.</summary>
-    public void Restore(IReadOnlyList<string> wild, IEnumerable<FarmSquare> tilled)
+    /// <param name="shade">Whether the save knows the shade trees. In one that does not, they all stand.</param>
+    public void Restore(IReadOnlyList<string> wild, IEnumerable<FarmSquare> tilled, bool shade)
     {
         for (int y = 0; y < Math.Min(wild.Count, _ground.Length); y++)
             for (int x = 0; x < Math.Min(wild[y].Length, _ground[y].Length); x++)
             {
-                if (_ground[y][x] is FarmGround.Shut or FarmGround.Water) continue;
+                if (_ground[y][x] is FarmGround.Shut or FarmGround.Water || !shade && _ground[y][x] == FarmGround.Shade) continue;
                 if (_data.Wild.ContainsKey(wild[y][x].ToString())) _ground[y][x] = wild[y][x];
                 else Clear(x, y);
             }

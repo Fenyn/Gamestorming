@@ -1,9 +1,5 @@
 using System;
 using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text.Json;
-using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 using Ungilded.Freeplay;
 
@@ -20,10 +16,13 @@ public sealed record OldFieldSquare(string? Crop, int Grown);
 public sealed class HomesteadSave
 {
     /// <summary>2 added the heroes, 3 the buildings, 4 the felled trees and 5 the farm on a map of its own. An older file opens without them.
-    /// In 6 the item timber is called wood.</summary>
-    public const int CurrentVersion = 6;
+    /// In 6 the item timber is called wood. In 7 the shade trees of the farm can be cut. 8 added the
+    /// player's own hero. From 9 on, gear is counted among the items, and the packs of a trip and the research are kept.</summary>
+    public const int CurrentVersion = 9;
     public const int FarmVersion = 5;
     public const int WoodVersion = 6;
+    public const int ShadeVersion = 7;
+    public const int GearVersion = 9;
 
     public int Version { get; set; } = CurrentVersion;
     public int Day { get; set; } = 1;
@@ -55,8 +54,14 @@ public sealed class HomesteadSave
     /// <summary>What finished buildings opened and the yard has not shown yet.</summary>
     public List<string> News { get; set; } = new();
 
+    /// <summary>The gear whose blueprint is known in the morning, or null.</summary>
+    public string? Research { get; set; }
+
     /// <summary>The day each used spot is back, by map and spot id.</summary>
     public Dictionary<string, Dictionary<string, int>> Gathered { get; set; } = new();
+
+    /// <summary>What the party has seen of each map, as <see cref="World.ExploredTiles.Write"/> puts it.</summary>
+    public Dictionary<string, string> Explored { get; set; } = new();
 
     /// <summary>The longest fish of each kind, in centimetres.</summary>
     public Dictionary<string, int> Longest { get; set; } = new();
@@ -65,72 +70,7 @@ public sealed class HomesteadSave
     public FreeplayProgress? Roster { get; set; }
     public int? TripMinutes { get; set; }
     public YardArrival Arrival { get; set; }
-}
 
-/// <summary>Reads and writes the one homestead file.</summary>
-public static class HomesteadFile
-{
-    private static readonly JsonSerializerOptions Json = new() { WriteIndented = true, IncludeFields = true, Converters = { new JsonStringEnumConverter() } };
-
-    /// <summary>The save, or null when there is no file. A file this build can't read is renamed beside its place, so the next
-    /// write does not lose it, and <paramref name="problem"/> says so.</summary>
-    public static HomesteadSave? Read(string path, out string? problem)
-    {
-        problem = null;
-        if (!File.Exists(path)) return null;
-        string why;
-        try
-        {
-            var file = JsonNode.Parse(File.ReadAllText(path)) as JsonObject;
-            if (file?["Version"]?.GetValue<int>() < HomesteadSave.WoodVersion)
-            {
-                if (file["Slots"] is JsonArray slots)
-                    for (int i = 0; i < slots.Count; i++)
-                        if (IsTimber(slots[i])) slots[i] = Wood;
-                CallTimberWood(file);
-            }
-            var save = file.Deserialize<HomesteadSave>(Json);
-            if (save?.Version is >= 1 and < HomesteadSave.CurrentVersion) Keep(path, save.Version);
-            if (save?.Version is >= 1 and <= HomesteadSave.CurrentVersion) return save;
-            why = $"version {save?.Version}, newer than {HomesteadSave.CurrentVersion}";
-        }
-        catch (JsonException e)
-        {
-            why = e.Message;
-        }
-        string aside = Path.ChangeExtension(path, $".{DateTime.Now:yyyyMMdd-HHmmss}.json");
-        File.Move(path, aside);
-        problem = $"{path} cannot be read ({why}). It is now {aside}.";
-        return null;
-    }
-
-    /// <summary>Copy an older file beside its place, because the next write is in the new form.</summary>
-    private static void Keep(string path, int version)
-    {
-        string kept = $"{path}.v{version}-backup";
-        if (!File.Exists(kept)) File.Copy(path, kept);
-    }
-
-    private const string Timber = "timber", Wood = "wood";
-
-    private static bool IsTimber(JsonNode? node) => node is JsonValue value && value.TryGetValue(out string? text) && text == Timber;
-
-    /// <summary>In the chest, in a trip's haul and in the finds of its rooms. A spell is called timber too, so no other text changes.</summary>
-    private static void CallTimberWood(JsonNode? node)
-    {
-        if (node is JsonArray list)
-            foreach (var entry in list) CallTimberWood(entry);
-        if (node is not JsonObject thing) return;
-        if (thing["Items"] is JsonObject items && items.Remove(Timber, out var count)) items[Wood] = count;
-        if (IsTimber(thing["Item"])) thing["Item"] = Wood;
-        foreach (var (_, value) in thing.ToList()) CallTimberWood(value);
-    }
-
-    /// <summary>Write over the last save. A write that breaks off leaves the last one whole.</summary>
-    public static void Write(string path, HomesteadSave save)
-    {
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        File.WriteAllText(path + ".tmp", JsonSerializer.Serialize(save, Json));
-        File.Move(path + ".tmp", path, overwrite: true);
-    }
+    /// <summary>The first talk of the game has not played. An older file has no such entry and counts as past it.</summary>
+    public bool IntroPending { get; set; }
 }

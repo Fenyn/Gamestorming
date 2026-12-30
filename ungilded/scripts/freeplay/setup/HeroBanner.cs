@@ -10,8 +10,6 @@ namespace Ungilded.Freeplay.Setup;
 /// <summary>A party member on a tall banner. The narrow scene has fewer parts, so every part is optional.</summary>
 public partial class HeroBanner : Button
 {
-    private const string FrontView = "_front";
-
     /// <summary>The color at the top of the banner, by class.</summary>
     [Export] public Godot.Collections.Dictionary<string, Color> Tints { get; set; } = new();
     [Export] public Color Foot { get; set; }
@@ -34,6 +32,11 @@ public partial class HeroBanner : Button
     }
     public Button? BuildButton => _build;
 
+    /// <summary>The player's own hero stands ready with their weapon, for the gear page. The others keep theirs on their backs.</summary>
+    public bool ShowsArms { get; set; }
+    /// <summary>The player's own hero stands in their outfit, for the page that changes it.</summary>
+    public bool ShowsOutfit { get; set; }
+
     public override void _Ready()
     {
         (_body, _name, _hp, _armor) = (GetNode<AnimatedSprite2D>("%Body"), GetNode<Label>("%Name"), GetNode<Label>("%Hp"), GetNode<Label>("%Ac"));
@@ -53,13 +56,20 @@ public partial class HeroBanner : Button
         var was = state.HeroOf(wasId);
         bool preview = heroId != wasId;
         Paint(Tints.TryGetValue(roster.Class, out var tint) ? tint : DefaultTint);
-        Pose(heroId);
+        if (heroId == OwnHero.Id) OwnHeroHands.Show(hero.Equipment);
+        HeroPose.Show(_body, heroId, armed: ShowsArms && heroId == OwnHero.Id, outfit: ShowsOutfit);
         _name.Text = roster.Name;
         Number(_armor, GearReading.Of(hero).Ac, GearReading.Of(was).Ac, "");
         Number(_hp, hero.Health.MaxHP, was.Health.MaxHP, _build == null ? "" : " HP");
         int open = state.OpenChoices(heroId);
         GetNode<Control>("%Waiting").Visible = open > 0;
-        if (_build == null) { TooltipText = roster.Name; return; }
+        string? absence = state.Standing.Absence(heroId);
+        var rest = GetNode<FateMark>("%Fate");
+        var fate = absence != null ? HeroFate.Resting : HeroFate.Well;
+        rest.Present(fate);
+        rest.Shade(_body, fate);
+        TooltipText = absence ?? "";
+        if (_build == null) { TooltipText = absence == null ? roster.Name : $"{roster.Name}\n{absence}"; return; }
 
         GetNode<Label>("%Choices").Text = open == 1 ? "1 choice" : $"{open} choices";
         var old = GetNode<Label>("%Was");
@@ -80,7 +90,10 @@ public partial class HeroBanner : Button
     private void Gear(string part, string name, Texture2D? icon)
     {
         var row = GetNode($"%{part}");
-        row.GetNode<Label>("Name").Text = name;
+        var label = row.GetNode<Label>("Name");
+        label.ThemeTypeVariation = ThemeNames.SetupBody;
+        bool fits = label.GetThemeFont("font").GetStringSize(name, fontSize: label.GetThemeFontSize("font_size")).X <= label.Size.X;
+        (label.Text, label.ThemeTypeVariation) = (name, fits ? ThemeNames.SetupBody : ThemeNames.SetupSmall);
         row.GetNode<TextureRect>("Icon").Texture = icon;
     }
 
@@ -90,24 +103,7 @@ public partial class HeroBanner : Button
         label.AddThemeColorOverride("font_color", SetupTones.Of(this, now > was ? SetupTone.Up : now < was ? SetupTone.Down : SetupTone.Plain));
     }
 
-    private void Paint(Color tint) => GetNode<TextureRect>("%Tint").Texture = new GradientTexture2D
-    {
-        Gradient = new Gradient { Offsets = [0f, FadeEnd], Colors = [tint, Foot] }, FillFrom = Vector2.Zero, FillTo = Vector2.Down,
-        Width = 4, Height = 256,
-    };
-
-    private void Pose(string heroId)
-    {
-        if (EnemySpriteMap.Definition(HeroSpriteMap.FolderFor(heroId)) is not { Frames: { } frames } art) { _body.Visible = false; return; }
-        StringName front = art.ViewClip(art.EaseIdleAnimation, FrontView);
-        StringName clip = frames.HasAnimation(front) ? front : art.IdleAnimation;
-        _body.Visible = true;
-        if (_body.SpriteFrames == frames && _body.Animation == clip) return;
-        _body.SpriteFrames = frames;
-        var size = frames.GetFrameTexture(clip, 0).GetSize();
-        _body.Offset = new Vector2(-(art.GroundAnchorX < 0 ? size.X / 2 : art.GroundAnchorX), art.FootMarginPixels - size.Y);
-        _body.Play(clip);
-    }
+    private void Paint(Color tint) => GetNode<TextureRect>("%Tint").Texture = HeroPose.Backdrop(tint, Foot, FadeEnd);
 
     public override void _Draw()
     {

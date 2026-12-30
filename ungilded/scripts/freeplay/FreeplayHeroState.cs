@@ -18,6 +18,9 @@ public sealed class FreeplayHeroState(FreeplayProgress progress, FreeplayRules r
     /// <summary>Why a hero can't go out, or null.</summary>
     public Func<string, string?> Absence { get; set; } = _ => null;
 
+    /// <summary>Why nobody can go out, or null.</summary>
+    public Func<string?> Barred { get; set; } = () => null;
+
     public string Weapon(string heroId) => progress.PreviewBuild(heroId).Weapon is { Length: > 0 } weapon ? weapon : FreeplayRoster.Find(heroId).Weapon;
 
     /// <summary>An armor id. Empty is no armor.</summary>

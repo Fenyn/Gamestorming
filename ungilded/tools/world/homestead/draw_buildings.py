@@ -41,7 +41,7 @@ class Stage(home.Yard):
         self.ext["res://scripts/homestead/FarmPlace.cs"] = ("Script", "place")
         links = ' node_paths=PackedStringArray("Things")' if thing else ""
         self.nodes.append(f'[node name="{name}" type="Node3D" parent="."{links}]\ntransform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, {x}, 0, {z})\nscript = ExtResource("place")\n'
-                          f'Use = {["fill", "sleep", "plan", "cook", "trade", "collect", "forge", "fell"].index(use)}\nVerb = "{verb}"\nReach = {reach}\nWordHeight = {height}\n'
+                          f'Use = {["fill", "sleep", "plan", "cook", "trade", "collect", "forge", "fell", "gate", "chest", "store"].index(use)}\nVerb = "{verb}"\nReach = {reach}\nWordHeight = {height}\n'
                           + (f'Project = "{project}"\n' if project else "") + (f'Things = [NodePath("../{thing}")]\n' if thing else ""))
         self.lists["Places"].append(name)
 
@@ -281,6 +281,63 @@ def coop_works():
     s.keep("coop_works", "The henhouse and its run on the day they are being built.")
 
 
+def storehouse():
+    """The barn, 6 squares by 6, round its own middle. The player puts it anywhere and turns it."""
+    s = Stage()
+    x, z = -2.6, -2.95
+    s.house("barn", x, z, True)
+    s.solid("barn", x + 2.6, z + 2.3, 5.3, 4.7, 3.0)
+    s.lamp(0, 1.8, z + 5.2)
+    s.put("*ward/barrel_a", -2.3, 2.15, 0.4)
+    s.solid("barrel", -2.3, 2.15, 0.36, 0, 0.9)
+    s.put("*ward/crate_a", 2.15, 2.1, 0.1, 1.2)
+    s.put("*ward/crate_b", 2.1, 2.1, 0.5, 1.1, 0.5)
+    s.solid("crates", 2.15, 2.1, 0.8, 0.6, 0.9, 0.1)
+    s.put("*ward/sack_a", -1.65, 2.2, 1.0)
+    s.put("yard_straw_a", 0.4, 2.4, 0.4)
+    s.place("Door", "store", "Storage", 0, 2.2, 1.4, 2.0, "")
+    s.keep("storehouse_1", "The storehouse, round its own middle.")
+
+
+def storehouse_works():
+    s = Stage()
+    x, z = -2.6, -2.95
+    s.house("frame_barn", x, z)
+    frame_solids(s, x, z, 5.2, 4.6)
+    s.put(HOUSE + "lumber", -2.7, 2.35, 0.0, 0.7)
+    s.put(HOUSE + "cut_stones", 1.2, 2.4, 0.0, 0.7)
+    s.keep("storehouse_works", "The storehouse on the day it is being built.")
+
+
+def workshop():
+    """Two open sheds with the tools before them, 5 squares by 4, round their own middle."""
+    s = Stage()
+    for px in (-1.12, 1.12):
+        s.put("*ward/lean_shed", px, -1.3, 0.0, 1.0)
+        s.put("*ward/tool_rack", px, -1.68, 0.0, 1.0, 0.35)
+    s.solid("sheds", 0, -1.25, 4.5, 1.2, 2.0)
+    s.put("*ward/home_bench", -1.1, -1.1, ACROSS, (1.6, 1.8, 1.6))
+    s.put("*ward/tool_roll", -1.1, -1.1, 0.2, 1.2, 0.52)
+    s.put("*ward/crate_a", 1.5, -1.15, 0.2, 1.2)
+    s.put("*ward/crate_b", 0.75, -1.1, 0.6, 1.2)
+    s.put("*ward/shave_horse", -1.3, 0.75, 0.2)
+    s.solid("horse", -1.3, 0.75, 1.5, 0.7, 0.9, 0.2)
+    s.put("*ward/grindstone", 1.5, 0.7, 0.4, 1.2)
+    s.solid("grindstone", 1.5, 0.7, 0.8, 0.7, 0.8, 0.4)
+    s.put("yard_straw_a", 0.2, 0.9, 0.4)
+    s.lamp(0, 1.5, -0.6, 1.2, 4.0)
+    s.keep("workshop_1", "The workshop, round its own middle.")
+
+
+def workshop_works():
+    s = Stage()
+    s.put(HOUSE + "scaffold", -1.4, -1.4, 0.0, 0.8)
+    s.solid("poles", -0.4, -0.8, 2.8, 1.5, 1.4)
+    s.put(HOUSE + "lumber", -1.6, 0.8, 0.1, 0.8)
+    s.solid("lumber", -0.5, 1.2, 2.2, 0.9, 0.6, 0.1)
+    s.keep("workshop_works", "The workshop on the day it is being built.")
+
+
 def orchard():
     s = Stage()
     s.dx, s.dz = farm.ORCHARD_SHIFT
@@ -347,7 +404,7 @@ def cart():
         s.put(HOUSE + "apple", 0.45 + 0.14 * (i % 3), 0.42 - 0.15 * (i // 3), 0.7 * i, y=0.72)
     s.put("*ward/basket_a", -1.6, 0.95, 0.4)
     s.put("*ward/crate_a", -1.8, 0.3, 0.2)
-    s.ext["res://assets/sprites/npcs/ward_rope_trader/sprite.tres"] = ("Resource", "trader_art")
+    s.ext["res://assets/sprites/npcs/dungeon_merchant/sprite.tres"] = ("Resource", "trader_art")
     s.scene("res://scenes/world/ward_person.tscn", "trader", 0.9, 1.35, PersonId='"homestead_trader"', Definition='ExtResource("trader_art")', Facing="Vector2(0, 1)")
     s.place("Counter", "trade", "Trade", 0.3, 1.6, 1.7, 2.0, "")
     s.keep("passing_cart", "The cart that stops on the road, and who drives it.")
@@ -372,6 +429,10 @@ def main():
     orchard_works()
     coop()
     coop_works()
+    storehouse()
+    storehouse_works()
+    workshop()
+    workshop_works()
     bridge(True)
     bridge(False)
     cart()

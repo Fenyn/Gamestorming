@@ -47,6 +47,9 @@ public partial class CombatScene
 
     public event Action? ResultsContinued;
 
+    /// <summary>A turn has begun or resumed, in the encounter's runtime and before the board shows it.</summary>
+    public event Action? TurnBegan;
+
     public void ShowRewards(Ungilded.UI.CombatResultsView results) => _victoryBanner.ShowRewards(results);
 
     /// <summary>
@@ -181,11 +184,18 @@ public partial class CombatScene
         var spots = _heldChecks.ToList();
         _heldChecks.Clear();
         await landed;
-        if (IsInstanceValid(_log)) foreach (var spot in spots) _log.SetHeld(spot, false);
+        // The result flies to the last of them; the lines before it are done.
+        if (IsInstanceValid(_log)) foreach (var spot in spots.SkipLast(1)) _log.SetHeld(spot, false);
+        await _dice.WaitForLandingAsync();
+        if (IsInstanceValid(_log) && spots.Count > 0) _log.SetHeld(spots[^1], false);
     }
 
-    /// <summary>Wait until the plate on show has reached its outcome.</summary>
-    public Task WaitForRollPlates() => _dice.WaitForResultsAsync();
+    /// <summary>Wait until the plate on show has reached its outcome and is in the log.</summary>
+    public async Task WaitForRollPlates()
+    {
+        await _dice.WaitForResultsAsync();
+        await _dice.WaitForLandingAsync();
+    }
 
     /// <summary>The turn rows show every unit's conditions as the trackers hold them now, for a host
     /// that changed conditions after the fight's last event played.</summary>

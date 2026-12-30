@@ -44,7 +44,7 @@ public partial class FreeplayDirector
                         + (mount.Trained ? "" : " It panics when a fight begins or it is attacked, and runs until its rider commands it."),
                     Session.Run.Mounts.GetValueOrDefault(hero.Id)?.Kind == mount.Kind));
             var weapon = hero.Equipment.MainHandWeapon;
-            choices.Add(new("off-hand", "Off-hand dagger", WeaponCost, "dagger",
+            choices.Add(new("off-hand", "Off-hand dagger", Session.WeaponPrice("dagger"), "dagger",
                 weapon?.Hands == HandRequirement.TwoHands ? ["One free hand"] : [], () => Session.BuyOffHand(hero.Id),
                 "Equip a dagger in the off hand. Stows the shield."));
             string heldLight = Session.Run.Party.First(b => b.HeroId == heroId).OffHand ?? "";
@@ -71,10 +71,10 @@ public partial class FreeplayDirector
                 choices.Add(new("unarmed-rune", unarmedPotency ? "Unarmed +1 potency" : "Unarmed striking", RuneCost, "", [],
                     () => Session.BuyRune(hero.Id, unarmed: true), "Apply a rune to your unarmed attacks for this expedition, including Animal instinct attacks."));
             foreach (var blueprint in FreeplayEquipment.Blueprints.Where(b => b.Level <= Session.Run.Level).OrderBy(b => b.Name))
-                choices.Add(new(blueprint.Id, FreeplayEquipment.IsShieldAttachment(blueprint.Weapon) ? FreeplayEquipment.ShieldSelectionName(blueprint.Weapon) : blueprint.Name, WeaponCost, blueprint.Weapon,
+                choices.Add(new(blueprint.Id, FreeplayEquipment.IsShieldAttachment(blueprint.Weapon) ? FreeplayEquipment.ShieldSelectionName(blueprint.Weapon) : blueprint.Name, Session.WeaponPrice(blueprint.Weapon), blueprint.Weapon,
                     !FreeplayEquipment.Proficient(hero, blueprint.Weapon) ? [$"Trained with {blueprint.Name}"]
                         : FreeplayEquipment.IsShieldAttachment(blueprint.Weapon) && hero.Equipment.MainHandWeapon?.Hands == HandRequirement.TwoHands ? ["One free hand"] : [],
-                    () => Session.BuyWeapon(hero.Id, blueprint.Id), "Equip for this expedition. Does not unlock a starting blueprint.",
+                    () => Session.BuyWeapon(hero.Id, blueprint.Id), Home != null ? "The weapon in hand goes into the pack." : "Equip for this expedition. Does not unlock a starting blueprint.",
                     (FreeplayEquipment.IsShieldAttachment(blueprint.Weapon) ? Session.Run.Party.First(b => b.HeroId == heroId).OffHand
                         : Session.Run.Party.First(b => b.HeroId == heroId).Weapon) == blueprint.Weapon));
         }
@@ -96,7 +96,7 @@ public partial class FreeplayDirector
             ClearCampRows(_right);
             GetNode<ScrollContainer>("%Right").ScrollVertical = 0;
             CampHeading(_right, choice.Name);
-            CampContext(_right, "This expedition").TooltipText = "Merchant purchases do not unlock starting equipment.";
+            if (Home == null) CampContext(_right, "This expedition").TooltipText = "Merchant purchases do not unlock starting equipment.";
             CampFields(_right, new("Cost", $"{choice.Cost} gold"));
             CampFields(_right, new("Gold", Session.Run.Gold.ToString()));
             int shortfall = Math.Max(0, choice.Cost - Session.Run.Gold);

@@ -6,7 +6,7 @@ using Ungilded.UI;
 
 namespace Ungilded.Freeplay.Setup;
 
-public enum SetupTab { Roster, Build, Gear, Spells }
+public enum SetupTab { Roster, Character, Build, Gear, Spells }
 
 /// <summary>The party screen between trips: who goes, their build, gear and spells.</summary>
 public partial class PartySetup : Control
@@ -37,7 +37,7 @@ public partial class PartySetup : Control
     private SetupPrompt _prompt = null!;
     private Button _suggest = null!, _confirm = null!, _depart = null!;
     private KeyHintBar _hints = null!;
-    private Label _notice = null!;
+    private UI.NoticeLine _notice = null!;
 
     public SetupTab Tab => _tab;
 
@@ -50,12 +50,12 @@ public partial class PartySetup : Control
 
     public override void _Ready()
     {
-        _tabs = [GetNode<Button>("%RosterTab"), GetNode<Button>("%BuildTab"), GetNode<Button>("%GearTab"), GetNode<Button>("%SpellsTab")];
+        _tabs = [GetNode<Button>("%RosterTab"), GetNode<Button>("%CharacterTab"), GetNode<Button>("%BuildTab"), GetNode<Button>("%GearTab"), GetNode<Button>("%SpellsTab")];
         _banners = GetNode("%Banners").GetChildren().OfType<HeroBanner>().ToArray();
         _strips = GetNode("%Strips").GetChildren().OfType<HeroBanner>().ToArray();
         (_list, _listScroll, _middle) = (GetNode<SetupList>("%List"), GetNode<ScrollContainer>("%ListScroll"), GetNode<SetupChoicePanel>("%Middle"));
         (_suggest, _confirm, _depart) = (GetNode<Button>("%Suggest"), GetNode<Button>("%ConfirmLevel"), GetNode<Button>("%Depart"));
-        (_prompt, _hints, _notice) = (GetNode<SetupPrompt>("%Prompt"), GetNode<KeyHintBar>("%Hints"), GetNode<Label>("%Notice"));
+        (_prompt, _hints, _notice) = (GetNode<SetupPrompt>("%Prompt"), GetNode<KeyHintBar>("%Hints"), GetNode<UI.NoticeLine>("%Notice"));
         for (int n = 0; n < _tabs.Length; n++) { var tab = (SetupTab)n; _tabs[n].Pressed += () => ShowTab(tab); }
         for (int n = 0; n < _banners.Length; n++)
         {
@@ -77,19 +77,33 @@ public partial class PartySetup : Control
     public void Open(FreeplaySession session)
     {
         Show();
-        ShowNotice(session.Notice);
+        ShowNotice(session.Notice, session.Died);
         _state = new SetupState(session, ItemIcons, SpellIcons);
         _state.Changed += () => Changed?.Invoke();
+        if (Creating) (_place, _tab) = (session.Progress.Party.IndexOf(OwnHero.Id), SetupTab.Character);
         ShowPlace(Math.Clamp(_place, 0, Math.Max(0, session.Progress.Party.Count - 1)));
+        if (Creating && session.Progress.Own!.Name.Length == 0) _middle.Enter();
     }
+
+    /// <summary>The player makes their own hero, and nothing else is open until they are done.</summary>
+    private bool Creating => _state != null && OwnHeroes.Creating(_state.Progress);
+
+    private bool Opens(SetupTab tab) => Creating ? tab == SetupTab.Character : tab switch
+    {
+        SetupTab.Spells => SpellsPage.Has(_state!.Hero), SetupTab.Character => _state!.HeroId == OwnHero.Id, _ => true,
+    };
 
     public void Close() { _prompt.Hide(); Hide(); }
 
-    public void ShowNotice(string text) => (_notice.Text, _notice.Visible) = (text, text.Length > 0);
+    public void ShowNotice(string text, string died = "")
+    {
+        _notice.Present(text, died);
+        _notice.Visible = text.Length > 0;
+    }
 
     public void ShowTab(SetupTab tab)
     {
-        if (_state == null || tab == SetupTab.Spells && !SpellsPage.Has(_state.Hero)) return;
+        if (_state == null || !Opens(tab)) return;
         (_tab, _slotKey, _opened, _preview) = (tab, null, null, null);
         Render();
         FocusLeft();
@@ -98,10 +112,10 @@ public partial class PartySetup : Control
     /// <summary>Turn to the party member in a place.</summary>
     public void ShowPlace(int place)
     {
-        if (_state is not { } state || place >= state.Progress.Party.Count) return;
+        if (_state is not { } state || place >= state.Progress.Party.Count || Creating && state.Progress.Party[place] != OwnHero.Id) return;
         (_place, _preview, _slotKey, _opened) = (place, null, null, null);
         state.HeroId = state.Progress.Party[place];
-        if (_tab == SetupTab.Spells && !SpellsPage.Has(state.Hero)) _tab = SetupTab.Build;
+        if (!Opens(_tab)) _tab = SetupTab.Build;
         Render();
         FocusLeft();
     }
@@ -116,10 +130,16 @@ public partial class PartySetup : Control
     private void Render()
     {
         var state = _state!;
-        for (int n = 0; n < _tabs.Length; n++) _tabs[n].SetPressedNoSignal(n == (int)_tab);
-        _tabs[(int)SetupTab.Spells].Disabled = !SpellsPage.Has(state.Hero);
+        for (int n = 0; n < _tabs.Length; n++)
+        {
+            _tabs[n].SetPressedNoSignal(n == (int)_tab);
+            _tabs[n].Disabled = !Opens((SetupTab)n);
+        }
+        _tabs[(int)SetupTab.Character].Visible = state.Progress.Own != null;
         string away = Away(state);
         (_depart.Disabled, _depart.TooltipText) = (away.Length > 0, away);
+        _depart.Text = DepartWord;
+        if (Creating) (_depart.Disabled, _depart.TooltipText) = (state.Progress.Own!.Name.Length == 0, "");
         bool roster = _tab == SetupTab.Roster;
         GetNode<Control>("%RosterPage").Visible = roster;
         GetNode<Control>("%SlotPage").Visible = _middle.Visible = !roster;
@@ -128,16 +148,17 @@ public partial class PartySetup : Control
         RenderHints();
     }
 
-    /// <summary>A line for each party member who can't go out.</summary>
+    /// <summary>A line for each thing that keeps the party in.</summary>
     private static string Away(SetupState state) => string.Join("\n", state.Progress.Party
-        .Where(id => state.Standing.Absence(id) != null).Select(id => $"{FreeplayRoster.Find(id).Name}: {state.Standing.Absence(id)}"));
+        .Where(id => state.Standing.Absence(id) != null).Select(id => $"{FreeplayRoster.Find(id).Name}: {state.Standing.Absence(id)}")
+        .Concat(state.Standing.Barred() is { } reason ? [reason] : []));
 
     private void RenderSlots()
     {
         var state = _state!;
         var groups = _tab switch
         {
-            SetupTab.Build => BuildPage.Groups(state, BuildRows, _opened), SetupTab.Gear => GearPage.Groups(state), _ => SpellsPage.Groups(state),
+            SetupTab.Character => CharacterPage.Groups(state), SetupTab.Build => BuildPage.Groups(state, BuildRows, _opened), SetupTab.Gear => GearPage.Groups(state), _ => SpellsPage.Groups(state),
         };
         _slots = groups.SelectMany(group => group.Slots).ToArray();
         GetNode<Label>("%HeroName").Text = state.Roster.Name;
@@ -148,7 +169,8 @@ public partial class PartySetup : Control
         int? level = _tab == SetupTab.Build ? BuildPage.Confirmable(state) : null;
         _confirm.Visible = level != null;
         _confirm.Text = $"Confirm level {level}";
-        _suggest.Visible = _tab == SetupTab.Build && state.OpenChoices(state.HeroId) > 0;
+        _suggest.Visible = _tab == SetupTab.Character || _tab == SetupTab.Build && state.OpenChoices(state.HeroId) > 0;
+        _suggest.Text = SuggestWord;
         var slot = _slots.FirstOrDefault(s => s.Key == _slotKey) ?? _slots.FirstOrDefault(s => s.Open) ?? _slots[0];
         OpenSlot(slot.Key);
     }
@@ -161,6 +183,7 @@ public partial class PartySetup : Control
         _list.Mark(key);
         _middle.Open(slot, _list.Row(key), keep);
         BorderLeft();
+        RenderHints();
         CallDeferred(MethodName.RevealSlot);
     }
 
@@ -172,7 +195,7 @@ public partial class PartySetup : Control
     private void EnterSlot(string key)
     {
         if (BuildPage.LevelOf(key) is { } level) { Unfold(level); return; }
-        if (!_middle.InputIsMouse) _middle.Enter();
+        if (!_middle.InputIsMouse || key == NameSlot.SlotKey) _middle.Enter();
     }
 
     private void Unfold(int level)
@@ -196,14 +219,36 @@ public partial class PartySetup : Control
             FocusLeft();
             return;
         }
-        if (stay) _middle.Enter(); else FocusLeft();
+        if (stay && done.Key != NameSlot.SlotKey) _middle.Enter(); else FocusLeft();
     }
+
+    /// <summary>What the large button does.</summary>
+    private string DepartWord => Creating ? "Begin" : "Depart";
+
+    /// <summary>The look slot whose row has the focus.</summary>
+    private LookSlot? LitLook => _tab == SetupTab.Character && !_middle.HoldsFocus ? _slots.FirstOrDefault(slot => slot.Key == _slotKey) as LookSlot : null;
+
+    /// <summary>Go to the next or the last option of the lit look slot.</summary>
+    private bool StepLook(int by)
+    {
+        if (LitLook is not { } look) return false;
+        look.Step(by);
+        Render();
+        FocusLeft();
+        return true;
+    }
+
+    private string SuggestWord => _tab == SetupTab.Character ? "Randomize" : "Suggested";
 
     private void Suggest()
     {
         if (_state is not { } state || !_suggest.Visible) return;
-        state.Session.Suggest(state.HeroId);
-        state.Refresh();
+        if (_tab == SetupTab.Character) CharacterPage.Randomize(state);
+        else
+        {
+            state.Session.Suggest(state.HeroId);
+            state.Refresh();
+        }
         Render();
         FocusLeft();
     }
@@ -211,6 +256,15 @@ public partial class PartySetup : Control
     private void RenderHints()
     {
         bool pad = Devices.InputDevice.PadActive;
+        var look = new List<(StringName, string)>();
+        if (LitLook != null) look.AddRange([(InputNames.UiLeft, ""), (InputNames.UiRight, "Change")]);
+        if (Creating)
+        {
+            look.AddRange([(InputNames.SetupSuggest, SuggestWord), (InputNames.UiCancel, "Back")]);
+            if (!_depart.Disabled) look.Add((InputNames.SetupDepart, DepartWord));
+            _hints.Show(look);
+            return;
+        }
         var hints = new List<(StringName, string)> { (InputNames.MenuPrev, ""), (InputNames.MenuNext, "Page") };
         if (pad) hints.AddRange([(InputNames.HeroPrev, ""), (InputNames.HeroNext, "Hero")]);
         else hints.AddRange([(InputNames.MenuTab1, ""), (InputNames.MenuTab2, ""), (InputNames.MenuTab3, ""), (InputNames.MenuTab4, "Hero")]);
@@ -218,11 +272,12 @@ public partial class PartySetup : Control
             (InputNames.SetupAchievements, "Achievements"), (pad ? InputNames.UiCancel : InputNames.SetupTitle, LeaveWord)]);
         else
         {
+            hints.AddRange(look);
             hints.Add((InputNames.UiCancel, "Back"));
-            if (_suggest.Visible) hints.Add((InputNames.SetupSuggest, "Suggested"));
+            if (_suggest.Visible) hints.Add((InputNames.SetupSuggest, SuggestWord));
             if (_confirm.Visible) hints.Add((InputNames.SetupConfirm, "Confirm"));
         }
-        hints.Add((InputNames.SetupDepart, "Depart"));
+        hints.Add((InputNames.SetupDepart, DepartWord));
         _hints.Show(hints);
     }
 }

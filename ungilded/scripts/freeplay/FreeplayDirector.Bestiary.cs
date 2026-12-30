@@ -1,8 +1,8 @@
+using System;
 using System.Linq;
-using Godot;
+using PF2e.Data;
 using Ungilded.Autoload;
 using Ungilded.Knowledge;
-using Ungilded.UI;
 
 namespace Ungilded.Freeplay;
 
@@ -15,34 +15,28 @@ public partial class FreeplayDirector
         var journal = Session.Journal;
         var species = journal.Encountered;
         int complete = species.Count(s => journal.IsComplete(s.Id));
-        CampDetail("Bestiary", $"{species.Count} met", true);
-        CampHeading(_assembly.Left, "Progress");
-        CampFields(_assembly.Left, new("Met", species.Count.ToString()), new DetailFieldValue("Complete", $"{complete} / {species.Count}"));
-        CampContext(_assembly.Middle, "Creatures");
-        var selected = species.FirstOrDefault(s => s.Id == selectedId);
-        if (selected.Id == null && species.Count > 0) selected = species[0];
-        var group = new ButtonGroup();
-        foreach (var entry in species)
-        {
-            var row = entry;
-            _assembly.AddChoice(_assembly.Middle, row.Name, $"Known {journal.KnownCount(row.Id)} / {MonsterJournal.TotalFields}",
-                journal.IsComplete(row.Id) ? "Complete" : "", row.Id == selected.Id, group, () => Guard(() => Preview(row.Id, row.Name)));
-        }
-        if (selected.Id != null) Preview(selected.Id, selected.Name);
+        OpenLibrary();
+        _library.Open("Bestiary", $"Met {species.Count}     Complete {complete} / {species.Count}",
+            species.Select(s => new LibraryLine(s.Id, s.Name, $"{journal.KnownCount(s.Id)} / {MonsterJournal.TotalFields}")).ToArray(), selectedId, Read);
 
-        void Preview(string id, string name)
+        LibraryDetails Read(string id)
         {
-            ClearCampPreview();
-            CampHeading(_assembly.Right, name);
+            string name = species.First(s => s.Id == id).Name, known = $"Known {journal.KnownCount(id)} / {MonsterJournal.TotalFields}";
             var definition = DataManager.Instance.Creatures.FirstOrDefault(
                 d => MonsterJournal.Key(d.CreatureId) == id || MonsterJournal.Key(d.CreatureName) == id);
-            CampFields(_assembly.Right, new("Known", $"{journal.KnownCount(id)} / {MonsterJournal.TotalFields}"));
-            if (definition == null) return;
-            _assembly.Right.AddChild(new HSeparator());
+            if (definition == null) return new(name, known, [], []);
             var stats = definition.StatBlock;
-            var fields = KnowledgeRevealOrder.Fields.Select(row => new DetailFieldValue(row.Label,
-                journal.IsFieldRevealed(id, row.Field) ? CreatureFacts.Value(row.Field, definition, stats) : CreatureFacts.Unknown)).ToArray();
-            CampFields(_assembly.Right, new("Level", journal.IsComplete(id) ? stats.CreatureLevel.ToString() : CreatureFacts.Unknown), fields);
+            LibraryFact Fact(CreatureKnowledgeField field) => new(KnowledgeRevealOrder.LabelFor(field),
+                journal.IsFieldRevealed(id, field) ? CreatureFacts.Value(field, definition, stats) : CreatureFacts.Unknown);
+            var level = new LibraryFact("Level", journal.IsComplete(id) ? stats.CreatureLevel.ToString() : CreatureFacts.Unknown);
+            return new(name, known, FirstFacts.Select(Fact).Prepend(level).ToArray(),
+                KnowledgeRevealOrder.Fields.Select(row => row.Field).Except(FirstFacts).OrderBy(field => Array.IndexOf(SecondFacts, field)).Select(Fact).ToArray());
         }
     }
+
+    /// <summary>The order of the facts of a creature on its page.</summary>
+    private static readonly CreatureKnowledgeField[]
+        FirstFacts = [CreatureKnowledgeField.AC, CreatureKnowledgeField.MaxHP, CreatureKnowledgeField.Perception, CreatureKnowledgeField.Speeds, CreatureKnowledgeField.Traits],
+        SecondFacts = [CreatureKnowledgeField.FortSave, CreatureKnowledgeField.RefSave, CreatureKnowledgeField.WillSave, CreatureKnowledgeField.Weaknesses,
+            CreatureKnowledgeField.Resistances, CreatureKnowledgeField.Immunities, CreatureKnowledgeField.Strikes];
 }

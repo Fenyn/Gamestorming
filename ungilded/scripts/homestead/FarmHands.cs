@@ -66,6 +66,11 @@ public partial class FarmHands : Node3D
     private CastSpot? _water;
     private static readonly StringName Tint = "tint";
 
+    /// <summary>Seconds between two looks at what the key works on across the map.</summary>
+    [Export] public float MarkSeconds { get; set; } = 0.2f;
+
+    private double _markWait;
+
     private bool Free => Field.Walker is { Frozen: false } && !Field.Blocked && !Field.Talking;
 
     public override void _Ready()
@@ -91,6 +96,7 @@ public partial class FarmHands : Node3D
         _angler.Step((float)delta, free, Field, State.Clock.Minute);
         KeepOverSoil();
         _cue.Quiet = !free || _angler.Out;
+        Mark(delta, free && !_angler.Out);
         if (free && !_angler.Out) Look(Field.Walker!);
         _outline.Visible = free && !_angler.Out && _place == null && (_thing is { Data.WorkedWith.Count: > 0 } || _thing == null && (_water != null || _square != null));
         // A person or an object in reach of the key comes before the square.
@@ -108,7 +114,7 @@ public partial class FarmHands : Node3D
         if (place >= 0) Pick(place);
         else if (e.IsActionPressed(InputNames.FarmSlotPrev)) Turn(-1);
         else if (e.IsActionPressed(InputNames.FarmSlotNext)) Turn(1);
-        else if (e.IsActionPressed(InputNames.FarmRow) && _angler.Aims) Turn(1);
+        else if (e.IsActionPressed(InputNames.FarmRow) && _angler.Out) Turn(1);
         else if (e.IsActionPressed(InputNames.FarmRow)) Change(pack => pack.NextRow());
         else if (e.IsActionPressed(InputNames.FarmUse)) UseHeld();
         else return;
@@ -170,6 +176,21 @@ public partial class FarmHands : Node3D
         (_place, _over) = (place, over ?? _thing);
     }
 
+    /// <summary>Mark from afar what the bare key works on: the places, and what is picked by hand. Trees and rocks take a tool, so they get none.</summary>
+    private void Mark(double delta, bool shown)
+    {
+        _markWait -= delta;
+        if (shown && _markWait > 0) return;
+        _markWait = shown ? MarkSeconds : 0;
+        _cue.Mark(!shown ? Array.Empty<CueMark>() : Places.Where(place => IsInstanceValid(place) && !place.Shut && place.IsVisibleInTree() && (place.Needs.Length == 0 || State.Count(place.Needs) > 0))
+            .Select(place => new CueMark(place, place.Things, PointsOver(place, place.Things, place.WordHeight)))
+            .Concat(Spots.Where(spot => IsInstanceValid(spot) && spot.IsOpen && spot.Data.WorkedWith.Count == 0)
+                .Select(spot => new CueMark(spot, spot.Things, PointsOver(spot, spot.Things, spot.WordHeight)))).ToArray());
+    }
+
+    private static Vector3[] PointsOver(Node3D over, IReadOnlyList<GeometryInstance3D> things, float height) =>
+        things.Count > 0 ? CueMark.Corners(things) : new[] { over.GlobalPosition + Vector3.Up * height };
+
     /// <summary>What the words stand over, and how many metres over it.</summary>
     private (Node3D? Over, float Height) Aimed => _place != null ? (_place, _place.WordHeight) : (_thing, _thing?.WordHeight ?? 0f);
 
@@ -213,6 +234,13 @@ public partial class FarmHands : Node3D
             return;
         }
         if (_place != null) return;
+        if (IsTooFull())
+        {
+            Finish();
+            _repeats = FarmAction.None;
+            Field.Say(State.WhyFull!);
+            return;
+        }
         if (_thing != null) Strike(_thing);
         if (_water is { } water)
         {
@@ -227,6 +255,9 @@ public partial class FarmHands : Node3D
         _repeats = action;
         if (!State.CanWork(x, y) || !Begin(action, State.Farm.At(x, y)?.Crop, () => Do(x, y))) Do(x, y);
     }
+
+    /// <summary>The held item would bring something home, and the storage can't take it.</summary>
+    private bool IsTooFull() => State.StorageIsFull && (_thing != null ? _thing.Data.Works(State.Pack.Held) : _water != null || _square is (int x, int y) && State.ActionAt(x, y) == FarmAction.Harvest);
 
     private void Strike(GatherSpot spot)
     {

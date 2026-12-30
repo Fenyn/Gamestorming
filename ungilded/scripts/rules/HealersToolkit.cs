@@ -12,6 +12,9 @@ public static class HealersToolkit
     private static readonly ConditionalWeakTable<ICharacter, object> Carriers = new();
     private static readonly object Marker = new();
 
+    /// <summary>A healer's toolkit has 1 Bulk (healers-toolkit.json).</summary>
+    public const int BulkTenths = 10;
+
     public static void Give(ICharacter character) => Carriers.AddOrUpdate(character, Marker);
 
     public static bool Carries(ICharacter character) => character != null && Carriers.TryGetValue(character, out _);

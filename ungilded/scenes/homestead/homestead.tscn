@@ -25,8 +25,16 @@
 [ext_resource type="PackedScene" path="res://scenes/homestead/farm_placing.tscn" id="placing"]
 [ext_resource type="PackedScene" path="res://scenes/world/screens/h1_homestead.tscn" id="broken_camp"]
 [ext_resource type="PackedScene" path="res://scenes/world/screens/h1_homestead_bridge.tscn" id="whole_camp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/minimap.tscn" id="minimap"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/homestead_map.tscn" id="big_map"]
+[ext_resource type="Script" path="res://scripts/homestead/HomesteadGuide.cs" id="guide"]
+[ext_resource type="Script" path="res://scripts/homestead/HomesteadLandmark.cs" id="landmark"]
+[ext_resource type="PackedScene" path="res://scenes/story/dialogue_box.tscn" id="speech"]
+[ext_resource type="Resource" path="res://assets/story/freeplay/farm_talk.tres" id="farm_talk"]
+[ext_resource type="Script" path="res://scripts/homestead/HeroRounds.cs" id="rounds"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_person.tscn" id="person"]
 
-[node name="Homestead" type="Node" node_paths=PackedStringArray("Field", "Fade", "Plots", "Wild", "Maps", "FarmMap", "CampMap", "QuarryMap", "Hands", "Pieces", "Placing", "PlacingStart", "Light", "Hud", "Sites", "Woods", "Bedroll", "CampBed", "CartSpot", "Beds", "CampSpots")]
+[node name="Homestead" type="Node" node_paths=PackedStringArray("Field", "Fade", "Plots", "Wild", "Maps", "FarmMap", "CampMap", "Rounds", "Hands", "Pieces", "Placing", "PlacingStart", "Light", "Hud", "Sites", "Woods", "Bedroll", "CampBed", "CartSpot", "Beds", "CampSpots", "Speech", "IntroSpots", "IntroCart", "IntroEnd")]
 script = ExtResource("mode")
 DataFile = "res://assets/homestead/farm.json"
 TripFile = "res://assets/homestead/trips.json"
@@ -34,14 +42,20 @@ BuildingFile = "res://assets/homestead/buildings.json"
 SaveFile = "user://homestead.json"
 Field = NodePath("Field")
 Fade = NodePath("Field/Fade")
+Speech = NodePath("Speech")
+Faces = Dictionary[String, String]({
+"Mags": "res://assets/sprites/npcs/dungeon_merchant"
+})
+IntroTalk = ExtResource("farm_talk")
+IntroHeroes = PackedStringArray("player", "elara", "fenwick", "tharr")
+IntroSpots = [NodePath("FarmMap/Intro/Own"), NodePath("FarmMap/Intro/Aldric"), NodePath("FarmMap/Intro/Elara"), NodePath("FarmMap/Intro/Fenwick"), NodePath("FarmMap/Intro/Tharr")]
+IntroCart = NodePath("FarmMap/Intro/Cart")
+IntroEnd = NodePath("FarmMap/Intro/End")
 Plots = NodePath("FarmMap/Plots")
 Wild = NodePath("FarmMap/Wild")
 Maps = [NodePath("FarmMap"), NodePath("CampMap"), NodePath("Riverside"), NodePath("Quarry"), NodePath("Lake")]
 FarmMap = NodePath("FarmMap")
 CampMap = NodePath("CampMap")
-QuarryMap = NodePath("Quarry")
-SmithyProject = "smithy"
-Smith = "arkus"
 FarmExit = "A"
 CampExit = "A"
 BrokenCamp = ExtResource("broken_camp")
@@ -58,6 +72,7 @@ Light = NodePath("Light")
 Hud = NodePath("Screen/Hud")
 Sites = NodePath("Sites")
 Woods = NodePath("CampMap/Woods")
+Rounds = NodePath("Rounds")
 Bedroll = NodePath("FarmMap/Bedroll")
 CampBed = NodePath("FarmMap/YardBed")
 CartScene = ExtResource("cart")
@@ -70,7 +85,6 @@ ExpeditionPath = "res://scenes/homestead/expedition.tscn"
 LoadingScene = ExtResource("loading")
 FollowerScene = ExtResource("follower")
 SettlerPrefix = "homestead_"
-Latecomers = PackedStringArray("arkus")
 PathOpenText = "Forest path open"
 
 [node name="Field" parent="." instance=ExtResource("field")]
@@ -130,6 +144,29 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.4, 0, 0.1)
 
 [node name="YardBed" type="Marker3D" parent="FarmMap"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.2, 0, 16.2)
+
+[node name="Intro" type="Node3D" parent="FarmMap"]
+
+[node name="Cart" type="Marker3D" parent="FarmMap/Intro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.5, 0, 17.2)
+
+[node name="Own" type="Marker3D" parent="FarmMap/Intro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.5, 0, 18.9)
+
+[node name="Aldric" type="Marker3D" parent="FarmMap/Intro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.2, 0, 19.1)
+
+[node name="Elara" type="Marker3D" parent="FarmMap/Intro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.2, 0, 17.4)
+
+[node name="Fenwick" type="Marker3D" parent="FarmMap/Intro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.9, 0, 18.9)
+
+[node name="Tharr" type="Marker3D" parent="FarmMap/Intro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.0, 0, 17.5)
+
+[node name="End" type="Marker3D" parent="FarmMap/Intro"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.0, 0, 12.9)
 
 [node name="CampMap" type="Node3D" parent="." node_paths=PackedStringArray("Places")]
 script = ExtResource("map")
@@ -191,6 +228,53 @@ Field = NodePath("../Field")
 [node name="Sites" parent="." node_paths=PackedStringArray("Field") instance=ExtResource("sites")]
 Field = NodePath("../Field")
 
+[node name="Rounds" type="Node" parent="." node_paths=PackedStringArray("Field")]
+script = ExtResource("rounds")
+Field = NodePath("../Field")
+ScheduleFile = "res://assets/homestead/schedules.json"
+PersonScene = ExtResource("person")
+Outfits = Dictionary[String, String]({
+"player": "res://assets/sprites/heroes/player_farm"
+})
+
 [node name="Screen" type="CanvasLayer" parent="."]
 
 [node name="Hud" parent="Screen" instance=ExtResource("hud")]
+
+[node name="Name" type="Marker3D" parent="CampMap/Well" node_paths=PackedStringArray("Map")]
+script = ExtResource("landmark")
+Map = NodePath("../..")
+Title = "Well"
+Mark = "well"
+
+[node name="Name" type="Marker3D" parent="CampMap/Board" node_paths=PackedStringArray("Map")]
+script = ExtResource("landmark")
+Map = NodePath("../..")
+Title = "Planning board"
+Mark = "board"
+
+[node name="Dock" type="Marker3D" parent="Lake" node_paths=PackedStringArray("Map")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 15.5)
+script = ExtResource("landmark")
+Map = NodePath("..")
+Title = "Dock"
+
+[node name="Speech" parent="." instance=ExtResource("speech")]
+
+[node name="Minimap" parent="." instance=ExtResource("minimap")]
+
+[node name="Map" parent="." node_paths=PackedStringArray("Maps", "FarmMap", "Landmarks", "Sites", "Woods", "WoodsMap") instance=ExtResource("big_map")]
+Maps = [NodePath("../FarmMap"), NodePath("../CampMap"), NodePath("../Riverside"), NodePath("../Quarry"), NodePath("../Lake")]
+FarmMap = NodePath("../FarmMap")
+Landmarks = [NodePath("../CampMap/Well/Name"), NodePath("../CampMap/Board/Name"), NodePath("../Lake/Dock")]
+Sites = NodePath("../Sites")
+Woods = NodePath("../CampMap/Woods")
+WoodsMap = NodePath("../CampMap")
+
+[node name="Guide" type="Node" parent="." node_paths=PackedStringArray("Mode", "Minimap", "Map", "Angler")]
+process_mode = 3
+script = ExtResource("guide")
+Mode = NodePath("..")
+Minimap = NodePath("../Minimap")
+Map = NodePath("../Map")
+Angler = NodePath("../Hands/Angler")

@@ -12,6 +12,8 @@ public sealed partial class FreeplaySession
         int cost = FreeplayLights.GoldCost(lightId);
         if (!AtShop || hero == null || !FreeplayLights.ShopIds.Contains(lightId) || Run.Gold < cost
             || hero.Equipment.MainHandWeapon?.Hands == HandRequirement.TwoHands) return false;
+        FreeOffHand(heroId);
+        hero = Heroes.First(h => h.Id == heroId);
         if (!FreeplayLights.Equip(hero, lightId)) return false;
         Run.Gold -= cost;
         Run.Party.First(b => b.HeroId == heroId).OffHand = lightId;

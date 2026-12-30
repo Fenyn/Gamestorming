@@ -37,8 +37,27 @@
     {
       "id": "smithy", "name": "Smithy", "story": "hero_arkus_mine",
       "stages": [{ "does": "Arkus makes iron tools.", "cost": { "wood": 120, "stone": 150, "iron": 4 }, "gold": 100 }]
+    },
+    {
+      "id": "storehouse", "name": "Storehouse",
+      "stages": [
+        { "does": "Storage +150 Bulk.", "cost": { "wood": 160, "stone": 80 }, "gold": 60, "storage": 150 },
+        { "does": "Storage +300 Bulk.", "cost": { "wood": 250, "stone": 150, "ironwork": 6 }, "gold": 120, "storage": 300 }
+      ]
+    },
+    {
+      "id": "workshop", "name": "Workshop",
+      "stages": [{ "does": "Research: a blueprint from a piece of gear.", "cost": { "wood": 150, "stone": 80, "clay": 10 }, "gold": 60 }]
     }
   ],
+  "storage": 100,
+  "gear": {
+    "cartRate": 4, "shopRate": 8, "runePrice": 35, "shopRunes": 1, "cartRunes": 0.5, "craftPerBulk": 3, "researchPerBulk": 2, "researchLeast": 2, "workshop": "workshop", "material": "ironwork",
+    "byGroup": { "bow": "wood", "crossbow": "wood", "club": "wood", "dart": "wood", "wood": "wood", "shield": "wood", "sling": "leather", "leather": "leather", "cloth": "leather" },
+    "byItem": { "mace": "ironwork", "light-mace": "ironwork", "morningstar": "ironwork", "gada": "ironwork", "harpoon": "ironwork", "steel-shield": "ironwork", "Lizard Skull Shield": "ironwork",
+      "gauntlet-buckler": "ironwork", "fortress-shield": "ironwork", "meteor-shield": "ironwork", "razor-disc": "ironwork", "swordstealer-shield": "ironwork",
+      "sap": "leather", "whip": "leather", "scourge": "leather", "monkeys-fist": "leather", "hide-shield": "leather", "bola": "leather", "leather-lamellar": "leather" }
+  },
   "kitchen": "kitchen",
   "meals": [
     { "id": "turnip_soup", "name": "Turnip soup", "stage": 1, "needs": { "turnip": 3 }, "tempHp": 3 },
@@ -49,12 +68,14 @@
   "cart": {
     "firstDay": 2, "everyDays": 2, "from": 480, "to": 1080,
     "buys": { "turnip": 4, "carrot": 5, "potato": 3, "apple": 3, "egg": 4, "wild_berries": 1, "field_mushroom": 2, "wild_leek": 2, "duck_egg": 3, "grave_goods": 12,
+      "iron": 2, "ironwork": 3, "leather": 2, "hardwood": 8, "resin": 3, "rare_herbs": 3, "grave_moss": 2, "pale_mushroom": 3,
       "fish_roach": 1, "fish_perch": 2, "fish_trout": 2, "fish_carp": 3, "fish_eel": 6, "fish_pike": 8 },
     "sells": { "turnip_seed": 2, "carrot_seed": 2, "potato_seed": 3, "fishing_rod": 40, "lure_popper": 5, "lure_minnow": 6 }
   },
   "shop": {
     "project": "trading_post",
     "buys": { "turnip": 8, "carrot": 10, "potato": 6, "apple": 6, "egg": 8, "wild_berries": 2, "field_mushroom": 4, "wild_leek": 4, "duck_egg": 5, "grave_goods": 24,
+      "iron": 4, "ironwork": 6, "leather": 4, "hardwood": 16, "resin": 6, "rare_herbs": 6, "grave_moss": 4, "pale_mushroom": 6,
       "fish_roach": 2, "fish_perch": 4, "fish_trout": 4, "fish_carp": 6, "fish_eel": 12, "fish_pike": 16 },
     "sells": { "turnip_seed": 2, "carrot_seed": 2, "potato_seed": 3, "fishing_rod": 40, "lure_popper": 5, "lure_minnow": 6 }
   },

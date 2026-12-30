@@ -185,6 +185,13 @@ public partial class SquadAssembly : Control
         Visible = active;
         GetNode<SubViewport>("%StageViewport").RenderTargetUpdateMode = active ? SubViewport.UpdateMode.Always : SubViewport.UpdateMode.Disabled;
     }
+    /// <summary>The room and the party alone, behind another page.</summary>
+    public void ShowStage()
+    {
+        SetDetail(true);
+        GetNode<Control>("%Details").Hide();
+        SetActive(true);
+    }
     public void ShowError(string message)
     {
         if (IsDetail) GetNode<Label>("%DetailSubtitle").Text = message;

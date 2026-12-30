@@ -96,6 +96,9 @@ public static class ThemeNames
     public const string PartyPopBad = "PartyPopBad";
     public const string PartyName = "PartyName";
     public const string PartyNameDim = "PartyNameDim";
+    /// <summary>A name in a list of what can be done, when it can't be done now.</summary>
+    public const string ListNameDim = "ListNameDim";
+    public const string PartyNumberShort = "PartyNumberShort";
     public const string PartyStepDone = "PartyStepDone";
     public const string PartyStepNext = "PartyStepNext";
     public const string PartySmall = "PartySmall";
@@ -107,6 +110,9 @@ public static class ThemeNames
     public const string SetupText = "SetupText";
     public const string SetupBody = "SetupBody";
     public const string SetupSmall = "SetupSmall";
+    public const string SetupAct = "SetupAct";
+    /// <summary>The button that accept presses, while the focus is in a list.</summary>
+    public const string SetupActOn = "SetupActOn";
     public const string SetupRows = "SetupRows";
     public const string SetupGrid = "SetupGrid";
     public const string SetupHeading = "SetupHeading";

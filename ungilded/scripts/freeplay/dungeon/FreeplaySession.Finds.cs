@@ -68,6 +68,7 @@ public sealed partial class FreeplaySession
         if (find.Reward is DungeonReward.Item or DungeonReward.Tunnel)
         {
             got = find.Reward == DungeonReward.Item ? BringItem(find, critical) : OpenTunnel();
+            ShareFinds();
             Capture();
             return got;
         }
@@ -81,6 +82,7 @@ public sealed partial class FreeplaySession
         if (critical) gold += Math.Max(1, (int)Math.Round((gold > 0 ? gold : Rules.PotionCost) * DungeonFinds.CriticalShare));
         Run.Gold += gold;
         if (gold > 0) got = got.Length > 0 ? $"{got} · {gold} gold" : $"{gold} gold";
+        ShareFinds();
         Capture();
         return got;
     }
@@ -90,10 +92,10 @@ public sealed partial class FreeplaySession
     private string Hint()
     {
         var dungeon = Run.Dungeon!;
-        int secret = Enumerable.Range(0, dungeon.CurrentFloor.Links.Length).FirstOrDefault(link => dungeon.IsHidden(dungeon.Floor, link), -1);
+        int secret = Enumerable.Range(0, dungeon.CurrentFloor.Links.Length).FirstOrDefault(link => !dungeon.OnMap(dungeon.Floor, link), -1);
         if (secret >= 0)
         {
-            FindSecret(secret);
+            dungeon.Chart(dungeon.Floor, secret);
             return "Secret door on the map";
         }
         var held = dungeon.CurrentFloor.Locks.FirstOrDefault(l => dungeon.IsShut(dungeon.Floor, l.Link) && !dungeon.HasKey(dungeon.Floor, l.Link)

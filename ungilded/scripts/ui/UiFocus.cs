@@ -16,6 +16,11 @@ public static class UiFocus
         }).CallDeferred();
     }
 
+    /// <summary>A move of the mouse over a control focuses it, so one thing is lit whatever the player uses. A list that scrolls under a
+    /// mouse at rest keeps its focus.</summary>
+    public static void FollowMouse(Control control)
+        => control.GuiInput += e => { if (e is InputEventMouseMotion && control.FocusMode == Control.FocusModeEnum.All && !control.HasFocus()) control.GrabFocus(); };
+
     public static void GrabFirst(IEnumerable<BaseButton> buttons) =>
         Grab(buttons.FirstOrDefault(b => !b.Disabled && b.Visible));
 }

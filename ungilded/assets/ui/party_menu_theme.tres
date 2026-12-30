@@ -20,6 +20,22 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
+[sub_resource type="StyleBoxFlat" id="panel_solid"]
+content_margin_left = 2.0
+content_margin_top = 2.0
+content_margin_right = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.070588, 0.094118, 0.129412, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.321569, 0.380392, 0.419608, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [sub_resource type="StyleBoxFlat" id="plate"]
 content_margin_left = 16.0
 content_margin_top = 12.0
@@ -209,7 +225,7 @@ border_width_bottom = 2
 border_color = Color(1, 0.980392, 0.921569, 1)
 
 [sub_resource type="StyleBoxFlat" id="setup_tab"]
-content_margin_left = 12.0
+content_margin_left = 15.0
 content_margin_top = 4.0
 content_margin_right = 12.0
 content_margin_bottom = 4.0
@@ -218,7 +234,7 @@ border_width_bottom = 2
 border_color = Color(0.321569, 0.380392, 0.419608, 1)
 
 [sub_resource type="StyleBoxFlat" id="setup_tab_on"]
-content_margin_left = 12.0
+content_margin_left = 15.0
 content_margin_top = 4.0
 content_margin_right = 12.0
 content_margin_bottom = 4.0
@@ -227,7 +243,7 @@ border_width_bottom = 4
 border_color = Color(1, 0.980392, 0.921569, 1)
 
 [sub_resource type="StyleBoxFlat" id="setup_act"]
-content_margin_left = 12.0
+content_margin_left = 15.0
 content_margin_top = 4.0
 content_margin_right = 12.0
 content_margin_bottom = 4.0
@@ -239,7 +255,7 @@ border_width_bottom = 2
 border_color = Color(0.639216, 0.690196, 0.713725, 1)
 
 [sub_resource type="StyleBoxFlat" id="setup_act_focus"]
-content_margin_left = 12.0
+content_margin_left = 15.0
 content_margin_top = 4.0
 content_margin_right = 12.0
 content_margin_bottom = 4.0
@@ -251,7 +267,7 @@ border_width_bottom = 2
 border_color = Color(1, 0.980392, 0.921569, 1)
 
 [sub_resource type="StyleBoxFlat" id="setup_act_off"]
-content_margin_left = 12.0
+content_margin_left = 15.0
 content_margin_top = 4.0
 content_margin_right = 12.0
 content_margin_bottom = 4.0
@@ -264,6 +280,34 @@ border_color = Color(0.321569, 0.380392, 0.419608, 0.6)
 
 [sub_resource type="StyleBoxFlat" id="setup_away"]
 bg_color = Color(0.141176, 0.184314, 0.223529, 1)
+
+[sub_resource type="StyleBoxFlat" id="list_row"]
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.321569, 0.380392, 0.419608, 1)
+
+[sub_resource type="StyleBoxFlat" id="list_row_lit"]
+bg_color = Color(0.121569, 0.160784, 0.231373, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(1, 0.980392, 0.921569, 1)
+
+[sub_resource type="StyleBoxFlat" id="setup_act_off_lit"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 12.0
+content_margin_bottom = 4.0
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 0.980392, 0.921569, 1)
 
 [resource]
 SetupAway/styles/panel = SubResource("setup_away")
@@ -472,6 +516,8 @@ PartyPop/constants/shadow_offset_x = 4
 PartyPop/constants/shadow_offset_y = 4
 PartyPanel/base_type = &"PanelContainer"
 PartyPanel/styles/panel = SubResource("panel")
+PartyPanelSolid/base_type = &"PanelContainer"
+PartyPanelSolid/styles/panel = SubResource("panel_solid")
 PartyPlate/base_type = &"PanelContainer"
 PartyPlate/styles/panel = SubResource("plate")
 PartyPlateLit/base_type = &"PanelContainer"
@@ -549,7 +595,8 @@ PartyValueDown/fonts/font = ExtResource("bold")
 SetupTone/fonts/open = ExtResource("bold")
 SetupTone/colors/plain = Color(0.909804, 0.92549, 0.913725, 1)
 SetupTone/colors/open = Color(1, 0.980392, 0.921569, 1)
-SetupTone/colors/dim = Color(0.407843, 0.454902, 0.486275, 1)
+SetupTone/colors/dim = Color(0.478431, 0.52549, 0.556863, 1)
+SetupTone/colors/away = Color(0.556863, 0.6, 0.631373, 1)
 SetupTone/colors/muted = Color(0.639216, 0.690196, 0.713725, 1)
 SetupTone/colors/up = Color(0.639216, 0.839216, 0.560784, 1)
 SetupTone/colors/down = Color(0.85098, 0.396078, 0.333333, 1)
@@ -565,11 +612,11 @@ SetupText/font_sizes/font_size = 27
 SetupText/fonts/font = ExtResource("body")
 SetupBody/base_type = &"Label"
 SetupBody/colors/font_color = Color(0.909804, 0.92549, 0.913725, 1)
-SetupBody/font_sizes/font_size = 24
+SetupBody/font_sizes/font_size = 27
 SetupBody/fonts/font = ExtResource("body")
 SetupSmall/base_type = &"Label"
 SetupSmall/colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
-SetupSmall/font_sizes/font_size = 20
+SetupSmall/font_sizes/font_size = 18
 SetupSmall/fonts/font = ExtResource("body")
 SetupNumber/base_type = &"Label"
 SetupNumber/colors/font_color = Color(1, 0.980392, 0.921569, 1)
@@ -590,11 +637,11 @@ SetupTab/base_type = &"Button"
 SetupTab/font_sizes/font_size = 27
 SetupTab/fonts/font = ExtResource("body")
 SetupTab/colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
-SetupTab/colors/font_hover_color = Color(0.639216, 0.690196, 0.713725, 1)
+SetupTab/colors/font_hover_color = Color(0.909804, 0.92549, 0.913725, 1)
 SetupTab/colors/font_pressed_color = Color(0.901961, 0.862745, 0.776471, 1)
 SetupTab/colors/font_hover_pressed_color = Color(0.901961, 0.862745, 0.776471, 1)
 SetupTab/colors/font_focus_color = Color(0.901961, 0.862745, 0.776471, 1)
-SetupTab/colors/font_disabled_color = Color(0.407843, 0.454902, 0.486275, 1)
+SetupTab/colors/font_disabled_color = Color(0.478431, 0.52549, 0.556863, 1)
 SetupTab/styles/normal = SubResource("setup_tab")
 SetupTab/styles/hover = SubResource("setup_tab")
 SetupTab/styles/pressed = SubResource("setup_tab_on")
@@ -605,14 +652,36 @@ SetupAct/base_type = &"Button"
 SetupAct/font_sizes/font_size = 27
 SetupAct/fonts/font = ExtResource("body")
 SetupAct/colors/font_color = Color(0.901961, 0.862745, 0.776471, 1)
-SetupAct/colors/font_hover_color = Color(0.901961, 0.862745, 0.776471, 1)
+SetupAct/colors/font_hover_color = Color(0.180392, 0.141176, 0.0941176, 1)
 SetupAct/colors/font_pressed_color = Color(0.180392, 0.141176, 0.0941176, 1)
 SetupAct/colors/font_hover_pressed_color = Color(0.180392, 0.141176, 0.0941176, 1)
 SetupAct/colors/font_focus_color = Color(0.180392, 0.141176, 0.0941176, 1)
-SetupAct/colors/font_disabled_color = Color(0.407843, 0.454902, 0.486275, 1)
+SetupAct/colors/font_disabled_color = Color(0.478431, 0.52549, 0.556863, 1)
 SetupAct/styles/normal = SubResource("setup_act")
-SetupAct/styles/hover = SubResource("setup_act")
+SetupAct/styles/hover = SubResource("setup_act_focus")
 SetupAct/styles/pressed = SubResource("setup_act_focus")
 SetupAct/styles/hover_pressed = SubResource("setup_act_focus")
 SetupAct/styles/disabled = SubResource("setup_act_off")
 SetupAct/styles/focus = SubResource("setup_act_focus")
+ListRow/base_type = &"Button"
+ListRow/styles/normal = SubResource("list_row")
+ListRow/styles/hover = SubResource("list_row")
+ListRow/styles/pressed = SubResource("list_row")
+ListRow/styles/hover_pressed = SubResource("list_row")
+ListRow/styles/disabled = SubResource("list_row")
+ListRow/styles/focus = SubResource("list_row_lit")
+ListNameDim/base_type = &"Label"
+ListNameDim/colors/font_color = Color(0.556863, 0.6, 0.631373, 1)
+ListNameDim/font_sizes/font_size = 32
+ListNameDim/fonts/font = ExtResource("title")
+PartyNumberShort/base_type = &"Label"
+PartyNumberShort/colors/font_color = Color(0.878431, 0.443137, 0.411765, 1)
+PartyNumberShort/font_sizes/font_size = 27
+PartyNumberShort/fonts/font = ExtResource("bold")
+SetupActOn/base_type = &"SetupAct"
+SetupActOn/colors/font_color = Color(0.180392, 0.141176, 0.0941176, 1)
+SetupActOn/colors/font_hover_color = Color(0.180392, 0.141176, 0.0941176, 1)
+SetupActOn/styles/normal = SubResource("setup_act_focus")
+SetupActOn/styles/hover = SubResource("setup_act_focus")
+SetupActOff/base_type = &"SetupAct"
+SetupActOff/styles/focus = SubResource("setup_act_off_lit")

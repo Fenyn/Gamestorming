@@ -6,11 +6,13 @@
 [ext_resource type="Script" path="res://scripts/homestead/PieceLook.cs" id="look"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/buildings/coop_1.tscn" id="coop_1"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/buildings/coop_works.tscn" id="coop_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/storehouse_1.tscn" id="storehouse_1"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/storehouse_works.tscn" id="storehouse_works"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/workshop_1.tscn" id="workshop_1"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/buildings/workshop_works.tscn" id="workshop_works"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/pieces/fence.tscn" id="fence"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/pieces/gate.tscn" id="gate"]
-[ext_resource type="PackedScene" path="res://scenes/homestead/pieces/path_a.tscn" id="path_a"]
-[ext_resource type="PackedScene" path="res://scenes/homestead/pieces/path_b.tscn" id="path_b"]
-[ext_resource type="PackedScene" path="res://scenes/homestead/pieces/path_c.tscn" id="path_c"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/pieces/path.tscn" id="path"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/pieces/chest.tscn" id="chest"]
 
 [sub_resource type="Resource" id="look_coop"]
@@ -18,6 +20,18 @@ script = ExtResource("look")
 Kind = "coop"
 Scenes = Array[PackedScene]([ExtResource("coop_1")])
 Works = ExtResource("coop_works")
+
+[sub_resource type="Resource" id="look_storehouse"]
+script = ExtResource("look")
+Kind = "storehouse"
+Scenes = Array[PackedScene]([ExtResource("storehouse_1")])
+Works = ExtResource("storehouse_works")
+
+[sub_resource type="Resource" id="look_workshop"]
+script = ExtResource("look")
+Kind = "workshop"
+Scenes = Array[PackedScene]([ExtResource("workshop_1")])
+Works = ExtResource("workshop_works")
 
 [sub_resource type="Resource" id="look_fence"]
 script = ExtResource("look")
@@ -32,7 +46,7 @@ Scenes = Array[PackedScene]([ExtResource("gate")])
 [sub_resource type="Resource" id="look_path"]
 script = ExtResource("look")
 Kind = "path"
-Scenes = Array[PackedScene]([ExtResource("path_a"), ExtResource("path_b"), ExtResource("path_c")])
+Scenes = Array[PackedScene]([ExtResource("path")])
 
 [sub_resource type="Resource" id="look_chest"]
 script = ExtResource("look")
@@ -41,4 +55,4 @@ Scenes = Array[PackedScene]([ExtResource("chest")])
 
 [node name="FarmPieces" type="Node3D"]
 script = ExtResource("pieces")
-Looks = Array[ExtResource("look")]([SubResource("look_coop"), SubResource("look_fence"), SubResource("look_gate"), SubResource("look_path"), SubResource("look_chest")])
+Looks = Array[ExtResource("look")]([SubResource("look_coop"), SubResource("look_storehouse"), SubResource("look_workshop"), SubResource("look_fence"), SubResource("look_gate"), SubResource("look_path"), SubResource("look_chest")])

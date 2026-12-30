@@ -78,10 +78,21 @@ public enum JoinLevel
     One,
 }
 
-/// <param name="WhenOwned">Listed only once there is one.</param>
-public sealed record StashItem(string Id, string Name, bool WhenOwned = false);
+/// <summary>The pages of the storage.</summary>
+public enum StorageTab { All, Gear, Materials, Food, Supplies }
 
-public sealed record StashGroup(string Heading, StashItem[] Items);
+/// <param name="WhenOwned">Listed only once there is one.</param>
+/// <param name="Bulk">In tenths: a light item is 1.</param>
+/// <param name="Keep">Can't be left behind, sold or used up.</param>
+/// <param name="Tab">Its page in the storage, or null for the page of its group.</param>
+public sealed record StashItem(string Id, string Name, bool WhenOwned = false, int Bulk = 0, bool Keep = false, StorageTab? Tab = null);
+
+/// <param name="Chance">That a fight against foes with gear leaves a piece of it.</param>
+/// <param name="BlueprintChance">That a find is a blueprint nobody knows yet instead.</param>
+/// <param name="Never">Parts and odd things that no trip finds.</param>
+public sealed record GearRules(double Chance, double BlueprintChance, string[] Never);
+
+public sealed record StashGroup(string Heading, StashItem[] Items, StorageTab Tab = StorageTab.Supplies);
 
 /// <summary>The numbers of a save whose heroes live at home and keep their own level. Read from one JSON file.</summary>
 /// <param name="HomeShare">The share of a fight's XP that the heroes who stayed at home get.</param>
@@ -89,7 +100,7 @@ public sealed record StashGroup(string Heading, StashItem[] Items);
 /// <param name="Potion">The stash item that holds the healing potions.</param>
 /// <param name="Places">Where the west road leads, the nearest first.</param>
 public sealed record TripRules(string[] StartHeroes, int LevelXp, double HomeShare, int RestDays, int LongRestHours, string Potion,
-    JoinLevel Join, TripPlace[] Places, StashGroup[] Stash)
+    JoinLevel Join, TripPlace[] Places, StashGroup[] Stash, GearRules Gear)
 {
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) } };
 
@@ -98,5 +109,20 @@ public sealed record TripRules(string[] StartHeroes, int LevelXp, double HomeSha
 
     public TripPlace Place(string id) => Places.First(place => place.Id == id);
 
-    public string ItemName(string id) => Stash.SelectMany(group => group.Items).First(item => item.Id == id).Name;
+    public bool HasPlace(string? id) => Places.Any(place => place.Id == id);
+
+    private StashItem? Item(string id) => Stash.SelectMany(group => group.Items).FirstOrDefault(item => item.Id == id);
+
+    /// <summary>The name of an item. One from a save that the game no longer has keeps its id.</summary>
+    public string ItemName(string id) => GearLoot.Parse(id)?.Name ?? Item(id)?.Name ?? id;
+
+    /// <summary>The Bulk of one item in tenths.</summary>
+    public int BulkOf(string id) => GearLoot.Parse(id)?.Bulk ?? Item(id)?.Bulk ?? 0;
+
+    /// <summary>The page of the storage that shows the item. One the game no longer has is among the supplies.</summary>
+    public StorageTab TabOf(string id) => GearLoot.Is(id) ? StorageTab.Gear
+        : Stash.FirstOrDefault(group => group.Items.Any(item => item.Id == id)) is { } home ? Item(id)!.Tab ?? home.Tab : StorageTab.Supplies;
+
+    /// <summary>Whether the player can part with the item.</summary>
+    public bool MayLeave(string id) => Item(id) is not { Keep: true };
 }

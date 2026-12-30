@@ -38,9 +38,11 @@ public partial class FreeplayDirector : Node3D
     private CanvasLayer _ui = null!;
     private VBoxContainer _left = null!, _middle = null!, _right = null!;
     private HBoxContainer _footer = null!;
-    private Label _heading = null!, _notice = null!;
+    private Label _heading = null!;
+    private UI.NoticeLine _notice = null!;
     private FreeplayMap _map = null!;
     private SquadAssembly _assembly = null!;
+    private LibraryPage _library = null!;
     private Control _runScreen = null!;
     private bool _loaded;
     private bool _combatFinished;
@@ -52,17 +54,23 @@ public partial class FreeplayDirector : Node3D
         _ui.AddToGroup(Devices.PadFocus.MenuGroup);
         _left = GetNode<VBoxContainer>("%LeftRows"); _middle = GetNode<VBoxContainer>("%MiddleRows");
         _right = GetNode<VBoxContainer>("%RightRows"); _footer = GetNode<HBoxContainer>("%Footer");
-        _heading = GetNode<Label>("%Heading"); _notice = GetNode<Label>("%Notice");
+        _heading = GetNode<Label>("%Heading"); _notice = GetNode<UI.NoticeLine>("%Notice");
         WireRunHeader();
         _map = GetNode<FreeplayMap>("%WorldMap"); _map.TravelRequested += id => Travel(id, overFrames: true);
         _assembly = GetNode<SquadAssembly>("%SquadAssembly");
+        _library = GetNode<LibraryPage>("%LibraryPage");
+        _library.BackRequested += () => Guard(ShowCamp);
         _runScreen = GetNode<Control>("%Screen");
         _assembly.BackRequested += () => Guard(_campBack ?? ShowCamp);
         WireSetup();
         WireHome();
         GetNode<Button>("%TitleButton").Pressed += () => Guard(() =>
         { if (_loaded) Save(); GetTree().ChangeSceneToFile(TitleScenePath); });
-        if (_loading == null) Guard(() => new StagedWork(OpenSteps()).Finish());
+        if (_loading == null) Guard(() =>
+        {
+            try { new StagedWork(OpenSteps()).Finish(); }
+            catch (Exception e) { GiveUpTrip(e); }
+        });
         else _ = OpenBehindLoading(_loading);
     }
     /// <summary>Every map screen handler runs here, with its fault shown.</summary>
@@ -76,9 +84,10 @@ public partial class FreeplayDirector : Node3D
     }
     private void ShowFault(Exception e)
     {
-        GD.PushError($"[Freeplay] {e}"); _notice.Text = e.Message; _ui.Visible = true;
+        GD.PushError($"[Freeplay] {e}"); _notice.Present(e.Message); _ui.Visible = true;
         if (_assembly.Visible) _assembly.ShowError(e.Message);
         if (_setup.Visible) _setup.ShowNotice(e.Message);
+        if (_library.Visible) _library.ShowFault(e.Message);
     }
     public void Save()
     {
@@ -89,8 +98,8 @@ public partial class FreeplayDirector : Node3D
         foreach (var container in new Node[] { _left, _middle, _right, _footer })
             foreach (var child in container.GetChildren()) { container.RemoveChild(child); child.QueueFree(); }
         _map.Visible = false; _ui.Visible = true;
-        _assembly.SetActive(false); _setup.Close(); _runScreen.Visible = true;
-        _notice.Text = Session.Notice;
+        _assembly.SetActive(false); _setup.Close(); _library.Hide(); _runScreen.Visible = true;
+        _notice.Present(Session.Notice, Session.Died);
         if (Session.Progress.Run == null) CloseField();
         ResetRunChrome();
     }
@@ -143,6 +152,8 @@ public partial class FreeplayDirector : Node3D
                 _combat.ShowRewards(CombatRewards(Session.Run.PendingOutcome == true));
             };
             _combat.ResultsContinued += ContinueCombat;
+            // A thrown weapon, an elixir or Ant Haul changes what a hero carries.
+            _combat.TurnBegan += () => Session.WeighParty();
         }
         _combatFinished = false;
         _combat.Journal = Session.Journal;

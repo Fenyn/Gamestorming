@@ -28,7 +28,7 @@ public sealed partial class FreeplaySession
         Notice = "";
     }
 
-    public bool RunIsOld => Progress.Run is { Defeated: false } run && run.Dungeon?.Stands() != true;
+    public bool RunIsOld => Progress.Run is { Defeated: false } run && (run.Dungeon?.Stands() != true || Trip != null && !Trip.HasPlace(run.Haul?.Place));
 
     /// <summary>A run that can't go on, from before the dungeons or from rooms that have changed since, ends as a return.</summary>
     public bool ReturnOldRun()
@@ -134,20 +134,23 @@ public sealed partial class FreeplaySession
         int gold = Place?.ChestGold ?? 15 + Run.Threat * 5;
         Run.Gold += gold;
         Notice = $"{gold} gold";
-        // Where a boss waits, the blueprint is the boss's.
-        if (Place?.Boss == null) UnlockBlueprint();
+        // Where a boss waits, the gear is the boss's.
+        if (Place == null) UnlockBlueprint();
+        else if (Place.Boss == null) OpenChestGear();
         if (Place != null) FindKey(Place);
         string found = Notice;
+        ShareFinds();
         Continue();
         Capture();
         return found;
     }
 
-    /// <summary>A secret door is found.</summary>
-    private void FindSecret(int link)
+    /// <summary>The party opens a secret door.</summary>
+    public void OpenSecret(int link)
     {
         Run.Dungeon!.Find(Run.Dungeon.Floor, link);
         if (Trip != null) Home.Firsts.Add(First("secret"));
+        Capture();
     }
 
     /// <summary>One look for a secret door. The best of the party's Perception checks counts.</summary>
@@ -156,7 +159,7 @@ public sealed partial class FreeplaySession
         var dungeon = Run.Dungeon!;
         var rng = new Random(FreeplayRun.Mix(dungeon.CurrentRoom.Seed, dungeon.Here.Visits, link));
         bool found = Heroes.Where(CanAct).ToList().Any(hero => rng.Next(1, 21) + StatsCalculator.CalculatePerception(hero) >= dc);
-        if (found) FindSecret(link);
+        if (found) dungeon.Notice(dungeon.Floor, link);
         return found;
     }
 

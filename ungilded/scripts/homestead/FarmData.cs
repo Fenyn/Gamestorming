@@ -21,6 +21,9 @@ public static class FarmGround
 
     /// <summary>Open ground where nothing wild comes up.</summary>
     public const char Kept = ',';
+
+    /// <summary>A tree that nobody could cut before version 7 of the save.</summary>
+    public const char Shade = 's';
 }
 
 /// <param name="Kind">The kind of spot, from the gathering data.</param>
@@ -35,9 +38,10 @@ public enum JoinKind { None, Every, Ends }
 /// <param name="Draws">Its sides show where it meets what stands beside it.</param>
 /// <param name="Flat">It lies on the ground, so it may go under someone's feet.</param>
 /// <param name="Slots">Kinds of item it holds.</param>
+/// <param name="Storage">Bulk it adds to what the storage may hold.</param>
 /// <param name="Project">The building of the same id. The first step's cost is its price, and there is one of it.</param>
 public sealed record PlaceableData(string Id, string Name, int Wide = 1, int Deep = 1, bool Turns = false, JoinKind Joins = JoinKind.None, bool Draws = false,
-    bool Flat = false, int Slots = 0, bool Project = false, IReadOnlyDictionary<string, int>? Cost = null);
+    bool Flat = false, int Slots = 0, bool Project = false, IReadOnlyDictionary<string, int>? Cost = null, int Storage = 0);
 
 public enum ToolWork { Till, Water }
 

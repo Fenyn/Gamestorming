@@ -14,8 +14,8 @@ public enum FreeplayEquipmentSlot { Weapon, Armor, OffHand }
 public static class FreeplayEquipment
 {
     public static bool IsShieldAttachment(string id) => id is "shield-boss" or "shield-spikes";
-    public static bool IsShieldSelection(string id) => id == "shield" || IsShieldAttachment(id);
-    public static string ShieldSelectionName(string id) => id == "shield-boss" ? "Shield + boss" : id == "shield-spikes" ? "Shield + spikes" : "Shield";
+    public static bool IsShieldSelection(string id) => id == "shield" || IsShieldAttachment(id) || ShieldItem(id) != null;
+    public static string ShieldSelectionName(string id) => id == "shield-boss" ? "Shield + boss" : id == "shield-spikes" ? "Shield + spikes" : ShieldItem(id)?.Name ?? "Shield";
     public static string Id(ImportedEquipment item) => item.Slug ?? item.BaseItem;
     private static readonly string[] StarterArmorIds = ["leather-armor", "hide-armor", "splint-mail"];
     public static string ArmorId(FreeplayBuild build)
@@ -36,10 +36,16 @@ public static class FreeplayEquipment
     }
     public static string OffHandName(string id) => string.IsNullOrEmpty(id) ? "Free hand"
         : id == FreeplaySymbols.SelectionId ? "Religious symbol" : IsShieldSelection(id) ? ShieldSelectionName(id) : FreeplayLights.IsLight(id) ? FreeplayLights.Name(id) : Presets.RosterFeats.Name(id);
+    public static bool IsBarding(ImportedEquipment item) => item.ArmorCategory?.EndsWith("-barding", StringComparison.OrdinalIgnoreCase) == true;
     private static IEnumerable<ImportedEquipment> BasicArmors => GameDataLoader.Equipment
-        .Where(e => !string.IsNullOrEmpty(Id(e)) && e.IsArmor && e.Rarity == "common" && e.PotencyRune == 0 && e.ResilientRune == 0
+        .Where(e => !string.IsNullOrEmpty(Id(e)) && e.IsArmor && !IsBarding(e) && e.Rarity == "common" && e.PotencyRune == 0 && e.ResilientRune == 0
             && e.PropertyRunes.Count == 0 && string.IsNullOrEmpty(e.MaterialType) && !e.Traits.Contains("magical"))
         .DistinctBy(Id);
+    /// <summary>The common shields without magic. Only trips from home find them.</summary>
+    public static IEnumerable<ImportedEquipment> ShieldItems => GameDataLoader.Equipment
+        .Where(e => e.IsShield && !string.IsNullOrEmpty(Id(e)) && e.Rarity == "common" && e.PropertyRunes.Count == 0 && string.IsNullOrEmpty(e.MaterialType) && !e.Traits.Contains("magical"))
+        .DistinctBy(Id);
+    public static ImportedEquipment? ShieldItem(string id) => id.Length == 0 ? null : ShieldItems.FirstOrDefault(item => Id(item) == id);
     public static IReadOnlyList<FreeplayArmorBlueprint> ArmorBlueprints => BasicArmors
         .Select(e => new FreeplayArmorBlueprint(Id(e), e.Name, e.ToArmorDefinition().Category, e.Level))
         .OrderBy(a => a.Tier).ThenBy(a => a.Level).ThenBy(a => a.Name).ToArray();

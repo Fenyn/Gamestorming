@@ -23,6 +23,9 @@ public static class FreeplayEquipmentChoices
         var choices = new List<FreeplayEquipmentChoice>();
         bool occupied = slot == FreeplayEquipmentSlot.OffHand
             && character.Equipment.MainHandWeapon?.Hands == HandRequirement.TwoHands;
+        // At home a piece takes a copy: the one in this slot, or one in store.
+        string worn = GearOwnership.In(progress.PreviewBuild(hero.Id), slot);
+        bool Has(string id, bool blueprint) => progress.Home?.Store is { } store ? id == worn || store.CountOf(id) > 0 : blueprint;
         void Add(string id, string name, bool owned, bool starter, int level, bool proficient, string proficiency)
         {
             var missing = new List<string>();
@@ -46,11 +49,12 @@ public static class FreeplayEquipmentChoices
         else if (slot == FreeplayEquipmentSlot.Armor)
         {
             Add("", "Robes (unarmored)", true, true, 0, true, "");
+            if (progress.Home?.Store != null && FreeplayEquipment.ArmorId(new() { HeroId = hero.Id }) is { Length: > 0 } own) Add(own, RosterFeats.Name(own), true, true, 0, true, "");
             foreach (var armor in FreeplayEquipment.ArmorBlueprints)
-                Add(armor.Id, armor.Name, progress.ArmorBlueprints.Contains(armor.Id), false, armor.Level,
+                Add(armor.Id, armor.Name, Has(armor.Id, progress.ArmorBlueprints.Contains(armor.Id)), false, armor.Level,
                     FreeplayEquipment.ArmorProficiency(character, armor.Tier) >= ProficiencyLevel.Trained,
                     $"Trained {armor.Tier.ToString().ToLowerInvariant()} armor");
-            return choices;
+            return choices.DistinctBy(choice => choice.Id).ToArray();
         }
         else
         {
@@ -61,6 +65,9 @@ public static class FreeplayEquipmentChoices
             if (character.BuildChoices?.Deity != null) Add(FreeplaySymbols.SelectionId, "Religious symbol", true, true, 0, true, "");
             foreach (string light in FreeplayLights.LoadoutIds)
                 Add(light, FreeplayLights.Name(light), true, true, 0, true, "");
+            if (progress.Home?.Store != null)
+                foreach (var shield in FreeplayEquipment.ShieldItems.OrderBy(item => item.Name))
+                    Add(FreeplayEquipment.Id(shield), shield.Name, Has(FreeplayEquipment.Id(shield), false), false, shield.Level, true, "");
         }
         foreach (var blueprint in FreeplayEquipment.Blueprints.OrderBy(b => b.Name))
         {
@@ -68,12 +75,12 @@ public static class FreeplayEquipmentChoices
             {
                 if (slot == FreeplayEquipmentSlot.OffHand)
                     Add(blueprint.Weapon, FreeplayEquipment.ShieldSelectionName(blueprint.Weapon),
-                        progress.Blueprints.Contains(blueprint.Id), false, blueprint.Level, FreeplayEquipment.Proficient(character, blueprint.Weapon), "Trained weapon proficiency");
+                        Has(blueprint.Weapon, progress.Blueprints.Contains(blueprint.Id)), false, blueprint.Level, FreeplayEquipment.Proficient(character, blueprint.Weapon), "Trained weapon proficiency");
                 continue;
             }
             if (slot == FreeplayEquipmentSlot.OffHand
                 && GameDataLoader.FindEquipment(blueprint.Weapon)?.ToWeaponDefinition().Hands != HandRequirement.OneHand) continue;
-            Add(blueprint.Weapon, blueprint.Name, progress.Blueprints.Contains(blueprint.Id), false, blueprint.Level,
+            Add(blueprint.Weapon, blueprint.Name, Has(blueprint.Weapon, progress.Blueprints.Contains(blueprint.Id)), false, blueprint.Level,
                 FreeplayEquipment.Proficient(character, blueprint.Weapon), "Trained weapon proficiency");
         }
         return choices.DistinctBy(choice => choice.Id).ToArray();

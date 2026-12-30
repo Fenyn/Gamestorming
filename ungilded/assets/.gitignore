@@ -26,6 +26,8 @@
 !/homestead/buildings.json
 !/homestead/trips.json
 !/homestead/farm_ground.txt
+!/homestead/map_marks.json
+!/homestead/schedules.json
 !/gathering/
 !/icons/
 /icons/*
@@ -54,6 +56,7 @@
 !/story/ward/
 !/story/sewer/
 !/story/outside/
+!/story/freeplay/
 !/ui/
 /ui/*
 !/ui/*.tres
@@ -145,6 +148,7 @@
 !/sprites/heroes/hilde/
 !/sprites/heroes/josen/
 !/sprites/heroes/oskar/
+!/sprites/heroes/own/
 !/sprites/heroes/player_farm/
 !/sprites/heroes/player_prologue/
 !/sprites/heroes/player_v2/

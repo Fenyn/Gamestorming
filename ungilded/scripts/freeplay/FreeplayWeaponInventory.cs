@@ -16,7 +16,7 @@ public sealed record FreeplayCarriedLight(string Id, string Hand, ItemStateSnaps
 
 public sealed class FreeplayWeaponInventory
 {
-    private static ImportedEquipment? Find(string id) => GameDataLoader.FindEquipment(id) ?? GameDataLoader.Equipment.FirstOrDefault(item => item.Id == id);
+    internal static ImportedEquipment? Find(string id) => GameDataLoader.FindEquipment(id) ?? GameDataLoader.Equipment.FirstOrDefault(item => item.Id == id);
     public FreeplayCarriedWeapon[] Items { get; set; } = [];
     public FreeplayCarriedShield[] Shields { get; set; } = [];
     public FreeplayCarriedItem[] OtherItems { get; set; } = [];

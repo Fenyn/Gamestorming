@@ -47,6 +47,9 @@
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/lure_worm.png" id="lure_worm"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/lure_popper.png" id="lure_popper"]
 [ext_resource type="Texture2D" path="res://assets/icons/homestead/lure_minnow.png" id="lure_minnow"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/healing_potion.png" id="healing_potion"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/crypt_gate_key.png" id="crypt_gate_key"]
+[ext_resource type="Texture2D" path="res://assets/icons/homestead/leather.png" id="leather"]
 
 [resource]
 script = ExtResource("1")
@@ -64,6 +67,9 @@ Icons = Dictionary[String, Texture2D]({
 "carrot": ExtResource("carrot"),
 "potato": ExtResource("potato"),
 "coin": ExtResource("coin"),
+"healing_potion": ExtResource("healing_potion"),
+"crypt_gate_key": ExtResource("crypt_gate_key"),
+"leather": ExtResource("leather"),
 "wood": ExtResource("wood"),
 "stone": ExtResource("stone"),
 "iron": ExtResource("iron"),

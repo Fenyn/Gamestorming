@@ -35,14 +35,22 @@ public sealed partial class FreeplaySession
     /// <summary>The monster manual the freeplay fights read and teach. Every change is copied into
     /// <see cref="FreeplayProgress.Bestiary"/>, so the next save keeps it.</summary>
     public Knowledge.MonsterJournal Journal { get; }
-    public FreeplaySession(FreeplayProgress progress, FreeplayRules rules, TripRules? trip = null)
+    public FreeplaySession(FreeplayProgress progress, FreeplayRules rules, TripRules? trip = null, Action<string>? log = null)
     {
         Progress = progress; Rules = rules; Trip = trip; HeroState = new(progress, rules);
+        FreeplayRoster.Seat(progress.Own);
         Journal = Knowledge.MonsterJournal.Restore(progress.Bestiary);
         Journal.Changed += () => Progress.Bestiary = Journal.Capture();
         FreeplayAchievements.Reconcile(progress);
-        if (progress.Run != null) { SetRetraining(); Rebuild(); }
+        // The load of a save can come before the item packs are read. By now they are.
+        FreeplayGearRepair.Repair(progress, log);
+        if (progress.Run == null) return;
+        try { SetRetraining(); Rebuild(); }
+        catch (Exception e) when (trip != null) { Heroes.Clear(); RunFault = e; }
     }
+
+    /// <summary>Why the heroes of the trip in the save could not be built, or null. All that is left to do with that trip is to end it.</summary>
+    public Exception? RunFault { get; }
 
     /// <summary>A run offers retraining only while confirmed choices may change.</summary>
     private void SetRetraining()
@@ -103,7 +111,9 @@ public sealed partial class FreeplaySession
     private readonly HashSet<string> _unsavedLogged = new(StringComparer.Ordinal);
     public void Capture()
     {
-        foreach (var h in Heroes) Run.Resources[h.Id] = FreeplayResources.Capture(h, _unsavedLogged);
+        // A fight keeps the load up to date in its own runtime.
+        if (Run.Current == null || Run.CurrentResolved) using (Exploration.Enter()) WeighParty();
+        foreach (var h in Heroes) Run.Resources[h.Id] = WithoutLoad(h, FreeplayResources.Capture(h, _unsavedLogged));
         CaptureMounts();
     }
     public void Rebuild()
@@ -127,6 +137,7 @@ public sealed partial class FreeplaySession
             saved.RestoreLasting(hero, id => Heroes.FirstOrDefault(member => member.Id == id)!);
         }
         SeatParty();
+        ShareFinds();
     }
     public bool Travel(int id)
     {
@@ -167,13 +178,17 @@ public sealed partial class FreeplaySession
         Run.Gold += reward.Gold;
         Run.Experience += reward.PartyXp;
         Notice = Trip != null ? $"Victory · +{reward.PartyXp} XP" : $"Victory · +{reward.RosterXp} roster XP";
+        Died = DiedInFight;
+        if (Trip != null)
+            foreach (string got in reward.Items.Keys.Where(GearLoot.Is).Select(Trip.ItemName).Concat(reward.Blueprint is { } plan ? [$"Blueprint: {plan.Name}"] : [])) Notice += $" · {got}";
         if (boss)
         {
             Run.Bosses++;
-            UnlockBlueprint();
+            if (Trip == null) UnlockBlueprint();
         }
         foreach (var achievement in earned)
             Notice += $" · Achievement: {achievement.Name} · Reward: {string.Join(", ", achievement.Rewards)}";
+        ShareFinds();
         Capture();
         while (Trip == null && Run.Level < Rules.MaxLevel && Run.Experience >= Rules.PartyXpRequired(Run.Level))
         {
@@ -281,8 +296,8 @@ public sealed partial class FreeplaySession
     }
     public bool BuyPotion()
     {
-        if (!AtShop || Run.Gold < Rules.PotionCost) return false;
-        Run.Gold -= Rules.PotionCost; Run.Potions++; return true;
+        if (!AtShop || Run.Gold < Rules.PotionCost || !HasRoomFor(Trip?.Potion)) return false;
+        Run.Gold -= Rules.PotionCost; Run.Potions++; ShareFinds(); return true;
     }
     public bool Drink(string heroId)
     {
@@ -290,15 +305,17 @@ public sealed partial class FreeplaySession
         if (Run.Defeated || Run.Potions <= 0 || hero == null || hero.Health.IsFullHealth || !CanDrink(hero)
             || Run.Current != null && !Run.CurrentResolved) return false;
         Run.Potions--; hero.Health.Heal(new Random(FreeplayRun.Mix(Run.Seed, Run.Step, Run.Potions + hero.UniqueId)).Next(1, 9));
+        ShareFinds(heroId);
         Capture(); return true;
     }
     public bool BuyWeapon(string heroId, string blueprintId)
     {
         var bp = FreeplayEquipment.Blueprints.First(b => b.Id == blueprintId);
         var hero = Heroes.First(h => h.Id == heroId);
-        if (!AtShop || Run.Gold < Rules.WeaponCost || !FreeplayEquipment.Proficient(hero, bp.Weapon)) return false;
+        if (!AtShop || Run.Gold < WeaponPrice(bp.Weapon) || !FreeplayEquipment.Proficient(hero, bp.Weapon)) return false;
         if (FreeplayEquipment.IsShieldAttachment(bp.Weapon) && hero.Equipment.MainHandWeapon?.Hands == HandRequirement.TwoHands) return false;
-        Run.Gold -= Rules.WeaponCost; FreeplayEquipment.Equip(hero, bp.Weapon);
+        if (Haul != null) return BuyCopy(heroId, bp.Weapon);
+        Run.Gold -= WeaponPrice(bp.Weapon); FreeplayEquipment.Equip(hero, bp.Weapon);
         var build = Run.Party.First(b => b.HeroId == heroId);
         if (FreeplayEquipment.IsShieldAttachment(bp.Weapon)) build.OffHand = bp.Weapon; else build.Weapon = bp.Weapon;
         Capture(); return true;
@@ -317,12 +334,14 @@ public sealed partial class FreeplaySession
     public bool BuyOffHand(string heroId)
     {
         var hero = Heroes.First(h => h.Id == heroId);
-        if (!AtShop || Run.Gold < Rules.WeaponCost || hero.Equipment.MainHandWeapon?.Hands == HandRequirement.TwoHands) return false;
+        if (!AtShop || Run.Gold < WeaponPrice("dagger") || hero.Equipment.MainHandWeapon?.Hands == HandRequirement.TwoHands) return false;
         var dagger = PF2e.Import.GameDataLoader.FindEquipment("dagger")?.ToWeaponDefinition();
         if (dagger == null) return false;
+        FreeOffHand(heroId);
+        hero = Heroes.First(h => h.Id == heroId);
         hero.Equipment.StowShield(hero); hero.Equipment.StowOffHand();
         if (!hero.Equipment.DrawOffHand(dagger)) return false;
-        Run.Gold -= Rules.WeaponCost;
+        Run.Gold -= WeaponPrice("dagger");
         Run.Party.First(b => b.HeroId == heroId).OffHand = "dagger";
         Capture(); return true;
     }

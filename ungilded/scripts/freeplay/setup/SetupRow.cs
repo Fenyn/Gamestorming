@@ -10,6 +10,10 @@ public partial class SetupRow : Button
 {
     [Export] public float LeadWidth { get; set; }
     [Export] public float CellWidth { get; set; }
+    /// <summary>The space over and under a text of more than one line, together.</summary>
+    [Export] public float WrapPad { get; set; }
+    /// <summary>The side of the middle of a face a row shows, in the face's own pixels.</summary>
+    [Export] public int FaceCrop { get; set; } = 18;
 
     private Label _lead = null!, _text = null!, _note = null!;
     private TextureRect _icon = null!, _face = null!;
@@ -18,6 +22,7 @@ public partial class SetupRow : Button
     private RankMarks _marks = null!;
     private Label _tick = null!;
     private bool _marked, _hovered;
+    private float _height;
 
     public SetupItem Item { get; private set; } = new("", "");
 
@@ -29,6 +34,8 @@ public partial class SetupRow : Button
         (_lead, _text, _note, _tick) = (GetNode<Label>("%Lead"), GetNode<Label>("%Text"), GetNode<Label>("%Note"), GetNode<Label>("%Tick"));
         (_icon, _face, _cells) = (GetNode<TextureRect>("%Icon"), GetNode<TextureRect>("%Face"), GetNode<HBoxContainer>("%Cells"));
         (_cost, _marks) = (GetNode<ActionPips>("%Cost"), GetNode<RankMarks>("%Marks"));
+        _height = CustomMinimumSize.Y;
+        _text.Resized += Grow;
         FocusEntered += Paint;
         FocusExited += Paint;
         MouseEntered += () => { _hovered = true; QueueRedraw(); };
@@ -60,13 +67,29 @@ public partial class SetupRow : Button
         _text.Text = Item.Text;
         (_note.Text, _note.Visible) = (Item.Note, Item.Note.Length > 0);
         (_icon.Texture, _icon.Visible) = (Item.Icon, Item.Icon != null);
-        (_face.Texture, _face.Visible) = (Item.Face, Item.Face != null);
+        (_face.Texture, _face.Visible) = (Small(Item.Face), Item.Face != null);
         _tick.Visible = Item.Ticked == true;
         _cost.Show(Item.Cost);
         _marks.Show(Item.Marks);
         foreach (string cell in Item.Cells) _cells.AddChild(Cell(cell));
         _cells.Visible = Item.Cells.Count > 0;
         Paint();
+    }
+
+    /// <summary>The row is as high as its text needs.</summary>
+    private void Grow()
+    {
+        int lines = _text.GetLineCount();
+        float height = lines < 2 ? _height : Mathf.Max(_height, lines * _text.GetLineHeight() + WrapPad);
+        if (_text.Size.X > 1f && !Mathf.IsEqualApprox(height, CustomMinimumSize.Y)) SetDeferred(Control.PropertyName.CustomMinimumSize, new Vector2(CustomMinimumSize.X, height));
+    }
+
+    /// <summary>The middle of a face, so its pixels are a whole number of screen pixels wide.</summary>
+    private Texture2D? Small(Texture2D? face)
+    {
+        if (face is not AtlasTexture whole) return face;
+        var side = new Vector2(FaceCrop, FaceCrop);
+        return new AtlasTexture { Atlas = whole.Atlas, Region = new Rect2(whole.Region.Position + ((whole.Region.Size - side) / 2f).Floor(), side) };
     }
 
     private Label Cell(string text) => new()

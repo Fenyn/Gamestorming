@@ -13,6 +13,10 @@
 [ext_resource type="Script" path="res://scripts/ui/party/KeyHintBar.cs" id="hints"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
 [ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+[ext_resource type="Script" path="res://scripts/ui/NoticeLine.cs" id="notice"]
+[ext_resource type="Resource" path="res://assets/ui/conditions/condition_icons.tres" id="badges"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans-Bold.ttf" id="notice_bold"]
+[ext_resource type="FontFile" path="res://assets/fonts/pixeloid/PixeloidSans.ttf" id="notice_body"]
 [ext_resource type="Resource" path="res://assets/ui/item_icons.tres" id="items"]
 [ext_resource type="Resource" path="res://assets/ui/spell_icons.tres" id="spells"]
 
@@ -56,7 +60,22 @@ anchor_bottom = 1.0
 mouse_filter = 2
 color = Color(0.02, 0.03, 0.04, 0.62)
 
-[node name="Title" type="Label" parent="."]
+[node name="Frame" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Frame"]
 layout_mode = 0
 offset_left = 64.0
 offset_top = 36.0
@@ -65,20 +84,29 @@ offset_bottom = 96.0
 theme_type_variation = &"PartyTitle"
 text = "Party"
 
-[node name="Notice" type="Label" parent="."]
+[node name="Notice" type="RichTextLabel" parent="Frame"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
 offset_left = 500.0
-offset_top = 46.0
+offset_top = 26.0
 offset_right = 1500.0
-offset_bottom = 86.0
-theme_type_variation = &"SetupBody"
+offset_bottom = 106.0
 horizontal_alignment = 1
-clip_text = true
-text_overrun_behavior = 3
+vertical_alignment = 1
+autowrap_mode = 0
+mouse_filter = 2
+theme_override_colors/default_color = Color(0.909804, 0.92549, 0.913725, 1)
+theme_override_fonts/normal_font = ExtResource("notice_body")
+theme_override_font_sizes/normal_font_size = 27
+texture_filter = 1
+scroll_active = false
+script = ExtResource("notice")
+Icons = ExtResource("badges")
+DeathFont = ExtResource("notice_bold")
+DeathInk = Color(0.96, 0.95, 0.91, 1)
 
-[node name="Left" type="PanelContainer" parent="."]
+[node name="Left" type="PanelContainer" parent="Frame"]
 layout_mode = 0
 offset_left = 64.0
 offset_top = 112.0
@@ -86,7 +114,7 @@ offset_right = 684.0
 offset_bottom = 976.0
 theme_type_variation = &"PartyPanel"
 
-[node name="Tabs" type="HBoxContainer" parent="."]
+[node name="Tabs" type="HBoxContainer" parent="Frame"]
 layout_mode = 0
 offset_left = 66.0
 offset_top = 114.0
@@ -94,7 +122,7 @@ offset_right = 682.0
 offset_bottom = 168.0
 theme_override_constants/separation = 0
 
-[node name="RosterTab" type="Button" parent="Tabs"]
+[node name="RosterTab" type="Button" parent="Frame/Tabs"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -103,7 +131,17 @@ theme_type_variation = &"SetupTab"
 toggle_mode = true
 text = "Roster"
 
-[node name="BuildTab" type="Button" parent="Tabs"]
+[node name="CharacterTab" type="Button" parent="Frame/Tabs"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+theme_type_variation = &"SetupTab"
+toggle_mode = true
+text = "Character"
+
+[node name="BuildTab" type="Button" parent="Frame/Tabs"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -112,7 +150,7 @@ theme_type_variation = &"SetupTab"
 toggle_mode = true
 text = "Build"
 
-[node name="GearTab" type="Button" parent="Tabs"]
+[node name="GearTab" type="Button" parent="Frame/Tabs"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -121,7 +159,7 @@ theme_type_variation = &"SetupTab"
 toggle_mode = true
 text = "Gear"
 
-[node name="SpellsTab" type="Button" parent="Tabs"]
+[node name="SpellsTab" type="Button" parent="Frame/Tabs"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -130,9 +168,10 @@ theme_type_variation = &"SetupTab"
 toggle_mode = true
 text = "Spells"
 
-[node name="RosterPage" type="ScrollContainer" parent="."]
+[node name="RosterPage" type="ScrollContainer" parent="Frame"]
 unique_name_in_owner = true
 layout_mode = 0
+theme_override_constants/scrollbar_h_separation = 4
 offset_left = 78.0
 offset_top = 178.0
 offset_right = 682.0
@@ -140,14 +179,14 @@ offset_bottom = 964.0
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="RosterGrid" type="GridContainer" parent="RosterPage"]
+[node name="RosterGrid" type="GridContainer" parent="Frame/RosterPage"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 4
 
-[node name="SlotPage" type="VBoxContainer" parent="."]
+[node name="SlotPage" type="VBoxContainer" parent="Frame"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
@@ -157,17 +196,17 @@ offset_right = 668.0
 offset_bottom = 962.0
 theme_override_constants/separation = 10
 
-[node name="Head" type="HBoxContainer" parent="SlotPage"]
+[node name="Head" type="HBoxContainer" parent="Frame/SlotPage"]
 layout_mode = 2
 theme_override_constants/separation = 14
 
-[node name="HeroName" type="Label" parent="SlotPage/Head"]
+[node name="HeroName" type="Label" parent="Frame/SlotPage/Head"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"PartyName"
 
-[node name="HeroClass" type="Label" parent="SlotPage/Head"]
+[node name="HeroClass" type="Label" parent="Frame/SlotPage/Head"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
@@ -175,39 +214,40 @@ theme_type_variation = &"SetupBody"
 size_flags_horizontal = 3
 size_flags_vertical = 4
 
-[node name="HeroXp" type="Label" parent="SlotPage/Head"]
+[node name="HeroXp" type="Label" parent="Frame/SlotPage/Head"]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2
 theme_type_variation = &"SetupSmall"
 size_flags_vertical = 4
 
-[node name="ListScroll" type="ScrollContainer" parent="SlotPage"]
+[node name="ListScroll" type="ScrollContainer" parent="Frame/SlotPage"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/scrollbar_h_separation = 6
 size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 0
 
-[node name="List" parent="SlotPage/ListScroll" instance=ExtResource("list")]
+[node name="List" parent="Frame/SlotPage/ListScroll" instance=ExtResource("list")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Suggest" type="Button" parent="SlotPage"]
+[node name="Suggest" type="Button" parent="Frame/SlotPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_type_variation = &"SetupAct"
 text = "Use suggested build"
 
-[node name="ConfirmLevel" type="Button" parent="SlotPage"]
+[node name="ConfirmLevel" type="Button" parent="Frame/SlotPage"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 56)
 layout_mode = 2
 theme_type_variation = &"SetupAct"
 text = "Confirm level 1"
 
-[node name="Middle" parent="." instance=ExtResource("choice")]
+[node name="Middle" parent="Frame" instance=ExtResource("choice")]
 unique_name_in_owner = true
 visible = false
 layout_mode = 0
@@ -216,7 +256,7 @@ offset_top = 112.0
 offset_right = 1256.0
 offset_bottom = 976.0
 
-[node name="Banners" type="Control" parent="."]
+[node name="Banners" type="Control" parent="Frame"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 0.0
@@ -225,19 +265,19 @@ offset_right = 1920.0
 offset_bottom = 976.0
 mouse_filter = 2
 
-[node name="Banner1" parent="Banners" instance=ExtResource("banner")]
+[node name="Banner1" parent="Frame/Banners" instance=ExtResource("banner")]
 layout_mode = 0
 
-[node name="Banner2" parent="Banners" instance=ExtResource("banner")]
+[node name="Banner2" parent="Frame/Banners" instance=ExtResource("banner")]
 layout_mode = 0
 
-[node name="Banner3" parent="Banners" instance=ExtResource("banner")]
+[node name="Banner3" parent="Frame/Banners" instance=ExtResource("banner")]
 layout_mode = 0
 
-[node name="Banner4" parent="Banners" instance=ExtResource("banner")]
+[node name="Banner4" parent="Frame/Banners" instance=ExtResource("banner")]
 layout_mode = 0
 
-[node name="Strips" type="Control" parent="."]
+[node name="Strips" type="Control" parent="Frame"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 0.0
@@ -246,23 +286,23 @@ offset_right = 1920.0
 offset_bottom = 976.0
 mouse_filter = 2
 
-[node name="Strip1" parent="Strips" instance=ExtResource("strip")]
+[node name="Strip1" parent="Frame/Strips" instance=ExtResource("strip")]
 visible = false
 layout_mode = 0
 
-[node name="Strip2" parent="Strips" instance=ExtResource("strip")]
+[node name="Strip2" parent="Frame/Strips" instance=ExtResource("strip")]
 visible = false
 layout_mode = 0
 
-[node name="Strip3" parent="Strips" instance=ExtResource("strip")]
+[node name="Strip3" parent="Frame/Strips" instance=ExtResource("strip")]
 visible = false
 layout_mode = 0
 
-[node name="Strip4" parent="Strips" instance=ExtResource("strip")]
+[node name="Strip4" parent="Frame/Strips" instance=ExtResource("strip")]
 visible = false
 layout_mode = 0
 
-[node name="Hints" type="HBoxContainer" parent="."]
+[node name="Hints" type="HBoxContainer" parent="Frame"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 64.0
@@ -273,7 +313,7 @@ theme_override_constants/separation = 18
 script = ExtResource("hints")
 HintScene = ExtResource("key")
 
-[node name="Depart" type="Button" parent="."]
+[node name="Depart" type="Button" parent="Frame"]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 1556.0

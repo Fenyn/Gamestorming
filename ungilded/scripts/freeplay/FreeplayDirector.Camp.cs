@@ -25,6 +25,7 @@ public partial class FreeplayDirector
         Clear();
         _runScreen.Visible = false;
         _setup.Open(Session);
+        if (Home?.Barred is { } reason && !OwnHeroes.Creating(Session.Progress)) _setup.ShowNotice(reason);
     }
 
     private void CampDetail(string title, string subtitle, bool library = false)
@@ -33,6 +34,14 @@ public partial class FreeplayDirector
         _assembly.Detail(title, subtitle, library);
         SetCampBack(ShowCamp, "Back to party");
         _assembly.GetNode<Button>("%Back").GrabFocus();
+    }
+
+    /// <summary>Make room for a page over the party's room.</summary>
+    private void OpenLibrary()
+    {
+        Clear();
+        _runScreen.Visible = false;
+        _assembly.ShowStage();
     }
 
     private void SetCampBack(Action action, string label)

@@ -53,7 +53,7 @@ public static partial class PresetCharacters
             Intelligence = h.Abilities[3], Wisdom = h.Abilities[4], Charisma = h.Abilities[5],
             MainHand = weapon, OffHand = offHand == "" || FreeplayEquipment.IsShieldSelection(offHand) ? null : FindWeapon(offHand),
             Armor = string.IsNullOrEmpty(armor) ? null : FreeplayEquipment.ArmorItem(armor)?.ToArmorDefinition() ?? FindArmor(armor),
-            Shield = FreeplayEquipment.IsShieldSelection(offHand) ? FindShield(h.Shield ?? "wooden-shield") : null,
+            Shield = FreeplayEquipment.IsShieldSelection(offHand) ? FindShield(FreeplayEquipment.ShieldItem(offHand) != null ? offHand : h.Shield ?? "wooden-shield") : null,
             TrainedSkills = h.Class == "Rogue" ? FreeplayRackets.TrainedChoices(definition, h) : h.Skills,
             BuildChoices = new CharacterBuildChoices
             {
@@ -141,17 +141,18 @@ public static partial class PresetCharacters
     public static void PrepareFreeplayCasting(PF2eCharacter c)
     {
         if (c.Spellcasting == null) return;
-        if (BulwarkWayfarers.Find(c.Id) is { } spec)
+        string role = FreeplayRoster.ClassId(c.Id);
+        if (BulwarkWayfarers.Find(role) is { } spec)
         { WayfarerCasting.Configure(c, spec, fresh: true); return; }
         var casting = c.Spellcasting;
-        string[] cantrips = c.Id == TharrId ? MedicCantripIds : FenwickCantripIds;
+        string[] cantrips = role == TharrId ? MedicCantripIds : FenwickCantripIds;
         foreach (string id in cantrips)
         {
             var spell = PresetSpells.Get(id);
             if (spell != null && !casting.Cantrips.Any(s => s.SpellId == spell.SpellId)) casting.Cantrips.Add(spell);
         }
         RefreshDailyCasting(c);
-        var loadout = c.Id == TharrId ? MedicPreparedSpellIds : FenwickPreparedSpellIds;
+        var loadout = role == TharrId ? MedicPreparedSpellIds : FenwickPreparedSpellIds;
         var known = loadout.Distinct().Select(PresetSpells.Get).Where(s => s != null).Cast<SpellCastAction>().ToArray();
         var preparations = new List<SpellAction>();
         for (int rank = 1; rank <= casting.HighestSlotRank; rank++)

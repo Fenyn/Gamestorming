@@ -12,6 +12,7 @@ script = ExtResource("row")
 AmountScene = ExtResource("amount")
 ActScene = ExtResource("act")
 ShortVariation = &"PartyAlert"
+OffVariation = &"SetupActOff"
 
 [node name="Margin" type="MarginContainer" parent="."]
 layout_mode = 2
@@ -31,6 +32,7 @@ layout_mode = 2
 stretch_mode = 3
 
 [node name="Words" type="VBoxContainer" parent="Margin/Line"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
@@ -51,7 +53,32 @@ text = "Beds for six."
 [node name="Amounts" type="HBoxContainer" parent="Margin/Line"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_constants/separation = 14
 alignment = 2
+
+[node name="CostWords" type="VBoxContainer" parent="Margin/Line/Amounts"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Have" type="Label" parent="Margin/Line/Amounts/CostWords"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_type_variation = &"SetupSmall"
+text = "Have"
+vertical_alignment = 1
+
+[node name="Need" type="Label" parent="Margin/Line/Amounts/CostWords"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_type_variation = &"SetupSmall"
+text = "Need"
+vertical_alignment = 1
 
 [node name="Note" type="Label" parent="Margin/Line"]
 unique_name_in_owner = true

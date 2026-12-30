@@ -1,0 +1,267 @@
+[gd_scene format=3]
+
+; What the homestead stores, and what each item is worth.
+
+[ext_resource type="Script" path="res://scripts/homestead/StoragePage.cs" id="page"]
+[ext_resource type="Script" path="res://scripts/ui/party/KeyHintBar.cs" id="hints"]
+[ext_resource type="Script" path="res://scripts/ui/LoadBar.cs" id="bar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/item_slot.tscn" id="slot"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/offer_row.tscn" id="row"]
+[ext_resource type="Resource" path="res://assets/ui/farm_icons.tres" id="goods"]
+[ext_resource type="Resource" path="res://assets/ui/item_icons.tres" id="gear"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+[ext_resource type="Shader" path="res://assets/shaders/party_menu_backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="backdrop_mat"]
+shader = ExtResource("backdrop")
+shader_parameter/blur_level = 3.0
+shader_parameter/keep = 0.13
+
+[node name="StoragePage" type="CanvasLayer"]
+process_mode = 3
+layer = 24
+visible = false
+script = ExtResource("page")
+SlotScene = ExtResource("slot")
+RowScene = ExtResource("row")
+Goods = ExtResource("goods")
+Gear = ExtResource("gear")
+ActNameWidth = 220.0
+ActWidth = 170.0
+PickCaption = "Pick"
+TabCaption = "Page"
+BackCaption = "Back"
+CloseCaption = "Close"
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+material = SubResource("backdrop_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Middle" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Page" type="VBoxContainer" parent="Root/Middle"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Head" type="HBoxContainer" parent="Root/Middle/Page"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="Root/Middle/Page/Head"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PartyTitle"
+text = "Storage"
+
+[node name="Load" type="Label" parent="Root/Middle/Page/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+theme_type_variation = &"SetupText"
+text = "Bulk 52 / 100"
+
+[node name="Bar" type="Control" parent="Root/Middle/Page/Head"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(320, 12)
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("bar")
+Ground = Color(0.0470588, 0.0627451, 0.0862745, 1)
+Fill = Color(0.639216, 0.690196, 0.713725, 1)
+Over = Color(0.85098, 0.396078, 0.333333, 1)
+Notch = Color(1, 0.980392, 0.921569, 1)
+
+[node name="Tabs" type="HBoxContainer" parent="Root/Middle/Page"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="All" type="Button" parent="Root/Middle/Page/Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(170, 54)
+focus_mode = 0
+theme_type_variation = &"SetupTab"
+toggle_mode = true
+text = "All"
+
+[node name="Gear" type="Button" parent="Root/Middle/Page/Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(170, 54)
+focus_mode = 0
+theme_type_variation = &"SetupTab"
+toggle_mode = true
+text = "Gear"
+
+[node name="Materials" type="Button" parent="Root/Middle/Page/Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(170, 54)
+focus_mode = 0
+theme_type_variation = &"SetupTab"
+toggle_mode = true
+text = "Materials"
+
+[node name="Food" type="Button" parent="Root/Middle/Page/Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(170, 54)
+focus_mode = 0
+theme_type_variation = &"SetupTab"
+toggle_mode = true
+text = "Food"
+
+[node name="Supplies" type="Button" parent="Root/Middle/Page/Tabs"]
+layout_mode = 2
+custom_minimum_size = Vector2(170, 54)
+focus_mode = 0
+theme_type_variation = &"SetupTab"
+toggle_mode = true
+text = "Supplies"
+
+[node name="Columns" type="HBoxContainer" parent="Root/Middle/Page"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 640)
+theme_override_constants/separation = 24
+
+[node name="ItemsPart" type="PanelContainer" parent="Root/Middle/Page/Columns"]
+layout_mode = 2
+custom_minimum_size = Vector2(658, 0)
+theme_type_variation = &"PartyPanel"
+
+[node name="Margin" type="MarginContainer" parent="Root/Middle/Page/Columns/ItemsPart"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 20
+
+[node name="Scroll" type="ScrollContainer" parent="Root/Middle/Page/Columns/ItemsPart/Margin"]
+layout_mode = 2
+theme_override_constants/scrollbar_h_separation = 6
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="Items" type="GridContainer" parent="Root/Middle/Page/Columns/ItemsPart/Margin/Scroll"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+columns = 8
+
+[node name="DetailsPart" type="PanelContainer" parent="Root/Middle/Page/Columns"]
+layout_mode = 2
+custom_minimum_size = Vector2(1114, 0)
+theme_type_variation = &"PartyPanel"
+
+[node name="Margin" type="MarginContainer" parent="Root/Middle/Page/Columns/DetailsPart"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Details" type="VBoxContainer" parent="Root/Middle/Page/Columns/DetailsPart/Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Item" type="HBoxContainer" parent="Root/Middle/Page/Columns/DetailsPart/Margin/Details"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ItemIcon" type="TextureRect" parent="Root/Middle/Page/Columns/DetailsPart/Margin/Details/Item"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(64, 64)
+stretch_mode = 3
+
+[node name="ItemName" type="Label" parent="Root/Middle/Page/Columns/DetailsPart/Margin/Details/Item"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PartyTitle"
+clip_text = true
+
+[node name="Facts" type="GridContainer" parent="Root/Middle/Page/Columns/DetailsPart/Margin/Details"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+columns = 2
+
+[node name="BulkWord" type="Label" parent="Root/Middle/Page/Columns/DetailsPart/Margin/Details/Facts"]
+layout_mode = 2
+theme_type_variation = &"SetupText"
+theme_override_colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
+text = "Bulk"
+
+[node name="ItemBulk" type="Label" parent="Root/Middle/Page/Columns/DetailsPart/Margin/Details/Facts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SetupText"
+
+[node name="StoredWord" type="Label" parent="Root/Middle/Page/Columns/DetailsPart/Margin/Details/Facts"]
+layout_mode = 2
+theme_type_variation = &"SetupText"
+theme_override_colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
+text = "Stored"
+
+[node name="ItemCount" type="Label" parent="Root/Middle/Page/Columns/DetailsPart/Margin/Details/Facts"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SetupText"
+
+[node name="Rule" type="Panel" parent="Root/Middle/Page/Columns/DetailsPart/Margin/Details"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 2)
+mouse_filter = 2
+theme_type_variation = &"PartyRule"
+
+[node name="Acts" type="VBoxContainer" parent="Root/Middle/Page/Columns/DetailsPart/Margin/Details"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Foot" type="HBoxContainer" parent="Root/Middle/Page"]
+layout_mode = 2
+
+[node name="Keys" type="PanelContainer" parent="Root/Middle/Page/Foot"]
+layout_mode = 2
+theme_type_variation = &"PartyHints"
+
+[node name="Hints" type="HBoxContainer" parent="Root/Middle/Page/Foot/Keys"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 28
+script = ExtResource("hints")
+HintScene = ExtResource("key")
+
+[node name="Gap" type="Control" parent="Root/Middle/Page/Foot"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Arrange" type="Button" parent="Root/Middle/Page/Foot"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(190, 0)
+theme_type_variation = &"SetupAct"
+text = "Chest slots"

@@ -38,6 +38,9 @@ public sealed class Buildings
     /// <summary>Beds under a roof.</summary>
     public int Beds => Standing.Select(s => s.Stage.Beds).DefaultIfEmpty().Max();
 
+    /// <summary>Bulk that the buildings add to the storage.</summary>
+    public int Storage => Standing.Sum(s => s.Stage.Storage);
+
     /// <summary>The step that comes next, or null when all that can be had stand.</summary>
     public StageData? Next(ProjectData project) => project.Stages.ElementAtOrDefault(this[project.Id].Stage) is { Held: false } next ? next : null;
 

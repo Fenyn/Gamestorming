@@ -1,0 +1,161 @@
+[gd_scene format=3]
+
+; The large map of the homestead (scripts/homestead/HomesteadMapScreen.cs), laid out as scenes/ui/ward_map.tscn. The ground, the buildings
+; and the marks are drawn from the maps and the save when it opens. HomesteadGuide opens it. Offsets are in tiles.
+
+[ext_resource type="Script" path="res://scripts/homestead/HomesteadMapScreen.cs" id="map"]
+[ext_resource type="Script" path="res://scripts/homestead/HomesteadMapView.cs" id="view"]
+[ext_resource type="Script" path="res://scripts/ui/MapPlace.cs" id="place"]
+[ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+[ext_resource type="Shader" path="res://assets/shaders/party_menu_backdrop.gdshader" id="backdrop"]
+
+[sub_resource type="ShaderMaterial" id="backdrop_mat"]
+shader = ExtResource("backdrop")
+shader_parameter/blur_level = 3.0
+shader_parameter/keep = 0.06
+
+[sub_resource type="Resource" id="f1_farm"]
+script = ExtResource("place")
+Name = "Farm"
+LabelOffset = Vector2(-6, 2)
+LabelStyle = &"PartyTitle"
+Rooms = PackedStringArray("f1_farm")
+
+[sub_resource type="Resource" id="h1_homestead"]
+script = ExtResource("place")
+Name = "Camp"
+LabelOffset = Vector2(12, 12)
+LabelStyle = &"PartyTitle"
+Rooms = PackedStringArray("h1_homestead")
+
+[sub_resource type="Resource" id="r1_riverside"]
+script = ExtResource("place")
+Name = "Riverside Wood"
+LabelOffset = Vector2(-6, 9)
+LabelStyle = &"PartyTitle"
+Rooms = PackedStringArray("r1_riverside")
+
+[sub_resource type="Resource" id="q1_quarry"]
+script = ExtResource("place")
+Name = "Quarry"
+LabelOffset = Vector2(-8, 6)
+LabelStyle = &"PartyTitle"
+Rooms = PackedStringArray("q1_quarry")
+
+[sub_resource type="Resource" id="f2_lake"]
+script = ExtResource("place")
+Name = "Lake"
+LabelOffset = Vector2(3, 3)
+LabelStyle = &"PartyTitle"
+Rooms = PackedStringArray("f2_lake")
+
+[node name="HomesteadMap" type="Node"]
+process_mode = 3
+script = ExtResource("map")
+MarksFile = "res://assets/homestead/map_marks.json"
+
+[node name="Screen" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 24
+visible = false
+
+[node name="Root" type="Control" parent="Screen"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Backdrop" type="ColorRect" parent="Screen/Root"]
+unique_name_in_owner = true
+material = SubResource("backdrop_mat")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Control" parent="Screen/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="View" type="Control" parent="Screen/Root/Panel"]
+unique_name_in_owner = true
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("view")
+Places = Array[ExtResource("place")]([SubResource("f1_farm"), SubResource("h1_homestead"), SubResource("r1_riverside"), SubResource("q1_quarry"), SubResource("f2_lake")])
+MarkStyle = &"PartySmall"
+
+[node name="Picture" type="TextureRect" parent="Screen/Root/Panel/View"]
+unique_name_in_owner = true
+layout_mode = 0
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Names" type="Control" parent="Screen/Root/Panel/View"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Arrow" type="Node2D" parent="Screen/Root/Panel/View"]
+unique_name_in_owner = true
+scale = Vector2(1.5, 1.5)
+
+[node name="Edge" type="Polygon2D" parent="Screen/Root/Panel/View/Arrow"]
+color = Color(0.054902, 0.070588, 0.082353, 1)
+polygon = PackedVector2Array(0, -11, 10, 9, 0, 6, -10, 9)
+
+[node name="Fill" type="Polygon2D" parent="Screen/Root/Panel/View/Arrow"]
+color = Color(0.901961, 0.862745, 0.776471, 1)
+polygon = PackedVector2Array(0, -7, 6, 6, 0, 3, -6, 6)
+
+[node name="Title" type="Label" parent="Screen/Root/Panel" groups=["upper_left_text"]]
+layout_mode = 1
+offset_left = 96.0
+offset_top = 36.0
+offset_right = 420.0
+offset_bottom = 96.0
+theme_override_colors/font_outline_color = Color(0.054902, 0.070588, 0.082353, 1)
+theme_override_constants/outline_size = 12
+theme_type_variation = &"PartyTitle"
+text = "Homestead"
+
+[node name="HintPanel" type="PanelContainer" parent="Screen/Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 96.0
+offset_top = -65.0
+offset_right = 96.0
+offset_bottom = -24.0
+grow_vertical = 0
+theme_type_variation = &"PartyHints"
+
+[node name="Back" parent="Screen/Root/HintPanel" instance=ExtResource("key")]
+unique_name_in_owner = true
+layout_mode = 2
+Action = &"ui_cancel"
+Caption = "Back"

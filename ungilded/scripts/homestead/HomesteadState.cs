@@ -3,21 +3,25 @@ using System.Collections.Generic;
 using System.Linq;
 using Ungilded.Freeplay;
 using Ungilded.Gathering;
+using Ungilded.World;
 
 namespace Ungilded.Homestead;
 
 /// <summary>Everything the homestead keeps: the clock, the fields, the buildings, the items, the gold, the can, the backpack and
 /// the heroes.</summary>
-public sealed partial class HomesteadState
+public sealed partial class HomesteadState : IGearStore
 {
     private readonly Dictionary<string, int> _items = new();
+    private readonly TripRules _trips;
 
     public HomesteadState(FarmData data, TripRules trips, BuildingData buildings)
     {
+        _trips = trips;
         Data = data;
         Buildings = new Buildings(buildings);
         Roster = HomeRoster.NewProgress(trips);
-        Heroes.Buildings = Buildings.States.Keys.ToHashSet();
+        OwnHeroes.Join(Roster);
+        (Heroes.Buildings, Heroes.Store) = (Buildings.States.Keys.ToHashSet(), this);
         Clock = new DayClock(data.Clock);
         Farm = new Farm(data);
         Gold = data.StartGold;
@@ -34,12 +38,20 @@ public sealed partial class HomesteadState
     /// <summary>The spots of the maps that are used up.</summary>
     public GatherLedger Gathered { get; } = new();
     public Farm Farm { get; }
+
+    /// <summary>What the field remembers. The save keeps the explored ground of it.</summary>
+    public WorldState World { get; } = new();
     public int Gold { get; private set; }
 
     /// <summary>The heroes with their builds, what they opened, and the trip under way.</summary>
     public FreeplayProgress Roster { get; private set; }
     public HomeRoster Heroes => Roster.Home!;
     public YardArrival Arrival { get; set; }
+
+    /// <summary>The first talk of a new game still waits. It belongs to day one.</summary>
+    public bool IntroPending { get; private set; } = true;
+
+    public void EndIntro() => IntroPending = false;
 
     /// <summary>Minutes on the clock of the trip under way that have passed here too. Null at home.</summary>
     private int? _tripMinutes;
@@ -86,7 +98,9 @@ public sealed partial class HomesteadState
     {
         Farm.EndDay(Clock.Day);
         FinishBuildings();
+        FinishResearch();
         Clock.StartNextDay();
+        EndIntro();
         Gathered.Sweep(Clock.Day);
         DayEnded?.Invoke();
     }
@@ -101,6 +115,9 @@ public sealed partial class HomesteadState
         if (Data.Tool(Pack.Held) is { } tool) return Farm.ActionOf(tool, x, y) is var action && action == FarmAction.Fill && Water == Data.CanSquares ? FarmAction.None : action;
         return HeldSeed != null && square is { Crop: null } ? FarmAction.Sow : FarmAction.None;
     }
+
+    /// <summary>What is in hand works the ground: a hoe, a can or seeds.</summary>
+    public bool HoldsFarmTool => HeldSeed != null || Data.Tool(Pack.Held) is { Works.Length: > 0 };
 
     private CropData? HeldSeed => Data.Crops.FirstOrDefault(crop => crop.Seed == Pack.Held);
 
@@ -127,7 +144,7 @@ public sealed partial class HomesteadState
                 Water--;
                 Farm.Water(square!);
                 return true;
-            case FarmAction.Harvest when Farm.Harvest(square!) is { } ripe:
+            case FarmAction.Harvest when !StorageIsFull && Farm.Harvest(square!) is { } ripe:
                 Add(ripe.Id, ripe.Harvest);
                 return true;
             default:
@@ -156,11 +173,14 @@ public sealed partial class HomesteadState
         MealDay = MealDay,
         Felled = _felled.ToList(),
         News = _news.ToList(),
+        Research = Research,
         Longest = new(_longest),
+        Explored = World.Explored.ToDictionary(map => map.Key, map => map.Value.Write()),
         Gathered = Gathered.Gone.ToDictionary(map => map.Key, map => new Dictionary<string, int>(map.Value)),
         Roster = Roster,
         TripMinutes = _tripMinutes,
         Arrival = Arrival,
+        IntroPending = IntroPending,
     };
 
     /// <summary>What the player paid for the parts of the first farm that are gone, and what grew on its fields.</summary>
@@ -180,19 +200,32 @@ public sealed partial class HomesteadState
             }
     }
 
-    public void Restore(HomesteadSave save)
+    /// <summary>The save had a trip that could not go on. Its finds are home.</summary>
+    public bool EndedTrip { get; private set; }
+
+    private void LogUnknown(IReadOnlyDictionary<string, int> items, string where, Action<string>? log)
     {
+        var known = Data.PackKinds.Concat(_trips.Stash.SelectMany(group => group.Items).Select(item => item.Id)).Append(_trips.Potion).ToHashSet();
+        foreach (var (item, count) in items.Where(item => GearLoot.Parse(item.Key) is { } gear ? gear.Item == null && PF2e.Import.GameDataLoader.Equipment.Count > 0 : !known.Contains(item.Key))) log?.Invoke($"{where} has {count} of the unknown item '{item}', which stays in the save");
+    }
+
+    /// <param name="log">Takes a line for each small repair and each unknown item.</param>
+    /// <returns>What had to be reset, a line for each.</returns>
+    public IReadOnlyList<string> Restore(HomesteadSave save, Action<string>? log = null)
+    {
+        IReadOnlyList<string> resets = [];
         Clock.Restore(save.Day, save.Minute);
-        Gold = save.Gold;
+        Gold = Math.Max(0, save.Gold);
         Water = Math.Clamp(save.Water, 0, Data.CanSquares);
         _items.Clear();
-        foreach (var (item, count) in save.Items) _items[item] = count;
+        foreach (var (item, count) in save.Items) _items[item] = Math.Max(0, count);
+        LogUnknown(_items, "the homestead", log);
         // A file from before the backpack has no tools.
         if (save.Slots == null)
             foreach (var tool in Data.Tools.Where(tool => !tool.Made)) _items[tool.Id] = 1;
         // The chests come first, because what is in them gets no slot in the pack.
         bool farmed = save.Version >= HomesteadSave.FarmVersion;
-        if (farmed) Farm.Restore(save.Wild, save.Tilled);
+        if (farmed) Farm.Restore(save.Wild, save.Tilled, save.Version >= HomesteadSave.ShadeVersion);
         var homeless = Farm.Layout.Restore(farmed ? save.Placed : []);
         Pack.Restore(save.Slots ?? new(), Data.PackKinds.Except(Farm.Layout.TidyChests(Count)).ToList(), save.PackRow, save.HeldSlot);
         Tidy();
@@ -211,18 +244,50 @@ public sealed partial class HomesteadState
         _felled.UnionWith(save.Felled);
         Gathered.Restore(save.Gathered);
         _longest = new(save.Longest);
+        World.Explored.Clear();
+        foreach (var (map, text) in save.Explored)
+            if (ExploredTiles.Read(text) is { } tiles) World.Explored[map] = tiles;
         if (save.Roster is { } roster)
         {
             roster.Home ??= new();
-            FreeplaySave.Mend(roster);
+            if (roster.Run is { Haul: { } haulNow } trip)
+            {
+                haulNow.Mend((trip.Party ?? new()).Select(build => build.HeroId).ToHashSet(), log);
+                LogUnknown(haulNow.All(_trips.Potion), "the trip", log);
+            }
+            string? dropped = null;
+            try { FreeplaySave.Mend(roster, log); }
+            catch (Exception e) when (roster.Run is { } run)
+            {
+                // Only the trip may be damaged. What it found comes home, and the rest is read again without it.
+                Earn(Math.Max(0, run.Gold));
+                Add(_trips.Potion, Math.Max(0, run.Potions));
+                foreach (var (item, count) in run.Haul?.All(_trips.Potion) ?? new()) Add(item, count);
+                roster.KeepWornGear(run);
+                if (run.Haul is { } haul) roster.KeepFinds(haul, _trips.Join);
+                EndedTrip = true;
+                (roster.Run, save.TripMinutes, save.Arrival) = (null, null, YardArrival.Party);
+                dropped = $"the trip under way is damaged and has ended: {e}";
+                FreeplaySave.Mend(roster, log);
+            }
+            OwnHeroes.Join(roster);
+            var worn = roster.Heroes.ToDictionary(id => id, id => GearOwnership.Worn(roster.PreviewBuild(id)).ToArray());
+            resets = FreeplaySaveRepair.ResetBroken(roster);
+            // What a hero wore who was reset is still theirs.
+            foreach (var (id, gear) in worn)
+                foreach (string piece in gear.Except(GearOwnership.Worn(roster.PreviewBuild(id)))) Add(new GearLoot(piece).Key, 1);
+            if (dropped != null) resets = [dropped, .. resets];
             Roster = roster;
-            Heroes.Buildings = Buildings.States.Keys.ToHashSet();
+            (Heroes.Buildings, Heroes.Store) = (Buildings.States.Keys.ToHashSet(), this);
+            if (save.Version < HomesteadSave.GearVersion) roster.StoreSpareRunes();
         }
         if (Roster.Stories.Contains(Buildings.Data.Hardwoods.Story)) _felled.UnionWith(Buildings.Data.Hardwoods.Trees);
         _news.Clear();
         _news.AddRange(save.News);
-        (_tripMinutes, Arrival) = (save.TripMinutes, save.Arrival);
+        RestoreResearch(save.Research, log);
+        (_tripMinutes, Arrival, IntroPending) = (save.TripMinutes, save.Arrival, save.IntroPending);
         // The game closed while the day was ending.
         if (Clock.DayOver) EndDay();
+        return resets;
     }
 }

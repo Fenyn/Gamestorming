@@ -33,6 +33,12 @@ public partial class FreeplayDirector
     /// <summary>The secret doors the party has looked for since it came into the room, by link.</summary>
     private readonly HashSet<int> _searched = new();
 
+    /// <summary>Let the party look for the room's secret doors again.</summary>
+    public void ForgetSearches() => _searched.Clear();
+
+    /// <summary>Whether the party knows of a secret door on this floor.</summary>
+    public bool Noticed(int link) => Session.Run.Dungeon is { } dungeon && (!dungeon.IsHidden(dungeon.Floor, link) || dungeon.IsNoticed(dungeon.Floor, link));
+
     private bool FieldIsFree => Field is { Blocked: false, Suspended: false, PendingFight: null } && !_ui.Visible && LoadingScreen.Current == null;
 
     /// <summary>The living heroes who walk, the leader first.</summary>
@@ -58,6 +64,7 @@ public partial class FreeplayDirector
         // The screen can be asked for again while the field still opens.
         if (_opening) return;
         _opening = true;
+        bool opens = Field == null;
         try
         {
             if (Field != null && _fieldParty != string.Join(",", Walkers())) CloseField();
@@ -74,7 +81,12 @@ public partial class FreeplayDirector
             ShowFieldHealth();
             field.Held = false;
         }
-        catch (Exception e) { ShowFault(e); }
+        catch (Exception e)
+        {
+            // A dungeon that does not open now would not open the next time either.
+            if (opens) Guard(() => GiveUpTrip(e));
+            else ShowFault(e);
+        }
         finally { _opening = false; }
     }
 
@@ -146,8 +158,8 @@ public partial class FreeplayDirector
         if (Session.Run.Defeated) ShowRun();
     }
 
-    private void ShowFieldHealth() => Field?.PartyHp?.SetHeroes(Session.Heroes.Where(hero => !hero.Health.IsDead)
-        .Select(hero => new HeroHealth(hero.Name, hero.Health.CurrentHP, hero.Health.MaxHP)).ToList());
+    private void ShowFieldHealth() => Field?.PartyHp?.SetHeroes(Session.Heroes
+        .Select(hero => new HeroHealth(hero.Name, hero.Health.CurrentHP, hero.Health.MaxHP, hero.Health.IsDead)).ToList());
 
     private void UseThing(string spot)
     {
@@ -160,6 +172,11 @@ public partial class FreeplayDirector
         if (rooms.HazardHere(field.ActiveScreen, spot) is { } hazard)
         {
             OfferHazard(hazard);
+            return;
+        }
+        if (DungeonRooms.SecretLink(spot) is { } secret)
+        {
+            _ = OpenSecret(field, secret);
             return;
         }
         var dungeon = Session.Run.Dungeon!;
@@ -317,6 +334,12 @@ public partial class FreeplayDirector
 
     public override void _UnhandledInput(InputEvent e)
     {
+        if (e.IsActionPressed(InputNames.Map) && CanOpenFloorMap)
+        {
+            GetViewport().SetInputAsHandled();
+            OpenFloorMap();
+            return;
+        }
         bool menu = e.IsActionPressed(InputNames.PartyMenu);
         if (!menu && !e.IsActionPressed(InputNames.UiCancel)) return;
         if (FieldIsFree && menu) Guard(OpenFieldMenu);
@@ -327,6 +350,9 @@ public partial class FreeplayDirector
 
     public override void _Process(double delta)
     {
+        TrackFloorMap(delta);
+        ShowSaveNotice();
+        OfferFinds();
         if (!FieldIsFree || Field is not { Walker: { } walker } field || Session.Progress.Run?.Dungeon is not { } dungeon) return;
         var at = GridSpace.WorldToGrid(walker.GlobalPosition);
         TendGathering(field);
@@ -336,14 +362,43 @@ public partial class FreeplayDirector
         var room = dungeon.CurrentRoom;
         foreach (var door in room.Doors)
         {
-            if (door.Link < 0 || !dungeon.IsHidden(dungeon.Floor, door.Link) || _searched.Contains(door.Link)
+            if (door.Link < 0 || !dungeon.IsHidden(dungeon.Floor, door.Link) || dungeon.IsNoticed(dungeon.Floor, door.Link) || _searched.Contains(door.Link)
                 || !RoomWalk.Squares(door.Exit, room.Width, room.Height).Any(square => DungeonPlaces.Far(square, at) <= Dungeon!.SecretReach)) continue;
             _searched.Add(door.Link);
             if (!Session.Search(door.Link, Dungeon!.SecretDc + Session.Run.Threat)) continue;
             Save();
-            field.Refresh();
-            field.Say("Secret door");
+            MarkSecrets(field);
+            Ungilded.Audio.SoundBoard.Instance?.Play("ui_focus");
+            field.Say("Hidden door");
             return;
+        }
+    }
+
+    /// <summary>Mark the secret doors of the room that the party has noticed.</summary>
+    private void MarkSecrets(FieldSegment field)
+    {
+        var dungeon = Session.Run.Dungeon!;
+        foreach (var spot in field.ScreenNodes[field.ActiveScreen].Spots.GetChildren().OfType<DungeonSpot>())
+            if (DungeonRooms.SecretLink(spot.Id) is { } link) spot.LookOnly = !dungeon.IsNoticed(dungeon.Floor, link);
+    }
+
+    private async Task OpenSecret(FieldSegment field, int link)
+    {
+        try
+        {
+            var dungeon = Session.Run.Dungeon!;
+            string exit = DungeonRun.DoorId(Array.FindIndex(dungeon.CurrentRoom.Doors, door => door.Link == link));
+            field.Held = true;
+            await field.OpenSecret(exit, () => Session.OpenSecret(link));
+            if (Field != field) return;
+            field.Held = false;
+            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+            Save();
+        }
+        catch (Exception e)
+        {
+            if (IsInstanceValid(field)) field.Held = false;
+            ShowFault(e);
         }
     }
 }

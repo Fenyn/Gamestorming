@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b4esnm4cobtb0"
+path="res://.godot/imported/hold_drive_lance.png-1a17a7fc5bf193ed93b20005394e2394.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_drive_lance.png"
+dest_files=["res://.godot/imported/hold_drive_lance.png-1a17a7fc5bf193ed93b20005394e2394.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://qbrtnnb8m3wa"
+path="res://.godot/imported/hold_aim_crossbow-empty.png-03b5feb1fcc3d9c9884b7e9d5858b011.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_aim_crossbow-empty.png"
+dest_files=["res://.godot/imported/hold_aim_crossbow-empty.png-03b5feb1fcc3d9c9884b7e9d5858b011.image"]
+
+[params]
+

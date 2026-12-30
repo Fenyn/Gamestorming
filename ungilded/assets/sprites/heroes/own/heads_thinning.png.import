@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b23k8i6beptom"
+path="res://.godot/imported/heads_thinning.png-17896ce061e50067ac293e0b04ef76c0.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/heads_thinning.png"
+dest_files=["res://.godot/imported/heads_thinning.png-17896ce061e50067ac293e0b04ef76c0.image"]
+
+[params]
+

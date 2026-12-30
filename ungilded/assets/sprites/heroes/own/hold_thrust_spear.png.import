@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://btqs12vqrrp2t"
+path="res://.godot/imported/hold_thrust_spear.png-257473e67662f383acba6b2dc5cbb571.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_thrust_spear.png"
+dest_files=["res://.godot/imported/hold_thrust_spear.png-257473e67662f383acba6b2dc5cbb571.image"]
+
+[params]
+

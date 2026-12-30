@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://tpgtdli50kvb"
+path="res://.godot/imported/off_swing_dagger.png-a3c60d49b70d00645163cfa1e1088abe.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/off_swing_dagger.png"
+dest_files=["res://.godot/imported/off_swing_dagger.png-a3c60d49b70d00645163cfa1e1088abe.image"]
+
+[params]
+

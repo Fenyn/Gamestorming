@@ -52,7 +52,45 @@ public partial class PartySetup
     {
         if (e is InputEventMouseButton) _middle.InputIsMouse = true;
         else if (e is InputEventKey or InputEventJoypadButton or InputEventAction) _middle.InputIsMouse = false;
+        if ((e is InputEventKey { Pressed: true } key ? TypeName(key) : KeepTyping(e)) || TurnLook(e)) GetViewport().SetInputAsHandled();
     }
+
+    /// <summary>Left and right on a look row change it, where on other rows they move the focus.</summary>
+    private bool TurnLook(InputEvent e)
+    {
+        if (!IsVisibleInTree() || _aside || _prompt.Visible || LitLook == null || _list.Row(_slotKey)?.HasFocus() != true) return false;
+        return e.IsActionPressed(InputNames.UiLeft, allowEcho: true) ? StepLook(-1) : e.IsActionPressed(InputNames.UiRight, allowEcho: true) && StepLook(1);
+    }
+
+    /// <summary>The last key wrote a letter of the name, so Enter takes the name and not the lit letter.</summary>
+    private bool _typing;
+
+    private bool KeepTyping(InputEvent e)
+    {
+        if (e is InputEventJoypadButton or InputEventMouseButton) _typing = false;
+        return false;
+    }
+
+    /// <summary>Write the hero's name with the keyboard while its letters have the focus. The keys of the pages wait.</summary>
+    private bool TypeName(InputEventKey key)
+    {
+        if (!IsVisibleInTree() || _aside || _prompt.Visible || _tab != SetupTab.Character || _slotKey != NameSlot.SlotKey || !_middle.HoldsFocus
+            || key.CtrlPressed || key.AltPressed) return false;
+        if (key.Keycode is Key.Enter or Key.KpEnter)
+        {
+            if (!_typing || key.Echo) return false;
+            _typing = false;
+            _middle.Act();
+            return true;
+        }
+        if (key.Keycode == Key.Backspace) _middle.Press(NameSlot.Delete);
+        else if ((char)key.Unicode is var c && (c < LastLetter && char.IsLetter(c) || c is ' ' or '-' or '\'')) _middle.Press($"{char.ToLowerInvariant(c)}");
+        else { _typing = false; return false; }
+        return _typing = true;
+    }
+
+    /// <summary>The letters of the names end here: Latin with its accents.</summary>
+    private const char LastLetter = '\u0180';
 
     public override void _UnhandledInput(InputEvent e)
     {
@@ -77,7 +115,7 @@ public partial class PartySetup
         => action == InputNames.SetupSuggest || action == InputNames.SetupConfirm ? _tab != SetupTab.Roster
             : action != InputNames.SetupBlueprints && action != InputNames.SetupBestiary && action != InputNames.SetupAchievements || _tab == SetupTab.Roster;
 
-    /// <summary>Back out of the prompt, the details, the options, then the page. False on the roster, where Esc opens the pause menu.</summary>
+    /// <summary>Back out of the prompt, the details, the options, then the page. False where Esc opens the pause menu: on the roster, and while the player makes their hero.</summary>
     private bool StepBack()
     {
         if (_prompt.Visible) { _prompt.Close(); return true; }
@@ -89,7 +127,7 @@ public partial class PartySetup
             return true;
         }
         if (_middle.StepBack()) return true;
-        if (_middle.HoldsFocus) FocusLeft(); else ShowTab(SetupTab.Roster);
+        if (_middle.HoldsFocus) FocusLeft(); else if (Creating) return false; else ShowTab(SetupTab.Roster);
         return true;
     }
 
@@ -104,6 +142,8 @@ public partial class PartySetup
         else if (action == InputNames.MenuTab4) ShowPlace(3);
         else if (action == InputNames.HeroPrev) StepPlace(-1);
         else if (action == InputNames.HeroNext) StepPlace(1);
+        else if (action == InputNames.UiLeft) StepLook(-1);
+        else if (action == InputNames.UiRight) StepLook(1);
         else if (action == InputNames.SetupSuggest) Suggest();
         else if (action == InputNames.SetupConfirm) AskConfirm();
         else if (action == InputNames.SetupDepart) AskDepart();
@@ -127,9 +167,10 @@ public partial class PartySetup
         ShowTab((SetupTab)next);
     }
 
-    /// <summary>Choices of a hero that a confirmation up to <paramref name="level"/> would make permanent.</summary>
+    /// <summary>Choices of a hero that a confirmation up to <paramref name="level"/> would make permanent. The player's own hero has none.</summary>
     private static List<SetupItem> Pending(SetupState hero, int level)
     {
+        if (hero.HeroId == OwnHero.Id) return [];
         var items = Enumerable.Range(1, level).SelectMany(n => BuildPage.Slots(hero, n)).Where(slot => slot.Filled && !slot.Locked)
             .Select(slot => slot.Row with { Idle = true, Tone = SetupTone.Plain, Cost = null, Key = $"{hero.HeroId}:{slot.Key}" }).ToList();
         if (FreeplayLock.KnowsSpells(hero.Hero))
@@ -155,6 +196,13 @@ public partial class PartySetup
     private void AskDepart()
     {
         if (_state is not { } state || _depart.Disabled) return;
+        if (Creating)
+        {
+            state.Progress.Own!.Created = true;
+            Changed?.Invoke();
+            TitleRequested?.Invoke();
+            return;
+        }
         var lines = new List<SetupSection>();
         foreach (string id in state.Progress.Party)
         {
@@ -164,6 +212,6 @@ public partial class PartySetup
             if (pending.Count + open > 0) lines.Add(new(hero.Roster.Name, pending) { Note = open > 0 ? SetupText.Left(open) : "" });
         }
         if (lines.Count == 0) DepartRequested?.Invoke();
-        else _prompt.Ask("Depart? These choices become permanent.", lines, "Depart", () => DepartRequested?.Invoke());
+        else _prompt.Ask(lines.Any(line => line.Items.Count > 0) ? "Depart? These choices become permanent." : "Depart?", lines, "Depart", () => DepartRequested?.Invoke());
     }
 }

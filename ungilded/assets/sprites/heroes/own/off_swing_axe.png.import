@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dc1oyobuleh08"
+path="res://.godot/imported/off_swing_axe.png-256011613664e43015b89267c608ce41.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/off_swing_axe.png"
+dest_files=["res://.godot/imported/off_swing_axe.png-256011613664e43015b89267c608ce41.image"]
+
+[params]
+

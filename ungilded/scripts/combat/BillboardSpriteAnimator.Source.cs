@@ -11,14 +11,15 @@ public partial class BillboardSpriteAnimator
 
     /// <summary>World point of the mouth, or of the casting hand, in the frame on screen. An ability's own clip names its own
     /// point. Null when the art marks none.</summary>
-    public Vector3? SourcePoint(bool mouth)
+    /// <param name="gathering">The place where the light gathers before the spell leaves.</param>
+    public Vector3? SourcePoint(bool mouth, bool gathering = false)
     {
         if (_isHero || Lying != LyingPose.None || _enemyDefinition is not { } art || ResolveCamera() is not { } camera) return null;
         // A body told to turn in this same frame is drawn turned, so its mouth is already on the new side.
         if (!TurnHeld) ApplyFacing();
         StringName shown = _enemyAnimation.Animation;
         Vector2I pixel;
-        if (_enemyActing && _actionClip is { } clip && clip.ReleasePixel != Vector2I.Zero && clip.Animation == shown) pixel = clip.ReleasePixel;
+        if (_enemyActing && _actionClip is { } clip && clip.ReleasePixel != Vector2I.Zero && clip.Animation == shown) pixel = gathering && clip.GatherPixel != Vector2I.Zero ? clip.GatherPixel : clip.ReleasePixel;
         else
         {
             pixel = mouth ? art.MouthPixel : shown == art.IdleAnimation && art.CastPixel != Vector2I.Zero ? art.CastPixel : HandPixel ?? art.CastPixel;

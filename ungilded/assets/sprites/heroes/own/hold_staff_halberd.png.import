@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bu1ty8u5758pe"
+path="res://.godot/imported/hold_staff_halberd.png-51d986f3049898e1eca0b3ebbb7aa94e.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_staff_halberd.png"
+dest_files=["res://.godot/imported/hold_staff_halberd.png-51d986f3049898e1eca0b3ebbb7aa94e.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cqwmjv7keanqj"
+path="res://.godot/imported/body_coat.png-099a5ed581e17e09a444420814130a14.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/body_coat.png"
+dest_files=["res://.godot/imported/body_coat.png-099a5ed581e17e09a444420814130a14.image"]
+
+[params]
+

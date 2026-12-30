@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b15qloowr2nug"
+path="res://.godot/imported/off_snap_shield.png-6bb1d2e432e66420c0f43153a3f03a00.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/off_snap_shield.png"
+dest_files=["res://.godot/imported/off_snap_shield.png-6bb1d2e432e66420c0f43153a3f03a00.image"]
+
+[params]
+

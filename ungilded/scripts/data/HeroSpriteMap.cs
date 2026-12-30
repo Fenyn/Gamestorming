@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 using Ungilded.Content;
+using Ungilded.Freeplay;
 using Ungilded.Presets;
 
 namespace Ungilded.Data;
@@ -26,6 +27,8 @@ public static class HeroSpriteMap
         // in the enemies' style: the field clips from design/hero-directions, the combat clips from
         // design/hero-sprites-v2. The earlier versions stay in player, friend, player_v2 and friend_v2.
         [PresetCharacters.PlayerId] = Root + "player_v3",
+        [OwnHero.Id] = OwnHeroArt.Folder,
+        [OwnHero.Id + "-eidolon"] = Root + "slate_eidolon",
         [PrologueCast.FriendId] = Root + "friend_v3",
         [PresetCharacters.RecruitId] = Root + "recruit",
         [PresetCharacters.TharrId] = Root + "tharr",
@@ -46,16 +49,17 @@ public static class HeroSpriteMap
     /// <summary>No shield and no sword, for the work on the homestead (design/farm-actions).</summary>
     private const string FarmOutfit = Root + "player_farm";
 
-    private static (object Owner, string Folder)? _outfit;
+    private static (object Owner, string Folder, string Wearer)? _outfit;
 
     /// <summary>Dress the Player for the Prologue until <paramref name="owner"/> calls <see cref="EndPrologueOutfit"/>.</summary>
-    public static void BeginPrologueOutfit(object owner) => _outfit = (owner, PrologueOutfit);
+    public static void BeginPrologueOutfit(object owner) => _outfit = (owner, PrologueOutfit, PrologueCast.PlayerId);
 
     /// <summary>Give the Player his later look back. Does nothing once another outfit has begun.</summary>
     public static void EndPrologueOutfit(object owner) => EndOutfit(owner);
 
     /// <summary>Dress the Player for the homestead until <paramref name="owner"/> calls <see cref="EndOutfit"/>.</summary>
-    public static void BeginFarmOutfit(object owner) => _outfit = (owner, FarmOutfit);
+    public static void BeginFarmOutfit(object owner, string wearer) => 
+        _outfit = (owner, wearer == OwnHero.Id ? OwnHeroArt.FarmFolder : FarmOutfit, wearer);
 
     public static void EndOutfit(object owner)
     {
@@ -63,11 +67,11 @@ public static class HeroSpriteMap
     }
 
     /// <summary>True when the folder holds a <c>sprite.tres</c> instead of a Mana Seed sheet.</summary>
-    public static bool IsAuthored(string folder) => ResourceLoader.Exists(EnemySpriteMap.DefinitionPath(folder));
+    public static bool IsAuthored(string folder) => OwnHeroArt.Owns(folder) || ResourceLoader.Exists(EnemySpriteMap.DefinitionPath(folder));
 
     /// <summary>Resolve the sprite folder for a hero id, falling back to the default.</summary>
     public static string FolderFor(string characterId) =>
-        _outfit is { } outfit && characterId == PrologueCast.PlayerId ? outfit.Folder
+        _outfit is { } outfit && characterId == outfit.Wearer ? outfit.Folder
             : ByCharacterId.TryGetValue(characterId, out var folder) ? folder
             : BulwarkWayfarers.Find(characterId) is { } spec ? Root + spec.Sprite : DefaultFolder;
 }

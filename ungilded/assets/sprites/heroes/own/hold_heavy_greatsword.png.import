@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bb3pkrt8img0v"
+path="res://.godot/imported/hold_heavy_greatsword.png-c0e6d50821340394568e08b3f1d1633e.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_heavy_greatsword.png"
+dest_files=["res://.godot/imported/hold_heavy_greatsword.png-c0e6d50821340394568e08b3f1d1633e.image"]
+
+[params]
+

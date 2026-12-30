@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://budf7aj4rpk41"
+path="res://.godot/imported/hold_heavy_longspear.png-a505606adafebbdf85dfe99c3583ceb2.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_heavy_longspear.png"
+dest_files=["res://.godot/imported/hold_heavy_longspear.png-a505606adafebbdf85dfe99c3583ceb2.image"]
+
+[params]
+

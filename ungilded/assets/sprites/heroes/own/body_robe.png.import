@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dqxbu0pkbiejt"
+path="res://.godot/imported/body_robe.png-b0091f3ca0bc1886f2e65fdaba3ccfee.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/body_robe.png"
+dest_files=["res://.godot/imported/body_robe.png-b0091f3ca0bc1886f2e65fdaba3ccfee.image"]
+
+[params]
+

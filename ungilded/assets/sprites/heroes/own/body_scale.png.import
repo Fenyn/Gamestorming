@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c141a0y6h7qni"
+path="res://.godot/imported/body_scale.png-48d30fc6ef51dc4dfae495a7d54f6f9e.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/body_scale.png"
+dest_files=["res://.godot/imported/body_scale.png-48d30fc6ef51dc4dfae495a7d54f6f9e.image"]
+
+[params]
+

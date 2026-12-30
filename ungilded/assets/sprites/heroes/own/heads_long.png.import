@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dtr07rhiiwlic"
+path="res://.godot/imported/heads_long.png-129ae33a20efbfd2c3850ae5f6894ead.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/heads_long.png"
+dest_files=["res://.godot/imported/heads_long.png-129ae33a20efbfd2c3850ae5f6894ead.image"]
+
+[params]
+

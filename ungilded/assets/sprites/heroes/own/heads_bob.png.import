@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c8go1fi1u7206"
+path="res://.godot/imported/heads_bob.png-ec971af00db4248d8e3a6db4bb807442.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/heads_bob.png"
+dest_files=["res://.godot/imported/heads_bob.png-ec971af00db4248d8e3a6db4bb807442.image"]
+
+[params]
+

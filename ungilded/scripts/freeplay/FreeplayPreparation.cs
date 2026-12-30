@@ -26,7 +26,7 @@ public static class FreeplayPreparation
     /// <summary>Whether this hero prepares from a wizard spellbook.</summary>
     public static bool Applies(ICharacter? hero)
         => hero?.Spellcasting is { IsPreparedCaster: true, KnowledgeType: SpellKnowledgeType.Spellbook }
-           && FreeplayRoster.All.Any(h => h.Id == hero.Id && h.Class == "Wizard");
+           && FreeplayRoster.Has(hero.Id) && FreeplayRoster.Find(hero.Id).Class == "Wizard";
 
     public static FreeplayWizardBook Book(FreeplayBuild build, PF2eCharacter hero) => build.WizardBook ?? Default(hero);
 

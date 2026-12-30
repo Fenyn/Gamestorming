@@ -23,7 +23,7 @@ internal static class FeatCantrips
             if (spell!=null) yield return spell;
         }
     }
-    private static string[] ExtraIds(ICharacter c) => c.Id switch
+    private static string[] ExtraIds(ICharacter c) => Ungilded.Freeplay.FreeplayRoster.ClassId(c.Id) switch
         {
             "fenwick"=>[PresetSpells.DazeId,"feat-caustic-blast"],
             "oskar"=>["feat-void-warp","feat-haunting-hymn"],

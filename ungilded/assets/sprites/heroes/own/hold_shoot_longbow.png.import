@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://crdmlr5ori813"
+path="res://.godot/imported/hold_shoot_longbow.png-edae4e52746336142bb23f5f26014cf3.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_shoot_longbow.png"
+dest_files=["res://.godot/imported/hold_shoot_longbow.png-edae4e52746336142bb23f5f26014cf3.image"]
+
+[params]
+

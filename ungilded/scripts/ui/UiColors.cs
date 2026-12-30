@@ -45,7 +45,7 @@ public static class UiColors
     /// </summary>
     public static Color CharacterAccent(string id) => id switch
     {
-        "player" => Get("char_player"),
+        "player" or Ungilded.Freeplay.OwnHero.Id => Get("char_player"),
         "elara" => Get("char_elara"),
         "tharr" => Get("char_tharr"),
         "fenwick" => Get("char_fenwick"),
@@ -211,9 +211,6 @@ public static class UiColors
 
     /// <summary>Path-preview dots.</summary>
     public static Color BoardPath => Get("board_path");
-
-    /// <summary>The crystal that hovers over the unit whose turn it is.</summary>
-    public static Color BoardCrystal => Get("board_crystal");
 
     /// <summary>Sprite flash on a landed hit, and on a shield taking one. Above 1, so they overbright.</summary>
     public static Color BoardFlashHit => Get("board_flash_hit");

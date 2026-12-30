@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cv252xdwi11kh"
+path="res://.godot/imported/hold_shoot_blowgun.png-e0c43af776e907a2e2aa268c6eb3d8e3.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_shoot_blowgun.png"
+dest_files=["res://.godot/imported/hold_shoot_blowgun.png-e0c43af776e907a2e2aa268c6eb3d8e3.image"]
+
+[params]
+

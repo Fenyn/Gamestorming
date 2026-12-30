@@ -48,9 +48,10 @@ public static class BuildPage
         };
     }
 
-    /// <summary>The lowest finished level the hero has not confirmed, when no earlier one waits. A confirmed level returns when a slot in it is filled later.</summary>
+    /// <summary>The lowest finished level the hero has not confirmed, when no earlier one waits. The player's own hero has none. A confirmed level returns when a slot in it is filled later.</summary>
     public static int? Confirmable(SetupState state)
     {
+        if (state.HeroId == OwnHero.Id) return null;
         for (int level = 1; level <= state.Level; level++)
         {
             var slots = Slots(state, level);

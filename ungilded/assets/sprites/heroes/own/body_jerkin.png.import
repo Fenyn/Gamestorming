@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://f0s1lrvpxlnu"
+path="res://.godot/imported/body_jerkin.png-bdeb077e76c531c1841c508dd7a82432.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/body_jerkin.png"
+dest_files=["res://.godot/imported/body_jerkin.png-bdeb077e76c531c1841c508dd7a82432.image"]
+
+[params]
+

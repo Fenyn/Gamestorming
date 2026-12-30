@@ -1,6 +1,7 @@
 using System.Linq;
 using PF2e.Core;
 using Ungilded.Content;
+using Ungilded.Freeplay;
 
 namespace Ungilded.UI;
 
@@ -39,6 +40,7 @@ public partial class PartyMenu
     {
         if (Equipment.LitChoice is not { } choice) return;
         FieldGear.Equip(Stage.Pointed, Equipment.LitSlot, choice);
+        OwnHeroHands.Show(Stage.Pointed);
         PartyChanged?.Invoke();
         EndEquip();
         Stage.Figures[Stage.Index].React();

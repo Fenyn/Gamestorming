@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://8ph8mhnub5qg"
+path="res://.godot/imported/heads_braid.png-052490c2a7b567072d2bbe30b04e1795.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/heads_braid.png"
+dest_files=["res://.godot/imported/heads_braid.png-052490c2a7b567072d2bbe30b04e1795.image"]
+
+[params]
+

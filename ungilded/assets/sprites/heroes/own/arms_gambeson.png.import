@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bi6kbi5dxw1cs"
+path="res://.godot/imported/arms_gambeson.png-17fca63a857c2110fdd6d1fd335ff7ea.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/arms_gambeson.png"
+dest_files=["res://.godot/imported/arms_gambeson.png-17fca63a857c2110fdd6d1fd335ff7ea.image"]
+
+[params]
+

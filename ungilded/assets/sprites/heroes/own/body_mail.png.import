@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dtip8njiomjg6"
+path="res://.godot/imported/body_mail.png-4a30ffbb9291cd476b7e5bdb104c1697.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/body_mail.png"
+dest_files=["res://.godot/imported/body_mail.png-4a30ffbb9291cd476b7e5bdb104c1697.image"]
+
+[params]
+

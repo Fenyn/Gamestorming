@@ -14,7 +14,8 @@ public partial class PartySetup
     {
         var state = _state!;
         foreach (var child in Grid.GetChildren()) { Grid.RemoveChild(child); child.QueueFree(); }
-        foreach (var hero in FreeplayRoster.All.OrderByDescending(hero => state.Progress.Heroes.Contains(hero.Id)))
+        var own = FreeplayRoster.Has(OwnHero.Id) ? new[] { FreeplayRoster.Find(OwnHero.Id) } : [];
+        foreach (var hero in own.Concat(FreeplayRoster.All.OrderByDescending(hero => state.Progress.Heroes.Contains(hero.Id))))
         {
             bool joined = state.Progress.Heroes.Contains(hero.Id);
             int place = state.Progress.Party.IndexOf(hero.Id);
@@ -65,6 +66,7 @@ public partial class PartySetup
             var banner = wide ? _banners[n] : _strips[n];
             banner.Position = new Vector2(x, banner.Position.Y);
             x += banner.Size.X + BannerGap;
+            (banner.ShowsArms, banner.ShowsOutfit) = (_tab == SetupTab.Gear, _tab == SetupTab.Character);
             banner.Present(state, n + 1, n == _place && roster && _preview != null ? _preview : party[n], party[n]);
             banner.Chosen = wide && n == _place;
             if (banner.BuildButton is { } build) build.Visible = roster && n == _place;

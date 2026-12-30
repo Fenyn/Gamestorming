@@ -31,6 +31,6 @@ public static class FreeplayDefaults
 
     /// <summary>The first eligible option on the hero's path, then on any default path, then the first eligible one.</summary>
     public static FreeplayOption? Suggest(string heroId, IReadOnlyList<FreeplayOption> eligible)
-        => Path.GetValueOrDefault(heroId, []).Concat(Path[""]).Select(id => eligible.FirstOrDefault(o => o.Id == id))
+        => Path.GetValueOrDefault(FreeplayRoster.ClassId(heroId), []).Concat(Path[""]).Select(id => eligible.FirstOrDefault(o => o.Id == id))
             .FirstOrDefault(option => option != null) ?? eligible.FirstOrDefault(o => FreeplayUnlocks.Starters.Contains(o.Id)) ?? eligible.FirstOrDefault();
 }

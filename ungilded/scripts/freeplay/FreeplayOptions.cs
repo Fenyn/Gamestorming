@@ -246,8 +246,8 @@ public static partial class FreeplayOptions
     private static IEnumerable<FreeplayOption> Candidates(FreeplayBuild build, FreeplaySlot slot,
         IReadOnlySet<string>? unlocked, HashSet<string> chosen)
         => All.Where(option => MatchesSlot(option, slot)
-            && (option.Heroes.Length == 0 || option.Heroes.Contains(build.HeroId))
-            && (slot.Kind != Class || ReachesLevel(option, build.HeroId, slot.Level))
+            && (option.Heroes.Length == 0 || option.Heroes.Contains(FreeplayRoster.ClassId(build.HeroId)))
+            && (slot.Kind != Class || ReachesLevel(option, FreeplayRoster.ClassId(build.HeroId), slot.Level))
             && (unlocked == null || unlocked.Contains(option.Id))
             && !chosen.Contains(option.Id)
             && !(ClassChoices.Lessons.Contains(option.Id) && chosen.Overlaps(ClassChoices.Lessons))

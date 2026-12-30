@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dikix13s7wurm"
+path="res://.godot/imported/arms_coat.png-1ecaccdc4cd3a487e5d638ac49ecbf2b.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/arms_coat.png"
+dest_files=["res://.godot/imported/arms_coat.png-1ecaccdc4cd3a487e5d638ac49ecbf2b.image"]
+
+[params]
+

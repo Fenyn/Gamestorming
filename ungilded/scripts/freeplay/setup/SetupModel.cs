@@ -106,6 +106,8 @@ public abstract class SetupSlot(SetupState state, string key)
     public virtual bool Permanent => false;
     /// <summary>The options are ticked, not chosen one at a time.</summary>
     public virtual bool Ticks => false;
+    /// <summary>A press on an option takes it, with the mouse too.</summary>
+    public virtual bool AtOnce => false;
     public abstract IReadOnlyList<SetupSection> Choices(SetupDraft draft);
     /// <summary>The option to light first.</summary>
     public abstract string? Current { get; }

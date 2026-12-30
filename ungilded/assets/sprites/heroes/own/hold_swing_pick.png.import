@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b237xwermqahu"
+path="res://.godot/imported/hold_swing_pick.png-1d6e2424293fcd627bcb2a2535eef5dd.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_swing_pick.png"
+dest_files=["res://.godot/imported/hold_swing_pick.png-1d6e2424293fcd627bcb2a2535eef5dd.image"]
+
+[params]
+

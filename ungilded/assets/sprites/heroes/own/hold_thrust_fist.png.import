@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://nscjvga7d865"
+path="res://.godot/imported/hold_thrust_fist.png-4f7b1df675a872f5fc49d61cfac6a1d7.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_thrust_fist.png"
+dest_files=["res://.godot/imported/hold_thrust_fist.png-4f7b1df675a872f5fc49d61cfac6a1d7.image"]
+
+[params]
+

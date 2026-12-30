@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://davlv6ypr3fbs"
+path="res://.godot/imported/body_full_plate.png-533ccabb736c3656d7b82adc18bfc370.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/body_full_plate.png"
+dest_files=["res://.godot/imported/body_full_plate.png-533ccabb736c3656d7b82adc18bfc370.image"]
+
+[params]
+

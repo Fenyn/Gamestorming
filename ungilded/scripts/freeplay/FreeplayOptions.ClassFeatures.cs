@@ -38,5 +38,5 @@ public static partial class FreeplayOptions
     /// <summary>The option a hero has while its class feature choice of <paramref name="level"/> is open, or null.</summary>
     internal static CharacterFeature? DefaultFeature(string heroId, int level)
         => HasFeatureChoice(FreeplayRoster.Find(heroId).Class, level)
-            ? All.First(option => option.Slot == Feature && option.Level == level && option.Heroes.Contains(heroId)).Factory() : null;
+            ? All.First(option => option.Slot == Feature && option.Level == level && option.Heroes.Contains(FreeplayRoster.ClassId(heroId))).Factory() : null;
 }

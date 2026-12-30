@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dh2ea2jibtrk6"
+path="res://.godot/imported/hold_swing_scimitar.png-1d74c9491d630b50ad4a3780d1a6a9ec.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_swing_scimitar.png"
+dest_files=["res://.godot/imported/hold_swing_scimitar.png-1d74c9491d630b50ad4a3780d1a6a9ec.image"]
+
+[params]
+

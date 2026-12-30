@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bj217utqa5ugg"
+path="res://.godot/imported/hold_shoot_shortbow.png-76eeee1c7a128f8040c14ca461d8f51b.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_shoot_shortbow.png"
+dest_files=["res://.godot/imported/hold_shoot_shortbow.png-76eeee1c7a128f8040c14ca461d8f51b.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c2mwjojyrym2a"
+path="res://.godot/imported/hold_heavy_staff.png-a51e5380de67e2338e3f9e8d15788237.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_heavy_staff.png"
+dest_files=["res://.godot/imported/hold_heavy_staff.png-a51e5380de67e2338e3f9e8d15788237.image"]
+
+[params]
+

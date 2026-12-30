@@ -61,8 +61,8 @@ public partial class UnitVisual3D : Node3D
     private string _letter = "";
 
     public NamePlate3D Plate => _plate;
-    public DyingBadge Dying => _dying;
-    private DyingBadge _dying = null!;
+    public ConditionBadges Badges => _badges;
+    private ConditionBadges _badges = null!;
 
     private bool _dead;
     private float _hpBarY;
@@ -139,7 +139,6 @@ public partial class UnitVisual3D : Node3D
     {
         _active = active;
         _ring.SetActive(ShownActive);
-        ShowCrystal(active);
         RefreshSelection();
     }
     public void SetFocused(bool focused) { _focused = focused; RefreshSelection(); }
@@ -205,7 +204,7 @@ public partial class UnitVisual3D : Node3D
     /// <summary>See <see cref="BillboardSpriteAnimator.ThrowReleasePoint"/>.</summary>
     public Vector3? ThrowReleasePoint => _sprite.ThrowReleasePoint;
     /// <summary>See <see cref="BillboardSpriteAnimator.SourcePoint"/>.</summary>
-    public Vector3? SourcePoint(bool mouth) => _sprite.SourcePoint(mouth);
+    public Vector3? SourcePoint(bool mouth, bool gathering = false) => _sprite.SourcePoint(mouth, gathering);
     /// <summary>See <see cref="BillboardSpriteAnimator.Projectile"/>.</summary>
     public (PackedScene Scene, Vector3 From)? Projectile => _sprite.Projectile;
     public PackedScene? AttackEffect => _sprite.AttackEffect;
@@ -244,7 +243,7 @@ public partial class UnitVisual3D : Node3D
         _hpBar = GetNode<WorldHpBar>("%HpBar");
         _pick = GetNode<UnitPickArea>("%PickArea");
         _plate = GetNode<NamePlate3D>("%Plate");
-        _dying = GetNode<DyingBadge>("%Dying");
+        _badges = GetNode<ConditionBadges>("%Badges");
 
         // Standalone (F6) with no Configure() call: leave the raw blockout token visible, do not crash.
         if (_character == null) return;
@@ -267,16 +266,16 @@ public partial class UnitVisual3D : Node3D
         _pick.Sprite = _sprite;
         _pick.GridTile = () => _character.GridPosition;
         _pick.Creature = _character;
-        _hpBar.RestPosition = new Vector3(0f, _hpBarY + BoardPlateLift, 0f);
         _plate.Configure(_character.Name, _letter, UiColors.Enemy, TeamRing.RadiusPerTile * _character.TileWidth);
-        _plate.Position = new Vector3(0f, _hpBarY, 0f);
+        PlacePlates();
         // Snap at spawn: the bar has no previous value to travel from, and a fight that opens with
         // every bar sliding in from empty reads as damage nobody dealt.
         UpdateHealthBar(instant: true);
+        _cameDead = _character.Health.IsDead;
         _character.Health.OnHealthChanged += OnLiveHealthChanged;
-        _dying.Configure(_character, _hpBar.ScreenWidth, () => _hpBar.Zoom, () => _hpBar.GlobalPosition, () => ShownHp);
-        _dying.Position = new Vector3(0, _hpBarY + BoardPlateLift, 0);
+        _badges.Configure(_character, _hpBar);
         _sprite.ApplyFacing();
+        if (_isHero && _character.Health.IsDead) PlayDeath(atOnce: true);
     }
 
     public override void _ExitTree()
@@ -301,6 +300,7 @@ public partial class UnitVisual3D : Node3D
         PushShadow();
         _sprite.Facing = _facing;
         string? heroFolder = _isHero ? HeroSpriteMap.FolderFor(_character.Id) : null;
+        _sprite.HeroPace = _isHero;
         if (heroFolder != null && !HeroSpriteMap.IsAuthored(heroFolder))
         {
             _sprite.ConfigureHero(heroFolder);

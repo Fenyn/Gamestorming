@@ -46,6 +46,9 @@ public static class SpriteNormalPages
         }
     }
 
+    /// <summary>Keep the normal page of a frame the game drew itself.</summary>
+    public static void Hold(Texture2D colour, Texture2D normal) => Pages[colour.ResourcePath] = normal;
+
     /// <summary>The normal page of <paramref name="colour"/>, or null when the frame has none.</summary>
     public static Texture2D? For(Texture2D? colour)
     {

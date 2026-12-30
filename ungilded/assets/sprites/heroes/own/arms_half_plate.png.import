@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bud7u7gxtpvmn"
+path="res://.godot/imported/arms_half_plate.png-48d915a2ce1a6ee62c5bb9a58e78ca66.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/arms_half_plate.png"
+dest_files=["res://.godot/imported/arms_half_plate.png-48d915a2ce1a6ee62c5bb9a58e78ca66.image"]
+
+[params]
+

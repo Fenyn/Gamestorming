@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://nelwrr865ak0"
+path="res://.godot/imported/off_thrust_longsword.png-6530834e3c1672ca59f677336961ce4e.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/off_thrust_longsword.png"
+dest_files=["res://.godot/imported/off_thrust_longsword.png-6530834e3c1672ca59f677336961ce4e.image"]
+
+[params]
+

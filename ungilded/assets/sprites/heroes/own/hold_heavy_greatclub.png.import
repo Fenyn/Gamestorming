@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bvrepbppju4i"
+path="res://.godot/imported/hold_heavy_greatclub.png-42dde8f5b7b3b70b333e57df1b78cbb1.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_heavy_greatclub.png"
+dest_files=["res://.godot/imported/hold_heavy_greatclub.png-42dde8f5b7b3b70b333e57df1b78cbb1.image"]
+
+[params]
+

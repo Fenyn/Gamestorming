@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bhtv5covctron"
+path="res://.godot/imported/hold_heavy_glaive.png-24762991a656ceb7168badab3a00d9ce.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_heavy_glaive.png"
+dest_files=["res://.godot/imported/hold_heavy_glaive.png-24762991a656ceb7168badab3a00d9ce.image"]
+
+[params]
+

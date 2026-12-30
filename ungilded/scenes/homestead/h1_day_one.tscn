@@ -87,6 +87,7 @@
 [ext_resource type="Resource" path="res://assets/sprites/heroes/fenwick/sprite.tres" id="fenwick_art"]
 [ext_resource type="Resource" path="res://assets/sprites/heroes/tharr/sprite.tres" id="tharr_art"]
 [ext_resource type="Resource" path="res://assets/sprites/heroes/arkus/sprite.tres" id="arkus_art"]
+[ext_resource type="Resource" path="res://assets/sprites/heroes/player_v3/sprite.tres" id="player_art"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_yard_chop.res" id="yard_chop"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/rooms/sled.res" id="rooms_sled"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/barrel_a.res" id="ward_barrel_a"]
@@ -2311,6 +2312,13 @@ PersonId = "homestead_arkus"
 Definition = ExtResource("arkus_art")
 StartFrame = 3
 Facing = Vector2(1, -0.4)
+
+[node name="Player1" parent="Settlers" instance=ExtResource("ward_person")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.00, 0.000, 16.60)
+PersonId = "homestead_player"
+Definition = ExtResource("player_art")
+StartFrame = 4
+Facing = Vector2(-1, 0.4)
 
 [node name="WoodYard" type="Node3D" parent="." groups=["yard_part"]]
 

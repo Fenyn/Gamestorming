@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://d0vu6exihn8lj"
+path="res://.godot/imported/off_thrust_shield.png-94f6cbedee48d1706f0210e424db822a.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/off_thrust_shield.png"
+dest_files=["res://.godot/imported/off_thrust_shield.png-94f6cbedee48d1706f0210e424db822a.image"]
+
+[params]
+

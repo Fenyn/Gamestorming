@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://qvkk2qw8im1x"
+path="res://.godot/imported/body_breastplate.png-8ad9fc08a87210df1593fdb911d1eacc.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/body_breastplate.png"
+dest_files=["res://.godot/imported/body_breastplate.png-8ad9fc08a87210df1593fdb911d1eacc.image"]
+
+[params]
+

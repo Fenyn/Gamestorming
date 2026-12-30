@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bgnxerhyor5fi"
+path="res://.godot/imported/body_hide.png-879158e27e653201ec8f91de121f41a3.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/body_hide.png"
+dest_files=["res://.godot/imported/body_hide.png-879158e27e653201ec8f91de121f41a3.image"]
+
+[params]
+

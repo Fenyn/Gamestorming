@@ -414,6 +414,9 @@ def footings(m, name, seed):
         m.bed(LOW + TALL[:1], x + r.uniform(0, w), y + r.choice([0.2, d - 0.1]), 3, 0.7, 0.2, (0.6, 0.9))
 
 
+ART = {"player": "player_v3"}
+
+
 def camp(m):
     """Where the settlers sleep until there is a roof: a fire, seats round it, beds under a cloth, a cart half unloaded."""
     m.into("Camp")
@@ -446,9 +449,9 @@ def camp(m):
     m.bed(TALL + LOW, 19.9, 16.6, 8, 0.4, 1.6, (0.7, 1.0))
 
     m.into("Settlers")
-    for who, px, pz, face, frame in [("elara", 25.8, 17.6, (-1, 0.4), 0), ("fenwick", 22.6, 18.0, (1, 0.4), 2), ("tharr", 40.0, 23.0, (1, -0.4), 1), ("arkus", 43.4, 22.7, (1, -0.4), 3)]:
+    for who, px, pz, face, frame in [("elara", 25.8, 17.6, (-1, 0.4), 0), ("fenwick", 22.6, 18.0, (1, 0.4), 2), ("tharr", 40.0, 23.0, (1, -0.4), 1), ("arkus", 43.4, 22.7, (1, -0.4), 3), ("player", 27.0, 16.6, (-1, 0.4), 4)]:
         # By their art, not by HeroId: the field takes a HeroId for someone who has already joined the party.
-        m.ext[f"res://assets/sprites/heroes/{who}/sprite.tres"] = ("Resource", who + "_art")
+        m.ext[f"res://assets/sprites/heroes/{ART.get(who, who)}/sprite.tres"] = ("Resource", who + "_art")
         m.scene("res://scenes/world/ward_person.tscn", who, px, pz, PersonId=f'"homestead_{who}"', Definition=f'ExtResource("{who}_art")', StartFrame=frame, Facing=f"Vector2({face[0]}, {face[1]})")
 
 

@@ -53,7 +53,7 @@ public static class SpellsPage
     private const string RankSuffix = " (rank ";
 
     /// <summary>The spell without its rank, which the heading above it shows.</summary>
-    private static string Name(SpellAction spell) => spell.ActionName.Split(RankSuffix)[0];
+    internal static string Name(SpellAction spell) => spell.ActionName.Split(RankSuffix)[0];
 
     public static SetupDetail Describe(SpellAction spell, int rank, int level)
     {

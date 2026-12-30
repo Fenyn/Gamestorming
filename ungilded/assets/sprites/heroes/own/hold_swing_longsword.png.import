@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://1bwhdlus25hs"
+path="res://.godot/imported/hold_swing_longsword.png-478ab354e0b4f1880560295e6054fbd2.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_swing_longsword.png"
+dest_files=["res://.godot/imported/hold_swing_longsword.png-478ab354e0b4f1880560295e6054fbd2.image"]
+
+[params]
+

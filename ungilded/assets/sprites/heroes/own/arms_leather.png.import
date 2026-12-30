@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://c7bmuanpu7htc"
+path="res://.godot/imported/arms_leather.png-d2ca8c548c483529ec0b6d90bdbea640.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/arms_leather.png"
+dest_files=["res://.godot/imported/arms_leather.png-d2ca8c548c483529ec0b6d90bdbea640.image"]
+
+[params]
+

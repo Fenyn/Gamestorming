@@ -1,5 +1,6 @@
 using System.Linq;
 using PF2e.Equipment;
+using Ungilded.Freeplay;
 
 namespace Ungilded.Combat;
 
@@ -27,6 +28,7 @@ public partial class UnitVisual3D
     private void RefreshArms()
     {
         if (!_isHero || _character.Equipment is not { } gear) return;
+        if (_character.Id == OwnHero.Id) OwnHeroHands.Show(gear);
         bool offHand = gear.IsShieldInHand || gear.OffHandWeapon is { Light: null };
         _sprite.OffHandEmpty = !offHand;
         if (gear.MainHandWeapon is { Light: null } weapon)

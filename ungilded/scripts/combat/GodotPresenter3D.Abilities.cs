@@ -39,6 +39,8 @@ public partial class GodotPresenter3D
 
     private int LimbsHolding => _units.Values.Sum(unit => LimbRules.LimbsOn(unit.Character).Count);
 
+    private const string ReloadId = "reload";
+
     /// <summary>The ability an ActionUsed is about. The engine's own turns do not name it, so it is the last action
     /// that creature paid for.</summary>
     private string? AbilityOf(BattleEvent evt)

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b5dorvg6imdw5"
+path="res://.godot/imported/farm_robe.png-5c9d7312792067dd7d545003ce8fba57.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/farm_robe.png"
+dest_files=["res://.godot/imported/farm_robe.png-5c9d7312792067dd7d545003ce8fba57.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://b4ng0gv2pqb4p"
+path="res://.godot/imported/farm_tunic.png-83d3f80e80e9e49636a93110ec8d221b.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/farm_tunic.png"
+dest_files=["res://.godot/imported/farm_tunic.png-83d3f80e80e9e49636a93110ec8d221b.image"]
+
+[params]
+

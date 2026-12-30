@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://8253s8ammkr"
+path="res://.godot/imported/head_at.png-6e1dd841e66ccbfc4e80a0525db679d7.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/head_at.png"
+dest_files=["res://.godot/imported/head_at.png-6e1dd841e66ccbfc4e80a0525db679d7.image"]
+
+[params]
+

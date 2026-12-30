@@ -5,6 +5,7 @@ using Godot;
 using PF2e.Actions;
 using PF2e.Core;
 using PF2e.Data;
+using Ungilded.Data;
 using Ungilded.Fx;
 using Ungilded.Terrain;
 using PF2eVec = PF2e.Vector2Int;
@@ -16,6 +17,7 @@ namespace Ungilded.Combat;
 public sealed partial class GodotPresenter3D
 {
     private const float CastReleaseSeconds = 0.36f;
+    private const float HandThrowSeconds = 0.08f;
     private const float CastLeanSeconds = 0.1f;
     private const float AbilityEffectSeconds = 0.45f;
     private const float BoltGroundClearance = 0.4f;
@@ -36,13 +38,21 @@ public sealed partial class GodotPresenter3D
             && HorizontalGap(caster.Position, GridSpace.CreatureToWorld(aim, 1, TerrainHeightMap.Flat)) > evt.Source!.TileWidth * 0.75f)
             FaceAlong(caster, GridSpace.CreatureToWorld(aim, 1, TerrainHeightMap.Flat) - caster.Position);
         else FaceToward(caster, evt.Source, evt.Target);
-        var hand = SourceOf(caster, SpellVfxCatalog.FromMouth(spell.SpellId)) ?? BodySource(caster);
+        // The body's own casting clip, for art that has one. Its hand moves on between the light and the bolt.
+        bool mouth = SpellVfxCatalog.FromMouth(spell.SpellId);
+        float release = !mouth && caster.PlayAbility(EnemyActionClip.Cast, out float drawn) ? drawn : 0;
+        var hand = SourceOf(caster, mouth) ?? BodySource(caster);
         PlayStock(gather, caster, caster.Position);
         var ends = BoltEnds(evt, spell, profile).ToArray();
         DrawVeil(profile.Family, ends.Length > 0 ? (caster.Position + ends[0].End) * 0.5f : caster.Position, CastReleaseSeconds + VeilImpactSeconds
             + (profile.Bolt != null && ends.Length > 0 ? Mathf.Min(0.5f, hand.DistanceTo(ends[0].End) / 17f) : 0));
-        if (_spellLibrary.For("hd-hand-" + profile.Cast) is { } glow) PlayStock(glow, caster, hand);
-        await Delay(CastReleaseSeconds, paced: false);
+        if (_spellLibrary.For("hd-hand-" + profile.Cast) is { } glow)
+        {
+            var light = PlayStock(glow, caster, SourceOf(caster, mouth, gathering: true) ?? hand);
+            // The light goes forward with the hand.
+            if (release > HandThrowSeconds) light.CreateTween().TweenProperty(light, "position", hand, HandThrowSeconds).SetDelay(release - HandThrowSeconds);
+        }
+        await Delay(Mathf.Max(release, CastReleaseSeconds), paced: false);
         if (!GodotObject.IsInstanceValid(caster)) return true;
         caster.FlashAttack(HeroLungeDistance * 0.6f, CastLeanSeconds, HeroLungeRecovery);
 
@@ -82,8 +92,8 @@ public sealed partial class GodotPresenter3D
     }
 
     /// <summary>The mouth or casting hand drawn on screen, in the effects' own space, or null when the art marks none.</summary>
-    private Vector3? SourceOf(UnitVisual3D unit, bool mouth)
-        => GodotObject.IsInstanceValid(_popupLayer) && _popupLayer.IsInsideTree() && unit.SourcePoint(mouth) is { } drawn ? _popupLayer.ToLocal(drawn) : null;
+    private Vector3? SourceOf(UnitVisual3D unit, bool mouth, bool gathering = false)
+        => GodotObject.IsInstanceValid(_popupLayer) && _popupLayer.IsInsideTree() && unit.SourcePoint(mouth, gathering) is { } drawn ? _popupLayer.ToLocal(drawn) : null;
 
     /// <summary>The usual height of a hand, for art that marks no point.</summary>
     private static Vector3 BodySource(UnitVisual3D unit) => unit.Position + Vector3.Up * unit.GlowBodyHeight * HandHeightFraction;

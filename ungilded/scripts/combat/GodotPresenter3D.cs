@@ -148,6 +148,9 @@ public sealed partial class GodotPresenter3D
         _unwatch.Clear();
     }
 
+    /// <summary>A big moment on the board, such as a hero's fall. No new roll starts until it is over.</summary>
+    public Task BoardMoment { get; set; } = Task.CompletedTask;
+
     public async Task Present(BattleEvent evt)
     {
         CancellationToken.ThrowIfCancellationRequested();
@@ -329,12 +332,20 @@ public sealed partial class GodotPresenter3D
                     // that beat, and a corpse jittering into its own death fade reads as a glitch.
                     if (!reacted && hitUnit.Character.Health?.IsDead != true) hitUnit.PlayHurt();
                     var popup = DamagePopupFor(evt);
-                    float drainAfter = popup.LandSeconds + popup.HitStopSeconds;
+                    float landed = popup.LandSeconds + popup.HitStopSeconds;
                     SpawnPopup(popup, hitUnit, spellEffect);
                     if (crit) Shake?.AddTrauma(ShakePivot.CritTrauma);
-                    // The bar holds until the number has landed and the hit-stop has passed.
-                    await Delay(drainAfter);
-                    if (GodotObject.IsInstanceValid(hitUnit)) hitUnit.UpdateHealthBar(hp: HpAfter(evt));
+                    // The bar drops with the number. A unit at 0 HP falls once the number has landed, so its hurt pose shows.
+                    int hpBefore = hitUnit.ShownHp;
+                    hitUnit.HoldsStance = true;
+                    ShowHp(hitUnit, evt, falls: false);
+                    await Delay(landed);
+                    if (GodotObject.IsInstanceValid(hitUnit))
+                    {
+                        hitUnit.HoldsStance = false;
+                        HpShown?.Invoke(hitUnit.Character, true);
+                        ShowDown(hitUnit, hpBefore);
+                    }
                 }
                 await Delay(PauseDuration);
                 break;
@@ -345,7 +356,7 @@ public sealed partial class GodotPresenter3D
                     bool spellEffect = ConsumeSpellHealing(evt) || HealedByShownAbility(evt);
                     if (!spellEffect) SpawnTreatWounds(healUnit, evt.Source);
                     Sound("heal");
-                    healUnit.UpdateHealthBar();
+                    ShowHp(healUnit, evt);
                     SpawnPopup(DamagePopup3D.CreateHeal(evt.IntValue ?? 0), healUnit, spellEffect);
                 }
                 await Delay(PauseDuration);
@@ -374,7 +385,7 @@ public sealed partial class GodotPresenter3D
                     // still empties the bar.
                     deadUnit.UpdateHealthBar();
                     deadUnit.ShowOwnShape();
-                    SoundDeath(deadUnit);
+                    if (!ShowDeath(deadUnit)) SoundDeath(deadUnit);
                     Shake?.AddTrauma(ShakePivot.DeathTrauma);
                     if (deadUnit.Disintegrates)
                     {
@@ -411,10 +422,21 @@ public sealed partial class GodotPresenter3D
                 break;
 
             case BattleEventType.ActionUsed:
+                if (AbilityOf(evt) == ReloadId && TryGet(evt.Source, out var loader) && loader.PlayAbility(Ungilded.Data.EnemyActionClip.Reload, out float loaded)) await Delay(loaded, paced: false);
                 await Delay(PlayAbilityEffect(evt) ? AbilityEffectSeconds : PauseDuration);
                 if (TryGet(evt.Source, out var user)) user.GrabResolved();
                 break;
         }
+    }
+
+    /// <summary>A unit's bar has moved to the HP a hit or a heal left it with. True when what the rules tie to 0 HP shows
+    /// too; after a hit that comes a moment later, with the fall.</summary>
+    public event System.Action<ICharacter, bool>? HpShown;
+
+    private void ShowHp(UnitVisual3D unit, BattleEvent evt, bool falls = true)
+    {
+        unit.UpdateHealthBar(hp: HpAfter(evt));
+        HpShown?.Invoke(unit.Character, falls);
     }
 
     /// <summary>The move being shown was already played beside its carrier's step.</summary>
@@ -495,6 +517,7 @@ public sealed partial class GodotPresenter3D
         // down) is the polish pass if cliff hops read badly in play.
         var target = BodyPlace(unit.Character, to);
         unit.BeginStep(Ground(from, to));
+        unit.ReadyFor(to);
         float seconds = StepSeconds(unit, from, to);
         // The camera tracks the walker tile for tile at the same pace (strides, steps and slides all
         // pass through here), unless the player has taken the framing over this turn.

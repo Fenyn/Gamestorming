@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://d6tjq6pp3mc2"
+path="res://.godot/imported/hold_thrust_rapier.png-5671fe70a9cae02e7ddbba7020a6c00c.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_thrust_rapier.png"
+dest_files=["res://.godot/imported/hold_thrust_rapier.png-5671fe70a9cae02e7ddbba7020a6c00c.image"]
+
+[params]
+

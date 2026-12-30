@@ -12,7 +12,25 @@ public sealed record FreeplayHero(string Id, string Name, string Class, bool Sta
 public static class FreeplayRoster
 {
     public static readonly IReadOnlyList<FreeplayHero> All = Create();
-    public static FreeplayHero Find(string id) => All.First(h => h.Id == id);
+
+    /// <summary>The player's own hero as they are now. They are in no list, because only a homestead has one.</summary>
+    private static FreeplayHero? _own;
+
+    public static FreeplayHero Find(string id) => id == OwnHero.Id && _own != null ? _own : All.First(h => h.Id == id);
+    public static bool Has(string id) => id == OwnHero.Id ? _own != null : All.Any(h => h.Id == id);
+    public static FreeplayHero OfClass(string cls) => All.First(h => h.Class == cls);
+
+    /// <summary>The roster hero whose class feats, spells and default path a hero uses: themselves, or for the player's own hero the one of
+    /// their class.</summary>
+    public static string ClassId(string id) => id == OwnHero.Id && _own != null ? OfClass(_own.Class).Id : id;
+
+    /// <summary>Take the player's own hero from the save that is open. Null when it has none.</summary>
+    public static void Seat(OwnHero? own)
+    {
+        _own = own == null ? null : OfClass(own.Class) with { Id = OwnHero.Id, Name = own.Name.Length > 0 ? own.Name : "New hero" };
+        if (own != null) Data.OwnHeroArt.Wear(own.Look);
+    }
+
     private static List<FreeplayHero> Create()
     {
         var heroes = new List<FreeplayHero>

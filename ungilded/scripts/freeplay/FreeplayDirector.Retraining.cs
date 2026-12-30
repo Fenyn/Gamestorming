@@ -25,7 +25,7 @@ public partial class FreeplayDirector
         var slot = new FreeplaySlot(pick.Level, pick.Slot);
         var eligible = FreeplayOptions.Eligible(candidate, slot, hero).Select(o => o.Id).ToHashSet();
         var chosen = candidate.Picks.Where(p => p.Level <= pick.Level).Select(p => p.Option).ToHashSet();
-        var options = FreeplayOptions.ForSlot(slot).Where(o => o.Heroes.Length == 0 || o.Heroes.Contains(selected.HeroId))
+        var options = FreeplayOptions.ForSlot(slot).Where(o => o.Heroes.Length == 0 || o.Heroes.Contains(FreeplayRoster.ClassId(selected.HeroId)))
             .OrderBy(o => o.Level).ThenBy(o => o.Name).ToArray();
         CampContext(_middle, $"Level {pick.Level} / {pick.Slot}");
         var group = new ButtonGroup();

@@ -64,8 +64,10 @@ public partial class SetupChoicePanel : PanelContainer
     {
         var sections = _slot!.Choices(_draft);
         _options.Present(sections);
-        _note.Text = _slot.Ticks ? sections[0].Note : _slot.Note;
-        SetupTones.Paint(this, _note, _slot.Ticks ? sections[0].NoteTone : SetupTone.Muted);
+        // A list with no heading shows its note itself.
+        bool counts = _slot.Ticks && sections[0].Heading.Length > 0;
+        _note.Text = counts ? sections[0].Note : _slot.Note;
+        SetupTones.Paint(this, _note, counts ? sections[0].NoteTone : SetupTone.Muted);
         Light(_options.Row(lit) != null ? lit! : _options.Row(_slot.Current) != null ? _slot.Current! : _options.First?.Item.Key ?? "");
         CallDeferred(MethodName.Fit);
     }
@@ -166,6 +168,7 @@ public partial class SetupChoicePanel : PanelContainer
             Enter();
             return;
         }
+        if (_slot.AtOnce) { Act(); return; }
         if (InputIsMouse || _detail == null) return;
         if (_groupLists.Values.FirstOrDefault()?.First is { } first)
             (_groupLists.Values.First().Rows.FirstOrDefault(row => row.Item.Ticked == true) ?? first).GrabFocus();
@@ -173,7 +176,11 @@ public partial class SetupChoicePanel : PanelContainer
         else Act();
     }
 
-    private void Act()
+    /// <summary>Tick an option of the open slot, as a press on its row does.</summary>
+    public void Press(string key) { if (_slot is { Ticks: true }) Take(key); }
+
+    /// <summary>Do what the button of the lit option does.</summary>
+    public void Act()
     {
         if (_act.Disabled || Choice == null || _slot is not { } slot) return;
         if (slot.Act(Choice, _draft)) Done?.Invoke(slot);
@@ -211,7 +218,7 @@ public partial class SetupChoicePanel : PanelContainer
     {
         var line = new HBoxContainer { MouseFilter = MouseFilterEnum.Ignore, ThemeTypeVariation = ThemeNames.SetupHeading };
         var label = Word(fact.Label, SetupTone.Muted);
-        label.CustomMinimumSize = new(GetThemeConstant("fact_width", SetupTones.Type), 0);
+        (label.CustomMinimumSize, label.SizeFlagsVertical) = (new(GetThemeConstant("fact_width", SetupTones.Type), 0), SizeFlags.ShrinkBegin);
         line.AddChild(label);
         bool changed = fact.After.Length > 0 && fact.After != fact.Before;
         var before = Word(fact.Before, fact.After.Length == 0 && fact.Change < 0 ? SetupTone.Down : changed ? SetupTone.Muted : SetupTone.Plain);

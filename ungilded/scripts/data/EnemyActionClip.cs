@@ -9,6 +9,18 @@ public partial class EnemyActionClip : Resource
     /// <summary>Starts the key of a clip only a ranged Strike plays, for a weapon that is also a melee Strike.</summary>
     public const string RangedPrefix = "ranged/";
 
+    /// <summary>The key of the clip of every ranged Strike without one of its own.</summary>
+    public const string AnyRanged = RangedPrefix + "any";
+
+    /// <summary>The key of the clip of every melee Strike without one of its own.</summary>
+    public const string AnyMelee = "melee/any";
+
+    /// <summary>The key of the clip that plays when a weapon was reloaded.</summary>
+    public const string Reload = "used/reload";
+
+    /// <summary>The key of the clip of every spell. Its contact frame lets the spell go.</summary>
+    public const string Cast = "cast/any";
+
     /// <summary>Starts the key of a Strike's clip while the creature holds someone, so the grip stays closed.</summary>
     public const string HeldPrefix = "held/";
 
@@ -32,6 +44,8 @@ public partial class EnemyActionClip : Resource
     /// and the parts of an ability ("move/pounce", "strike/pounce", "end/devour-all").</summary>
     [Export] public Godot.Collections.Array<string> Keys { get; set; } = new();
     [Export] public StringName Animation { get; set; } = "";
+    /// <summary>A second clip with the same contact frame that takes turns with <see cref="Animation"/>, such as a kick after a punch.</summary>
+    [Export] public StringName Alternate { get; set; } = "";
     /// <summary>Zero-based contact frame.</summary>
     [Export] public int ImpactFrame { get; set; }
     /// <summary>For a dodge: the contact frame stays up until the blow it answers is swung, however long the roll takes.</summary>
@@ -58,4 +72,6 @@ public partial class EnemyActionClip : Resource
     /// <summary>Where the projectile, breath, shout or gaze of this clip leaves the body, in pixels of the contact frame
     /// (from the top left, unflipped). Zero uses the body's own mouth or hand.</summary>
     [Export] public Vector2I ReleasePixel { get; set; }
+    /// <summary>Where the light of a spell gathers before the contact frame. Zero uses <see cref="ReleasePixel"/>.</summary>
+    [Export] public Vector2I GatherPixel { get; set; }
 }

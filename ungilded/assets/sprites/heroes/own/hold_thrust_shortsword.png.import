@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://drrqygkyyghou"
+path="res://.godot/imported/hold_thrust_shortsword.png-69c3dcb31087eb6f6b5aedbe93d0fa74.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_thrust_shortsword.png"
+dest_files=["res://.godot/imported/hold_thrust_shortsword.png-69c3dcb31087eb6f6b5aedbe93d0fa74.image"]
+
+[params]
+

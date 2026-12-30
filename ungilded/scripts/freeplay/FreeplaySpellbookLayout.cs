@@ -24,7 +24,7 @@ public static class FreeplaySpellbookLayout
     {
         var ranks = new List<FreeplaySpellRank>();
         var casting = hero.Spellcasting;
-        var wayfarer = BulwarkWayfarers.Find(hero.Id);
+        var wayfarer = BulwarkWayfarers.Find(FreeplayRoster.ClassId(hero.Id));
         for (int rank = 0; rank <= 9; rank++)
         {
             int assigned = FreeplaySpellbook.Assigned(hero, rank).Count;

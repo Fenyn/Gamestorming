@@ -29,30 +29,77 @@ public static class FreeplaySaveRepair
         ["Roper"] = "Clay Effigy",
     };
 
-    public static void Repair(FreeplayProgress progress)
+    /// <param name="log">Takes a line for each hero, weapon, armor or item that was replaced or dropped.</param>
+    /// <exception cref="InvalidOperationException">A trip from home has a hero the game no longer has. The home ends that trip and takes in its finds.</exception>
+    public static void Repair(FreeplayProgress progress, Action<string>? log = null)
     {
-        progress.Heroes.RemoveWhere(id => !Plays(id));
-        progress.Party.RemoveAll(id => !Plays(id));
+        foreach (string id in progress.Heroes.Where(id => !Plays(id)).ToList())
+        {
+            progress.Heroes.Remove(id);
+            log?.Invoke($"the hero '{id}' is unknown and has left the roster");
+        }
+        foreach (var hero in FreeplayRoster.All.Where(hero => hero.Starter))
+            if (progress.Heroes.Count < PartySize) progress.Heroes.Add(hero.Id);
+        var seated = new HashSet<string>();
+        progress.Party.RemoveAll(id => !progress.Heroes.Contains(id) || !seated.Add(id) || seated.Count > PartySize);
         foreach (string id in progress.Heroes.Where(id => !progress.Party.Contains(id)).ToList())
             if (progress.Party.Count < PartySize) progress.Party.Add(id);
         foreach (string id in progress.Commitments.Keys.Where(id => !Plays(id)).ToList()) progress.Commitments.Remove(id);
-        foreach (var build in progress.Builds.Values.Concat(progress.Commitments.Values.Select(c => c.Build))) Repair(build);
+        foreach (var build in progress.KeptBuilds) Repair(build, log);
+        FreeplayGearRepair.Repair(progress, log);
 
         // A run cannot go on without one of its heroes.
-        if (progress.Run?.Party.Any(build => !Plays(build.HeroId)) == true) progress.Run = null;
+        if (progress.Run?.Party.FirstOrDefault(build => !Plays(build.HeroId)) is { } gone)
+        {
+            if (progress.Home != null) throw new InvalidOperationException($"The hero '{gone.HeroId}' of the trip is unknown.");
+            progress.Run = null;
+            log?.Invoke($"the run has ended, because its hero '{gone.HeroId}' is unknown");
+        }
         if (progress.Run is not { } run) return;
-        foreach (var build in run.Party) Repair(build);
+        foreach (var build in run.Party) Repair(build, log);
         foreach (var draft in run.Drafts.Where(d => d.Options.Any(id => !FreeplayOptions.All.Any(option => option.Id == id)))) draft.Options = [];
         foreach (var state in run.Resources.Values) Repair(state);
         foreach (var room in run.Dungeon?.Rooms.Values.ToList() ?? new())
             room.Foes = room.Foes.Select(name => StandIns.GetValueOrDefault(name, name)).ToList();
     }
 
+    /// <summary>Give each hero whose saved choices the game can't build the build they start with. Level, XP and found gear stay.</summary>
+    /// <returns>A line for each hero that was reset.</returns>
+    public static IReadOnlyList<string> ResetBroken(FreeplayProgress progress)
+    {
+        var resets = new List<string>();
+        foreach (var standing in progress.Home?.Heroes.Values.ToList() ?? []) standing.Level = Math.Max(1, standing.Level);
+        foreach (string id in progress.Heroes)
+            try
+            {
+                Presets.PresetCharacters.BuildFreeplay(progress.PreviewBuild(id), progress.LevelOf(id));
+            }
+            catch (Exception e)
+            {
+                progress.Builds.Remove(id);
+                progress.Commitments.Remove(id);
+                resets.Add($"{id} has the starting build again, because the saved one cannot be built: {e}");
+            }
+        return resets;
+    }
+
     private const int PartySize = 4;
 
-    private static bool Plays(string heroId) => FreeplayRoster.All.Any(hero => hero.Id == heroId);
+    private static bool Plays(string heroId) => FreeplayRoster.Has(heroId);
 
-    private static void Repair(FreeplayBuild build)
+    /// <summary>Give the roster the player's own hero, in a class the game has.</summary>
+    public static void SeatOwn(FreeplayProgress progress)
+    {
+        if (progress.Own is { } own)
+        {
+            bool Real(string cls) => FreeplayRoster.All.Any(hero => hero.Class == cls);
+            if (!Real(own.Class)) own.Class = new OwnHero().Class;
+            foreach (string cls in own.Builds.Keys.Where(cls => !Real(cls)).ToList()) own.Builds.Remove(cls);
+        }
+        FreeplayRoster.Seat(progress.Own);
+    }
+
+    private static void Repair(FreeplayBuild build, Action<string>? log)
     {
         if (!Plays(build.HeroId)) return;
         if (!FreeplayInstincts.Available.Contains(build.Instinct)) (build.Instinct, build.InstinctChoice) = ("fury", "");
@@ -77,11 +124,27 @@ public static class FreeplaySaveRepair
         }
         if (GameDataLoader.Equipment.Count == 0) return;
         string starter = FreeplayRoster.Find(build.HeroId).Weapon;
-        if (build.Weapon != "" && build.Weapon != starter && GameDataLoader.FindEquipment(build.Weapon) == null) build.Weapon = starter;
-        if (!string.IsNullOrEmpty(build.Armor) && FreeplayEquipment.ArmorItem(build.Armor) == null && GameDataLoader.FindEquipment(build.Armor) == null)
+        if (build.Weapon != "" && build.Weapon != starter && GameDataLoader.FindEquipment(build.Weapon) == null)
+        {
+            log?.Invoke($"{build.HeroId}: the weapon '{build.Weapon}' is unknown, so it is '{starter}' again");
+            build.Weapon = starter;
+        }
+        if (!string.IsNullOrEmpty(build.Armor) && GameDataLoader.FindEquipment(build.Armor) is { } worn && FreeplayEquipment.IsBarding(worn))
+        {
+            log?.Invoke($"{build.HeroId}: '{build.Armor}' is armor for a mount, so the starting armor is back");
             build.Armor = null;
+        }
+        if (!string.IsNullOrEmpty(build.Armor) && FreeplayEquipment.ArmorItem(build.Armor) == null && GameDataLoader.FindEquipment(build.Armor) == null)
+        {
+            log?.Invoke($"{build.HeroId}: the armor '{build.Armor}' is unknown and was taken off");
+            build.Armor = null;
+        }
         if (!string.IsNullOrEmpty(build.OffHand) && !FreeplayEquipment.IsShieldSelection(build.OffHand) && !FreeplayLights.IsLight(build.OffHand)
-            && GameDataLoader.FindEquipment(build.OffHand) == null) build.OffHand = null;
+            && GameDataLoader.FindEquipment(build.OffHand) == null)
+        {
+            log?.Invoke($"{build.HeroId}: the off-hand item '{build.OffHand}' is unknown and was put away");
+            build.OffHand = null;
+        }
     }
 
     private static void Repair(FreeplayResources state)

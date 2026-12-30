@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://fxn8fplb5w52"
+path="res://.godot/imported/arms_at.png-c62100a8f0c5be100f9b93cbfc095998.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/arms_at.png"
+dest_files=["res://.godot/imported/arms_at.png-c62100a8f0c5be100f9b93cbfc095998.image"]
+
+[params]
+

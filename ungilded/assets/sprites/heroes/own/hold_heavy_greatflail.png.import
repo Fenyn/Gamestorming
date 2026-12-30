@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bdkuc2je4ein5"
+path="res://.godot/imported/hold_heavy_greatflail.png-a434da8330cc21baa4fe0356cd97787c.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_heavy_greatflail.png"
+dest_files=["res://.godot/imported/hold_heavy_greatflail.png-a434da8330cc21baa4fe0356cd97787c.image"]
+
+[params]
+

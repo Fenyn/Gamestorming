@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dfu5nkrbvmoc2"
+path="res://.godot/imported/hold_staff_glaive.png-99fc86441f16ed3d857a200d98bbea5f.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_staff_glaive.png"
+dest_files=["res://.godot/imported/hold_staff_glaive.png-99fc86441f16ed3d857a200d98bbea5f.image"]
+
+[params]
+

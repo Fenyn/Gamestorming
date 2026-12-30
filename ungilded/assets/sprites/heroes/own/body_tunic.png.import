@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cxnms65iwadu1"
+path="res://.godot/imported/body_tunic.png-07883e251c3b5325a22f75cfd3aa0682.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/body_tunic.png"
+dest_files=["res://.godot/imported/body_tunic.png-07883e251c3b5325a22f75cfd3aa0682.image"]
+
+[params]
+

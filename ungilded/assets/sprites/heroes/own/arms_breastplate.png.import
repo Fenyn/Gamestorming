@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bf706wd8l0b24"
+path="res://.godot/imported/arms_breastplate.png-6e5c03f3d3bd0514f734d911cfd3ae3e.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/arms_breastplate.png"
+dest_files=["res://.godot/imported/arms_breastplate.png-6e5c03f3d3bd0514f734d911cfd3ae3e.image"]
+
+[params]
+

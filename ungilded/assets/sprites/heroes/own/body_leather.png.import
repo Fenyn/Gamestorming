@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cen2qbl75bm8l"
+path="res://.godot/imported/body_leather.png-852c07b2e4534dcc5b427559abda7683.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/body_leather.png"
+dest_files=["res://.godot/imported/body_leather.png-852c07b2e4534dcc5b427559abda7683.image"]
+
+[params]
+

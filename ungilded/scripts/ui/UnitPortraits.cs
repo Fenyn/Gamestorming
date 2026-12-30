@@ -56,6 +56,8 @@ public static class UnitPortraits
 
     private static Texture2D? Crop(Texture2D? frame, Rect2I rect, bool squareTop)
     {
+        // The player's own hero is repainted in place, so the crop has to look at the frame itself.
+        if (frame is ImageTexture && rect.Size.X > 0) return new AtlasTexture { Atlas = frame, Region = rect };
         if (frame?.GetImage() is not { } image) return frame;
         if (image.IsCompressed()) image.Decompress();
         if (rect.Size.X <= 0 || rect.Size.Y <= 0)

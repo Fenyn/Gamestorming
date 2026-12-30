@@ -452,7 +452,8 @@ public static partial class PresetCharacters
     /// </summary>
     public static void RefreshDailyCasting(PF2eCharacter character, bool keepPreparations = false)
     {
-        if (BulwarkWayfarers.Find(character.Id) is { } wayfarer)
+        string role = Ungilded.Freeplay.FreeplayRoster.ClassId(character.Id);
+        if (BulwarkWayfarers.Find(role) is { } wayfarer)
         {
             WayfarerCasting.Configure(character, wayfarer, fresh: false, keepPreparations: keepPreparations);
             return;
@@ -471,11 +472,11 @@ public static partial class PresetCharacters
                 FontIdentity(character), character.Stats?.Level ?? 1, spellcasting.HighestSlotRank);
         }
 
-        string[]? loadout = character.Id switch
+        string[]? loadout = role switch
         {
             TharrId => MedicPreparedSpellIds,
             FenwickId => FenwickPreparedSpellIds,
-            _ => BulwarkWayfarers.Find(character.Id)?.Spells,
+            _ => BulwarkWayfarers.Find(role)?.Spells,
         };
         if (loadout != null)
             PrepareLoadout(spellcasting, loadout, keepPreparations);

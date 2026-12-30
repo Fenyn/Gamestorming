@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://g8u2vs1lwnhe"
+path="res://.godot/imported/farm_apron.png-7f8d15412f37b62de1436753f2d22900.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/farm_apron.png"
+dest_files=["res://.godot/imported/farm_apron.png-7f8d15412f37b62de1436753f2d22900.image"]
+
+[params]
+

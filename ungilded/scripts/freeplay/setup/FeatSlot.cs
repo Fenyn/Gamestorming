@@ -30,7 +30,7 @@ public sealed class FeatSlot : SetupSlot
         _hero.BuildChoices.FaithRetrainingAllowed = true;
         _eligible = FreeplayOptions.Eligible(_before, slot, _hero).Select(option => option.Id).ToHashSet();
         _chosen = _before.Picks.Select(pick => pick.Option).ToHashSet();
-        _options = FreeplayOptions.ForSlot(slot).Where(o => o.Heroes.Length == 0 || o.Heroes.Contains(state.HeroId)).OrderBy(o => o.Level).ThenBy(o => o.Name).ToArray();
+        _options = FreeplayOptions.ForSlot(slot).Where(o => o.Heroes.Length == 0 || o.Heroes.Contains(FreeplayRoster.ClassId(state.HeroId))).OrderBy(o => o.Level).ThenBy(o => o.Name).ToArray();
         _pick = _build.Picks.FirstOrDefault(p => p.Level == slot.Level && p.Slot == slot.Kind) is { } pick ? FreeplayOptions.Find(pick.Option) : null;
     }
 
@@ -128,7 +128,7 @@ public sealed class FeatSlot : SetupSlot
         {
             Cost = CostOf(option), Tags = string.Join(", ", cards[0].Traits), Requirements = requirements, Groups = groups, Action = action, Enabled = enabled,
             Facts = enabled && learned ? Cleared(option) : [],
-            Leads = FreeplayOptions.All.Where(o => o.Requires == option.Id && (o.Heroes.Length == 0 || o.Heroes.Contains(State.HeroId)))
+            Leads = FreeplayOptions.All.Where(o => o.Requires == option.Id && (o.Heroes.Length == 0 || o.Heroes.Contains(FreeplayRoster.ClassId(State.HeroId))))
                 .Select(o => $"{o.Name}, level {o.Level}").ToArray(),
         };
     }

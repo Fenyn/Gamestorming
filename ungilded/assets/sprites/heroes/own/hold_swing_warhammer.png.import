@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bd1t2etioueip"
+path="res://.godot/imported/hold_swing_warhammer.png-f3d6ab772bc1d03169ad1604ab2c71fb.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_swing_warhammer.png"
+dest_files=["res://.godot/imported/hold_swing_warhammer.png-f3d6ab772bc1d03169ad1604ab2c71fb.image"]
+
+[params]
+

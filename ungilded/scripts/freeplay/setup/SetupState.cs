@@ -74,6 +74,9 @@ public sealed class SetupState(FreeplaySession session, ItemIconCatalog items, S
         Changed?.Invoke();
     }
 
+    /// <summary>Have the save written after a change that leaves every build as it was.</summary>
+    public void Save() => Changed?.Invoke();
+
     /// <summary>The heading and the button of options the hero can't choose yet.</summary>
     public const string LockedWord = "Locked";
 

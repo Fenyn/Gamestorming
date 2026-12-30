@@ -52,6 +52,8 @@ public partial class SpellBoltFx : OneShotFx
                 var heading = EndOffset + bow * Mathf.Pi * Mathf.Cos(t * Mathf.Pi);
                 if (heading.Normalized() is { } along && Mathf.Abs(along.Y) < 0.99f) head.Basis = Basis.LookingAt(along);
             }
+            // A head that waits its turn already points the way it will go.
+            Fly(0);
             tween.TweenMethod(Callable.From((float t) => Fly(t)),
                 0f, 1f, FlightSeconds).SetDelay(index * HeadGapSeconds).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.In);
             tween.TweenCallback(Callable.From(() => { Land(head); if (!last) EarlyHit?.Invoke(); })).SetDelay(index * HeadGapSeconds + FlightSeconds);

@@ -363,6 +363,7 @@ public static class EnemySpriteMap
     /// which aborts the process ("gchandle.is_released").</summary>
     public static EnemySpriteDefinition? Definition(string folder)
     {
+        if (OwnHeroArt.Owns(folder)) return OwnHeroArt.Definition(folder);
         if (Definitions.TryGetValue(folder, out var cached)) return cached;
         string path = DefinitionPath(folder);
         var definition = Requested.Remove(folder) ? ResourceLoader.LoadThreadedGet(path) as EnemySpriteDefinition
@@ -380,13 +381,14 @@ public static class EnemySpriteMap
     /// <summary>Start to load the folder's definition on worker threads, so <see cref="Definition"/> later finds it ready.</summary>
     public static void Request(string folder)
     {
+        if (OwnHeroArt.Owns(folder)) { OwnHeroArt.Request(folder); return; }
         string path = DefinitionPath(folder);
         if (!SpriteNormalPages.LoadsOnThreads || Definitions.ContainsKey(folder) || Requested.Contains(folder) || !ResourceLoader.Exists(path)) return;
         if (ResourceLoader.LoadThreadedRequest(path, useSubThreads: true) == Error.Ok) Requested.Add(folder);
     }
 
     /// <summary>False while a <see cref="Request"/> for the folder is still loading.</summary>
-    public static bool IsReady(string folder) => !Requested.Contains(folder)
+    public static bool IsReady(string folder) => OwnHeroArt.Owns(folder) ? OwnHeroArt.IsReady(folder) : !Requested.Contains(folder)
         || ResourceLoader.LoadThreadedGetStatus(DefinitionPath(folder)) != ResourceLoader.ThreadLoadStatus.InProgress;
 
     /// <summary>A definition names a hundred or more frame files. Worker threads open them side by side;

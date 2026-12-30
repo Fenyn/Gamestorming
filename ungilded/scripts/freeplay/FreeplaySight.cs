@@ -10,7 +10,7 @@ public static class FreeplaySight
     /// <summary>The founders' ancestries come from the Bulwark character roster; <see cref="WayfarerSpec"/> holds the others.</summary>
     private static readonly Dictionary<string, string> Founders = new()
     {
-        ["player"] = "Human", ["tharr"] = "Dwarf", ["elara"] = "Elf", ["fenwick"] = "Halfling",
+        ["player"] = "Human", ["tharr"] = "Dwarf", ["elara"] = "Elf", ["fenwick"] = "Halfling", [OwnHero.Id] = "Human",
     };
 
     private static readonly Dictionary<string, VisionType> Sights = new()

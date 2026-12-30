@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://jqwg1fhpr51i"
+path="res://.godot/imported/hold_shoot_handcrossbow.png-e88e9d115f868da7b38fea752c84d5fe.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_shoot_handcrossbow.png"
+dest_files=["res://.godot/imported/hold_shoot_handcrossbow.png-e88e9d115f868da7b38fea752c84d5fe.image"]
+
+[params]
+

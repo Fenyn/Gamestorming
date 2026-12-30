@@ -62,6 +62,7 @@ public static class FreeplayUnlocks
     public static bool IsOpen(string key, string heroId, FreeplayProgress progress)
     {
         if (progress.Unlocked.Contains(key)) return true;
+        heroId = FreeplayRoster.ClassId(heroId);
         if (progress.Home is not { } home) return !FreeplayAchievements.All.Any(reward => reward.OptionIds.Contains(key));
         var openers = Events.Where(story => story.Opens(key, heroId)).ToArray();
         return openers.Length == 0 ? !IsSpecialty(key) : openers.Any(story => progress.Stories.Contains(story.Id) || home.Firsts.Contains(story.Id)
@@ -70,7 +71,7 @@ public static class FreeplayUnlocks
 
     /// <summary>The name of what opens a locked option, or empty.</summary>
     public static string Source(string key, string heroId, FreeplayProgress progress)
-        => (progress.Home == null ? Stories : Events).FirstOrDefault(story => story.Opens(key, heroId))?.Label ?? "";
+        => (progress.Home == null ? Stories : Events).FirstOrDefault(story => story.Opens(key, FreeplayRoster.ClassId(heroId)))?.Label ?? "";
 
     /// <summary>The names of the options an event opens at home that the save does not have.</summary>
     public static IReadOnlyList<string> OpenedBy(string id, FreeplayProgress progress) => Events.Where(story => story.Id == id)

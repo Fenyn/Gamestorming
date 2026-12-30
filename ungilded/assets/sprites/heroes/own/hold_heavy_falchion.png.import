@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://dc500x47motg3"
+path="res://.godot/imported/hold_heavy_falchion.png-2fba01ab267803baec864b36d1f4629f.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_heavy_falchion.png"
+dest_files=["res://.godot/imported/hold_heavy_falchion.png-2fba01ab267803baec864b36d1f4629f.image"]
+
+[params]
+

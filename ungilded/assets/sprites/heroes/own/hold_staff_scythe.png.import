@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bo623tyxm1ny4"
+path="res://.godot/imported/hold_staff_scythe.png-452b5fdc82c9b04865c899eb0e4d8ec7.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_staff_scythe.png"
+dest_files=["res://.godot/imported/hold_staff_scythe.png-452b5fdc82c9b04865c899eb0e4d8ec7.image"]
+
+[params]
+

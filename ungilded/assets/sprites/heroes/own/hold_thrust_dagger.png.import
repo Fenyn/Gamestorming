@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://ccwy54immi0ch"
+path="res://.godot/imported/hold_thrust_dagger.png-4d90bf83c8f6edd80b7a32f96b7b8a08.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_thrust_dagger.png"
+dest_files=["res://.godot/imported/hold_thrust_dagger.png-4d90bf83c8f6edd80b7a32f96b7b8a08.image"]
+
+[params]
+

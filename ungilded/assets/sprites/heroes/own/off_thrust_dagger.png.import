@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cwjd3pohlhtr2"
+path="res://.godot/imported/off_thrust_dagger.png-c8c51560981c5eaafb2c83c8bb0537e4.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/off_thrust_dagger.png"
+dest_files=["res://.godot/imported/off_thrust_dagger.png-c8c51560981c5eaafb2c83c8bb0537e4.image"]
+
+[params]
+

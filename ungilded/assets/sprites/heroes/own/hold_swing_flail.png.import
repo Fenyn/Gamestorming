@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://sjb4v5bghfa5"
+path="res://.godot/imported/hold_swing_flail.png-5c369b8cc776b3d0acad909fae43ec37.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/hold_swing_flail.png"
+dest_files=["res://.godot/imported/hold_swing_flail.png-5c369b8cc776b3d0acad909fae43ec37.image"]
+
+[params]
+

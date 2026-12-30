@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://ii8iiup57npd"
+path="res://.godot/imported/off_thrust_mace.png-3fb946e5f0781f4d09abc2d7c3319b5f.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/off_thrust_mace.png"
+dest_files=["res://.godot/imported/off_thrust_mace.png-3fb946e5f0781f4d09abc2d7c3319b5f.image"]
+
+[params]
+

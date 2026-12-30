@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://ch67c256rq60c"
+path="res://.godot/imported/off_swing_shortsword.png-692e8b762a9ea61a05161ea6c4d4e975.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/off_swing_shortsword.png"
+dest_files=["res://.godot/imported/off_swing_shortsword.png-692e8b762a9ea61a05161ea6c4d4e975.image"]
+
+[params]
+

@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bwwo4yxhtv5ux"
+path="res://.godot/imported/off_swing_mace.png-b539c979587e86edd59ad8495c6faab6.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/off_swing_mace.png"
+dest_files=["res://.godot/imported/off_swing_mace.png-b539c979587e86edd59ad8495c6faab6.image"]
+
+[params]
+

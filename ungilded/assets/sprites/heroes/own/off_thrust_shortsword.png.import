@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://s1q3kxqx55ve"
+path="res://.godot/imported/off_thrust_shortsword.png-2f86bd2ad6bc89e228651d61ac1dd2b7.image"
+
+[deps]
+
+source_file="res://assets/sprites/heroes/own/off_thrust_shortsword.png"
+dest_files=["res://.godot/imported/off_thrust_shortsword.png-2f86bd2ad6bc89e228651d61ac1dd2b7.image"]
+
+[params]
+

@@ -33,8 +33,8 @@ public partial class BillboardSpriteAnimator
         // A Strike after a grab that took nobody comes from the open hand.
         if (_gripShown && !_holding) _gripShown = false;
         if (_gripShown && PlayActionClip(out impactDelay, EnemyActionClip.HeldPrefix + key)) return true;
-        return ranged ? PlayActionClip(out impactDelay, EnemyActionClip.RangedPrefix + key, key)
-            : PlayActionClip(out impactDelay, key);
+        return ranged ? PlayActionClip(out impactDelay, EnemyActionClip.RangedPrefix + key, key, EnemyActionClip.AnyRanged)
+            : PlayActionClip(out impactDelay, key, EnemyActionClip.AnyMelee);
     }
 
     /// <summary>True for the Strike of a move the creature made with someone in its grip.</summary>
@@ -95,8 +95,11 @@ public partial class BillboardSpriteAnimator
     [Export] public double LandingSeconds { get; set; } = 0.25;
 
     /// <summary>Seconds to cross one square in the walk it plays now, an ability's or its own, or 0 for the usual pace.</summary>
-    public float StepSeconds => !_moving ? 0f : _moveClip != "" ? _stepSeconds
-        : !_isHero && _enemyDefinition is { MoveStepSeconds: > 0f } art && StanceClip(art) == WalkOf(art) ? art.MoveStepSeconds : 0f;
+    public float StepSeconds => !_moving ? 0f : _moveClip != "" ? _stepSeconds : HeroPace && StepByStep ? HeroStepSeconds : AuthoredStepSeconds / WalkRate;
+
+    /// <summary>Seconds to cross one square in the body's own walk as it was drawn, or 0 when it plays another clip.</summary>
+    private float AuthoredStepSeconds => _moving && _moveClip == "" && !_isHero
+        && _enemyDefinition is { } art && StanceClip(art) == WalkOf(art) ? FightRunOf(art) == WalkOf(art) ? RunStepSeconds(art) : art.MoveStepSeconds : 0f;
 
     /// <summary>Move inside an ability, with the art's own clip when it has one. The wind-up gives way to it.</summary>
     /// <returns>False when the art has none, or the creature drags who it holds, and it moves as usual.</returns>
@@ -197,11 +200,14 @@ public partial class BillboardSpriteAnimator
     private bool HoldsEnd(double delta)
         => _actionClip is { HoldSeconds: > 0f } clip && clip.Animation == _enemyAnimation.Animation && (_endHeld += delta) < clip.HoldSeconds;
 
+    private bool _alternates;
+
     private bool PlayActionClip(out float impactDelay, params string[] keys)
     {
         impactDelay = 0;
         if (_isHero || Frozen || _enemyDefinition?.ActionClip(keys) is not { } clip
-            || !PlayStrike(clip.Animation, clip.ImpactFrame, out impactDelay)) return false;
+            || !PlayStrike(clip.Alternate.IsEmpty || !_alternates ? clip.Animation : clip.Alternate, clip.ImpactFrame, out impactDelay)) return false;
+        if (!clip.Alternate.IsEmpty) _alternates = !_alternates;
         _actionClip = clip;
         _endHeld = 0;
         _blowWait = clip.WaitsForBlow ? BlowWaitSeconds : 0;

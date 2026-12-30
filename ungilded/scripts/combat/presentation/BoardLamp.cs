@@ -56,7 +56,7 @@ public partial class BoardLamp : OmniLight3D
     {
         _level = Mathf.MoveToward(_level, to, step);
         float share = Bright > 0 ? _level : _level * DimShare;
-        LightEnergy = _energy * share;
+        LightEnergy = _energy * share * FighterPop.LampShare;
         Figures.LightEnergy = _figures * share;
     }
 }

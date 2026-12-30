@@ -126,7 +126,6 @@ public partial class SpellVfxRange
         {
             if (areas + (Flag("fell") ? 0 : bolts) > 0) after++;
             if (headless) { await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame); continue; }
-            // The turn crystal would hide the head of the one behind it.
             foreach (var unit in session.Team1.Concat(session.Team2)) _combat.UnitVisual(unit)?.HoldTurnMarker(true);
             await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
             if (_shakeSource != null) RangeCamera.GlobalPosition = _shakeRest + _shakeSource.Position;

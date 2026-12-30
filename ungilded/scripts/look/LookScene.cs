@@ -149,6 +149,11 @@ public partial class LookScene : Node3D
     /// <summary>The <see cref="KeyRim"/> of the look switched on last.</summary>
     public static float ActiveKeyRim => _tintOwner?.KeyRim ?? 0f;
 
+    /// <summary>How strong the sun is under the look switched on last: the weakest channel of its key light, so a blue moon and a low red sun count for little.</summary>
+    public static float ActiveSun => _tintOwner?.KeyLight is { } key ? key.LightEnergy * Weakest(key.LightColor.SrgbToLinear()) : 0f;
+
+    private static float Weakest(Color light) => Mathf.Min(light.R, Mathf.Min(light.G, light.B));
+
     /// <summary>Share of the ambient light the sprites take, 0..1. Below 1 a body away from the lamps sinks into the dusk.</summary>
     [Export(PropertyHint.Range, "0,1,0.05")] public float SpriteAmbient { get; set; } = 1f;
 
@@ -188,6 +193,7 @@ public partial class LookScene : Node3D
             _authored.VolumetricFogEnabled = true;
             _authored.VolumetricFogDensity = VolumetricFogDensity;
         }
+        if (!Ungilded.Terrain.EditorAuthoring.IsAuthored(this)) SteadyShadows();
         // A look opened or placed in the editor stays inert; a terrain preview's look runs.
         if (Visible && !Ungilded.Terrain.EditorAuthoring.IsAuthored(this)) ApplyHalo(true);
     }

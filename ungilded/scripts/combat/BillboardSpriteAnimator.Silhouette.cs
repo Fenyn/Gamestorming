@@ -56,9 +56,16 @@ public partial class BillboardSpriteAnimator
         RefreshSilhouette();
     }
 
+    private Vector2 _grow;
+
+    /// <summary>The shader's grow: a sprite pixel in metres for a frame that is a whole picture, else nothing.</summary>
+    internal static Vector2 EdgePixel(Sprite3D sprite) => sprite.RegionEnabled || sprite.Hframes * sprite.Vframes > 1 ? Vector2.Zero
+        : new Vector2(sprite.FlipH ? -sprite.PixelSize : sprite.PixelSize, sprite.PixelSize);
+
     internal void RefreshSilhouette()
     {
         if (_silhouette == null) return;
+        if (EdgePixel(this) is var grow && grow != _grow) _silhouette.SetShaderParameter("grow", _grow = grow);
         if (_silhouetteTexture != Texture)
         {
             _silhouetteTexture = Texture;

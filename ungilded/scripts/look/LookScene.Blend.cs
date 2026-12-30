@@ -23,6 +23,7 @@ public partial class LookScene
     {
         FinishBlend();
         var goal = look.Instantiate<LookScene>();
+        goal.SteadyShadows();
         float down = seconds * KeySwapShare;
         _blend = CreateTween().SetParallel();
         if (_authored is { } air && goal.Environment.Environment is { } to)

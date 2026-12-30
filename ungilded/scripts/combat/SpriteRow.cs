@@ -51,6 +51,7 @@ public partial class SpriteRow : Sprite3D
         PixelSize = leader.PixelSize;
         FlipH = leader.FlipH;
         Offset = leader.Offset;
+        Outline?.SetShaderParameter("grow", BillboardSpriteAnimator.EdgePixel(this));
         if (_art.Frames?.GetFrameTexture(clip, frame) is not { } page) return;
         var view = camera?.GlobalBasis ?? Basis.Identity;
         float middle = page.GetHeight() * 0.5f, own = (middle - _art.FootMarginPixels) * _body.PixelSize;
@@ -61,7 +62,7 @@ public partial class SpriteRow : Sprite3D
         float feet = -leader.Position.Y - place.Y;
         Lit?.SetShaderParameter("feet_y", feet);
         // Turned about the hero height the row is placed by, so its depth is that of its place on the ground.
-        SpriteStand.Set(this, leader.StandLean, HeroMiddle - own, feet);
+        SpriteStand.Set(this, leader.StandLean, HeroMiddle - own, feet, leader.Nearer);
         if (page == Texture) return;
         Texture = page;
         var normal = SpriteNormalPages.For(page);

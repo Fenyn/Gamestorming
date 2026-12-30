@@ -1,6 +1,7 @@
 [gd_scene format=3]
 
-; The overgrown farms by day: the homestead's light with farm trees.
+; The overgrown farms on expeditions: late afternoon under a broken sky, with farm trees. The homestead keeps its own brighter
+; day (homestead_day.tscn). old_orchard.tscn and mill_stream.tscn take their light from here.
 
 [ext_resource type="PackedScene" path="res://scenes/looks/homestead_day.tscn" id="day"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_thorn.tscn" id="thorn"]
@@ -8,17 +9,60 @@
 [ext_resource type="PackedScene" path="res://scenes/props/tree_canopy.tscn" id="canopy"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_bush.tscn" id="bush"]
 
+[sub_resource type="ProceduralSkyMaterial" id="sky_material"]
+sky_top_color = Color(0.17, 0.28, 0.46, 1)
+sky_horizon_color = Color(0.56, 0.6, 0.66, 1)
+ground_bottom_color = Color(0.13, 0.17, 0.12, 1)
+ground_horizon_color = Color(0.56, 0.6, 0.66, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_material")
+
+[sub_resource type="Environment" id="environment"]
+resource_local_to_scene = true
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.46, 0.55, 0.74, 1)
+ambient_light_energy = 0.48
+tonemap_mode = 4
+ssao_enabled = true
+ssao_radius = 1.0
+ssao_intensity = 1.2
+glow_enabled = true
+glow_levels/1 = 0.0
+glow_levels/2 = 0.0
+glow_levels/3 = 1.0
+glow_levels/4 = 1.0
+glow_levels/5 = 1.0
+glow_intensity = 0.4
+glow_bloom = 0.0
+glow_hdr_threshold = 1.4
+fog_enabled = true
+fog_light_color = Color(0.42, 0.48, 0.55, 1)
+fog_density = 0.0012
+fog_sky_affect = 0.1
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 0.94
+
 [node name="FarmLook" instance=ExtResource("day")]
 FogScaleMin = 0.25
 FogReferenceBoardTiles = 8.0
+LanternKeyEnergy = 1.9
+FlightKeyEnergy = 1.9
 HaloTreeScenes = [ExtResource("canopy"), ExtResource("birch"), ExtResource("thorn"), ExtResource("bush")]
 HaloTreeWeights = PackedFloat32Array(4, 1.5, 2, 4)
 BoardTreeScenes = [ExtResource("canopy"), ExtResource("thorn"), ExtResource("birch")]
 
-; The sun of the homestead at three in the afternoon (scenes/homestead/day_light.tscn).
+[node name="WorldEnvironment" parent="." index="0"]
+environment = SubResource("environment")
+
 [node name="KeyLight" parent="." index="1"]
-rotation_degrees = Vector3(-48, -32, 0)
-light_color = Color(1, 0.93, 0.78, 1)
-; The whole room is in view from above, so the shadows reach that far.
+rotation_degrees = Vector3(-40, -32, 0)
+light_color = Color(1, 0.91, 0.8, 1)
+; FighterPop (combat.tscn) dims the ground in a fight by the strength of this light, so a warmer or weaker sun brightens fights.
+light_energy = 1.9
+; LookScene.Shadows.cs draws one map for every look. These two lines only set how soft the shadows are.
 directional_shadow_mode = 2
 directional_shadow_max_distance = 140.0

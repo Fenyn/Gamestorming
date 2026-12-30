@@ -202,7 +202,7 @@ public partial class SpellVfxRange
         for (; tick < limit; tick++)
         {
             if (shown.Length > 0 && tick % each == 0) ShowAlone(shown[tick / each], popup, user, struck);
-            if (!Flag("plates")) foreach (var node in _combat.FindChildren("*", "", true, false)) if (node is ActiveCrystal or NamePlate3D or WorldHpBar) ((Node3D)node).Visible = false;
+            if (!Flag("plates")) foreach (var node in _combat.FindChildren("*", "", true, false)) if (node is NamePlate3D or WorldHpBar) ((Node3D)node).Visible = false;
             if (tick == lead && shown.Length == 0 && Act is not ("foe" or "clash"))
             {
                 using (session.Runtime!.Enter()) for (int roll = 0; roll < 16; roll++) session.Runtime.Random.EnqueueD20((int)Num("d20", Act.StartsWith("cast") ? 5 : 19));

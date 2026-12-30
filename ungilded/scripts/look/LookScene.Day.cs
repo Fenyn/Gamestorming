@@ -46,6 +46,7 @@ public partial class LookScene
     private DaySpan StartDay(PackedScene later, Godot.Environment air, DirectionalLight3D key)
     {
         var goal = later.Instantiate<LookScene>();
+        goal.SteadyShadows();
         var to = goal.Environment.Environment;
         var keyTo = goal.KeyLight ?? key;
 

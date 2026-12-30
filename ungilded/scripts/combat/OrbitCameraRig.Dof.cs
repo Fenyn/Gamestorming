@@ -3,12 +3,9 @@ using Godot;
 namespace Ungilded.Combat;
 
 /// <summary>
-/// Tilt-shift depth of field: keeps the look scene's blur band on <see cref="FocusPoint"/>. At the
-/// rig's pitch and narrow field of view, screen height maps closely to depth, so a near and a far
-/// blur around the focus depth soften the top and bottom of the frame. The band widens with the
-/// camera distance so both teams stay sharp in a planning view, and the overview turns blur off.
-/// The blur amount and transitions are authored on the look scene's CameraAttributesPractical; the
-/// rig only moves the two distances.
+/// Depth of field for a dialogue close-up. Play is sharp from edge to edge in every look: walking, fights and talks that keep
+/// the player's view. A dialogue that moves the camera in eases the look scene's blur in round <see cref="FocusPoint"/>, and out
+/// again when it ends. The blur amount and transitions are authored on the look scene's CameraAttributesPractical.
 /// </summary>
 public partial class OrbitCameraRig
 {
@@ -23,10 +20,13 @@ public partial class OrbitCameraRig
     /// <summary>Seconds the focus depth takes to follow a new focus point.</summary>
     [Export] public float DofFollowSeconds { get; set; } = 0.35f;
 
-    /// <summary>Distance pushed to both blur edges while blur is off; past any camera range.</summary>
-    [Export] public float DofOffDistance { get; set; } = 10000f;
-
     private float _dofDepth = -1f;
+
+    /// <summary>How far a close-up's blur is in, 0..1, and the lens it is for with the amount authored on it.</summary>
+    private float _dofShare, _dofAmount;
+    private CameraAttributesPractical? _dofLens;
+
+    private bool CloseUp => DialogueFramed && _talkFeet == null;
 
     /// <summary>The ground, in world metres, that stays in focus with its figures and their name plates at any angle and zoom.
     /// Null keeps only the band round <see cref="FocusPoint"/>.</summary>
@@ -43,12 +43,16 @@ public partial class OrbitCameraRig
         if (!_camera.Current) return;
         if (GetViewport().FindWorld3D()?.CameraAttributes is not CameraAttributesPractical attributes) return;
 
-        if (InOverview)
+        if (attributes != _dofLens) (_dofLens, _dofAmount) = (attributes, attributes.DofBlurAmount);
+        _dofShare = Mathf.MoveToward(_dofShare, CloseUp ? 1f : 0f, (float)(delta / DialogueBlendSeconds));
+        attributes.DofBlurNearEnabled = attributes.DofBlurFarEnabled = _dofShare > 0f;
+        if (_dofShare <= 0f)
         {
-            attributes.DofBlurNearDistance = 0f;
-            attributes.DofBlurFarDistance = DofOffDistance;
+            attributes.DofBlurAmount = _dofAmount;
+            _dofDepth = -1f;
             return;
         }
+        attributes.DofBlurAmount = _dofAmount * _dofShare;
 
         float depth = (FocusPoint - _camera.GlobalPosition).Dot(-_camera.GlobalBasis.Z);
         _dofDepth = _dofDepth < 0f || DofFollowSeconds <= 0f

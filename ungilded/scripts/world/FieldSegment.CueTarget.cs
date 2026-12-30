@@ -50,11 +50,13 @@ public partial class FieldSegment
             return CueUnlit.Contains(name) || word.Length < ShortestName ? Array.Empty<GeometryInstance3D>() : Named(spot.ScreenId, spot.GlobalPosition, word);
         }
         if (spot.LitThings.Length > 0) return spot.LitThings;
+        if (SecretBy(spot) is { } secret) return secret.Lit;
         var dressing = Stage.Look?.Dressing;
         if (dressing?.BodyItemBy(spot.BeatId) is { } item) return new[] { item };
+        // The spot of a seen find holds only its glint.
+        if (Stage.FindDrawn(spot.Id) is { } find) return new[] { find };
         var own = Models(spot);
         if (own.Count > 0) return own;
-        if (Stage.FindDrawn(spot.Id) is { } find) return new[] { find };
         return dressing?.ThingAt(spot.Kind == StorySpotKind.Chest ? ChestTile(spot) : CueTile(spot)) is { } thing ? Models(thing) : Array.Empty<GeometryInstance3D>();
     }
 

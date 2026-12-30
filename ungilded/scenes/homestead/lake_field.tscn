@@ -35,6 +35,7 @@ StartExit = "A"
 PartyLayers = 2
 WalkerScene = ExtResource("walker")
 CueScene = ExtResource("cue")
+MarksThings = true
 RoomDarken = 0.0
 RoomDesaturate = 0.0
 LanternLit = false

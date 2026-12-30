@@ -21,6 +21,7 @@ PartyLayers = 2
 WalkerScene = ExtResource("9_walker")
 FollowerScene = ExtResource("10_follower")
 CueScene = ExtResource("11_cue")
+MarksThings = true
 RoamerScene = ExtResource("18_roamer")
 ContactPushShare = 0.25
 ContactPushSeconds = 0.35

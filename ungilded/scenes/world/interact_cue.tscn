@@ -1,7 +1,8 @@
 [gd_scene format=3]
 
 ; What the interact key does here: a thin pale line round the target and small words by it, as "(E) Talk".
-; The layer lies under every screen and menu. It moves the words last, after the camera.
+; Away from a target: a fainter line, and a small pointer in place of the words.
+; The layers lie under every screen and menu. It moves the words last, after the camera.
 
 [ext_resource type="Script" path="res://scripts/world/InteractCue.cs" id="1_cue"]
 [ext_resource type="Script" path="res://scripts/world/TargetGlow.cs" id="2_glow"]
@@ -9,6 +10,8 @@
 [ext_resource type="Shader" path="res://assets/shaders/target_line_mask.gdshader" id="4_mask"]
 [ext_resource type="Shader" path="res://assets/shaders/target_line_mesh.gdshader" id="5_mesh"]
 [ext_resource type="Shader" path="res://assets/shaders/target_line_edge.gdshader" id="6_edge"]
+[ext_resource type="Script" path="res://scripts/world/FarPointers.cs" id="7_pointers"]
+[ext_resource type="Texture2D" path="res://assets/ui/advance_mark.png" id="8_pointer"]
 
 [sub_resource type="ShaderMaterial" id="sprite_line"]
 render_priority = 3
@@ -37,6 +40,13 @@ unique_name_in_owner = true
 script = ExtResource("2_glow")
 SpriteLine = SubResource("sprite_line")
 ModelMask = SubResource("mesh_mask")
+
+[node name="Pointers" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+process_priority = 1000
+layer = -1
+script = ExtResource("7_pointers")
+Picture = ExtResource("8_pointer")
 
 [node name="Layer" type="CanvasLayer" parent="."]
 unique_name_in_owner = true

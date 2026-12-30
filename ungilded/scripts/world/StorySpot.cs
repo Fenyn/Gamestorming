@@ -42,6 +42,9 @@ public partial class StorySpot : Area3D
     /// <summary>What the key does here, for the key cue. Empty: the word for its kind (<see cref="CueVerbs"/>).</summary>
     [Export] public string Verb { get; set; } = "";
 
+    /// <summary>True for a thing that only gets a line said about it. It shows its key up close and no mark from afar.</summary>
+    [Export] public bool LookOnly { get; set; }
+
     /// <summary>The models the key cue lights up. Empty: the field finds what stands here.</summary>
     [Export] public GeometryInstance3D[] LitThings { get; set; } = Array.Empty<GeometryInstance3D>();
 

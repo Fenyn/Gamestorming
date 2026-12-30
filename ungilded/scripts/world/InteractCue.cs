@@ -22,6 +22,7 @@ public partial class InteractCue : Node3D
     private Label _words = null!;
     private CanvasLayer _layer = null!;
     private TargetGlow _glow = null!;
+    private FarPointers _pointers = null!;
     private Node3D? _over;
     private IReadOnlyList<GeometryInstance3D> _things = Array.Empty<GeometryInstance3D>();
     private string _verb = "";
@@ -59,6 +60,7 @@ public partial class InteractCue : Node3D
         _words = GetNode<Label>("%Words");
         _layer = GetNode<CanvasLayer>("%Layer");
         _glow = GetNode<TargetGlow>("%Glow");
+        _pointers = GetNode<FarPointers>("%Pointers");
         KeyBindings.Watch(this, ReadKey);
         Fade(0f);
     }
@@ -80,6 +82,16 @@ public partial class InteractCue : Node3D
         Showing = true;
         Draw();
     }
+
+    /// <summary>Show these from afar: a faint line round each and a pointer over it. The one the key is on keeps its full line and its words.</summary>
+    public void Mark(IReadOnlyList<CueMark> marks)
+    {
+        _glow.Rest(marks);
+        _pointers.Point(marks);
+    }
+
+    /// <summary>Work out the lines of things that may be marked later.</summary>
+    public void Prepare(IReadOnlyList<GeometryInstance3D> things) => _glow.Prepare(things);
 
     /// <summary>Show <paramref name="text"/> for <paramref name="seconds"/>, then hide.</summary>
     public void Flash(string text, float seconds)
@@ -114,6 +126,7 @@ public partial class InteractCue : Node3D
     {
         if (KeyDrawn && _over != null) _glow.Light(_over, _things);
         else _glow.Dim();
+        _pointers.Named = Showing && (Flashing || !_quiet) ? _over : null;
     }
 
     private void Fade(float share)
@@ -134,6 +147,8 @@ public partial class InteractCue : Node3D
     public override void _Notification(int what)
     {
         if (what == NotificationPaused && IsNodeReady()) Fade(0f);
-        if (what == NotificationVisibilityChanged && IsNodeReady()) _layer.Visible = _share > 0f && IsVisibleInTree();
+        if (what != NotificationVisibilityChanged || !IsNodeReady()) return;
+        _layer.Visible = _share > 0f && IsVisibleInTree();
+        _pointers.Visible = IsVisibleInTree();
     }
 }

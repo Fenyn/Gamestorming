@@ -47,15 +47,27 @@ public sealed partial class DungeonRooms : IMadeRooms
     public MapLayout Layout(int floor, int room)
     {
         string id = DungeonRun.RoomId(floor, room);
-        var data = _run.Layout.Floors[floor].Rooms[room];
-        var walled = data.Doors.Where(door => !door.Used || door.Link >= 0 && _run.IsHidden(floor, door.Link)).ToList();
-        string shape = string.Join(",", walled.Select(door => door.Link));
+        string shape = string.Join(",", Secrets(floor, room).Select(door => door.Link));
         if (_painted.TryGetValue(id, out var painted) && painted.Shape == shape) return painted.Layout;
-        var layout = data.Build();
-        layout.Name = id;
-        foreach (var door in walled) RoomWalk.WallUp(layout, door.Exit);
-        foreach (var exit in RoomWalk.Added(data)) RoomWalk.WallUp(layout, exit);
+        var layout = Paint(floor, room, _ => false);
         _painted[id] = (shape, layout);
+        return layout;
+    }
+
+    /// <summary>The secret doors of a room that nobody has opened.</summary>
+    private IEnumerable<DungeonDoor> Secrets(int floor, int room) =>
+        _run.Layout.Floors[floor].Rooms[room].Doors.Where(door => door.Used && door.Link >= 0 && _run.IsHidden(floor, door.Link));
+
+    /// <summary>A room with the secret doors in <paramref name="open"/> open, whether the party has opened them or not.</summary>
+    private MapLayout Paint(int floor, int room, Func<DungeonDoor, bool> open)
+    {
+        var data = _run.Layout.Floors[floor].Rooms[room];
+        var layout = data.Build();
+        layout.Name = DungeonRun.RoomId(floor, room);
+        foreach (var door in data.Doors.Where(door => !door.Used)) RoomWalk.WallUp(layout, door.Exit);
+        foreach (var exit in RoomWalk.Added(data)) RoomWalk.WallUp(layout, exit);
+        bool grown = BackdropThemes.Get(data.BiomeId).WallsAreTrees;
+        foreach (var door in Secrets(floor, room).Where(door => !open(door))) RoomWalk.WallUp(layout, door.Exit, secret: true, grown);
         return layout;
     }
 
@@ -109,14 +121,14 @@ public sealed partial class DungeonRooms : IMadeRooms
     {
         string id = DungeonRun.RoomId(floor, room);
         var data = _run.Layout.Floors[floor].Rooms[room];
-        var layout = Layout(floor, room);
+        var layout = Floor(floor, room);
         var places = Places(floor, room);
         var state = _run.State(floor, room);
         var exits = new List<ScreenExitData>();
         for (int i = 0; i < data.Doors.Length; i++)
         {
             var door = data.Doors[i];
-            if (!door.Used || door.Link >= 0 && _run.IsHidden(floor, door.Link)) continue;
+            if (!door.Used) continue;
             var tile = Middle(layout, door.Exit);
             if (door.Outside) exits.Add(new(DungeonRun.DoorId(i), tile, ScreenExitData.LeaveTarget, ""));
             else
@@ -138,7 +150,8 @@ public sealed partial class DungeonRooms : IMadeRooms
             Spots = Things(floor, room).Select(thing => new ScreenSpotData(thing.Id, places.At[thing.Id] - new PF2eVec(SpotReach, SpotReach),
                 StorySpotKind.Examine, thing.Id, new PF2eVec(SpotReach * 2 + 1, SpotReach * 2 + 1)))
                 .Concat(Finds(floor, room).Select(find => new ScreenSpotData(find.Id, RoomDressing.SquareOf(find, layout.Mirrored) - new PF2eVec(SpotReach, SpotReach),
-                    StorySpotKind.Examine, find.Id, new PF2eVec(SpotReach * 2 + 1, SpotReach * 2 + 1)))).ToList(),
+                    StorySpotKind.Examine, find.Id, new PF2eVec(SpotReach * 2 + 1, SpotReach * 2 + 1))))
+                .Concat(Secrets(floor, room).Select(door => SecretSpot(door, layout))).ToList(),
             // Each room is a floor of its own, so the field builds one at a time.
             Floor = room,
             StartYaw = _kit.StartYaw,
@@ -172,6 +185,7 @@ public sealed partial class DungeonRooms : IMadeRooms
             node.Name = node.Id = exit.Id;
             node.TargetScreen = exit.TargetScreen;
             node.TargetExit = exit.TargetExit;
+            node.Monitoring = !IsSecret(floor, room, exit.Id);
             var shape = node.GetNode<CollisionShape3D>("%Shape");
             if (exit.Id is DungeonRun.Up or DungeonRun.Down)
             {
@@ -201,12 +215,14 @@ public sealed partial class DungeonRooms : IMadeRooms
             spot.Name = spot.Id = spot.BeatId = find.Id;
             spot.Kind = StorySpotKind.Examine;
             spot.CueHeight = find.CueHeight;
+            spot.LookOnly = find.Kind == RoomFindKind.Look;
             spot.Verb = StateOf(floor, room, find.Id)?.Reward == DungeonReward.Tunnel ? CueVerbs.Open : CueVerbs.For(find.Kind);
             var place = PlaceOf(find, floor, room);
             spot.Position = place with { Y = 0f };
             if (find.Kind == RoomFindKind.Search) spot.Hang(_kit.GlintScene, place.Y, StateOf(floor, room, find.Id) is { Seen: true, Done: false });
             scene.Spots.AddChild(spot);
         }
+        foreach (var door in Secrets(floor, room)) StandSecret(scene, floor, door, def.Layout);
         StandHazards(scene, floor, room);
         return scene;
     }

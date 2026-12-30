@@ -171,6 +171,7 @@ public partial class FieldSegment
     private void ForgetCue()
     {
         HideCue();
+        ForgetMarks();
         _cueOver = null;
         _cueThings = System.Array.Empty<GeometryInstance3D>();
     }

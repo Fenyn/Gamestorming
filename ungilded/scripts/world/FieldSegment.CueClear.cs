@@ -82,8 +82,7 @@ public partial class FieldSegment
         }
         var box = _cueThings.Select(WorldBox).Aggregate((all, next) => all.Merge(next));
         if (box.Size.Y > CueTallest) return (Around(Enumerable.Range(0, 8).Select(i => camera.UnprojectPosition(box.GetEndpoint(i) with { Y = _cueAt.Y }))), true);
-        // Each box as the model is turned, since a box along the axes of the world is larger.
-        return (Around(_cueThings.SelectMany(thing => Enumerable.Range(0, 8).Select(i => camera.UnprojectPosition(thing.GlobalTransform * thing.GetAabb().GetEndpoint(i))))), false);
+        return (Around(CueMark.Corners(_cueThings).Select(camera.UnprojectPosition)), false);
     }
 
     private static Rect2 Around(IEnumerable<Vector2> points)

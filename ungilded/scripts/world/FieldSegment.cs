@@ -171,6 +171,7 @@ public partial class FieldSegment : Node3D
         KeepPictureWaits(delta);
         KeepFeet(delta);
         PassDay(delta);
+        KeepMarks(delta);
         if (_leader == null) return;
         KeepTints();
         if (!_moving) LookAtTalk();
@@ -258,7 +259,8 @@ public partial class FieldSegment : Node3D
         Stage.Position = new Vector3(Plan.Origin.x, 0f, Plan.Origin.y);
         // A made room is drawn from its own layout, as a fight there draws it.
         bool made = MadeRooms != null;
-        var render = made ? Plan.Screens.Values.First().Layout : Plan.Screens.Keys.Any(OpenDrops.Contains) ? layout : SegmentVoidFill.Fill(layout);
+        Stage.Walked = made ? layout : null;
+        var render = made ? MadeRooms!.Shown(Plan.Screens.Keys.First()) : Plan.Screens.Keys.Any(OpenDrops.Contains) ? layout : SegmentVoidFill.Fill(layout);
         Stage.FieldDressing = !made;
         Stage.UsedFinds = made ? MadeRooms!.UsedFinds(Plan.Screens.Keys.First()) : Array.Empty<string>();
         Stage.TorchMode = made ? default : TorchMode.AuthoredOnly;
@@ -314,6 +316,7 @@ public partial class FieldSegment : Node3D
         _viewKept = Vector3.Inf;
         Leader = _leader;
         FreezeRoamers(Blocked);
+        BuildSecretsAhead();
     }
 
     /// <summary>Free the built floor: its screen nodes, the stage's terrain and everything wired to
@@ -323,6 +326,7 @@ public partial class FieldSegment : Node3D
         _roomTween?.Kill();
         _roomTween = null;
         ForgetCue();
+        DropSecrets();
         _deferredSpots.Clear();
         _exitScreen.Clear();
         _exitNodes.Clear();

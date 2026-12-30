@@ -31,6 +31,9 @@ public partial class Angler : Node3D
     /// bars are.</summary>
     [Export] public Vector2 ScreenMargin { get; set; } = new(70f, 250f);
 
+    /// <summary>How far the stick is pushed, from 0 to 1, before the leader walks off. A press of the stick tilts it a little.</summary>
+    [Export] public float WalkOff { get; set; } = 0.75f;
+
     /// <summary>A fish is landed, with its length in centimetres.</summary>
     public event Action<FishData, int>? Caught;
 
@@ -177,9 +180,9 @@ public partial class Angler : Node3D
     /// <summary>A new press of the walk keys before the throw or while he shows the catch. Keys held since before do not count.</summary>
     private bool WalksOff()
     {
-        bool walks = Keys != Vector2.Zero;
-        if (!walks) _stood = true;
-        return walks && _stood && _part is (Part.Power or Part.Catch);
+        var keys = Keys;
+        if (keys == Vector2.Zero) _stood = true;
+        return keys.Length() >= WalkOff && _stood && _part is (Part.Power or Part.Catch);
     }
 
     private static Vector2 Keys => Input.GetVector(InputNames.WalkLeft, InputNames.WalkRight, InputNames.WalkUp, InputNames.WalkDown);

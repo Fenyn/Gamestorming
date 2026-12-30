@@ -29,6 +29,8 @@ public partial class RollModifiers : Control
     [Export] public float FlightRise { get; set; } = 16;
     [Export] public float FlashSeconds { get; set; } = 0.12f;
     [Export] public float FlashRise { get; set; } = 4;
+    /// <summary>The dark edge of the numbers on the open board; clear in a panel.</summary>
+    [Export] public Color Edge { get; set; } = Colors.Transparent;
 
     private RollAddends _sum = RollAddends.None;
     private RollDie _die = null!;
@@ -77,19 +79,19 @@ public partial class RollModifiers : Control
         {
             string text = RollChip.Signed(_sum.Base);
             var chip = new Vector2(Size.X / 2 + (_rollerLeft ? -1 : 1) * (ChipGap + RollChip.Width(this, text) / 2), Stacked ? RowY(0, box + _sum.Own.Count) : ChipTop);
-            RollChip.Boxed(this, text, Fly(chip, 0), alpha);
+            RollChip.Boxed(this, text, Fly(chip, 0), alpha, Edge);
         }
         for (int i = 0; i < _sum.Own.Count; i++)
         {
             float flight = _die.Flight(box + i);
             var at = DrawIcon(_sum.Own[i], i, _rollerLeft, box, box + _sum.Own.Count, alpha * (1 - flight));
-            if (flight < 1) RollChip.Number(this, RollChip.Signed(_sum.Own[i].Value), Fly(at, box + i), Tone(_sum.Own[i]) with { A = alpha });
+            if (flight < 1) RollChip.Number(this, RollChip.Signed(_sum.Own[i].Value), Fly(at, box + i), Tone(_sum.Own[i]) with { A = alpha }, Edge);
         }
         bool flash = _die.SinceTotal is >= 0 and var since && since < FlashSeconds;
         for (int i = 0; i < _sum.Other.Count; i++)
         {
             var at = DrawIcon(_sum.Other[i], i, !_rollerLeft, 0, _sum.Other.Count, alpha) + (flash ? Vector2.Up * FlashRise : Vector2.Zero);
-            RollChip.Number(this, RollChip.Signed(_sum.Other[i].Value), at, (flash ? UiColors.Text : Tone(_sum.Other[i])) with { A = alpha });
+            RollChip.Number(this, RollChip.Signed(_sum.Other[i].Value), at, (flash ? UiColors.Text : Tone(_sum.Other[i])) with { A = alpha }, Edge);
         }
     }
 
@@ -100,7 +102,7 @@ public partial class RollModifiers : Control
     }
 
     /// <summary>The middle of a stacked row. Three rows sit closer, so they stay in the panel.</summary>
-    private float RowY(int row, int rows) => Size.Y / 2 + (row - (rows - 1) / 2f) * (rows > 2 ? ThreeStep : StackStep);
+    private float RowY(int row, int rows) => _die.Rest.Y + (row - (rows - 1) / 2f) * (rows > 2 ? ThreeStep : StackStep);
 
     /// <summary>Returns the place of the icon's number: beside it when stacked, else under it.</summary>
     /// <param name="above">The rows over the first icon.</param>

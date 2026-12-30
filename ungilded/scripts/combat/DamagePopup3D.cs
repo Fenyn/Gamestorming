@@ -54,7 +54,7 @@ public partial class DamagePopup3D : Label3D
     [Export] public float PopScale { get; set; } = 1.7f;
     [Export] public float PopInSeconds { get; set; } = 0.10f;
     [Export] public float PopSettleSeconds { get; set; } = 0.14f;
-    /// <summary>The landed number holds still this long; the presenter drains the HP bar after it.</summary>
+    /// <summary>The landed number holds still this long; a unit at 0 HP falls after it.</summary>
     [Export] public float HitStopSeconds { get; set; } = 0.12f;
     [Export] public float RiseMetres { get; set; } = 0.9f;
     [Export] public float RiseSeconds { get; set; } = 0.8f;

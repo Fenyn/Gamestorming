@@ -50,6 +50,8 @@ public partial class RollDie : Control
     /// <summary>The shadow under the resting die, and how far under its middle.</summary>
     [Export] public float ShadowWidth { get; set; } = 84;
     [Export] public float ShadowDrop { get; set; } = 48;
+    /// <summary>From the middle of the die to the floor its chips fly up from.</summary>
+    [Export] public float ChipDrop { get; set; } = 50;
     [Export] public Color ShadowInk { get; set; } = new(0, 0, 0, 0.45f);
     [Export] public Color[] DustColors { get; set; } = Array.Empty<Color>();
     [Export] public Color[] MonsterDustColors { get; set; } = Array.Empty<Color>();
@@ -192,12 +194,12 @@ public partial class RollDie : Control
                 new Color(1, 1, 1, 1 - Leaving));
             x += DigitStep;
         }
-        DrawChips(Rest + Vector2.Down * 50, since, OwnDust, 7, 260, 0.2f, 2);
+        DrawChips(Rest + Vector2.Down * ChipDrop, since, OwnDust, 7, 260, 0.2f, 2);
     }
 
     private Color[] OwnDust => _own == Look.Monster ? MonsterDustColors : DustColors;
 
-    private void DrawDust(Vector2 under, float since) => DrawChips(under + Vector2.Down * 50, since, OwnDust, 7, 190, 0.18f, 1);
+    private void DrawDust(Vector2 under, float since) => DrawChips(under + Vector2.Down * ChipDrop, since, OwnDust, 7, 190, 0.18f, 1);
 
     /// <summary>A flat shadow in three rows of the die's pixels. It shrinks as the die rises.</summary>
     private void DrawShadow(Vector2 under, float up, float alpha)
@@ -223,6 +225,7 @@ public partial class RollDie : Control
     {
         if (colors.Length == 0) return;
         var random = new Random(count);
+        speed *= PixelScale / 3f;
         for (int i = 0; i < count; i++)
         {
             float angle = Mathf.Tau * i / count + random.NextSingle() * 0.5f, pace = speed * (0.45f + 0.55f * random.NextSingle());

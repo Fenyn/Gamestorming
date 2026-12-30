@@ -11,8 +11,11 @@ public partial class CombatScene
     private void WatchRolls(CombatSession session)
     {
         StopWatchingRolls();
-        _rolls = new RollDirector(_dice, _log, session.Runtime!.Events, GetTree(),
-            name => session.Team1.Concat(session.Team2).FirstOrDefault(unit => unit.Name == name), () => _presenter.CancellationToken, () => _presenter.ClearPopups());
+        _rolls = new RollDirector((Ungilded.UI.CenterRoll)_dice, _log, session.Runtime!.Events, GetTree(),
+            name => session.Team1.Concat(session.Team2).FirstOrDefault(unit => unit.Name == name), () => _presenter.CancellationToken, () => _presenter.ClearPopups())
+        {
+            Placement = GetNode<RollPlacement>("%RollPlacement"), Units = () => session.Team1.Concat(session.Team2), BoardMoment = () => _presenter.BoardMoment,
+        };
         _presenter.DamageApplied += _rolls.NoteDamage;
         _rolls.WatchHealing(session.Team1.Concat(session.Team2));
         WatchStudies(session, _rolls);

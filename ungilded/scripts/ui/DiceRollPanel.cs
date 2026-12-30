@@ -7,7 +7,7 @@ namespace Ungilded.UI;
 /// <summary>
 /// Shows each resolved d20 without rolling gameplay dice. A pixel die rolls across the panel, takes in its modifiers
 /// and makes way for the result, and then the damage dice of a hit roll and make way for the damage; a result the engine sent with no die fills the row directly; with the dice reveal off only the settled row
-/// shows. In a fight <see cref="RollTray"/> plays the same beats in the combat log.
+/// shows. In a fight <see cref="CenterRoll"/> plays the same beats over the board.
 /// One roll shows at a time: <see cref="Ungilded.Combat.RollDirector"/> hands each over as the board reaches it and
 /// awaits its outcome.
 /// A click, Enter or Esc skips a beat to the settled row.
@@ -26,6 +26,8 @@ public partial class DiceRollPanel : PanelContainer
         public RollDamage? Damage;
         /// <summary>The roll's place in the combat log, or null for its newest action.</summary>
         public LogSpot? Place;
+        /// <summary>Its result has shown before; only its damage is new.</summary>
+        public bool Again;
     }
 
     protected RollDie _die = null!;
@@ -79,6 +81,9 @@ public partial class DiceRollPanel : PanelContainer
         token.ThrowIfCancellationRequested();
         if (_current != null) await _current.Result.Task.WaitAsync(token);
     }
+
+    /// <summary>Wait until the roll on show is in the log, or <paramref name="lead"/> seconds before that.</summary>
+    public virtual Task WaitForLandingAsync(float lead = 0, CancellationToken token = default) => Task.CompletedTask;
 
     public override void _Ready()
     {
@@ -144,12 +149,16 @@ public partial class DiceRollPanel : PanelContainer
     public Task ShowRoll(CombatRoll roll, string context, RollDamage? damage = null, bool settled = false, LogSpot? place = null)
     {
         var result = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var next = new Pending { Roll = roll, Context = context, Result = result, Damage = damage, Place = place };
+        var next = new Pending { Roll = roll, Context = context, Result = result, Damage = damage, Place = place, Again = settled };
+        Replacing();
         _tween?.Kill();
         _current?.Result.TrySetResult();
         Start(next, settled || !AnimationsEnabled);
         return result.Task;
     }
+
+    /// <summary>Another roll takes the place of the one on show.</summary>
+    protected virtual void Replacing() { }
 
     private void Start(Pending next, bool settled)
     {
@@ -199,12 +208,14 @@ public partial class DiceRollPanel : PanelContainer
     public override void _Input(InputEvent input)
     {
         if (_phase != Phase.Beat) return;
-        bool skip = input is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left or MouseButton.Right }
-            || input.IsActionPressed(InputNames.Confirm) || input.IsActionPressed(InputNames.Decline);
-        if (!skip) return;
+        if (!IsSkip(input)) return;
         Skip();
         GetViewport()?.SetInputAsHandled();
     }
+
+    public static bool IsSkip(InputEvent input)
+        => input is InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left or MouseButton.Right }
+            || input.IsActionPressed(InputNames.Confirm) || input.IsActionPressed(InputNames.Decline);
 
     /// <summary>Jump the showing beat to the settled row and release the presenter.</summary>
     public virtual void Skip()

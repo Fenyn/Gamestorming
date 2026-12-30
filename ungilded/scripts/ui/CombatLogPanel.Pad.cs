@@ -9,8 +9,7 @@ public partial class CombatLogPanel
 {
     /// <summary>The figures with a breakdown in the rows now listed, oldest first.</summary>
     public IEnumerable<(CombatLogEntryView Row, LogTip Tip)> ShownFigures()
-        => _rows.Where(row => row.IsVisibleInTree()).SelectMany(row => row.Figures
-            .Where(figure => figure.Area.End.Y <= row.OpenHeight + 1).Select(figure => (row, figure.Tip)))
+        => _rows.Where(row => row.IsVisibleInTree()).SelectMany(row => row.Figures.Select(figure => (row, figure.Tip)))
             .Where(figure => Expanded || _scroll.GetGlobalRect().Intersects(AreaOf(figure.row, figure.Tip) ?? default));
 
     /// <summary>Where a figure is drawn, or null once its row was written again.</summary>

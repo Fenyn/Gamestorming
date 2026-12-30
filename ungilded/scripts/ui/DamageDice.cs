@@ -39,6 +39,8 @@ public partial class DamageDice : Control
     [Export] public float BonusDrop { get; set; }
     [Export] public float TwoRowLift { get; set; }
     [Export] public float LeaveSeconds { get; set; } = 0.06f;
+    /// <summary>The dark edge of the bonus box on the open board; clear in a panel.</summary>
+    [Export] public Color Edge { get; set; } = Colors.Transparent;
 
     private readonly List<DamageDie> _dice = new();
     private bool _enemy;
@@ -100,7 +102,7 @@ public partial class DamageDice : Control
             if (since >= 0) DrawDie(_dice[i], rest, since / RollSeconds, scale);
         }
         float add = _bonus.Length > 0 ? Mathf.Clamp((_time - RollSeconds - Spread - HoldSeconds) / AddSeconds, 0, 1) : 1;
-        if (add < 1) RollChip.Boxed(this, _bonus, new Vector2(Size.X / 2, Mathf.Lerp(-BonusLift - (rows > 1 ? TwoRowLift : 0), Size.Y / 2, add * add)), 1);
+        if (add < 1) RollChip.Boxed(this, _bonus, new Vector2(Size.X / 2, Mathf.Lerp(-BonusLift - (rows > 1 ? TwoRowLift : 0), Size.Y / 2, add * add)), 1, Edge);
     }
 
     private void DrawDie(DamageDie die, Vector2 rest, float t, int scale)

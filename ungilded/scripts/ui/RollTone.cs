@@ -18,11 +18,12 @@ public static class RollTone
         };
     }
 
-    /// <summary>The result on the roll panel: a missed attack is grey on either side, a critical success of the
-    /// party's is bright red, and every other result is green or red for the party.</summary>
+    /// <summary>The result on the roll panel: a missed attack is grey on either side, a critical hit is bright red on
+    /// either side, as is a critical success of the party's, and every other result is green or red for the party.</summary>
     public static Color ForRow(CombatRoll roll)
     {
         if (roll.IsAttack && roll.DegreeIndex < DegreeZones.Success) return UiColors.TextDim;
+        if (roll.IsAttack && roll.DegreeIndex == DegreeZones.CriticalSuccess) return UiColors.RollCrit;
         return DegreeZones.ForParty(roll.DegreeIndex, roll.EnemyRoll) switch
         {
             DegreeZones.CriticalSuccess => UiColors.RollCrit,

@@ -42,6 +42,7 @@ internal sealed partial class CombatLogBridge
                 health.OnDamageAbsorbed -= damaged;
             });
         }
+        WatchChecks(unit);
         if (unit.Conditions is { } conditions)
         {
             Action<ConditionInstance> applied = c => OnConditionApplied(unit, c);

@@ -31,7 +31,11 @@ public sealed record LogLine(IReadOnlyList<LogUnit> Units, bool Effect)
 }
 
 /// <summary>An engine line under an action, with the roll or the damage dice behind it.</summary>
-public sealed record LogDetail(string Message, int Severity, CombatRoll? Roll = null, DamageRoll? Damage = null);
+public sealed record LogDetail(string Message, int Severity, CombatRoll? Roll = null, DamageRoll? Damage = null)
+{
+    /// <summary>What a save was made against, when the action's title does not name it: "Goblin Pox".</summary>
+    public string Against { get; init; } = "";
+}
 
 /// <summary>One line of the log and the action it stands in.</summary>
 public sealed record LogSpot(CombatLogEntryView Row, LogDetail Line);

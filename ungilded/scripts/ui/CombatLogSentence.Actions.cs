@@ -19,6 +19,7 @@ public sealed partial class CombatLogSentence
     {
         ["Demoralizes"] = "Demoralize", ["Feints"] = "Feint", ["Repositions"] = "Reposition", ["studies"] = "Recall Knowledge",
         ["administers first aid to"] = "Administer First Aid", ["aims a Bon Mot at"] = "Bon Mot", ["Hides"] = "Hide", ["Seeks"] = "Seek",
+        ["makes a recovery check"] = "Recovery check",
     };
 
     /// <summary>The action to name once its roll arrives, for a title that stays as it is without one: "Aldric Hides".</summary>

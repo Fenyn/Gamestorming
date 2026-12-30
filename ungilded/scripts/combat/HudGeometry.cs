@@ -90,6 +90,14 @@ public partial class HudGeometry : Node
         return rect.Grow(UnitPadding);
     }
 
+    /// <summary>The unit's screen rect merged with its name plate and its HP bar when they show.</summary>
+    public Rect2? UnitWithPlate(ICharacter unit)
+    {
+        if (Board.Units.Shown(unit.UniqueId) is not { } visual || UnitScreenRect(unit) is not { } rect) return null;
+        if (visual.HpPlate.IsVisibleInTree()) rect = rect.Merge(visual.HpPlate.ScreenRect(CameraRig.Camera, visual.HpPlate.Nudge));
+        return visual.Plate.PlateVisible ? rect.Merge(visual.Plate.PlateRect(CameraRig.Camera)) : rect;
+    }
+
     /// <summary>The largest part of <paramref name="rect"/> outside <paramref name="cover"/>, or null
     /// when the cover hides all of it.</summary>
     public static Rect2? OutsideOf(Rect2 rect, Rect2 cover)

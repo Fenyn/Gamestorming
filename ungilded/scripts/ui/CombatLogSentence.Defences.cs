@@ -51,6 +51,7 @@ public sealed partial class CombatLogSentence
         var roll = CheckRoll($"{save.Groups["save"].Value} save", int.Parse(save.Groups["die"].Value),
             int.Parse(save.Groups["bonus"].Value), save.Groups["degree"].Value);
         line.Units.Add(ResultUnit((named == null ? roll : roll with { Modifiers = named.Modifiers, Breakdown = named.Breakdown }) with { IsSave = true }));
+        if (_detail is { Against.Length: > 0 }) Say(line.Units, "against", _detail.Against);
         return true;
     }
 }

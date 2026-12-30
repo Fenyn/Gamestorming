@@ -31,6 +31,9 @@ public partial class CombatLogPanel : Control
 
     private static readonly Regex MoveLine = new(@"^.+ (strides|crawls|steps) (\d+ ft|to \(\d+, \d+\))$", RegexOptions.IgnoreCase);
 
+    /// <summary>The bridge's severity for healing.</summary>
+    private const int HealingGained = 5;
+
     private readonly CombatLogFormat _format = new();
     private RollCardReader? _cards;
 
@@ -115,9 +118,10 @@ public partial class CombatLogPanel : Control
     /// <param name="dice">The dice behind a damage line.</param>
     /// <param name="spellRoll">The roll behind a spell's result on one target.</param>
     /// <param name="under">The action a detail belongs to, when that is not the newest one.</param>
+    /// <param name="against">What a save was made against, when its action does not say.</param>
     public LogSpot AppendEntry(string message, int severity, bool isDetail, RollBreakdown? breakdown = null,
         bool? enemyRoll = null, int? bonusBeforeModifiers = null, bool showRoll = true, DamageRoll? dice = null, LogSpot? under = null,
-        CombatRoll? spellRoll = null)
+        CombatRoll? spellRoll = null, string against = "")
     {
         _history.Add(DegreeWords.InText(message));
         var roll = CombatRoll.Parse(message);
@@ -126,8 +130,11 @@ public partial class CombatLogPanel : Control
         // A save line keeps its own wording; the roll only names what is in its bonus.
         if (roll == null && breakdown != null && bonusBeforeModifiers is { } plain)
             spellRoll ??= CombatLogSentence.ReadSave(message)?.WithEngineBreakdown(plain, breakdown);
-        var line = new LogDetail(message, severity, roll ?? spellRoll, dice);
+        var line = new LogDetail(message, severity, roll ?? spellRoll, dice) { Against = against };
         var row = under is { Row: var owner } && IsInstanceValid(owner) ? owner : _action;
+        // The line that stood in for this one goes as it arrives.
+        if (isDetail && under != null) row?.Arrive(under.Line, line);
+        else if (isDetail && row != null && (dice != null || severity == HealingGained)) row.ForgetExpected();
         if (isDetail && row != null) row.Details.Add(line);
         else row = _action = AddRow(line);
         row.Render(_format, Expanded);
@@ -152,6 +159,9 @@ public partial class CombatLogPanel : Control
             Card = Cards.Read(shown, title),
         };
     }
+
+    /// <summary>True when the newest action is about the fighter.</summary>
+    public bool NewestNames(string name) => _action is { } action && action.Details.Prepend(action.Title).Any(line => line.Message.Contains(name, System.StringComparison.Ordinal));
 
     /// <summary>The title of the newest action.</summary>
     public string LastTitle => _action?.Title.Message ?? "";
@@ -200,6 +210,7 @@ public partial class CombatLogPanel : Control
         for (int i = _rows.Count - 1; i >= 0; i--)
         {
             var row = _rows[i];
+            if (row.Waiting) { row.Visible = false; continue; }
             // The board shows a move, so only the opened log lists it.
             bool recent = !full && (!row.IsMove || row.Details.Count > 0);
             if (!Expanded && recent)
@@ -208,7 +219,7 @@ public partial class CombatLogPanel : Control
                 full = shown == CompactActions || (shown > 0 && height > CompactMaxHeight);
                 recent = !full;
             }
-            row.Visible = Expanded || recent || row == _trayRow;
+            row.Visible = Expanded || recent || row.Flying.Count > 0;
             if (recent) shown++;
         }
         Node? above = null;
@@ -234,8 +245,8 @@ public partial class CombatLogPanel : Control
     public override void _Process(double delta)
     {
         if (_settle <= 0) return;
-        _scroll.CustomMinimumSize = new Vector2(0, Expanded ? 0 : _trayRow != null ? TrayBox() : Mathf.Min(_entries.GetCombinedMinimumSize().Y, CompactMaxHeight));
-        if (_follow) _scroll.ScrollVertical = (int)(_scroll.GetVScrollBar().MaxValue - (_trayRow == null ? 0 : _scroll.GetVScrollBar().Page + TrayLift));
+        _scroll.CustomMinimumSize = new Vector2(0, Expanded ? 0 : Mathf.Min(_entries.GetCombinedMinimumSize().Y, CompactMaxHeight));
+        if (_follow) _scroll.ScrollVertical = (int)_scroll.GetVScrollBar().MaxValue;
         _settle--;
         RefreshFollowing();
     }
@@ -262,7 +273,6 @@ public partial class CombatLogPanel : Control
 
     public void ClearLog()
     {
-        CloseTray();
         foreach (var child in _entries.GetChildren()) { _entries.RemoveChild(child); child.QueueFree(); }
         _rows.Clear();
         _headings.Clear();
@@ -283,7 +293,6 @@ public partial class CombatLogPanel : Control
         foreach (var heading in _headings) heading.Visible = expanded;
         foreach (var row in _rows) row.Render(_format, expanded);
         RefreshRows();
-        if (TrayRow != null) _box = Settled();
         JumpToLatest();
     }
 

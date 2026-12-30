@@ -1,8 +1,8 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=8 format=3]
 
-; The roll of a fight, inside the combat log. RollTray opens the log's row and lays this over it.
+; The roll of a fight, over the board. RollPlacement sets its place, RollFlights takes the result to the log.
 
-[ext_resource type="Script" path="res://scripts/ui/RollTray.cs" id="1"]
+[ext_resource type="Script" path="res://scripts/ui/CenterRoll.cs" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/ui/roll_die.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/ui/damage_dice.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/ui/roll_modifiers.tscn" id="4"]
@@ -15,61 +15,63 @@ resource_local_to_scene = true
 shader = ExtResource("5")
 shader_parameter/light = Color(0.470588, 0.054902, 0.078431, 1)
 shader_parameter/strength = 0.0
-shader_parameter/side = 560.0
-shader_parameter/grid = 3.0
+shader_parameter/side = 640.0
+shader_parameter/grid = 4.0
 shader_parameter/bands = 8.0
 
-[node name="RollTray" type="PanelContainer"]
+[node name="CenterRoll" type="PanelContainer"]
 visible = false
 mouse_filter = 2
 theme_override_styles/panel = SubResource("bare")
 script = ExtResource("1")
-TrayHeight = 112.0
-OpenSeconds = 0.13
-Fill = Color(0.070588, 0.094118, 0.129412, 1)
-LineInk = Color(0.321569, 0.380392, 0.419608, 1)
-LightRadius = 280.0
-WordSizes = PackedInt32Array(45, 36, 27)
 HoldSeconds = 0.22
-FadeSeconds = 0.28
-QueuedSaveSeconds = 0.6
 TextFontSize = 27
 
 [node name="Row" type="Control" parent="."]
 layout_mode = 2
+show_behind_parent = true
 mouse_filter = 2
 
-[node name="Glow" type="Control" parent="Row"]
+[node name="Light" type="ColorRect" parent="Row"]
 unique_name_in_owner = true
 visible = false
-clip_contents = true
-anchors_preset = 0
-mouse_filter = 2
-
-[node name="Light" type="ColorRect" parent="Row/Glow"]
-unique_name_in_owner = true
 material = SubResource("light")
 layout_mode = 0
-offset_right = 560.0
-offset_bottom = 560.0
+offset_right = 640.0
+offset_bottom = 640.0
 mouse_filter = 2
 
 [node name="Die" parent="Row" instance=ExtResource("2")]
 unique_name_in_owner = true
 top_level = false
 layout_mode = 0
-Lift = 0.0
+PixelScale = 4
+Lift = 14.0
+HopHeights = PackedFloat32Array(132, 46, 14)
+LeaveRise = 32.0
+ShadowWidth = 112.0
+ShadowDrop = 64.0
+ChipDrop = 66.0
 
 [node name="Modifiers" parent="Row" instance=ExtResource("4")]
 unique_name_in_owner = true
 top_level = false
 layout_mode = 0
 Stacked = true
-ChipGap = 66.0
+ChipGap = 88.0
+StackStep = 48.0
+ThreeStep = 44.0
+Edge = Color(0.05, 0.06, 0.07, 1)
 
 [node name="DamageDice" parent="Row" instance=ExtResource("3")]
 unique_name_in_owner = true
 layout_mode = 0
-BonusLift = -20.0
-BonusDrop = 17.0
-TwoRowLift = 26.0
+LargeScale = 4
+SmallScale = 3
+DropHeight = 112.0
+DropSide = 52.0
+BounceHeight = 18.0
+BonusLift = -26.0
+BonusDrop = 23.0
+TwoRowLift = 40.0
+Edge = Color(0.05, 0.06, 0.07, 1)

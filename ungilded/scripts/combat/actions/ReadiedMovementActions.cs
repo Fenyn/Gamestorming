@@ -26,7 +26,7 @@ internal sealed class ReadiedStrideAction(MovementActions movement, BattleGrid g
         if (MoveLegality.StrideBlockedReason(actor) != null) return [];
         var request = MovementActions.BuildRequest(actor, MovementActions.SpeedInTiles(actor));
         return Pathfinder.FindReachableTiles(grid, request).Where(pair => pair.Value.Cost > 0
-            && grid.CanCreatureFit(pair.Key, actor.TileWidth, ignore: actor)).Select(pair => pair.Key).ToArray();
+            && NarrowPlaces.CanStop(grid, pair.Key, actor)).Select(pair => pair.Key).ToArray();
     }
     public override Task<ActionExecutionResult> ExecuteWithResultAsync(ICharacter actor, ICharacter? target = null)
         => Destination is { } destination ? movement.ExecuteReadiedStride(actor, destination, this)

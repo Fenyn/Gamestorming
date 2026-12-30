@@ -187,15 +187,15 @@ internal sealed class MovementActions
         {
             var tile = kvp.Key;
             if (tile == character.GridPosition || kvp.Value.Cost <= 0) continue;
-            if (!_grid.CanCreatureFit(tile, character.TileWidth, ignore: character)) continue;
+            if (!NarrowPlaces.CanStop(_grid, tile, character)) continue;
             result.Add(tile);
         }
         return result;
     }
 
     /// <summary>
-    /// The mover's own request, as AITurnExecutor builds it. House rule (C-06): a mover two or more
-    /// tiles wide may squeeze through a gap one size narrower at half Speed and is Squeezed inside it.
+    /// The mover's own request, as AITurnExecutor builds it. A mover two or more tiles wide goes through a place one
+    /// size narrower as difficult terrain (<see cref="NarrowPlaces"/>).
     /// </summary>
     internal static PathfindingRequest BuildRequest(ICharacter character, int maxDistance) => new()
     {
@@ -209,7 +209,7 @@ internal sealed class MovementActions
         CanSqueeze = character.TileWidth > 1,
     };
 
-    /// <summary>Speed after armour, status penalties, Squeezed and bonuses, in whole tiles.</summary>
+    /// <summary>Speed after armour, status penalties and bonuses, in whole tiles.</summary>
     internal static int SpeedInTiles(ICharacter character)
     {
         if (character.StatProvider == null && character.CreatureStats == null) return DefaultSpeedFeet / FeetPerTile;

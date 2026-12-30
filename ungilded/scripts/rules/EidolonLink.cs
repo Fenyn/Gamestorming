@@ -163,7 +163,7 @@ public sealed partial class EidolonLink : IDisposable
         if (!CanAct || ReachRules.IsWithinReach(Eidolon,target,Reach)) return Array.Empty<(PF2e.Vector2Int,bool)>();
         var request=MovementActions.BuildRequest(Eidolon,MovementActions.SpeedInTiles(Eidolon)*2);
         return Pathfinder.FindReachableTiles(_grid,request)
-            .Where(entry=>entry.Value.Cost>0 && _grid.CanCreatureFit(entry.Key,Eidolon.TileWidth,ignore:Eidolon)
+            .Where(entry=>entry.Value.Cost>0 && NarrowPlaces.CanStop(_grid,entry.Key,Eidolon)
                 && ReachRules.IsWithinReach(entry.Key,Eidolon.TileWidth,target.GridPosition,target.TileWidth,Reach,0))
             .Select(entry=>(Square:entry.Key,Bonus:IsStraightCharge(Pathfinder.FindPath(_grid,Eidolon.GridPosition,entry.Key,request)),entry.Value.Cost))
             .OrderByDescending(end=>end.Bonus).ThenBy(end=>end.Cost)

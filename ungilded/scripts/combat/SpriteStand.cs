@@ -15,13 +15,14 @@ public static class SpriteStand
     /// <summary>The floor of a thing that does not stand on one.</summary>
     public const float NoFloor = -1000f;
 
-    private static readonly StringName LeanName = "stand_lean", PivotName = "stand_pivot", FloorName = "stand_floor";
+    private static readonly StringName LeanName = "stand_lean", PivotName = "stand_pivot", FloorName = "stand_floor", NearerName = "stand_nearer";
 
-    public static void Set(GeometryInstance3D sprite, float lean, float pivot = 0f, float floor = NoFloor)
+    public static void Set(GeometryInstance3D sprite, float lean, float pivot = 0f, float floor = NoFloor, float nearer = 0f)
     {
         sprite.SetInstanceShaderParameter(LeanName, lean);
         sprite.SetInstanceShaderParameter(PivotName, pivot);
         sprite.SetInstanceShaderParameter(FloorName, floor);
+        sprite.SetInstanceShaderParameter(NearerName, nearer);
     }
 
     /// <summary>Move <paramref name="point"/>, on the picture of a sprite at <paramref name="anchor"/>, along the view to the depth its

@@ -13,6 +13,11 @@ public sealed partial class PlayerTurnController
 
     public PF2eVec? HoverTile => _hoverTile;
 
+    /// <summary>The walk now shown goes up a ledge or into a gap at <paramref name="tile"/>, which costs as difficult terrain.</summary>
+    public bool WalksAsDifficultInto(PF2eVec tile) => _mode == PlayerTurnMode.Moving && _plan is { } plan
+        && plan.Options.TryGetValue(tile, out var option) && option.Kind is MoveKind.Stride or MoveKind.Crawl
+        && plan.PathTo(tile, out _) is { Count: > 1 } path && _current is { } walker && _exec.WalksAsDifficult(walker, path[^2], tile);
+
     public void TileHovered(PF2eVec? pos) => _exec.Run(() => Hover(pos));
 
     private void Hover(PF2eVec? pos)

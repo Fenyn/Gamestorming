@@ -46,7 +46,7 @@ internal sealed class ChargeReachabilityQuery
         int bestCost = int.MaxValue;
         foreach (var (tile, entry) in _map)
         {
-            if (entry.Cost <= 0 || !_grid.CanCreatureFit(tile, _actor.TileWidth, ignore: _actor)) continue;
+            if (entry.Cost <= 0 || !NarrowPlaces.CanStop(_grid, tile, _actor)) continue;
             if (!Reaches(tile, target) || entry.Cost >= bestCost) continue;
             bestCost = entry.Cost;
             best = tile;

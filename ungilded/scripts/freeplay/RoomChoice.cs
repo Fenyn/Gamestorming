@@ -81,7 +81,8 @@ public static class RoomChoice
     };
 
     private static bool Fits(MapLayout layout, int x, int y, int width) => CreatureSizeHelper.GetOccupiedTiles(new PF2eVec(x, y), width)
-        .All(at => layout.IsWalkable(at.x, at.y) && !layout.Holds(at.x, at.y, SquareFeature.Object));
+        .All(at => layout.IsWalkable(at.x, at.y) && !layout.Holds(at.x, at.y, SquareFeature.Object))
+        && LedgeRules.StandsLevel(new PF2eVec(x, y), width, at => layout.GetCornerHeights(at.x, at.y));
 
     private static SquareFeature HidesIn(ICharacter creature) => LurkRules.KindOf(creature) switch
     {

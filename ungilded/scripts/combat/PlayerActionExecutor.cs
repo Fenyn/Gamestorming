@@ -221,6 +221,10 @@ public sealed partial class PlayerActionExecutor
     public string? StepBlockedReason(ICharacter actor, PF2eVec dest)
         => Query(() => _movement.StepBlockedReason(actor, dest));
 
+    /// <summary>Walking on into <paramref name="to"/> costs as difficult terrain for its height or its width.</summary>
+    public bool WalksAsDifficult(ICharacter actor, PF2eVec from, PF2eVec to)
+        => LedgeRules.IsStepUp(_grid, from, to) || NarrowPlaces.IsNarrow(_grid, to, actor.TileWidth);
+
     public List<PF2eVec>? GetPathTo(ICharacter character, PF2eVec dest)
         => Query(() => _movement.GetPathTo(character, dest));
 

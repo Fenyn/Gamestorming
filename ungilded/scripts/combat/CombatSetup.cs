@@ -188,7 +188,7 @@ public sealed record CombatSetup
         {
             var (unit, pos) = team[i];
             int width = unit.TileWidth;
-            string? reason = FootprintProblem(pos, width, occupied);
+            string? reason = FootprintProblem(pos, width, occupied) ?? (IsLevel(pos, width) ? null : "uneven ground");
             if (reason == null)
             {
                 ReserveFootprint(pos, width, occupied);
@@ -224,6 +224,10 @@ public sealed record CombatSetup
         return null;
     }
 
+    /// <summary>The ground is level enough for a creature this wide (<see cref="PF2e.Grid.LedgeRules"/>).</summary>
+    private bool IsLevel(PF2eVec anchor, int width) => Layout is not { } layout || PF2e.Grid.LedgeRules.StandsLevel(anchor, width,
+        at => layout.IsInBounds(at.x, at.y) ? layout.GetCornerHeights(at.x, at.y) : null);
+
     private static void ReserveFootprint(PF2eVec anchor, int width, HashSet<PF2eVec> occupied)
     {
         for (int y = 0; y < width; y++)
@@ -241,24 +245,31 @@ public sealed record CombatSetup
             Math.Clamp(from.x, 0, GridWidth - width),
             Math.Clamp(from.y, 0, GridHeight - width));
 
-        int maxRadius = Math.Max(GridWidth, GridHeight);
-        for (int r = 0; r <= maxRadius; r++)
+        // A board with no level space left still gets its creature, which can walk off uneven ground.
+        return Nearest(true) ?? Nearest(false)
+            // Free cells can remain while no contiguous creature footprint fits.
+            ?? throw new InvalidOperationException(
+                $"No free standable {width}x{width} footprint for {unitName} on a {GridWidth}x{GridHeight} board ({occupied.Count} occupied cells).");
+
+        PF2eVec? Nearest(bool level)
         {
-            for (int dy = -r; dy <= r; dy++)
+            int maxRadius = Math.Max(GridWidth, GridHeight);
+            for (int r = 0; r <= maxRadius; r++)
             {
-                for (int dx = -r; dx <= r; dx++)
+                for (int dy = -r; dy <= r; dy++)
                 {
-                    if (Math.Max(Math.Abs(dx), Math.Abs(dy)) != r)
-                        continue;
-                    var cell = new PF2eVec(start.x + dx, start.y + dy);
-                    if (FootprintProblem(cell, width, occupied) == null)
-                        return cell;
+                    for (int dx = -r; dx <= r; dx++)
+                    {
+                        if (Math.Max(Math.Abs(dx), Math.Abs(dy)) != r)
+                            continue;
+                        var cell = new PF2eVec(start.x + dx, start.y + dy);
+                        if (FootprintProblem(cell, width, occupied) == null && (!level || IsLevel(cell, width)))
+                            return cell;
+                    }
                 }
             }
-        }
 
-        // Free cells can remain while no contiguous creature footprint fits.
-        throw new InvalidOperationException(
-            $"No free standable {width}x{width} footprint for {unitName} on a {GridWidth}x{GridHeight} board ({occupied.Count} occupied cells).");
+            return null;
+        }
     }
 }

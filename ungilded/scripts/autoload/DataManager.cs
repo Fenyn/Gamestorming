@@ -49,6 +49,7 @@ public partial class DataManager : Node
     public override void _Ready()
     {
         Instance = this;
+        PF2e.Grid.LedgeRules.BigBodiesNeedLevelGround = PF2e.Grid.LedgeRules.LedgesAreDifficult = PF2e.Grid.NarrowPlaces.AreDifficult = true;
         ScriptSetup.Run();
         CodeWarmup.Start();
         Ungilded.Fx.FxLibrary.RequestEncounterEffects();

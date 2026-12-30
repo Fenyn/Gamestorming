@@ -7,12 +7,13 @@ namespace Ungilded.Combat;
 /// <summary>Separate tile tops, without vertical faces bridging ledges. UVs outline each square.</summary>
 public static class TerrainFootprintMesh
 {
-    public static ArrayMesh Build(PF2eVec anchor, int width, TerrainHeightMap heights)
+    public static ArrayMesh Build(PF2eVec anchor, int width, TerrainHeightMap heights, System.Collections.Generic.ICollection<PF2eVec>? squares = null)
     {
         var buffer = new MeshBuffer(withColor: false);
         for (int y = 0; y < width; y++)
             for (int x = 0; x < width; x++)
             {
+                if (squares?.Contains(new PF2eVec(anchor.x + x, anchor.y + y)) == false) continue;
                 var c = heights.Corners(new PF2eVec(anchor.x + x, anchor.y + y));
                 Vector3 sw = new(x, c.SW * heights.HeightScale + HighlightMeshes.SurfaceY, y);
                 Vector3 se = new(x + 1, c.SE * heights.HeightScale + HighlightMeshes.SurfaceY, y);

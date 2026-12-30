@@ -126,7 +126,7 @@ internal static class PsychicActions
             return grid.GetNeighbors(ally.GridPosition).Where(square => FreeStep().CanPerformAt(ally, square, grid)).ToList();
         if (MoveLegality.StrideBlockedReason(ally) != null) return [];
         return Pathfinder.FindReachableTiles(grid, MovementActions.BuildRequest(ally, MovementActions.SpeedInTiles(ally)))
-            .Where(tile => tile.Value.Cost > 0 && grid.CanCreatureFit(tile.Key, ally.TileWidth, ignore: ally)).OrderBy(tile => tile.Value.Cost)
+            .Where(tile => tile.Value.Cost > 0 && NarrowPlaces.CanStop(grid, tile.Key, ally)).OrderBy(tile => tile.Value.Cost)
             .Select(tile => tile.Key).ToList();
     }
 

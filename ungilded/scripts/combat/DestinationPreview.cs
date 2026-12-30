@@ -28,7 +28,7 @@ public partial class DestinationPreview : Node3D
         IReadOnlyList<ICharacter> targets, string caption)
     {
         var source = actor.GetNode<BillboardSpriteAnimator>("%Sprite");
-        Position = GridSpace.CreatureToWorld(tile, actor.Character.TileWidth, heights);
+        Position = UnitVisual3D.BodyPlace(actor.Character, tile, heights);
         _ghost.Texture = source.Texture;
         _ghost.Hframes = source.Hframes;
         _ghost.Vframes = source.Vframes;

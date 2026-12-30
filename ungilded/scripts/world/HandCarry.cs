@@ -41,7 +41,7 @@ public partial class HandCarry : Sprite3D
         Visible = _carried && _body.HandPixel != null;
         if (!Visible || _body.HandPixel is not { } hand) return;
         PixelSize = _body.PixelSize;
-        SpriteStand.Set(this, _body.StandLean);
+        SpriteStand.Set(this, _body.StandLean, nearer: _body.Nearer);
         FlipH = _body.FlipH;
         float right = (hand.X + 0.5f - picture.GetWidth() * 0.5f) * (FlipH ? -1f : 1f);
         Offset = _body.Offset + new Vector2(right, (picture.GetHeight() - Texture.GetHeight()) * 0.5f - hand.Y + Raise);

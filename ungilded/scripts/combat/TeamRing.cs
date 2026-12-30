@@ -42,12 +42,14 @@ public partial class TeamRing : MeshInstance3D
     private ShaderMaterial? _surface;
 
     /// <summary>Attach the marker to the board, independently of body offsets and attack lunges.</summary>
-    public void SetSurface(PF2eVec anchor, int width, TerrainHeightMap height, Transform3D boardTransform)
+    /// <param name="squares">The only squares to mark, in a gap; null marks the whole space.</param>
+    public void SetSurface(PF2eVec anchor, int width, TerrainHeightMap height, Transform3D boardTransform,
+        System.Collections.Generic.ICollection<PF2eVec>? squares = null)
     {
         if (FootprintShader == null) return;
         bool first = _surface == null;
         _surface ??= new ShaderMaterial { Shader = FootprintShader };
-        Mesh = TerrainFootprintMesh.Build(anchor, width, height);
+        Mesh = TerrainFootprintMesh.Build(anchor, width, height, squares);
         MaterialOverride = _surface;
         TopLevel = true;
         GlobalTransform = boardTransform * new Transform3D(Basis.Identity, new Vector3(anchor.x, 0, anchor.y));

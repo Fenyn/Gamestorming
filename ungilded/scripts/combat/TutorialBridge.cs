@@ -161,7 +161,7 @@ public partial class TutorialBridge : Node
             || !Encounter.Running) return;
         var token = Encounter.Token;
         visual.Facing = new Vector2(next.x - unit.GridPosition.x, next.y - unit.GridPosition.y);
-        var target = GridSpace.CreatureBodyToWorld(next, unit.TileWidth, Board.Heights);
+        var target = UnitVisual3D.BodyPlace(unit, next, Board.Heights);
         var tween = visual.CreateTween();
         tween.TweenProperty(visual, "position", visual.Position.Lerp(target, StrideHoldFraction), StrideHoldSeconds);
         var done = new TaskCompletionSource<bool>();

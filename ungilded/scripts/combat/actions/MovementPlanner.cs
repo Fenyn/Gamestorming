@@ -60,7 +60,7 @@ internal sealed class MovementPlanner
                 if (kvp.Value.Cost <= 0 || banded.Contains(tile)) continue;
                 // Pass-through tiles (an ally's square) stay in the map for the next band's walk but
                 // are not a place to stop, so they neither band nor seed.
-                if (!_grid.CanCreatureFit(tile, character.TileWidth, ignore: character)) continue;
+                if (!NarrowPlaces.CanStop(_grid, tile, character)) continue;
                 banded.Add(tile);
                 options[tile] = new MoveOption(band, kind);
                 next.Add(tile);

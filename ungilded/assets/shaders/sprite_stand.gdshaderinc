@@ -13,6 +13,8 @@ instance uniform float stand_lean : instance_index(0) = 1.0;
 instance uniform float stand_pivot : instance_index(1) = 0.0;
 // Height of the floor from the anchor, metres. Far down for a thing that does not stand.
 instance uniform float stand_floor : instance_index(2) = -1000.0;
+// Metres nearer the camera, for a wide body in a gap whose walls would cover its sides.
+instance uniform float stand_nearer : instance_index(6) = 0.0;
 
 // Metres every sprite is nearer, for a body whose side reaches a wall that runs aslant.
 const float STAND_PULL = 0.1;
@@ -38,7 +40,7 @@ vec3 stand_at(vec3 point, vec3 anchor, vec3 world, vec3 up, float ahead, mat4 pr
 	vec2 side = length(up.xy) > 0.0001 ? normalize(up.xy) : vec2(0.0, 1.0);
 	float lean = clamp(asin(clamp(up.z, -1.0, 1.0)), -stand_lean, stand_lean);
 	vec3 normal = vec3(-side * sin(lean), cos(lean));
-	vec3 through = anchor + vec3(0.0, stand_pivot, ahead + STAND_PULL);
+	vec3 through = anchor + vec3(0.0, stand_pivot, ahead + STAND_PULL + stand_nearer);
 	if (stand_pivot == 0.0 && stand_lean > 0.0) {
 		through.z += fract(dot(world.xz, vec2(0.37, 0.61))) * STAND_APART;
 	}

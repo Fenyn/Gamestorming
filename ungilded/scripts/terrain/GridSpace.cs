@@ -51,6 +51,21 @@ public static class GridSpace
         return center;
     }
 
+    /// <summary>The middle of a few squares, on the highest of their surfaces that meets there.</summary>
+    public static Vector3 SquaresToWorld(System.Collections.Generic.IReadOnlyList<PF2eVec> squares, TerrainHeightMap height)
+    {
+        var middle = Vector3.Zero;
+        foreach (var at in squares) middle += GridToWorld(at) / squares.Count;
+        float top = float.NegativeInfinity;
+        foreach (var at in squares)
+        {
+            float u = middle.X - at.x, v = middle.Z - at.y;
+            if (u is >= -0.01f and <= 1.01f && v is >= -0.01f and <= 1.01f) top = Mathf.Max(top, height.SampleY(at, Mathf.Clamp(u, 0f, 1f), Mathf.Clamp(v, 0f, 1f)));
+        }
+        middle.Y = top;
+        return middle;
+    }
+
     /// <summary>Board center in world space, for the orbit camera pivot.</summary>
     public static Vector3 BoardCenter(int width, int height) =>
         new(width * 0.5f, 0f, height * 0.5f);

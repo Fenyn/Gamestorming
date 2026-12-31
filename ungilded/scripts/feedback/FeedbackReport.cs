@@ -46,7 +46,7 @@ public sealed record FeedbackReport(string Note, string Place, string Facts, str
         {
             ["note"] = note,
             ["time_utc"] = DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss"),
-            ["version"] = TesterBuild.Version,
+            ["version"] = TesterBuild.FullVersion,
             ["scene"] = sceneName,
             ["beat"] = story?.BeatNow,
             ["steps_done"] = story?.World.Steps?.Order().ToArray(),

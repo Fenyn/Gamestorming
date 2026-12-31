@@ -8,6 +8,8 @@ zip     Packs OUT into OUT_ROOT/Ungilded_v<version>.zip and lists what is in it.
 all     Does both.
 
 The version is application/config/version in project.godot. The title screen, the reports and the exe show it too.
+The export stops when tools/ci/check_versions.py finds versions that do not match. The export plugin puts the commits into the build,
+and the reports show them.
 
 The feedback address comes from a file outside the repo (addons/tester_export) and is never printed."""
 import collections, datetime, pathlib, re, shutil, subprocess, sys, zipfile
@@ -88,6 +90,8 @@ def write_filter():
 
 
 def export():
+    if subprocess.run([sys.executable, str(PROJECT / "tools/ci/check_versions.py"), "--versions"]).returncode:
+        sys.exit("The versions do not match. No build was made.")
     write_filter()
     OUT.mkdir(parents=True, exist_ok=True)
     with open(OUT_ROOT / "export.log", "w", encoding="utf8") as log:

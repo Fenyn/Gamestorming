@@ -1,7 +1,7 @@
 @tool
 extends EditorExportPlugin
 ## Release exports leave out the developer scenes, which a command line could open. The tester build also leaves out Freeplay.
-## A preset with the "tester" feature also gets res://tester_build.json with the feedback address.
+## Every export gets res://tester_build.json with the commits it was made from, and the "tester" feature adds the feedback address.
 ## The address is read from a file outside the repo and goes only into the pack.
 ## Never print it.
 
@@ -46,13 +46,30 @@ func _get_name() -> String:
 func _export_begin(features: PackedStringArray, is_debug: bool, _path: String, _flags: int) -> void:
 	_release = not is_debug
 	_story_only = features.has("tester")
-	if not features.has("tester"):
-		return
-	var address: String = ""
-	if FileAccess.file_exists(ADDRESS_FILE):
-		address = FileAccess.get_file_as_string(ADDRESS_FILE).replace("\ufeff", "").strip_edges()
-	print("[TesterExport] feedback address: %s" % ("found" if not address.is_empty() else "none"))
-	add_file(BUILD_FILE, JSON.stringify({"address": address}).to_utf8_buffer(), false)
+	var build: Dictionary = {"commit": _commit_of(ProjectSettings.globalize_path("res://")), "core": _commit_of(_core_folder())}
+	print("[TesterExport] commit %s, Pf2e.Core %s" % [build["commit"], build["core"]])
+	if features.has("tester"):
+		var address: String = ""
+		if FileAccess.file_exists(ADDRESS_FILE):
+			address = FileAccess.get_file_as_string(ADDRESS_FILE).replace("\ufeff", "").strip_edges()
+		print("[TesterExport] feedback address: %s" % ("found" if not address.is_empty() else "none"))
+		build["address"] = address
+	add_file(BUILD_FILE, JSON.stringify(build).to_utf8_buffer(), false)
+
+
+func _core_folder() -> String:
+	var folder: String = OS.get_environment("PF2E_CORE_ROOT")
+	return folder if not folder.is_empty() else "F:/dev/Pf2e.Core"
+
+
+## The commit the folder is at, with "+" when tracked files in it have changes that are not committed. "unknown" without git.
+func _commit_of(folder: String) -> String:
+	var head: Array = []
+	if OS.execute("git", ["-C", folder, "rev-parse", "--short=9", "HEAD"], head) != 0:
+		return "unknown"
+	var changes: Array = []
+	OS.execute("git", ["-C", folder, "status", "--porcelain", "--untracked-files=no", "--", "."], changes)
+	return str(head[0]).strip_edges() + ("" if str(changes[0]).strip_edges().is_empty() else "+")
 
 
 func _export_file(path: String, _type: String, _features: PackedStringArray) -> void:

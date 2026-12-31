@@ -81,7 +81,7 @@ public static class FeedbackDelivery
         string note = report.Note.Length <= NoteLimit ? report.Note : report.Note[..NoteLimit] + "\n(The rest is in report.json.)";
         var fields = new Dictionary<string, object>
         {
-            ["content"] = $"{note}\n-# Build {TesterBuild.Version}, {report.Place}",
+            ["content"] = $"{note}\n-# Build {TesterBuild.FullVersion}, {report.Place}",
             ["allowed_mentions"] = new { parse = Array.Empty<string>() },
         };
         if (named) fields["thread_name"] = PostName(report);

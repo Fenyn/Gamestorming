@@ -16,11 +16,28 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/idle_14.png" id="idle_14"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/idle_15.png" id="idle_15"]
 [ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/idle_16.png" id="idle_16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_1.png" id="pull_1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_2.png" id="pull_2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_3.png" id="pull_3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_4.png" id="pull_4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_5.png" id="pull_5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_6.png" id="pull_6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_7.png" id="pull_7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_8.png" id="pull_8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_9.png" id="pull_9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_10.png" id="pull_10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_11.png" id="pull_11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npcs/dungeon_merchant/pull_12.png" id="pull_12"]
 
 [resource]
 animations = [{
 "frames": [{"duration": 1.50, "texture": ExtResource("idle_1")}, {"duration": 1.50, "texture": ExtResource("idle_2")}, {"duration": 1.50, "texture": ExtResource("idle_3")}, {"duration": 1.50, "texture": ExtResource("idle_4")}, {"duration": 1.50, "texture": ExtResource("idle_5")}, {"duration": 1.50, "texture": ExtResource("idle_6")}, {"duration": 1.50, "texture": ExtResource("idle_7")}, {"duration": 1.50, "texture": ExtResource("idle_8")}, {"duration": 1.50, "texture": ExtResource("idle_9")}, {"duration": 1.50, "texture": ExtResource("idle_10")}, {"duration": 1.50, "texture": ExtResource("idle_11")}, {"duration": 1.50, "texture": ExtResource("idle_12")}, {"duration": 1.50, "texture": ExtResource("idle_13")}, {"duration": 1.50, "texture": ExtResource("idle_14")}, {"duration": 1.50, "texture": ExtResource("idle_15")}, {"duration": 1.50, "texture": ExtResource("idle_16")}],
 "loop": true,
 "name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.67, "texture": ExtResource("pull_1")}, {"duration": 0.67, "texture": ExtResource("pull_2")}, {"duration": 0.67, "texture": ExtResource("pull_3")}, {"duration": 0.67, "texture": ExtResource("pull_4")}, {"duration": 0.67, "texture": ExtResource("pull_5")}, {"duration": 0.67, "texture": ExtResource("pull_6")}, {"duration": 0.67, "texture": ExtResource("pull_7")}, {"duration": 0.67, "texture": ExtResource("pull_8")}, {"duration": 0.67, "texture": ExtResource("pull_9")}, {"duration": 0.67, "texture": ExtResource("pull_10")}, {"duration": 0.67, "texture": ExtResource("pull_11")}, {"duration": 0.67, "texture": ExtResource("pull_12")}],
+"loop": true,
+"name": &"pull",
 "speed": 10.0
 }]

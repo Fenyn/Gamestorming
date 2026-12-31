@@ -40,14 +40,14 @@ public partial class SpeakerPortraits : Resource
     /// <summary>The still face the hero has everywhere in Freeplay, for every mood.</summary>
     public static SpeakerPortraits OfHero(string name, StringName hero) => Still(name, UI.UnitPortraits.For(hero, ""));
 
-    /// <summary>The still faces of everyone who speaks in <paramref name="lines"/>.</summary>
+    /// <summary>The faces of everyone who speaks in <paramref name="lines"/>. A hero has a still one.</summary>
     /// <param name="heroes">The hero id of a speaker who is a hero.</param>
-    /// <param name="folders">The sprite folder of any other speaker. It comes first.</param>
-    public static Array<SpeakerPortraits> OfTalk(DialogueSequence lines, Dictionary<string, StringName> heroes, Dictionary<string, string> folders)
+    /// <param name="drawn">The drawn portraits of other speakers. They come first.</param>
+    public static Array<SpeakerPortraits> OfTalk(DialogueSequence lines, Dictionary<string, StringName> heroes, Array<SpeakerPortraits> drawn)
     {
         var faces = new Array<SpeakerPortraits>();
         foreach (string name in lines.Lines.Select(line => line.Speaker).Distinct())
-            if (folders.TryGetValue(name, out var folder)) faces.Add(Still(name, UI.UnitPortraits.For("", folder)));
+            if (drawn.FirstOrDefault(face => face.Speaker == name) is { } own) faces.Add(own);
             else if (heroes.TryGetValue(name, out var hero)) faces.Add(OfHero(name, hero));
         return faces;
     }

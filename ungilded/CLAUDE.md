@@ -1,12 +1,24 @@
 # Ungilded
 
-Story-driven PF2e tactics game. Godot 4.6 C# (.NET 8). This project hosts the opening (Prologue). The spec is `designs/ungilded_opening.md` in the repo root. Build and spike commands are in README.md.
+Story-driven PF2e tactics game. Godot 4.6 C# (.NET 10). This project hosts the opening (Prologue). The spec is `designs/ungilded_opening.md` in the repo root. Build and spike commands are in README.md.
 
 The rules engine is Pf2e.Core at `F:\dev\Pf2e.Core`, shared with Delve. Changes to Pf2e.Core must be additive and must keep Delve building.
 
 The combat layer was copied from Delve on 2026-10-18 and now evolves on its own. Do not edit `delve/` from here.
 
 On-screen text follows the repo rule "A screen is not a narrator" in `G:\Godot\Gamestorming\CLAUDE.md`.
+
+## Before a new system
+
+A new system is one the game does not have yet, or a replacement for one it has: maps, saves, audio, UI, controller support, text and languages, release builds. A room layout, a look, a line, a menu tweak, a bug fix or more content for an existing system is a small change and skips this section.
+
+Take a couple of minutes, before any code:
+
+1. Search the web for how Godot (the version in `project.godot`) and shipped indie games do it now. Start with the Godot docs.
+2. Search `scripts/` for a system that already does part of it. Extend that one.
+3. Read the `ENGINEERING_TRACKER.md` work queue and the design doc for the area. Look for work that this system changes, and for a decision it needs that nobody has made.
+4. Write the result at the top of the system's note in `engineering/` or `design/`, in five lines or fewer: the choice, the source links, what was rejected and why, and the guard that will protect it.
+5. Ask Anthony only when the choice changes the game or is costly to undo. Otherwise build it and say what you chose.
 
 ## Writing
 
@@ -62,7 +74,22 @@ On-screen text follows the repo rule "A screen is not a narrator" in `G:\Godot\G
 
 ## Verify
 
-- `dotnet build Ungilded.sln -c Debug --no-incremental`: 0 errors, 0 Ungilded warnings.
-- Every README spike prints `SPIKE RESULT: PASS`. Add a check when coverage is missing.
-- Visual changes: rendered `combat_smoke_spike` before and after.
+- Small change: one `dotnet build Ungilded.sln -c Debug` with 0 errors and 0 Ungilded warnings, then one quick look in the game. No test suites, repeat runs or project copies.
+- Big change to the combat rules: the Core tests, the host tests and the spikes for the changed area, once, at the end. Commands are in `engineering/build.md`.
 - UTF-8, no BOM.
+
+## Guards against repeat mistakes
+
+A structural mistake is one that the design let happen and that can happen again elsewhere: state that a save leaves out, a rule written in two places, a class with several jobs, a file that must not be published. Its fix comes with a guard in the same change. A small change does not need one.
+
+- Use the cheapest guard that would have caught the mistake: first a type or API that makes it impossible, then a static check that reads files, then one host test. Use a Godot spike only when the engine must run.
+- Extend an existing guard before you add one:
+  - `tests/Ungilded.HostTests/HostScopeStaticGuardTests.cs` scans the scripts for forbidden calls.
+  - `tests/Ungilded.HostTests/ComponentStaticGuardTests.cs` finds scene values that no script takes, classes that grow too large, and field components that reach back to the segment.
+  - `tools/art/check_public_art.py` finds art that git must not publish.
+  - `tools/world/screen_validate.gd` checks the field screens.
+  - `tools/ci/run_spikes.ps1` runs the spikes.
+- When old code already breaks the rule, list each case with its exact count and a reason, as `HostScopeStaticGuardTests` does. A new case then fails, and the list only gets shorter.
+- Show once that the guard fails on the old mistake.
+- When no cheap guard fits, suggest a change to the harness (a hook, a skill or a rule in this file) and let Anthony decide.
+- Name the guard in the tracker item's evidence, or in the reply when there is no item.

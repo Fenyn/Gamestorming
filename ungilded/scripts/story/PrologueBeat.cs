@@ -44,9 +44,6 @@ public partial class PrologueBeat : Resource
     /// <summary>A Card beat's <see cref="TitleCard"/>. On a beat with a <see cref="Picture"/>, the card that shows over it after the lines.</summary>
     [Export] public PackedScene? Card { get; set; }
 
-    /// <summary>Playing this beat to its end opens Freeplay.</summary>
-    [Export] public bool UnlocksFreeplay { get; set; }
-
     /// <summary>Only the Tutorial plays this beat. Story mode skips it, and its story spot does nothing there.</summary>
     [Export] public bool TutorialOnly { get; set; }
 

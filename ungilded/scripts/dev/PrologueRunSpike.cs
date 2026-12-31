@@ -79,7 +79,6 @@ public partial class PrologueRunSpike : SpikeBase
         Check($"the viewport is {ViewportSize.X}x{ViewportSize.Y} ({viewport.X}x{viewport.Y})", viewport == ViewportSize);
         if (TitleScene == null || TutorialScene == null) { AbortFail("[PrologueRun] TitleScene or TutorialScene not assigned."); return; }
 
-        Unlocks.FilePath = "user://spike_unlocks.json";
         // The root is still adding the spike scene; the title goes in on the next frame.
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         var title = TitleScene.Instantiate<TitleScreen>();

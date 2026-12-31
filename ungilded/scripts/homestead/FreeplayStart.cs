@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using System.Linq;
 using Godot;
 using Ungilded.Feedback;
 using Ungilded.Freeplay;
@@ -21,13 +20,14 @@ public static class FreeplayStart
     /// <summary>The testers' build has no Freeplay scenes.</summary>
     public static bool InBuild => !TesterBuild.ForTester;
 
-    /// <summary>The Prologue is finished, or there is a Freeplay game from before that was asked for, in play or set aside.</summary>
-    public static bool IsOpen => InBuild && (Unlocks.Freeplay || HasPlayed);
-
-    private static bool HasPlayed => Directory.EnumerateFiles(Path.GetDirectoryName(SavePath)!, Path.GetFileNameWithoutExtension(SavePath) + ".*").Any();
-
     /// <summary>What there is to continue.</summary>
-    public static SaveFound Saved => HomesteadFile.Look(SavePath, out _);
+    /// <param name="homeName">What the homestead in it is called, or null.</param>
+    public static SaveFound Look(out string? homeName)
+    {
+        var found = HomesteadFile.Look(SavePath, out var save);
+        homeName = found == SaveFound.Usable ? save!.HomeName : null;
+        return found;
+    }
 
     private static string SavePath => ProjectSettings.GlobalizePath(SaveFile);
 

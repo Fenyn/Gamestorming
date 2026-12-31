@@ -47,7 +47,6 @@
 [ext_resource type="Resource" path="res://assets/story/c2_after.tres" id="s_c2_after"]
 [ext_resource type="Resource" path="res://assets/story/c3_cell.tres" id="s_c3_cell"]
 [ext_resource type="PackedScene" path="res://scenes/story/title_card.tscn" id="21_title_card"]
-[ext_resource type="PackedScene" path="res://scenes/story/unlock_notice.tscn" id="25_unlock"]
 [ext_resource type="PackedScene" path="res://scenes/story/title_drop.tscn" id="21_title_drop"]
 [ext_resource type="Resource" path="res://assets/story/scene1_sewer_banter.tres" id="s_1"]
 [ext_resource type="Resource" path="res://assets/story/scene1_sewer_banter_short.tres" id="s_1_short"]
@@ -339,7 +338,6 @@ Sequence = ExtResource("s_c2_after")
 script = ExtResource("2_beat")
 Kind = 1
 Sequence = ExtResource("s_c3_cell")
-UnlocksFreeplay = true
 
 [sub_resource type="Resource" id="b_title_card"]
 script = ExtResource("2_beat")
@@ -361,7 +359,6 @@ KeyItems = ExtResource("15_key_items")
 TitleScenePath = "res://scenes/story/title.tscn"
 FieldScene = ExtResource("10_field")
 IntroFlyby = ExtResource("12_flyby")
-FreeplayNotice = ExtResource("25_unlock")
 
 [node name="Runner" type="Node" parent="."]
 script = ExtResource("7_runner")

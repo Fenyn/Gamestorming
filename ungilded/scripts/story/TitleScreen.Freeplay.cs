@@ -20,7 +20,7 @@ public partial class TitleScreen
         _newGame = GetNode<Button>("%FreeplayNew");
         _keepSave = GetNode<Button>("%ReplaceNo");
         _saveNote = GetNode<Label>("%FreeplayNote");
-        _freeplay.Visible = FreeplayStart.IsOpen;
+        _freeplay.Visible = FreeplayStart.InBuild;
         _freeplay.Pressed += OpenFreeplay;
         _goOn.Pressed += () => FreeplayStart.Continue(LoadingScene, GetTree(), SceneFilePath);
         _newGame.Pressed += AskToReplace;
@@ -31,20 +31,20 @@ public partial class TitleScreen
 
     private void OpenFreeplay()
     {
-        if (FreeplayStart.Saved == SaveFound.None) StartNewFreeplay();
+        if (FreeplayStart.Look(out _) == SaveFound.None) StartNewFreeplay();
         else ShowFreeplay(_goOn);
     }
 
     private void ShowFreeplay(Button lit)
     {
-        var saved = FreeplayStart.Saved;
+        var saved = FreeplayStart.Look(out string? homeName);
         _goOn.Disabled = saved != SaveFound.Usable;
         _goOn.FocusMode = _goOn.Disabled ? FocusModeEnum.None : FocusModeEnum.All;
         ShowNote(saved switch
         {
             SaveFound.Newer => "Save from a newer version",
             SaveFound.Unreadable => "Your save can't be read",
-            _ => ""
+            _ => homeName ?? ""
         });
         ShowPage(_freeplayPage);
         UiFocus.Grab(_goOn.Disabled ? _newGame : lit);

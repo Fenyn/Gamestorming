@@ -78,6 +78,8 @@ __pycache__/
 /ungilded/scripts/dev/*
 !/ungilded/scripts/dev/BrawlAbilities.cs*
 !/ungilded/scripts/dev/BrawlFightPanel.cs*
+!/ungilded/scripts/dev/AttackWatch.cs*
+!/ungilded/scripts/dev/DungeonSteps.cs*
 !/ungilded/scripts/dev/BrawlRoom.cs*
 !/ungilded/scripts/dev/BrawlRoster.cs*
 !/ungilded/scripts/dev/BrawlSetupPanel.cs*

@@ -34,7 +34,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_leaf_drift.res" id="leaf_drift"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/rock.res" id="rock"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/pebble.res" id="pebble"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/ladder.res" id="ward_ladder"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_apple.tscn" id="tree_apple"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_windfalls.res" id="windfalls"]
 [ext_resource type="PackedScene" path="res://scenes/props/tree_oak_dead.tscn" id="tree_oak_dead"]
@@ -674,10 +673,6 @@ instance_shader_parameters/sway = 0.12
 transform = Transform3D(0.8697, 0.0000, -0.0378, 0.0000, 0.8705, 0.0000, 0.0378, 0.0000, 0.8697, 54.04, 0.000, 10.35)
 mesh = ExtResource("grass_tall_b")
 instance_shader_parameters/sway = 0.12
-
-[node name="Ladder1" type="MeshInstance3D" parent="FarmhouseRuin"]
-transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, -1.0000, 53.20, 0.000, 12.05)
-mesh = ExtResource("ward_ladder")
 
 [node name="Orchard" type="Node3D" parent="." groups=["yard_part"]]
 

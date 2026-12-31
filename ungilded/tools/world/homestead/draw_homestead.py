@@ -346,7 +346,6 @@ def farmhouse(m):
     m.bed(["*rock", "*pebble"], 28.6, 15.0, 6, 2.2, 0.5, (0.8, 1.5), avoid="~")
     m.bed(["*rock", "*pebble"], 21.3, 12.9, 5, 0.6, 1.4, (0.8, 1.6), avoid="~")
     m.bed(TALL, 31.4, 13.6, 5, 0.6, 1.0, (0.8, 1.1))
-    m.put("*ward/ladder", 30.2, 14.05, math.pi, y=0.0)
 
 
 def kitchen(m):
@@ -607,9 +606,6 @@ def grounds(m):
         m.put("road_grass_" + m.r.choice("ab"), 31.5, z, ACROSS, 0.7)
     for z in (9.0, 12.6):
         m.put("road_grass_" + m.r.choice("ab"), 33.5, z, ACROSS, 0.7)
-    for x, z in [(2.4, 24.3), (2.4, 28.7)]:
-        m.put("*outer_road_marker", x, z, 1.4, 1.2)
-        m.solid("marker", x, z, 0.3, 0, 1.2)
 
     m.into("BrokenBridge")
     m.put("yard_bridge_west", 53.0, 26.5, 0.0)

@@ -34,7 +34,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_leaf_drift.res" id="leaf_drift"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/rock.res" id="rock"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/pebble.res" id="pebble"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/ladder.res" id="ward_ladder"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_trough.res" id="trough"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/home_table.res" id="ward_home_table"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/shelf_goods_a.res" id="ward_shelf_goods_a"]
@@ -116,7 +115,6 @@
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_road_grass_a.res" id="road_grass_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_ruts_a.res" id="ruts_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_ruts_b.res" id="ruts_b"]
-[ext_resource type="ArrayMesh" path="res://assets/models/scenery/outer_road_marker.res" id="outer_road_marker"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_yard_bridge_west.res" id="yard_bridge_west"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_yard_bridge_east.res" id="yard_bridge_east"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_bridge_foot.res" id="bridge_foot"]
@@ -213,10 +211,6 @@ size = Vector3(7.0, 1.0, 0.8)
 [sub_resource type="CylinderShape3D" id="post_038_08"]
 radius = 0.38
 height = 0.8
-
-[sub_resource type="CylinderShape3D" id="post_03_12"]
-radius = 0.3
-height = 1.2
 
 [sub_resource type="BoxShape3D" id="box_12_07_05"]
 size = Vector3(1.2, 0.7, 0.5)
@@ -660,10 +654,6 @@ instance_shader_parameters/sway = 0.12
 transform = Transform3D(-0.0165, 0.0000, 0.8045, 0.0000, 0.8046, 0.0000, -0.8045, 0.0000, -0.0165, 31.91, 0.000, 13.63)
 mesh = ExtResource("grass_tall_a")
 instance_shader_parameters/sway = 0.12
-
-[node name="Ladder1" type="MeshInstance3D" parent="FarmhouseRuin"]
-transform = Transform3D(-1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, -0.0000, 0.0000, -1.0000, 30.20, 0.000, 14.05)
-mesh = ExtResource("ward_ladder")
 
 [node name="KitchenRuin" type="Node3D" parent="." groups=["yard_part"]]
 
@@ -5426,28 +5416,6 @@ mesh = ExtResource("road_grass_a")
 [node name="RoadGrassB5" type="MeshInstance3D" parent="Road"]
 transform = Transform3D(0.0000, 0.0000, 0.7000, 0.0000, 0.7000, 0.0000, -0.7000, 0.0000, 0.0000, 33.50, 0.000, 12.60)
 mesh = ExtResource("road_grass_b")
-
-[node name="OuterRoadMarker1" type="MeshInstance3D" parent="Road"]
-transform = Transform3D(0.2040, 0.0000, 1.1825, 0.0000, 1.2000, 0.0000, -1.1825, 0.0000, 0.2040, 2.40, 0.000, 24.30)
-mesh = ExtResource("outer_road_marker")
-
-[node name="BlockMarker1" type="StaticBody3D" parent="Road"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.40, 0.500, 24.30)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="Road/BlockMarker1"]
-shape = SubResource("post_03_12")
-
-[node name="OuterRoadMarker2" type="MeshInstance3D" parent="Road"]
-transform = Transform3D(0.2040, 0.0000, 1.1825, 0.0000, 1.2000, 0.0000, -1.1825, 0.0000, 0.2040, 2.40, 0.000, 28.70)
-mesh = ExtResource("outer_road_marker")
-
-[node name="BlockMarker2" type="StaticBody3D" parent="Road"]
-transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 2.40, 0.500, 28.70)
-collision_mask = 0
-
-[node name="Shape" type="CollisionShape3D" parent="Road/BlockMarker2"]
-shape = SubResource("post_03_12")
 
 [node name="BrokenBridge" type="Node3D" parent="." groups=["yard_part"]]
 

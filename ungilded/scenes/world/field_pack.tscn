@@ -5,7 +5,7 @@
 ; shares with the roamers.
 
 [ext_resource type="Script" path="res://scripts/world/FieldPack.cs" id="1_pack"]
-[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_person_actor.tscn" id="2_actor"]
 [ext_resource type="Resource" path="res://assets/world/field_creature_look.tres" id="3_look"]
 
 [ext_resource type="PackedScene" path="res://scenes/world/swarm_gather.tscn" id="4_gather"]

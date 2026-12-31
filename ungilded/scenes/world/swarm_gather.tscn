@@ -4,7 +4,7 @@
 ; with several grates.
 
 [ext_resource type="Script" path="res://scripts/world/SwarmGather.cs" id="1_gather"]
-[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_person_actor.tscn" id="2_actor"]
 [ext_resource type="Resource" path="res://assets/world/field_creature_look.tres" id="3_look"]
 [ext_resource type="Script" path="res://scripts/data/EnemySpriteDefinition.cs" id="4_def"]
 [ext_resource type="Resource" path="res://assets/sprites/enemies/swarm_rat/brown/sprite.tres" id="5_brown"]

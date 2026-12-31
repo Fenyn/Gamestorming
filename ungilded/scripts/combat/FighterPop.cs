@@ -8,6 +8,7 @@ namespace Ungilded.Combat;
 /// reads for all scenery and creature_silhouette.gdshader for the dark edge, and <c>fight_sprite</c>, which lit_sprite.gdshader reads. Both are 0 outside a fight, so nothing
 /// else changes. The ground's part and the lift follow the strength of the sun: in dark or pale places the sprites already
 /// stand apart, and dimmer ground would bring the two together.
+/// How strong and how dark the edge is stands in dark_edge.gdshaderinc, which the people on the walking maps share.
 /// </summary>
 public partial class FighterPop : Node
 {
@@ -28,8 +29,6 @@ public partial class FighterPop : Node
     [Export(PropertyHint.Range, "0,1,0.05")] public float LampGround { get; set; } = 0.3f;
 
     [ExportGroup("Sprites")]
-    /// <summary>Opacity of the dark edge round every fighter, in every fight. The edge is one sprite pixel wide.</summary>
-    [Export(PropertyHint.Range, "0,1,0.05")] public float DarkEdge { get; set; } = 1f;
     /// <summary>Share of their light the darkest colours lose, in every fight.</summary>
     [Export(PropertyHint.Range, "0,1,0.01")] public float SpriteDeepen { get; set; } = 0.35f;
     /// <summary>Light the darker middle colours gain, by the sun. Pale ones gain none, so nothing bleaches.</summary>
@@ -52,11 +51,11 @@ public partial class FighterPop : Node
     {
         _fade?.Kill();
         float sun = Mathf.SmoothStep(SunRange.X, SunRange.Y, LookScene.ActiveSun);
-        var ground = new Vector4(GroundDarken * sun, GroundGrey * sun, GroundFlatten * sun, DarkEdge);
+        var ground = new Vector4(GroundDarken * sun, GroundGrey * sun, GroundFlatten * sun, 0f);
         var sprite = new Vector4(SpriteDeepen, SpriteLift * sun, KeyRim, SpriteColour * sun);
         float lamp = Mathf.Lerp(1f, LampGround, sun);
         _fade = GetTree().CreateTween();
-        _fade.TweenMethod(Callable.From<float>(share => Write(share, ground, sprite, lamp)), _share, on ? 1f : 0f, FadeSeconds);
+        _fade.TweenMethod(Callable.From<float>(share => Write(share, ground, sprite, lamp, on ? 1f : share)), _share, on ? 1f : 0f, FadeSeconds);
     }
 
     /// <summary>A fight that leaves the tree takes its look with it.</summary>
@@ -64,14 +63,15 @@ public partial class FighterPop : Node
     {
         _fade?.Kill();
         _fade = null;
-        Write(0f, Vector4.Zero, Vector4.Zero, 1f);
+        Write(0f, Vector4.Zero, Vector4.Zero, 1f, 0f);
     }
 
-    private static void Write(float share, Vector4 ground, Vector4 sprite, float lamp)
+    /// <param name="edge">The dark edge. It is there from the first frame of a fight, because the party walks up with one.</param>
+    private static void Write(float share, Vector4 ground, Vector4 sprite, float lamp, float edge)
     {
         _share = share;
         LampShare = Mathf.Lerp(1f, lamp, share);
-        RenderingServer.GlobalShaderParameterSet(Ground, ground * share);
+        RenderingServer.GlobalShaderParameterSet(Ground, (ground * share) with { W = edge });
         RenderingServer.GlobalShaderParameterSet(Sprite, sprite * share);
     }
 }

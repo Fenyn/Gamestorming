@@ -4,7 +4,7 @@
 ; design/world/lower_ward/CODE_HOWTO.md has the rest. Body keeps the party from walking through them.
 
 [ext_resource type="Script" path="res://scripts/world/WardPerson.cs" id="1_person"]
-[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_person_actor.tscn" id="2_actor"]
 [ext_resource type="Resource" path="res://assets/world/field_creature_look.tres" id="3_look"]
 [ext_resource type="Script" path="res://scripts/world/StorySpot.cs" id="4_spot"]
 

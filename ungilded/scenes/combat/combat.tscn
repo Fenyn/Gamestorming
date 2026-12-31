@@ -211,7 +211,6 @@ script = ExtResource("fighter_pop")
 GroundDarken = 0.55
 GroundGrey = 0.1
 GroundFlatten = 0.9
-DarkEdge = 1.0
 SpriteDeepen = 0.4
 LampGround = 0.3
 SpriteLift = 0.45

@@ -80,7 +80,7 @@ public partial class BillboardSpriteAnimator
 
     private void SetOutline(StringName parameter, Variant value)
     {
-        _silhouette?.SetShaderParameter(parameter, value);
+        foreach (var pass in _overlays) pass.SetShaderParameter(parameter, value);
         foreach (var row in _rows) row.Outline?.SetShaderParameter(parameter, value);
     }
 }

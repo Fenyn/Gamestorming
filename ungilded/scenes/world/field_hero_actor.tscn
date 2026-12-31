@@ -1,15 +1,17 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 ; A party hero on a field screen: the cutscene actor with a see-through outline where stone hides the
-; body. Creatures, packs and cutscene sets keep cutscene_actor.tscn, which has none.
+; body, and the dark edge round what shows. Creatures and packs have only the edge (field_person_actor.tscn). Cutscene sets keep cutscene_actor.tscn, which has neither.
 
 [ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="1_actor"]
 [ext_resource type="Shader" path="res://assets/shaders/field_hidden_outline.gdshader" id="2_outline"]
 [ext_resource type="Shader" path="res://assets/shaders/field_hidden_mask.gdshader" id="3_mask"]
 [ext_resource type="Script" path="res://scripts/world/HiddenOutline.cs" id="4_script"]
+[ext_resource type="Material" path="res://scenes/world/field_dark_edge.tres" id="5_edge"]
 
 [sub_resource type="ShaderMaterial" id="Mask"]
 render_priority = 1
+next_pass = ExtResource("5_edge")
 shader = ExtResource("3_mask")
 shader_parameter/toward_camera = 0.06
 

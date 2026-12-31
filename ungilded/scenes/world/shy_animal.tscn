@@ -4,7 +4,7 @@
 ; The area only notices the party leader's body (layer 2). The animal has no body of its own.
 
 [ext_resource type="Script" path="res://scripts/world/ShyAnimal.cs" id="1_shy"]
-[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_person_actor.tscn" id="2_actor"]
 [ext_resource type="Resource" path="res://assets/world/field_creature_look.tres" id="3_look"]
 
 [sub_resource type="Gradient" id="Gradient_shadow"]

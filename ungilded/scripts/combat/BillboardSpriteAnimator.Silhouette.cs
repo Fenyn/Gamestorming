@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Godot;
 
 namespace Ungilded.Combat;
@@ -5,6 +6,9 @@ namespace Ungilded.Combat;
 public partial class BillboardSpriteAnimator
 {
     private ShaderMaterial? _silhouette;
+
+    /// <summary>The overlay and the passes after it. All of them draw the frame this node shows.</summary>
+    private readonly List<ShaderMaterial> _overlays = new();
     private Texture2D? _silhouetteTexture;
     private float _silhouetteAlpha = -1;
     private bool _silhouetteConnected;
@@ -49,6 +53,13 @@ public partial class BillboardSpriteAnimator
         if (MaterialOverlay is not ShaderMaterial authored) return;
         _silhouette = (ShaderMaterial)authored.Duplicate();
         MaterialOverlay = _silhouette;
+        _overlays.Add(_silhouette);
+        while (_overlays[^1].NextPass is ShaderMaterial next)
+        {
+            var own = (ShaderMaterial)next.Duplicate();
+            _overlays[^1].NextPass = own;
+            _overlays.Add(own);
+        }
         // Pre-draw catches attack starts, facing flips, frozen poses and death tweens in the same
         // rendered frame. Geometry and sheet UVs come from Sprite3D itself, not a second animator.
         RenderingServer.FramePreDraw += RefreshSilhouette;
@@ -65,11 +76,15 @@ public partial class BillboardSpriteAnimator
     internal void RefreshSilhouette()
     {
         if (_silhouette == null) return;
-        if (EdgePixel(this) is var grow && grow != _grow) _silhouette.SetShaderParameter("grow", _grow = grow);
+        if (EdgePixel(this) is var grow && grow != _grow)
+        {
+            _grow = grow;
+            foreach (var pass in _overlays) pass.SetShaderParameter("grow", grow);
+        }
         if (_silhouetteTexture != Texture)
         {
             _silhouetteTexture = Texture;
-            _silhouette.SetShaderParameter("sprite_tex", Texture);
+            foreach (var pass in _overlays) pass.SetShaderParameter("sprite_tex", Texture);
         }
         // An eroding body has no see-through outline: the outline is drawn from the whole frame.
         float alpha = Texture == null || Erosion != null ? 0 : Modulate.A;

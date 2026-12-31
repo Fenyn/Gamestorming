@@ -5,7 +5,7 @@
 ; Look is the field creature look (warm rim, darker shadow) it shares with the story packs.
 
 [ext_resource type="Script" path="res://scripts/world/FieldRoamer.cs" id="1_roamer"]
-[ext_resource type="PackedScene" path="res://scenes/story/cutscene/cutscene_actor.tscn" id="2_actor"]
+[ext_resource type="PackedScene" path="res://scenes/world/field_person_actor.tscn" id="2_actor"]
 [ext_resource type="Resource" path="res://assets/world/field_creature_look.tres" id="3_look"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_body"]

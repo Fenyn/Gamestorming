@@ -58,7 +58,8 @@ public sealed class LitSprite : LitThing
         _line.SetShaderParameter("billboard", billboard);
         var toward = (sprite.MaterialOverride as ShaderMaterial)?.GetShaderParameter(TowardCamera) ?? default;
         _line.SetShaderParameter(TowardCamera, (toward.VariantType == Variant.Type.Float ? toward.AsSingle() : 0f) + Ahead);
-        _before = sprite.MaterialOverlay;
+        // The line lies over the dark edge of a person, which shows again as the line fades.
+        _line.NextPass = _before = sprite.MaterialOverlay;
         Refresh();
         sprite.MaterialOverlay = _line;
     }

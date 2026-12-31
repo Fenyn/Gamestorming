@@ -1,6 +1,6 @@
 # Core benchmarks
 
-This console harness uses the checked-out Pf2e.Core project and .NET 8. It measures condition import, equipment import and indexing, both Ungilded creature packs, goblin creation, Strike legality, Strike preview, and AC with speed queries. It does not require Godot.
+This console harness uses the checked-out Pf2e.Core project and .NET 10. It measures condition import, equipment import and indexing, both Ungilded creature packs, goblin creation, Strike legality, Strike preview, and AC with speed queries. It does not require Godot.
 
 From the repository root:
 

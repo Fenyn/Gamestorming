@@ -53,7 +53,7 @@ public class HostScopeStaticGuardTests
         @"HasUnboundReactionManager",
         @"EncounterLighting\.Current",
         @"OutsideEncounter\.",
-        @"OnMap\(",
+        @"Session\.OnMap\(",
         @"FreeplayDirector\.Guard",
     };
 

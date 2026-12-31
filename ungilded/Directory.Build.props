@@ -13,7 +13,7 @@
 
   <PropertyGroup>
     <Pf2eCoreRepository>Fenyn/PF2e.Core</Pf2eCoreRepository>
-    <Pf2eCoreCommit>a42a8605004526c9f43958e7b58969e1ea29ab6c</Pf2eCoreCommit>
+    <Pf2eCoreCommit>cc6247b58d990ccb75cc3b93ed7157ef5253155f</Pf2eCoreCommit>
     <Pf2eDataRepository>foundryvtt/pf2e</Pf2eDataRepository>
     <Pf2eDataCommit>eef28769ed9a0507e7e5a15b586c0e8049d386c1</Pf2eDataCommit>
 

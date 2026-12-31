@@ -4,7 +4,7 @@ This page lists the commands that build Ungilded, run the Core and host tests, a
 
 ## Prerequisites
 
-- .NET 8 SDK. Later SDKs also build the projects.
+- .NET 10 SDK. `tools/ci/check_versions.py` checks that the projects, CI, the scripts and the export presets name the same .NET and Godot versions. Run it after you change either one.
 - Godot 4.6.2 Mono. The spike script uses `G:/Godot/Godot_v4.6.2-stable_mono_win64/Godot_v4.6.2-stable_mono_win64_console.exe` unless `GODOT_BIN` is set.
 - A Pf2e.Core checkout (`https://github.com/Fenyn/PF2e.Core`).
 - The Foundry pf2e packs in the Core checkout at `Data/pf2e-source/packs/pf2e`. The pinned commit is `Pf2eDataCommit` in `ungilded/Directory.Build.props`. Only the pack folders are needed: `ancestries`, `ancestry-features`, `backgrounds`, `class-features`, `classes`, `conditions`, `deities`, `equipment`, `feats`, `heritages`, `pathfinder-bestiary`, `pathfinder-monster-core` and `spells`.
@@ -36,7 +36,7 @@ git -C <core>/Data/pf2e-source checkout <Pf2eDataCommit>
 
 The build stops with "Pf2e.Core project not found at ..." when the path is wrong. The Godot editor uses the same rules, so a machine with Core at `F:\dev\Pf2e.Core` needs no setup. `Ungilded.sln` lists only `Ungilded.csproj`; the project reference builds Core in Debug, as the old solution mapping did. Open `<core>/Pf2e.Core.slnx` to edit Core.
 
-`Pf2eCoreCommit` in the same file is the Core commit that CI builds against. Update it when Ungilded starts to need newer Core code, after that code is pushed.
+`Pf2eCoreCommit` in the same file is the Core commit that CI builds against. Update it after each Core push. `python tools/ci/check_versions.py` prints the new value when it is behind, and CI fails on the same check.
 
 ## Test data
 

@@ -37,6 +37,9 @@ jobs:
         with:
           path: Gamestorming
 
+      - name: Versions match
+        run: python Gamestorming/ungilded/tools/ci/check_versions.py --versions
+
       - name: Read pins
         id: pins
         shell: pwsh
@@ -79,7 +82,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Set paths
         shell: pwsh
@@ -90,11 +93,20 @@ jobs:
       - name: Build Ungilded
         run: dotnet build Gamestorming/ungilded/Ungilded.sln -c Debug
 
+      # Core's test project still targets .NET 8. The game runs Core on .NET 10, so the tests do too.
       - name: Core tests
+        env:
+          DOTNET_ROLL_FORWARD: Major
         run: dotnet test Pf2e.Core/Pf2e.Core.Tests/Pf2e.Core.Tests.csproj -c Debug --logger trx --results-directory TestResults/core
 
       - name: Host contract tests
         run: dotnet test Gamestorming/ungilded/tests/Ungilded.HostTests/Ungilded.HostTests.csproj -c Debug --logger trx --results-directory TestResults/host
+
+      - name: The Core pin is up to date
+        if: always()
+        run: |
+          git -C Pf2e.Core fetch --quiet origin main
+          python Gamestorming/ungilded/tools/ci/check_versions.py --core Pf2e.Core
 
       - uses: actions/upload-artifact@v4
         if: always()

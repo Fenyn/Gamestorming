@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
+using Ungilded.Data;
 
 namespace Ungilded.Homestead;
 
@@ -25,7 +25,7 @@ public static class HomesteadFile
     private static readonly JsonSerializerOptions Json = new() { WriteIndented = true, IncludeFields = true, Converters = { new JsonStringEnumConverter() } };
 
     /// <summary>Where the save before the last one is.</summary>
-    public static string BackupOf(string path) => path + ".bak";
+    public static string BackupOf(string path) => SafeFile.BackupOf(path);
 
     /// <summary>Open the save, or the backup when the save is damaged. A file that can't be used is renamed beside its place.
     /// Only a file that is there but can't be opened throws, and then nothing was moved.</summary>
@@ -40,9 +40,9 @@ public static class HomesteadFile
         string backup = BackupOf(path);
         bool hasBackup = File.Exists(backup);
         var older = hasBackup ? Try(backup, use, log) : null;
-        SetAside(path, path, Damaged, log);
+        SafeFile.SetAside(path, path, Damaged, log);
         if (older != null) File.Copy(backup, path);
-        else if (hasBackup) SetAside(backup, path, Damaged, log);
+        else if (hasBackup) SafeFile.SetAside(backup, path, Damaged, log);
         repair = older != null ? SaveRepair.OlderSave : SaveRepair.NewGame;
         return older;
     }
@@ -77,7 +77,7 @@ public static class HomesteadFile
     public static void Replace(string path, Action<string> log)
     {
         foreach (string file in new[] { BackupOf(path), path })
-            if (File.Exists(file)) SetAside(file, path, "replaced", log);
+            if (File.Exists(file)) SafeFile.SetAside(file, path, "replaced", log);
     }
 
     private static T? Try<T>(string path, Func<HomesteadSave, T> use, Action<string> log) where T : class
@@ -85,7 +85,7 @@ public static class HomesteadFile
         try
         {
             var save = Read(path);
-            if (save.Version < HomesteadSave.CurrentVersion) Keep(path, save.Version);
+            if (save.Version < HomesteadSave.CurrentVersion) SafeFile.Keep(path, save.Version);
             return use(save);
         }
         catch (Exception e) when (e is not (IOException or UnauthorizedAccessException))
@@ -112,22 +112,6 @@ public static class HomesteadFile
             CallTimberWood(file);
         }
         return file.Deserialize<HomesteadSave>(Json) ?? throw new JsonException("The file is empty.");
-    }
-
-    /// <summary>Give a file a free name with the reason and the time in it.</summary>
-    private static void SetAside(string file, string path, string why, Action<string> log)
-    {
-        string stem = Path.Combine(Path.GetDirectoryName(path)!, $"{Path.GetFileNameWithoutExtension(path)}.{why}-{DateTime.Now:yyyyMMdd-HHmmss}");
-        string aside = Enumerable.Range(1, int.MaxValue).Select(n => $"{stem}-{n}.json").First(name => !File.Exists(name));
-        File.Move(file, aside);
-        log($"{file} is now {aside}");
-    }
-
-    /// <summary>Copy an older file beside its place, because the next write is in the new form.</summary>
-    private static void Keep(string path, int version)
-    {
-        string kept = $"{path}.v{version}-backup";
-        if (!File.Exists(kept)) File.Copy(path, kept);
     }
 
     /// <summary>Copy the save as it is now, before the game gives up something in it.</summary>
@@ -160,17 +144,5 @@ public static class HomesteadFile
 
     /// <summary>Write over the last save, which becomes the backup. The new one is on the disk before it takes the place, so a write that
     /// breaks off leaves the last one whole.</summary>
-    public static void Write(string path, string save)
-    {
-        string fresh = path + ".tmp";
-        byte[] text = Encoding.UTF8.GetBytes(save);
-        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-        using (var stream = File.Create(fresh))
-        {
-            stream.Write(text);
-            stream.Flush(flushToDisk: true);
-        }
-        if (File.Exists(path)) File.Copy(path, BackupOf(path), overwrite: true);
-        File.Move(fresh, path, overwrite: true);
-    }
+    public static void Write(string path, string save) => SafeFile.Write(path, save);
 }

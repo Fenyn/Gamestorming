@@ -2,8 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text.Json;
-using System.Text.Json.Serialization;
 using Godot;
 
 namespace Ungilded.Story;
@@ -11,7 +9,7 @@ namespace Ungilded.Story;
 /// <summary>One save slot as it is on disk.</summary>
 /// <param name="Number">1 for the first slot.</param>
 /// <param name="Save">Null when the slot is empty or this build can't read it.</param>
-/// <param name="When">When the file was written, or null for an empty slot.</param>
+/// <param name="When">When the save was written, or null for an empty slot. It is the backup's time when the backup stands in for a damaged save.</param>
 public sealed record SaveSlot(int Number, StorySave? Save, DateTime? When)
 {
     public bool Used => When != null;
@@ -21,7 +19,6 @@ public sealed record SaveSlot(int Number, StorySave? Save, DateTime? When)
 public static class StorySaves
 {
     private const string DefaultFile = "user://story_save.json";
-    private static readonly JsonSerializerOptions Json = new() { WriteIndented = true, Converters = { new JsonStringEnumConverter() } };
 
     public const int SlotCount = 3;
 
@@ -53,7 +50,8 @@ public static class StorySaves
     public static IReadOnlyList<SaveSlot> Slots() => Enumerable.Range(1, SlotCount).Select(slot =>
     {
         string path = PathOf(slot);
-        return new SaveSlot(slot, Read(slot), File.Exists(path) ? File.GetLastWriteTime(path) : null);
+        var save = Read(slot, out string from);
+        return new SaveSlot(slot, save, File.Exists(path) ? File.GetLastWriteTime(from) : null);
     }).ToList();
 
     /// <summary>The slot saved last among those that can be read, or null.</summary>
@@ -76,32 +74,19 @@ public static class StorySaves
     }
 
     /// <summary>The save in a slot, or null when there is none this build can read.</summary>
-    public static StorySave? Read(int slot)
-    {
-        string path = PathOf(slot);
-        if (!File.Exists(path)) return null;
-        try
-        {
-            var save = JsonSerializer.Deserialize<StorySave>(File.ReadAllText(path), Json);
-            if (save?.Version == StorySave.CurrentVersion) return save;
-            GD.PushWarning($"[StorySaves] {path} is version {save?.Version}, not {StorySave.CurrentVersion}.");
-        }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
-        {
-            GD.PushError($"[StorySaves] {path} cannot be read: {e.Message}");
-        }
-        return null;
-    }
+    public static StorySave? Read(int slot) => Read(slot, out _);
 
-    /// <summary>Write <paramref name="save"/> over what <paramref name="slot"/> holds. A write that breaks off leaves the last one whole.</summary>
+    private static StorySave? Read(int slot, out string from) => StorySaveFile.Read(PathOf(slot), Warn, out from);
+
+    private static void Warn(string line) => GD.PushWarning($"[StorySaves] {line}");
+
+    /// <summary>Write <paramref name="save"/> over what <paramref name="slot"/> holds, which stays as the backup.</summary>
     public static bool Write(StorySave save, int slot)
     {
         string path = PathOf(slot);
         try
         {
-            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
-            File.WriteAllText(path + ".tmp", JsonSerializer.Serialize(save, Json));
-            File.Move(path + ".tmp", path, overwrite: true);
+            StorySaveFile.Write(path, save, Warn);
             RunSlot = slot;
             return true;
         }

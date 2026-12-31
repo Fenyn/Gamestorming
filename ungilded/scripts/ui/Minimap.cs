@@ -55,8 +55,8 @@ public partial class Minimap : CanvasLayer
     /// <summary>Show the floor the party is on, or nothing for a null <paramref name="field"/>.</summary>
     public void Track(FieldSegment? field, double delta)
     {
-        bool shown = field?.Walker != null && !field.Plan.Screens.Keys.Any(Without.Contains);
-        if (shown) Follow(field!, field!.Walker!);
+        bool shown = field?.Party.Walker != null && !field.Floor.Plan.Screens.Keys.Any(Without.Contains);
+        if (shown) Follow(field!, field!.Party.Walker!);
         float alpha = Mathf.MoveToward(_root.Modulate.A, shown ? 1f : 0f, (float)delta / FadeSeconds);
         _root.Modulate = new Color(1f, 1f, 1f, alpha);
         Visible = alpha > 0f;
@@ -66,10 +66,10 @@ public partial class Minimap : CanvasLayer
     {
         var tile = GridSpace.WorldToGrid(walker.GlobalPosition);
         float turn = field.Camera.Turning ? _turn : Mathf.Round(Mathf.DegToRad(field.Camera.Yaw) / TurnStep) * TurnStep;
-        bool fresh = field.Plan != _plan || field.State != _state;
+        bool fresh = field.Floor.Plan != _plan || field.State != _state;
         if (fresh)
         {
-            (_plan, _state) = (field.Plan, field.State);
+            (_plan, _state) = (field.Floor.Plan, field.State);
             _openAir = OpenAir.Is(_plan.Screens.Values.First().BiomeId);
             _ground = new MinimapGround(_plan, _state);
         }
@@ -86,7 +86,7 @@ public partial class Minimap : CanvasLayer
     }
 
     private HashSet<(int X, int Y)> ShutExits(FieldSegment field) => _plan!.Links
-        .Where(l => field.IsGated(l.FromScreen, l.FromExit)).Select(l => ExitTile(l)).ToHashSet();
+        .Where(l => field.Rules.IsGated(l.FromScreen, l.FromExit)).Select(l => ExitTile(l)).ToHashSet();
 
     private (int X, int Y) ExitTile(SegmentLink link)
     {

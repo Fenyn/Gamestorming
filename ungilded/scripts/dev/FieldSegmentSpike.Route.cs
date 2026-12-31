@@ -30,8 +30,8 @@ public partial class FieldSegmentSpike
 
     private async Task CheckFullRoute(FieldSegment field)
     {
-        if (field.Walker is not { } walker) return;
-        field.Leader = walker;
+        if (field.Party.Walker is not { } walker) return;
+        field.Party.Leader = walker;
         PrintFloor(field);
         if (!Headless) await CheckRealInputClimb(field, walker);
 
@@ -78,12 +78,12 @@ public partial class FieldSegmentSpike
     /// while parked, the look lets go, and the party, the lit room and the played spots return.</summary>
     private async Task CheckSuspend(FieldSegment field, PartyWalker walker)
     {
-        var (spot, _) = field.Arrival(S2, "A");
+        var (spot, _) = field.Party.Arrival(S2, "A");
         walker.Teleport(spot);
         await WaitPhysics();
         var tile = Tile(walker.GlobalPosition);
-        var played = field.PlayedSpots.ToHashSet();
-        var screens = field.ScreenNodes.Values.Cast<Node>().ToList();
+        var played = field.State.PlayedSpots.ToHashSet();
+        var screens = field.Floor.Screens.Values.Cast<Node>().ToList();
 
         await field.SuspendAsync();
         int left = screens.Count(IsInstanceValid) + field.RoomLayer.GetChildCount()
@@ -97,11 +97,11 @@ public partial class FieldSegmentSpike
         var back = Tile(walker.GlobalPosition);
         Check($"resumed on floor 0 with the party back on {tile} (got {back}, floor {field.CurrentFloor})",
             back == tile && field.CurrentFloor == 0 && field.Visible);
-        Check($"resumed, {S2} is lit (got {field.ActiveScreen})", field.ActiveScreen == S2);
-        Check($"resumed, the played spots are kept ({played.Count})", played.SetEquals(field.PlayedSpots));
+        Check($"resumed, {S2} is lit (got {field.Floor.ActiveScreen})", field.Floor.ActiveScreen == S2);
+        Check($"resumed, the played spots are kept ({played.Count})", played.SetEquals(field.State.PlayedSpots));
         var state = field.Stage.Cutaway?.State ?? Vector4.Zero;
-        Check($"resumed, cutaway_state is on again ({state})", Mathf.IsEqualApprox(state.W, 1f));
-        if (field.Companion is { } follower)
+        Check($"resumed, cutaway_state is on again ({state})", Mathf.IsEqualApprox(state.W, field.Stage.OpenRoomCut ? 2f : 1f));
+        if (field.Party.Companion is { } follower)
         {
             float apart = follower.GlobalPosition.DistanceTo(walker.GlobalPosition);
             Check($"resumed, the follower stands {ResumeGapMin} to {ResumeGapMax} m from the walker ({apart:0.00} m)",
@@ -118,14 +118,14 @@ public partial class FieldSegmentSpike
         walker.DebugMove = null;
         foreach (var (screen, exit, toScreen, toExit) in new[] { (S2, "C", S3, "A"), (S3, "A", S2, "C") })
         {
-            var tile = field.Plan.ExitTile(screen, exit);
+            var tile = field.Floor.Plan.ExitTile(screen, exit);
             Check($"walking with the walk keys reaches {screen}:{exit} {tile}", await KeyWalkTo(walker, tile));
-            Check($"the key cue shows over {screen}:{exit}", field.CueOver is ScreenExit { Id: var over } && over == exit);
+            Check($"the key cue shows over {screen}:{exit}", field.Cue.CueOver is ScreenExit { Id: var over } && over == exit);
             await PressInteractKey();
             Check($"the interact key on {screen}:{exit} starts the climb", field.Jumping);
             await WaitMove(field);
-            Check($"the interact key took the party to {toScreen} on floor {field.World.FloorOf[toScreen]} (got {field.CurrentFloor}, {field.ActiveScreen})",
-                field.CurrentFloor == field.World.FloorOf[toScreen] && field.ActiveScreen == toScreen);
+            Check($"the interact key took the party to {toScreen} on floor {field.World.FloorOf[toScreen]} (got {field.CurrentFloor}, {field.Floor.ActiveScreen})",
+                field.CurrentFloor == field.World.FloorOf[toScreen] && field.Floor.ActiveScreen == toScreen);
         }
         walker.DebugMove = Vector2.Zero;
     }
@@ -174,23 +174,23 @@ public partial class FieldSegmentSpike
     /// s5's arrival tile after.</summary>
     private async Task CheckThickWalls(FieldSegment field, PartyWalker walker)
     {
-        if (field.Companion is not { } follower) return;
+        if (field.Party.Companion is not { } follower) return;
         // The vault is where its prop (the skeleton) lies, else where its first spot is.
-        var s6 = field.Plan.Screens[S6];
+        var s6 = field.Floor.Plan.Screens[S6];
         var inVault = s6.Props.Count > 0
             ? new PF2e.Vector2Int(s6.Props[0].Tile.X, s6.Props[0].Tile.Y)
             : s6.Spots[0].Tile;
-        var vault = field.Plan.Global(S6, inVault);
-        await SightAt(field, walker, follower, vault, field.Plan.Screens[S6].StartYaw, $"{S6} vault");
+        var vault = field.Floor.Plan.Global(S6, inVault);
+        await SightAt(field, walker, follower, vault, field.Floor.Plan.Screens[S6].StartYaw, $"{S6} vault");
 
-        var walk = FieldRoute.Find(field, Tile(field.Arrival(S5, "A").At), field.Plan.ExitTile(S5, "B"), walker.MaxStepHeight);
+        var walk = FieldRoute.Find(field, Tile(field.Party.Arrival(S5, "A").At), field.Floor.Plan.ExitTile(S5, "B"), walker.MaxStepHeight);
         if (walk.Count > 0) await SightAt(field, walker, follower, walk[walk.Count / 2], S5SightYaw, $"{S5} walk");
         else Check($"{S5}'s walk has a route", false);
 
-        var (home, inward) = field.Arrival(S5, "A");
+        var (home, inward) = field.Party.Arrival(S5, "A");
         walker.Teleport(home);
         follower.PlaceBehind(home, inward);
-        field.Camera.TurnTo(field.Plan.Screens[S5].StartYaw, 0);
+        field.Camera.TurnTo(field.Floor.Plan.Screens[S5].StartYaw, 0);
         await WaitPhysics();
     }
 
@@ -215,7 +215,7 @@ public partial class FieldSegmentSpike
         field.ActiveRoomChanged += Record;
 
         var from = Tile(walker.GlobalPosition);
-        var to = field.Plan.ExitTile(screen, exit);
+        var to = field.Floor.Plan.ExitTile(screen, exit);
         var route = FieldRoute.Find(field, from, to, walker.MaxStepHeight);
         Check($"a route joins {from} to {screen}:{exit} {to} ({route.Count} tiles)", route.Count > 0);
         bool arrived = route.Count > 0;
@@ -225,7 +225,7 @@ public partial class FieldSegmentSpike
         if (route.Count == 0)
         {
             // Carry on from the exit so the climbs after it still run; the failed checks above stand.
-            walker.Teleport(field.ExitCentre(screen, exit));
+            walker.Teleport(field.Floor.ExitCentre(screen, exit));
             await WaitPhysics();
         }
         field.ActiveRoomChanged -= Record;
@@ -249,11 +249,11 @@ public partial class FieldSegmentSpike
         double seconds = field.LastFloorBuildSeconds;
         Check($"floor {floor} is built (got {field.CurrentFloor}) in {seconds:0.000} s, under {FloorBuildLimitSeconds} s",
             field.CurrentFloor == floor && seconds < FloorBuildLimitSeconds);
-        var target = Tile(field.Arrival(toScreen, toExit).At);
+        var target = Tile(field.Party.Arrival(toScreen, toExit).At);
         var at = Tile(walker.GlobalPosition);
         Check($"the party lands one tile in from {toScreen}:{toExit} on {target} (got {at}, y {walker.GlobalPosition.Y:0.00})",
-            at == target && Mathf.IsEqualApprox(walker.GlobalPosition.Y, field.Ground.HeightAt(walker.GlobalPosition)));
-        Check($"{toScreen} is lit (got {field.ActiveScreen})", field.ActiveScreen == toScreen);
+            at == target && Mathf.IsEqualApprox(walker.GlobalPosition.Y, field.Floor.Ground.HeightAt(walker.GlobalPosition)));
+        Check($"{toScreen} is lit (got {field.Floor.ActiveScreen})", field.Floor.ActiveScreen == toScreen);
         PrintFloor(field);
         await WaitPhysics();
         await TorchFlamesRound(field, $"floor {field.CurrentFloor}");
@@ -279,7 +279,7 @@ public partial class FieldSegmentSpike
     /// and the build time.</summary>
     private void PrintFloor(FieldSegment field)
     {
-        var plan = field.Plan;
+        var plan = field.Floor.Plan;
         var skirt = field.Stage.Skirt?.Layout;
         var atlas = GroundAtlas(field.Stage);
         string bake = atlas == null

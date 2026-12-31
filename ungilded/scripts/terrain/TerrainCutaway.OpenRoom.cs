@@ -57,12 +57,18 @@ public partial class TerrainCutaway
     /// <summary>Metres round each party member whose floor is in view, whichever room it is in.</summary>
     [Export] public float PartyReach { get; set; } = 1.3f;
 
+    /// <summary>Seconds that floor stays in view once the party has left it, so it does not close between the
+    /// leader and the follower.</summary>
+    [Export] public float PartyHoldSeconds { get; set; } = 0.6f;
+
     /// <summary>Floor of the map in view that lies past the seams of the lit room or in a gap of its wall: in view only
     /// round the party, or a wall's end would be cut to show the gap behind it.</summary>
     public IReadOnlyCollection<(int X, int Y)> Beyond { get; set; } = Array.Empty<(int X, int Y)>();
 
     private int _party;
-    private HashSet<(int X, int Y)> _partyTiles = new();
+
+    /// <summary>The floor in view round the party, with the seconds each tile has left.</summary>
+    private readonly Dictionary<(int X, int Y), float> _partyTiles = new();
 
     /// <summary>Open floor of a covered passage, not in view while the cover is on.</summary>
     private readonly HashSet<(int X, int Y)> _shut = new();
@@ -155,7 +161,7 @@ public partial class TerrainCutaway
         atOnce |= _fresh || _figures.Count == 0;
         var wanted = _map.KeptInView(_bays);
         foreach (var (x, y) in Beyond) wanted[y * _map.Width + x] = false;
-        foreach (var (x, y) in _partyTiles) wanted[y * _map.Width + x] = true;
+        foreach (var (x, y) in _partyTiles.Keys) wanted[y * _map.Width + x] = true;
         foreach (var (x, y) in _roofed.Keys.Concat(_shut))
             if (x >= 0 && y >= 0 && x < _map.Width && y < _map.Height) wanted[y * _map.Width + x] = false;
         foreach (var opening in _near)
@@ -165,7 +171,7 @@ public partial class TerrainCutaway
         for (int i = 0; i < wanted.Length; i++)
         {
             if (atOnce) (_open[i], _wait[i]) = (wanted[i] ? 1f : 0f, 0f);
-            else if (_partyTiles.Contains((i % _map.Width, i / _map.Width))) _wait[i] = 0f;
+            else if (_partyTiles.ContainsKey((i % _map.Width, i / _map.Width))) _wait[i] = 0f;
             else if (wanted[i] && !_wanted[i])
                 _wait[i] = new Vector2(i % _map.Width + 0.5f - from.X, i / _map.Width + 0.5f - from.Z).Length() / OpenSpread;
         }
@@ -205,26 +211,31 @@ public partial class TerrainCutaway
     {
         _fresh = false;
         if (GetViewport()?.GetCamera3D() is { } camera) RenderingServer.GlobalShaderParameterSet(EyeGlobal, camera.GlobalPosition);
-        if (FindParty() | FindBays() | FindNear()) Want();
+        if (FindParty(delta) | FindBays() | FindNear()) Want();
         EaseOpen(delta);
         StepHoles(delta);
         FadeTracked(delta);
     }
 
     /// <summary>Find the floor round the party. True when it changed.</summary>
-    private bool FindParty()
+    private bool FindParty(float delta)
     {
-        var tiles = new HashSet<(int X, int Y)>();
+        bool changed = false;
+        foreach (var (tile, left) in _partyTiles.ToList())
+            _partyTiles[tile] = left - delta;
         foreach (var figure in _figures.Take(_party))
         {
             var at = ToLayout(figure);
             for (int y = Mathf.FloorToInt(at.Z - PartyReach); y <= Mathf.FloorToInt(at.Z + PartyReach); y++)
                 for (int x = Mathf.FloorToInt(at.X - PartyReach); x <= Mathf.FloorToInt(at.X + PartyReach); x++)
-                    if (x >= 0 && y >= 0 && x < _map!.Width && y < _map.Height && _map.IsFloor(x, y)) tiles.Add((x, y));
+                    if (x >= 0 && y >= 0 && x < _map!.Width && y < _map.Height && _map.IsFloor(x, y))
+                    {
+                        changed |= !_partyTiles.ContainsKey((x, y));
+                        _partyTiles[(x, y)] = PartyHoldSeconds;
+                    }
         }
-        if (tiles.SetEquals(_partyTiles)) return false;
-        _partyTiles = tiles;
-        return true;
+        foreach (var tile in _partyTiles.Where(t => t.Value <= 0f).Select(t => t.Key).ToList()) changed |= _partyTiles.Remove(tile);
+        return changed;
     }
 
     /// <summary>Find the bays figures stand in. True when they changed.</summary>

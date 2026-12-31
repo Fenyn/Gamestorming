@@ -16,8 +16,7 @@ namespace Ungilded.Dev;
 /// beat (the party on s1), the party stood on s4's hatch, the climb down to s5, and the s5 roamer
 /// touched; the floor −1 roamers are built by the climb's floor rebuild, not by the start, so the
 /// touch must still reach the director. <see cref="CheckFromTitle"/>: the title scene's Prologue
-/// button, the intro narration advanced, then the same climb and touch, with the director the scene
-/// change made and its own run.
+/// button and the intro narration advanced, up to the player walking free where the story starts.
 /// </summary>
 public partial class FieldRoamSpike
 {
@@ -29,6 +28,9 @@ public partial class FieldRoamSpike
     /// <summary>The spot that dries the hatch.</summary>
     [Export] public string LeverScreen { get; set; } = "s3_lower_walkway";
     [Export] public string LeverSpot { get; set; } = "3";
+
+    /// <summary>The screen a new Prologue starts on.</summary>
+    [Export] public string FirstScreen { get; set; } = "w4_loft";
 
     private async Task CheckFromLadder()
     {
@@ -45,7 +47,7 @@ public partial class FieldRoamSpike
         _real = real;
         var runner = new QuickWinRunner(director.Runner);
         director.Runner = runner;
-        int fieldBeat = director.Beats.ToList().FindIndex(b => b.Kind == BeatKind.Field);
+        int fieldBeat = SewerStart.FieldBeat(director);
         var run = director.RunAsync(fieldBeat);
         await Until(() => director.LiveField is FieldStage && director.Fade.IsClear);
         await ClimbAndTouch("from the Field beat", director, runner, () => !run.IsCompleted);
@@ -54,7 +56,7 @@ public partial class FieldRoamSpike
     }
 
     /// <summary>The title's Prologue button: the scene change makes the director, which starts
-    /// itself at beat 0; the intro is advanced until the field opens.</summary>
+    /// itself at beat 0; the intro is advanced until the player can walk.</summary>
     private async Task CheckFromTitle()
     {
         if (TitleScene == null)
@@ -73,22 +75,16 @@ public partial class FieldRoamSpike
         if (director == null) return;
         director.TitleScenePath = "";
         QuickFades(director);
-        if (director.Runner is not PrologueEncounterRunner real)
-        {
-            Check("from the title: the Prologue uses the real encounter runner", false);
-            return;
-        }
-        _real = real;
-        var runner = new QuickWinRunner(director.Runner);
-        director.Runner = runner;
-        for (float waited = 0; waited < WaitTimeoutSeconds && !(director.LiveField is FieldStage && director.Fade.IsClear); waited += (float)GetProcessDeltaTime())
+        Check("from the title: the Prologue uses the real encounter runner", director.Runner is PrologueEncounterRunner);
+        bool Free() => director.LiveField is FieldStage { Segment.Party.Walker.Frozen: false } && director.Fade.IsClear && !director.Dialogue.IsShowing;
+        for (float waited = 0; waited < WaitTimeoutSeconds && !Free(); waited += (float)GetProcessDeltaTime())
         {
             if (director.Narration.IsShowing) director.Narration.Advance();
             else if (director.Dialogue.IsShowing) director.Dialogue.Advance();
             for (int i = 0; i < PressGapFrames; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         }
-        Check("from the title, the intro leads to the field", director.LiveField is FieldStage);
-        await ClimbAndTouch("from the title", director, runner, () => director.IsRunning);
+        string on = (director.LiveField as FieldStage)?.Segment.Floor.ActiveScreen ?? "no field";
+        Check($"from the title, the intro leads to {FirstScreen} with the player free to walk (on {on})", Free() && director.IsRunning && on == FirstScreen);
         GetTree().CurrentScene = this;
         director.QueueFree();
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
@@ -108,36 +104,36 @@ public partial class FieldRoamSpike
     {
         _director = director;
         _runner = runner;
-        if (director.LiveField is not FieldStage { Segment: var field } || field.Walker is not { } walker || field.Companion is not { } follower)
+        if (director.LiveField is not FieldStage { Segment: var field } || field.Party.Walker is not { } walker || field.Party.Companion is not { } follower)
         {
             Check($"{way}: the Field beat opens the field with a walker and a follower", false);
             return;
         }
         int floor = field.CurrentFloor;
-        Check($"{way}: the field opens on floor {floor} with only that floor's roamers ({field.Roamers.Count}), none of {LandingScreen}'s",
-            field.Roamers.All(r => field.World.FloorOf[r.ScreenId] == floor) && !field.Roamers.Any(r => r.ScreenId == LandingScreen)
+        Check($"{way}: the field opens on floor {floor} with only that floor's roamers ({field.Roamers.Standing.Count}), none of {LandingScreen}'s",
+            field.Roamers.Standing.All(r => field.World.FloorOf[r.ScreenId] == floor) && !field.Roamers.Standing.Any(r => r.ScreenId == LandingScreen)
             && floor != field.World.FloorOf[LandingScreen]);
 
         field.MarkPlayed(LeverScreen, LeverSpot);
         // Onto the hatch, past s4's story spot if it lies on the way (its fight wins at once).
-        var hatch = field.ExitCentre(HatchScreen, HatchExit);
+        var hatch = field.Floor.ExitCentre(HatchScreen, HatchExit);
         walker.Teleport(hatch);
         follower.PlaceBehind(hatch, Vector2.Up);
         await AdvanceLines();
         await Until(() => !walker.Frozen && !field.Blocked);
         walker.Teleport(hatch);
         for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
-        string before = $"blocked {field.Blocked}, cue over {field.CueOver?.Name}, walker at {GridSpace.WorldToGrid(walker.GlobalPosition)} "
-            + $"for exit tile {field.Plan.ExitTile(HatchScreen, HatchExit)}, dialogue {director.Dialogue.IsShowing}";
+        string before = $"blocked {field.Blocked}, cue over {field.Cue.CueOver?.Name}, walker at {GridSpace.WorldToGrid(walker.GlobalPosition)} "
+            + $"for exit tile {field.Floor.Plan.ExitTile(HatchScreen, HatchExit)}, dialogue {director.Dialogue.IsShowing}";
         Input.ActionPress(InputNames.Interact);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         Input.ActionRelease(InputNames.Interact);
         await Until(() => field.CurrentFloor == field.World.FloorOf[LandingScreen] && !field.Jumping);
         Check($"{way}: interact on {HatchScreen}:{HatchExit} climbs down to {LandingScreen} (floor {field.CurrentFloor}; before the press: {before})",
-            field.ActiveScreen == LandingScreen);
-        var roamer = field.Roamers.FirstOrDefault(r => r.ScreenId == LandingScreen);
-        Check($"{way}: the climb built {LandingScreen}'s roamer ({field.Roamers.Count} on the floor)", roamer != null);
+            field.Floor.ActiveScreen == LandingScreen);
+        var roamer = field.Roamers.Standing.FirstOrDefault(r => r.ScreenId == LandingScreen);
+        Check($"{way}: the climb built {LandingScreen}'s roamer ({field.Roamers.Standing.Count} on the floor)", roamer != null);
         if (roamer == null) return;
 
         string id = $"{roamer.ScreenId}:{roamer.Id}";
@@ -150,7 +146,7 @@ public partial class FieldRoamSpike
         await Until(() => runner.Calls.Contains(release) && !field.Suspended && !walker.Frozen);
         Check($"{way}: touching {id} after the climb reaches the director and runs its fight ({string.Join(", ", runner.Calls)})",
             fought?.Id == id && runner.Calls.SequenceEqual(new[] { $"prepare field {id}", $"run field {id}", release }));
-        Check($"{way}: {id} is gone after the win", !field.Roamers.Any(r => r.ScreenId == roamer.ScreenId && r.Id == roamer.Id));
+        Check($"{way}: {id} is gone after the win", !field.Roamers.Standing.Any(r => r.ScreenId == roamer.ScreenId && r.Id == roamer.Id));
         await CheckChest(way, director, field, walker, follower);
         Check($"{way}: the director is still on the field", stillRunning() && director.LiveField != null);
     }
@@ -159,7 +155,7 @@ public partial class FieldRoamSpike
     /// line plays over the field.</summary>
     private async Task CheckChest(string way, PrologueDirector director, FieldSegment field, PartyWalker walker, Follower follower)
     {
-        var chest = field.Plan.Screens[LandingScreen].Spots.FirstOrDefault(s => s.Kind == StorySpotKind.Chest);
+        var chest = field.Floor.Plan.Screens[LandingScreen].Spots.FirstOrDefault(s => s.Kind == StorySpotKind.Chest);
         Check($"{way}: {LandingScreen} has a chest spot", chest.Id != null);
         if (chest.Id == null) return;
         if (!ChestLoots.TryGet(chest.BeatId, out var loot))
@@ -169,7 +165,7 @@ public partial class FieldRoamSpike
         }
         var holder = loot.Holder == LootHolder.Friend ? _real.Friend : _real.Player;
         int before = holder?.Equipment.Consumables.GetCount(loot.ItemId) ?? 0;
-        var at = field.TileCentre(LandingScreen, chest.Tile);
+        var at = field.Floor.TileCentre(LandingScreen, chest.Tile);
         walker.Teleport(at);
         follower.PlaceBehind(at, Vector2.Up);
         for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);

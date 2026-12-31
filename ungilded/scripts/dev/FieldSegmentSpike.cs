@@ -51,21 +51,21 @@ public partial class FieldSegmentSpike : SpikeBase
         AddChild(field);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
 
-        CheckPlacement(field.Plan);
+        CheckPlacement(field.Floor.Plan);
         CheckFloors(field);
         CheckAuthoring(field);
         CheckWorldOrigins(field);
         CheckBackWall(field);
-        Check($"start room is {S1} (got {field.ActiveScreen})", field.ActiveScreen == S1);
+        Check($"start room is {S1} (got {field.Floor.ActiveScreen})", field.Floor.ActiveScreen == S1);
         await CheckPartyWalk(field);
 
         // A stand-in leader takes over from the walker, which stays in s2, and lights s1 again.
-        var leader = Leader(field.PartyLayers);
+        var leader = Leader(field.Party.PartyLayers);
         AddChild(leader);
-        field.Leader = leader;
-        await MoveTo(leader, field.Arrival(S1, field.StartExit).At);
-        await WaitSeconds(field.RoomFadeSeconds);
-        Check($"stand-in leader in {S1} lights it (got {field.ActiveScreen})", field.ActiveScreen == S1);
+        field.Party.Leader = leader;
+        await MoveTo(leader, field.Party.Arrival(S1, field.StartExit).At);
+        await WaitSeconds(field.Rooms.RoomFadeSeconds);
+        Check($"stand-in leader in {S1} lights it (got {field.Floor.ActiveScreen})", field.Floor.ActiveScreen == S1);
         if (!Headless) await OverviewShot(field, "field_segment_overview.png");
 
         var rooms = new List<(string From, string To)>();
@@ -73,25 +73,25 @@ public partial class FieldSegmentSpike : SpikeBase
         field.ActiveRoomChanged += (from, to) => rooms.Add((from, to));
         field.SpotTriggered += (screen, spot, kind, beat) => spots.Add((screen, spot, kind, beat));
 
-        await MoveTo(leader, field.Arrival(S2, "A").At);
-        Check($"leader in {S2} lights it (got {field.ActiveScreen})", field.ActiveScreen == S2);
+        await MoveTo(leader, field.Party.Arrival(S2, "A").At);
+        Check($"leader in {S2} lights it (got {field.Floor.ActiveScreen})", field.Floor.ActiveScreen == S2);
         Check($"ActiveRoomChanged fired {S1} -> {S2} ({string.Join(", ", rooms)})", rooms.Contains((S1, S2)));
-        await WaitSeconds(field.RoomFadeSeconds);
-        var rect = field.Rooms[S2];
+        await WaitSeconds(field.Rooms.RoomFadeSeconds);
+        var rect = field.Floor.RoomRects[S2];
         var expected = new Vector4(rect.Position.X, rect.Position.Y, rect.End.X, rect.End.Y);
-        Check($"look_board_rect ends at {S2}'s rect {expected} (got {field.LitRect})", field.LitRect.IsEqualApprox(expected));
+        Check($"look_board_rect ends at {S2}'s rect {expected} (got {field.Rooms.LitRect})", field.Rooms.LitRect.IsEqualApprox(expected));
         if (!Headless) await OverviewShot(field, "field_segment_s2_active.png", lightAll: false);
 
-        var cross = field.Plan.Screens[S2].Spots.First(s => s.Kind == StorySpotKind.Cross);
-        await MoveTo(leader, field.TileCentre(S2, cross.Tile));
+        var cross = field.Floor.Plan.Screens[S2].Spots.First(s => s.Kind == StorySpotKind.Cross);
+        await MoveTo(leader, field.Floor.TileCentre(S2, cross.Tile));
         Check($"{S2}'s Cross spot {cross.Id} fired ({string.Join(", ", spots)})",
             spots.Any(s => s.Screen == S2 && s.Spot == cross.Id && s.Kind == StorySpotKind.Cross && s.Beat == cross.BeatId));
         await CheckExamine(field, leader, spots);
 
-        var enter = field.Plan.Screens[S1].Spots.First(s => s.Kind == StorySpotKind.Enter);
-        if (!field.PlayedSpots.Contains((S1, enter.Id)))
-            await MoveTo(leader, field.TileCentre(S1, enter.Tile));
-        Check($"{S1}'s Enter spot {enter.Id} has played before the climb", field.PlayedSpots.Contains((S1, enter.Id)));
+        var enter = field.Floor.Plan.Screens[S1].Spots.First(s => s.Kind == StorySpotKind.Enter);
+        if (!field.State.PlayedSpots.Contains((S1, enter.Id)))
+            await MoveTo(leader, field.Floor.TileCentre(S1, enter.Tile));
+        Check($"{S1}'s Enter spot {enter.Id} has played before the climb", field.State.PlayedSpots.Contains((S1, enter.Id)));
         await CheckHold(field, leader);
         await CheckSameFloorJump(field, leader);
         await Climb(field, leader, S2, "C", S3, "A");
@@ -165,8 +165,8 @@ public partial class FieldSegmentSpike : SpikeBase
 
         var auto = WorldPlan.Build(field.Definitions, new Dictionary<string, PF2eVec>(), field.StartScreen);
         var ground = auto.Floors[0];
-        bool seamSame = ground.Offsets[S2].x - ground.Offsets[S1].x == field.Plan.Offsets[S2].x - field.Plan.Offsets[S1].x
-            && ground.Offsets[S2].y - ground.Offsets[S1].y == field.Plan.Offsets[S2].y - field.Plan.Offsets[S1].y;
+        bool seamSame = ground.Offsets[S2].x - ground.Offsets[S1].x == field.Floor.Plan.Offsets[S2].x - field.Floor.Plan.Offsets[S1].x
+            && ground.Offsets[S2].y - ground.Offsets[S1].y == field.Floor.Plan.Offsets[S2].y - field.Floor.Plan.Offsets[S1].y;
         Check($"auto-placement puts {S2} across the seam as authored ({seamSame})", seamSame);
         var lines = auto.Floors.Values.SelectMany(plan => plan.AutoPlaced).ToList();
         Check($"auto-placement warns once per screen ({string.Join("; ", lines)})",
@@ -207,7 +207,7 @@ public partial class FieldSegmentSpike : SpikeBase
     private async Task CheckExamine(FieldSegment field, Node3D leader,
         List<(string Screen, string Spot, StorySpotKind Kind, string Beat)> spots)
     {
-        var examine = field.Plan.Screens
+        var examine = field.Floor.Plan.Screens
             .SelectMany(pair => pair.Value.Spots.Where(s => s.Kind is StorySpotKind.Examine or StorySpotKind.Chest)
                 .Select(s => (Screen: pair.Key, Spot: s)))
             .ToList();
@@ -218,15 +218,15 @@ public partial class FieldSegmentSpike : SpikeBase
         }
         foreach (var (screen, spot) in examine)
         {
-            await MoveTo(leader, field.TileCentre(screen, spot.Tile));
+            await MoveTo(leader, field.Floor.TileCentre(screen, spot.Tile));
             bool played = spots.Any(s => s.Screen == screen && s.Spot == spot.Id);
             Check($"{screen} Examine spot {spot.Id}: the cue shows and nothing plays on contact",
-                field.CueOver is StorySpot { Id: var over } && over == spot.Id && !played);
+                field.Cue.CueOver is StorySpot { Id: var over } && over == spot.Id && !played);
             await Interact();
             Check($"{screen} {spot.Kind} spot {spot.Id}: interact plays {spot.BeatId}",
                 spots.Count(s => s.Screen == screen && s.Spot == spot.Id && s.Kind == spot.Kind) == 1);
-            await WaitSeconds(field.CueFlashSeconds);
-            Check($"{screen} {spot.Kind} spot {spot.Id}: the cue hides once it has played", field.CueOver == null);
+            await WaitSeconds(field.Cue.CueFlashSeconds);
+            Check($"{screen} {spot.Kind} spot {spot.Id}: the cue hides once it has played", field.Cue.CueOver == null);
         }
     }
 

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Godot;
+using Ungilded.World;
 
 namespace Ungilded.Homestead;
 
@@ -110,7 +111,7 @@ public partial class FarmPieces : Node3D
         ghost.ProcessMode = ProcessModeEnum.Disabled;
         ghost.Dark = false;
         ghost.ShowWaiting(0);
-        foreach (var part in Roofs(ghost)) part.RemoveFromGroup(World.FieldSegment.OverheadPartGroup);
+        foreach (var part in Roofs(ghost)) part.RemoveFromGroup(FieldOverhead.OverheadPartGroup);
         if (ghost is FarmPiece piece)
         {
             piece.Open = false;
@@ -126,7 +127,7 @@ public partial class FarmPieces : Node3D
         for (int side = 0; side < Ways.Length; side++) piece.Join(side, Layout.Joins(x, y, Ways[side].X, Ways[side].Y));
     }
 
-    private static IEnumerable<Node> Roofs(BuildingStage stage) => stage.GetChildren().Where(part => part.IsInGroup(World.FieldSegment.OverheadPartGroup));
+    private static IEnumerable<Node> Roofs(BuildingStage stage) => stage.GetChildren().Where(part => part.IsInGroup(FieldOverhead.OverheadPartGroup));
 
     /// <summary>Stand a scene on squares, turned.</summary>
     public static void Stand(Node3D stage, PlaceableData kind, int x, int y, int turn)

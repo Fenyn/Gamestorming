@@ -33,8 +33,7 @@ public sealed class FloorTransition
             await _field.Fade.FadeIn(seconds);
             if (!GodotObject.IsInstanceValid(_field)) return;
             var watch = Stopwatch.StartNew();
-            _field.TearDownFloor();
-            _field.BuildFloor(_field.World.FloorOf[screen]);
+            _field.SwapFloor(screen);
             LastBuildSeconds = watch.Elapsed.TotalSeconds;
             _field.LandAt(screen, exitId, turn: true);
 

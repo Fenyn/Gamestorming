@@ -23,7 +23,7 @@ public partial class FieldSegmentSpike
     /// only lit one, to show the dim on the others.</summary>
     private async Task OverviewShot(FieldSegment field, string file, bool lightAll = true)
     {
-        var layout = field.Plan.Layout;
+        var layout = field.Floor.Plan.Layout;
         var centre = GridSpace.BoardCenter(layout.Width, layout.Height, field.Stage.HeightMap) + field.Stage.Position;
         var camera = new Camera3D
         {
@@ -56,7 +56,7 @@ public partial class FieldSegmentSpike
             environment.FogEnabled = fog;
             environment.VolumetricFogEnabled = volumetric;
         }
-        field.SetActiveRoom(field.ActiveScreen, false);
+        field.SetActiveRoom(field.Floor.ActiveScreen, false);
         field.Camera.Camera.MakeCurrent();
         RemoveChild(camera);
         camera.QueueFree();

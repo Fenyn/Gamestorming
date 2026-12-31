@@ -29,7 +29,7 @@ public partial class HomesteadMode
         }
         if (!IsInstanceValid(this) || !IsInsideTree()) return;
         // Off the road, or the next frame would send the party out again.
-        if (Field.Walker is { } leader && WestRoad.HasPoint(new(leader.GlobalPosition.X, leader.GlobalPosition.Z))) Stand(CampSpots);
+        if (Field.Party.Walker is { } leader && WestRoad.HasPoint(new(leader.GlobalPosition.X, leader.GlobalPosition.Z))) Stand(CampSpots);
         Field.Held = false;
         _leaving = false;
         Field.Say("Could not open the setup");

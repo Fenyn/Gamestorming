@@ -95,7 +95,7 @@ public partial class PrologueDirector
         if (_introPosed || _intro is not { } stage || !IsInstanceValid(stage.Segment)) return;
         _intro.Segment.Building.Finish();
         _intro.Hold();
-        _intro.Segment.PoseFlyby(IntroFlyby!);
+        _intro.Segment.Framing.PoseFlyby(IntroFlyby!);
         _introPosed = true;
         Fade.SetOpaque(false);
     }
@@ -104,7 +104,7 @@ public partial class PrologueDirector
     /// out, so the page is gone as the camera lands. An advance first settles the camera.</summary>
     private async Task FlyIntro(FieldSegment field, Task advanced)
     {
-        _introLanding = field.FlyAsync();
+        _introLanding = field.Framing.FlyAsync();
         var near = field.Camera.FlybyNear(Narration.FadeSeconds);
         if (await Task.WhenAny(near, advanced) == advanced) field.Camera.SettleFlyby(IntroFlyby!.SettleSeconds);
         await near;
@@ -129,7 +129,7 @@ public partial class PrologueDirector
             stage.Close();
             return null;
         }
-        if (landing == null) stage.Segment.LandFlyby();
+        if (landing == null) stage.Segment.Framing.LandFlyby();
         else await landing;
         return stage;
     }

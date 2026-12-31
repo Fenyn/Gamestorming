@@ -19,7 +19,7 @@ func _initialize() -> void:
 	ResourceSaver.save(ImageTexture.create_from_image(image), SEWER + "deep_atlas.res", ResourceSaver.FLAG_COMPRESS)
 	material("deep", "detail_prop")
 	material("film", "detail_film")
-	# Scum lies on the standing water, which draws at 2 (FieldSegment.Water.cs).
+	# Scum lies on the standing water, which draws at 2 (FieldWater.cs).
 	material("film_afloat", "detail_film", SEWER + "deep_atlas.res", Color.WHITE, 0.0, 3)
 	# The ward's herbs, dried brown.
 	material("ward_dried", "detail_prop", "res://assets/models/scenery/ward/atlas_household.res", Color(0.95, 0.68, 0.45), 0.55)

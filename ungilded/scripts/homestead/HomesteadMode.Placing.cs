@@ -30,7 +30,7 @@ public partial class HomesteadMode
         Pieces.Changed += () =>
         {
             Hands.SetPlaces(AllPlaces);
-            if (Pieces.RoofsChanged) Field.WireOverhead();
+            if (Pieces.RoofsChanged) Field.Overhead.WireOverhead();
             Rounds.ChangeGround();
         };
         Hud.Books.LayoutAsked += () => Hud.Offers.Leave(OpenLayout);
@@ -69,14 +69,14 @@ public partial class HomesteadMode
         if (_map == FarmMap)
         {
             Hud.SetPlacing(true);
-            Placing.Begin(State, kind, Field.Walker!.GlobalPosition + new Vector3(Field.Walker.Facing.X, 0f, Field.Walker.Facing.Y));
+            Placing.Begin(State, kind, Field.Party.Walker!.GlobalPosition + new Vector3(Field.Party.Walker.Facing.X, 0f, Field.Party.Walker.Facing.Y));
             return;
         }
         _asleep = true;
         Field.Held = true;
         await Dark(() =>
         {
-            _campSpots = Field.Followers.Select(one => one.GlobalPosition).Prepend(Field.Walker!.GlobalPosition).ToArray();
+            _campSpots = Field.Party.Followers.Select(one => one.GlobalPosition).Prepend(Field.Party.Walker!.GlobalPosition).ToArray();
             GoToFarm();
             Hud.SetPlacing(true);
             Placing.Begin(State, kind, PlacingStart.GlobalPosition);
@@ -96,8 +96,8 @@ public partial class HomesteadMode
         await Dark(() =>
         {
             GoTo(CampMap, CampExit);
-            Field.Walker!.Teleport(spots[0]);
-            foreach (var (follower, spot) in Field.Followers.Zip(spots.Skip(1))) follower.Teleport(spot);
+            Field.Party.Walker!.Teleport(spots[0]);
+            foreach (var (follower, spot) in Field.Party.Followers.Zip(spots.Skip(1))) follower.Teleport(spot);
             Field.Camera.SnapToFollowTarget();
         });
         Field.Held = false;

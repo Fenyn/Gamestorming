@@ -36,16 +36,16 @@ public partial class FieldSounds : Node
 
     public override void _PhysicsProcess(double delta)
     {
-        if (Field.Walker is not { } leader || !IsInstanceValid(leader)) return;
+        if (Field.Party.Walker is not { } leader || !IsInstanceValid(leader)) return;
         if (SoundBoard.Instance is { } board) board.Ear = leader;
         // While the host holds the party a story beat may have its own score.
-        if (!Field.Held && Field.ActiveScreen.Length > 0 && Field.ActiveScreen != _room)
+        if (!Field.Held && Field.Floor.ActiveScreen.Length > 0 && Field.Floor.ActiveScreen != _room)
         {
-            _room = Field.ActiveScreen;
+            _room = Field.Floor.ActiveScreen;
             SoundBoard.Instance?.EnterScene("room:" + _room, AmbienceOf.TryGetValue(_room, out var hour) ? hour : "");
         }
         Walk(leader, ref _leaderAt, ref _leaderWent, 0f);
-        if (Field.Followers.Count > 0 && Field.Followers[0] is { } follower && IsInstanceValid(follower))
+        if (Field.Party.Followers.Count > 0 && Field.Party.Followers[0] is { } follower && IsInstanceValid(follower))
             Walk(follower, ref _followerAt, ref _followerWent, FollowerDb);
     }
 
@@ -61,12 +61,12 @@ public partial class FieldSounds : Node
         SoundBoard.Instance?.Play("step_" + Surface(now), volumeDb);
     }
 
-    private string Surface(Vector3 at) => RoomSteps.TryGetValue(Field.ActiveScreen, out var floor) ? floor : (Field.Ground.RoleAt(at), Field.UnderOpenSky) switch
+    private string Surface(Vector3 at) => RoomSteps.TryGetValue(Field.Floor.ActiveScreen, out var floor) ? floor : (Field.Floor.Ground.RoleAt(at), Field.Party.UnderOpenSky) switch
     {
         (TileRole.Water, _) => "water",
         (TileRole.Bridge, true) => "wood",
         (TileRole.Bridge, false) => "metal",
-        (_, true) when HearsPaving && Field.Ground.IsStone(at) => "stone",
+        (_, true) when HearsPaving && Field.Floor.Ground.IsStone(at) => "stone",
         (_, true) => "grass",
         _ => "stone",
     };

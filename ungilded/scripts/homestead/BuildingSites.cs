@@ -44,7 +44,7 @@ public partial class BuildingSites : Node
         _standing.Clear();
     }
 
-    private IEnumerable<BuildingSite> Here => Sites.Where(site => site.Screen == Field.ActiveScreen);
+    private IEnumerable<BuildingSite> Here => Sites.Where(site => site.Screen == Field.Floor.ActiveScreen);
 
     public bool NeedsDraw(Buildings buildings) => Here.Any(site => _drawn.GetValueOrDefault(site) != Now(site, buildings));
 
@@ -67,7 +67,7 @@ public partial class BuildingSites : Node
             }
             changed = true;
         }
-        if (changed) Field.WireOverhead();
+        if (changed) Field.Overhead.WireOverhead();
         ShowWaiting(buildings);
     }
 

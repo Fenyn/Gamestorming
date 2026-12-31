@@ -14,8 +14,8 @@ using PF2eVec = PF2e.Vector2Int;
 namespace Ungilded.Dev;
 
 /// <summary>
-/// Roamers on the field and their fights. Starts the Prologue director at the first beat after
-/// Encounter 3 (the field opens on s7 with the floor −1 roamers alive), advances the lines, then
+/// Roamers on the field and their fights. Starts the Prologue director at the first beat on s7
+/// (the floor −1 roamers are alive), advances the lines, then
 /// checks: every roam line of the floor's screens stands a roamer on floor of its own room; roamers
 /// wander and stay on their floor, in their room and within range; they stand still while the party
 /// is held; a party member in reach draws a chase that ends in a touch; the touch parks the field,
@@ -45,7 +45,7 @@ public partial class FieldRoamSpike : SpikeBase
     /// <summary>Frames between story input presses.</summary>
     [Export] public int PressGapFrames { get; set; } = 2;
 
-    /// <summary>The screen the field opens on. Its story pack fills it until Encounter 3, so it has no roamer.</summary>
+    /// <summary>The screen the field opens on. It has no roamer and no pack.</summary>
     [Export] public string OpeningScreen { get; set; } = "s7_cistern";
 
     /// <summary>The screen whose roamer the alert and chase checks use.</summary>
@@ -96,19 +96,19 @@ public partial class FieldRoamSpike : SpikeBase
         _director.Runner = _runner;
 
         var beats = _director.Beats.ToList();
-        int afterThird = beats.FindIndex(b => b.Kind == BeatKind.Encounter && b.Encounter == 3) + 1;
-        Check($"the Prologue has a beat after Encounter 3 (beat {afterThird})", afterThird > 0 && afterThird < beats.Count);
-        if (afterThird <= 0 || afterThird >= beats.Count) return;
-        var run = _director.RunAsync(afterThird);
+        int opening = beats.FindIndex(b => b.StartScreen == OpeningScreen);
+        Check($"the Prologue has a beat on {OpeningScreen} (beat {opening})", opening >= 0);
+        if (opening < 0) return;
+        var run = _director.RunAsync(opening);
         await Until(() => _director.LiveField is FieldStage);
-        if (_director.LiveField is not FieldStage { Segment: var field } || field.Walker is not { } walker || field.Companion is not { } follower)
+        if (_director.LiveField is not FieldStage { Segment: var field } || field.Party.Walker is not { } walker || field.Party.Companion is not { } follower)
         {
-            Check("the start after Encounter 3 opens the field with a walker and a follower", false);
+            Check($"the start on {OpeningScreen} opens the field with a walker and a follower", false);
             return;
         }
         await AdvanceLines();
         await Until(() => !walker.Frozen && _director.Fade.IsClear);
-        Check($"the party is free on {field.ActiveScreen} after the lines", !walker.Frozen && field.ActiveScreen == OpeningScreen);
+        Check($"the party is free on {field.Floor.ActiveScreen} after the lines", !walker.Frozen && field.Floor.ActiveScreen == OpeningScreen);
         if (RimOptionsOnly)
         {
             await CaptureRimOptions(field, walker, follower);
@@ -116,8 +116,8 @@ public partial class FieldRoamSpike : SpikeBase
         }
 
         CheckSpawns(field);
-        Check($"{OpeningScreen} is empty once its story fight is won: no roamer, no pack", field.Roamers.All(r => r.ScreenId != OpeningScreen)
-            && field.Packs.All(p => p.ScreenId != OpeningScreen));
+        Check($"{OpeningScreen} is empty: no roamer, no pack", field.Roamers.Standing.All(r => r.ScreenId != OpeningScreen)
+            && field.Roamers.Packs.All(p => p.ScreenId != OpeningScreen));
         await CheckWander(field);
         await CheckHeld(field);
         await CheckAlert(field, walker, follower);
@@ -144,20 +144,20 @@ public partial class FieldRoamSpike : SpikeBase
     /// within range of its home, facing a sprite.</summary>
     private void CheckSpawns(FieldSegment field)
     {
-        int authored = field.Plan.Screens.Values.Sum(def => def.Roamers.Count);
-        Check($"floor {field.CurrentFloor} stands {field.Roamers.Count} roamers for {authored} roam lines", field.Roamers.Count == authored && authored >= 3);
-        foreach (var roamer in field.Roamers)
+        int authored = field.Floor.Plan.Screens.Values.Sum(def => def.Roamers.Count);
+        Check($"floor {field.CurrentFloor} stands {field.Roamers.Standing.Count} roamers for {authored} roam lines", field.Roamers.Standing.Count == authored && authored >= 3);
+        foreach (var roamer in field.Roamers.Standing)
         {
             var tile = GridSpace.WorldToGrid(roamer.GlobalPosition);
             Check($"roamer {roamer.ScreenId}:{roamer.Id} ({roamer.Table}, range {roamer.Range}) stands on floor of its room at {tile}",
-                field.Plan.IsFloor(tile) && field.Plan.RoomAt(tile) == roamer.ScreenId && tile == roamer.Home);
+                field.Floor.Plan.IsFloor(tile) && field.Floor.Plan.RoomAt(tile) == roamer.ScreenId && tile == roamer.Home);
             Check($"roamer {roamer.ScreenId}:{roamer.Id} has a sprite", roamer.GetChildren().Any(c => c is Ungilded.Story.Cutscene.CutsceneActor));
             var roll = FieldEncounter.Roll(roamer.ScreenId, roamer.Id, roamer.Table, field.State.SeedFor(roamer.ScreenId, roamer.Id));
             Check($"roamer {roamer.ScreenId}:{roamer.Id} rolled its pack at spawn from its seed ({string.Join(", ", roamer.Fight?.Creatures ?? Array.Empty<string>())}) and shows its strongest ({roamer.FaceCreature})",
                 roamer.Fight != null && roamer.Fight.Creatures.SequenceEqual(roll.Creatures) && roamer.Fight.Seed == roll.Seed
                 && roamer.FaceCreature == RoamerTables.Strongest(roll.Creatures) && roll.Creatures.Contains(roamer.FaceCreature));
         }
-        var tables = field.Roamers.Select(r => r.Table).Distinct().ToList();
+        var tables = field.Roamers.Standing.Select(r => r.Table).Distinct().ToList();
         Check($"every roamer table is known ({string.Join(", ", tables)})", tables.All(t => RoamerTables.Names.Contains(t)));
         Check("a group's strongest is its highest level, then its most HP, then its most abilities",
             RoamerTables.Strongest(new[] { PrologueBestiary.SewerRatId, PrologueBestiary.ViciousSewerRatId }) == PrologueBestiary.ViciousSewerRatId
@@ -169,18 +169,18 @@ public partial class FieldRoamSpike : SpikeBase
     /// range, and at least one of them moves.</summary>
     private async Task CheckWander(FieldSegment field)
     {
-        var start = field.Roamers.ToDictionary(r => r, r => r.GlobalPosition);
+        var start = field.Roamers.Standing.ToDictionary(r => r, r => r.GlobalPosition);
         bool offFloor = false, outOfRoom = false, outOfRange = false;
         string offender = "";
         float moved = 0f;
         for (float waited = 0; waited < WanderSeconds; waited += (float)GetPhysicsProcessDeltaTime())
         {
             await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
-            foreach (var roamer in field.Roamers)
+            foreach (var roamer in field.Roamers.Standing)
             {
                 var at = GridSpace.WorldToGrid(roamer.GlobalPosition);
-                if (!field.Plan.IsFloor(at)) { offFloor = true; offender = $"{roamer.ScreenId}:{roamer.Id} at {at}"; }
-                if (field.Plan.RoomAt(at) != roamer.ScreenId) { outOfRoom = true; offender = $"{roamer.ScreenId}:{roamer.Id} at {at}"; }
+                if (!field.Floor.Plan.IsFloor(at)) { offFloor = true; offender = $"{roamer.ScreenId}:{roamer.Id} at {at}"; }
+                if (field.Floor.Plan.RoomAt(at) != roamer.ScreenId) { outOfRoom = true; offender = $"{roamer.ScreenId}:{roamer.Id} at {at}"; }
                 if (Math.Abs(at.x - roamer.Home.x) > roamer.Range || Math.Abs(at.y - roamer.Home.y) > roamer.Range)
                 { outOfRange = true; offender = $"{roamer.ScreenId}:{roamer.Id} at {at}, home {roamer.Home}"; }
                 moved = Mathf.Max(moved, Plane(roamer.GlobalPosition - start[roamer]).Length());
@@ -197,9 +197,9 @@ public partial class FieldRoamSpike : SpikeBase
     {
         field.Held = true;
         await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
-        var start = field.Roamers.ToDictionary(r => r, r => r.GlobalPosition);
+        var start = field.Roamers.Standing.ToDictionary(r => r, r => r.GlobalPosition);
         await WaitSeconds(HoldSeconds);
-        float moved = field.Roamers.Max(r => Plane(r.GlobalPosition - start[r]).Length());
+        float moved = field.Roamers.Standing.Max(r => Plane(r.GlobalPosition - start[r]).Length());
         field.Held = false;
         Check($"while the party is held no roamer moves (farthest {moved:0.000} m)", moved < 0.001f);
     }
@@ -208,7 +208,7 @@ public partial class FieldRoamSpike : SpikeBase
     /// chases, touches, and the fight runs on the real runner with the field parked.</summary>
     private async Task CheckChaseFight(FieldSegment field, PartyWalker walker, Follower follower)
     {
-        var roamer = field.Roamers.FirstOrDefault(r => r.ScreenId == RoamScreen);
+        var roamer = field.Roamers.Standing.FirstOrDefault(r => r.ScreenId == RoamScreen);
         Check($"{RoamScreen} has a roamer", roamer != null);
         if (roamer == null) return;
         string id = $"{roamer.ScreenId}:{roamer.Id}";
@@ -275,14 +275,14 @@ public partial class FieldRoamSpike : SpikeBase
         var at = GridSpace.WorldToGrid(walker.GlobalPosition);
         Check($"the party stands on the tile it was parked on ({at}, parked {parkedAt})", parkedAt is { } parked && at == parked);
         Check($"roamer {id} is gone from the floor and beaten for the run",
-            !field.Roamers.Any(r => r.ScreenId == roamer.ScreenId && r.Id == roamer.Id) && field.State.BeatenRoamers.Contains((roamer.ScreenId, roamer.Id)));
-        Check("the party is free after the fight", !walker.Frozen && field.PendingFight == null);
+            !field.Roamers.Standing.Any(r => r.ScreenId == roamer.ScreenId && r.Id == roamer.Id) && field.State.BeatenRoamers.Contains((roamer.ScreenId, roamer.Id)));
+        Check("the party is free after the fight", !walker.Frozen && field.Roamers.PendingFight == null);
     }
 
     /// <summary>A startled roamer under the party touches nothing until its startle runs out, then it does.</summary>
     private async Task CheckStartle(FieldSegment field, PartyWalker walker, Follower follower)
     {
-        var roamer = field.Roamers.FirstOrDefault(r => r.ScreenId == StartleScreen);
+        var roamer = field.Roamers.Standing.FirstOrDefault(r => r.ScreenId == StartleScreen);
         Check($"{StartleScreen} has a roamer", roamer != null);
         if (roamer == null) return;
         string id = $"{roamer.ScreenId}:{roamer.Id}";
@@ -298,8 +298,8 @@ public partial class FieldRoamSpike : SpikeBase
         await Until(() => _runner.Calls.Contains(release) && !field.Suspended && !walker.Frozen);
         Check($"once the startle ran out the roamer touched the party and its fight ran ({string.Join(", ", _runner.Calls.Skip(callsBefore))})",
             fought?.Id == id && _runner.Calls.Skip(callsBefore).SequenceEqual(new[] { $"prepare field {id}", $"run field {id}", release }));
-        Check($"{StartleScreen} has no roamer left; the other screens keep theirs ({field.Roamers.Count})",
-            !field.Roamers.Any(r => r.ScreenId == StartleScreen) && field.Roamers.Count >= 1);
+        Check($"{StartleScreen} has no roamer left; the other screens keep theirs ({field.Roamers.Standing.Count})",
+            !field.Roamers.Standing.Any(r => r.ScreenId == StartleScreen) && field.Roamers.Standing.Count >= 1);
     }
 
     /// <summary>A tile about <paramref name="metres"/> from the roamer along a line of tiles it may walk
@@ -370,7 +370,7 @@ public partial class FieldRoamSpike : SpikeBase
                 for (int i = 0; i < PressGapFrames; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
                 continue;
             }
-            if (_director.LiveField is FieldStage { Segment.Walker: { Frozen: false } } && _director.Fade.IsClear) return;
+            if (_director.LiveField is FieldStage { Segment.Party.Walker: { Frozen: false } } && _director.Fade.IsClear) return;
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         }
     }

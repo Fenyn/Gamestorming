@@ -22,8 +22,8 @@ public partial class FieldWind : Node
     /// <summary>Each map is built when the party comes to it.</summary>
     public override void _Process(double delta)
     {
-        if (Field.ActiveScreen == _screen) return;
-        _screen = Field.ActiveScreen;
+        if (Field.Floor.ActiveScreen == _screen) return;
+        _screen = Field.Floor.ActiveScreen;
         Bend(Field, false);
     }
 

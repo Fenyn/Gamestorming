@@ -90,7 +90,7 @@ public partial class FarmPlacing : Node3D
         if (!Active) return;
         Drop();
         (Active, Visible) = (false, false);
-        if (Field.Walker is { } leader) Field.Camera.Follow(leader, Field.Camera.Yaw);
+        if (Field.Party.Walker is { } leader) Field.Camera.Follow(leader, Field.Camera.Yaw);
         Field.Held = false;
         Ended?.Invoke();
     }
@@ -120,7 +120,7 @@ public partial class FarmPlacing : Node3D
     }
 
     /// <summary>Where the leader and those with them stand.</summary>
-    public IEnumerable<Vector3> Feet => Field.Followers.Select(one => one.GlobalPosition).Append(Field.Walker!.GlobalPosition);
+    public IEnumerable<Vector3> Feet => Field.Party.Followers.Select(one => one.GlobalPosition).Append(Field.Party.Walker!.GlobalPosition);
 
     private static Vector3 MiddleOf((int X, int Y) square) => new(square.X + 0.5f, 0f, square.Y + 0.5f);
 

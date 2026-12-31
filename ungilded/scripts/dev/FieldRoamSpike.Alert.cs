@@ -40,12 +40,12 @@ public partial class FieldRoamSpike
 
     private async Task CheckAlert(FieldSegment field, PartyWalker walker, Follower follower)
     {
-        var roamer = field.Roamers.FirstOrDefault(r => r.ScreenId == RoamScreen);
+        var roamer = field.Roamers.Standing.FirstOrDefault(r => r.ScreenId == RoamScreen);
         Check($"{RoamScreen} has a roamer for the alert", roamer?.Actor != null);
         if (roamer?.Actor is not { } actor) return;
         string id = $"{roamer.ScreenId}:{roamer.Id}";
         CheckLook(roamer, walker, follower);
-        var far = field.Arrival(RoamScreen, field.Plan.Screens[RoamScreen].StartExit).At;
+        var far = field.Party.Arrival(RoamScreen, field.Floor.Plan.Screens[RoamScreen].StartExit).At;
 
         if (!Headless && StandNear(roamer, RimStandMetres) is { } beside)
         {
@@ -60,11 +60,11 @@ public partial class FieldRoamSpike
         roamer.Alerted += _ => _alertsSeen++;
         // The rows also show while a roamer stands within their preview distance of a hurt party. The screen's
         // roamers hold still while the party, standing clear of all of them, waits out any earlier preview.
-        var still = field.Roamers.Where(r => r.ScreenId == RoamScreen).ToList();
+        var still = field.Roamers.Standing.Where(r => r.ScreenId == RoamScreen).ToList();
         foreach (var r in still) r.Frozen = true;
         float clear = (field.PartyHp?.PreviewMetres ?? 0f) + HpClearMarginMetres;
         // A roamer mid-screen leaves no tile clear of it there, so the party waits in the opening screen, which has none.
-        var empty = field.Arrival(OpeningScreen, field.Plan.Screens[OpeningScreen].StartExit).At;
+        var empty = field.Party.Arrival(OpeningScreen, field.Floor.Plan.Screens[OpeningScreen].StartExit).At;
         Stand(walker, follower, OpenTileClearOf(still, roamer, clear) ?? new Vector2(empty.X, empty.Z), roamer.GlobalPosition);
         float away = NearestRoamerMetres(field, walker);
         if (field.PartyHp is { } rows) await WaitSeconds(rows.HoldSeconds + HpHideMarginSeconds);
@@ -134,12 +134,12 @@ public partial class FieldRoamSpike
         int callsBefore = _runner.Calls.Count;
         void OnContact(Vector3 point)
         {
-            field.ContactStarted -= OnContact;
+            field.Framing.ContactStarted -= OnContact;
             _contactCalls = _runner.Calls.Count - callsBefore;
             _contactPoint = point;
             StartLeadInWatch(field);
         }
-        field.ContactStarted += OnContact;
+        field.Framing.ContactStarted += OnContact;
     }
 
     /// <summary>After the chase fight: its contact ran before the fight was prepared, at the meeting of
@@ -152,8 +152,8 @@ public partial class FieldRoamSpike
         Check($"the contact lead-in ran before the roamer fight was prepared ({_contactCalls} runner calls before it)", _contactCalls == 0);
         Check($"the contact point lies between the leader and the roamer ({off:0.00} m from the party's tile)", off <= 1.5f);
         await CheckLeadIn(field);
-        Check($"the battle cut is clear back on the field (flash {field.ContactCut.Flash:0.00}, cut {field.ContactCut.Cut:0.00})",
-            field.ContactCut.Flash == 0f && field.ContactCut.Cut == 0f);
+        Check($"the battle cut is clear back on the field (flash {field.Framing.ContactCut.Flash:0.00}, cut {field.Framing.ContactCut.Cut:0.00})",
+            field.Framing.ContactCut.Flash == 0f && field.Framing.ContactCut.Cut == 0f);
         Check($"the chase fight's roamer alerted once more ({_alertsSeen} alerts in all)", _alertsSeen == 2);
     }
 

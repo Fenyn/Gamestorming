@@ -29,50 +29,43 @@
 [ext_resource type="PackedScene" path="res://scenes/world/road_mouth.tscn" id="mouth"]
 [ext_resource type="Shader" path="res://assets/shaders/overhead_fade.gdshader" id="overhead"]
 [ext_resource type="Shader" path="res://assets/shaders/overhead_fade_glow.gdshader" id="overhead_glow"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldParty.cs" id="field_party"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldDressing.cs" id="field_dressing"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldRoamers.cs" id="field_roamers"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldPeople.cs" id="field_people"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldWater.cs" id="field_water"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldGates.cs" id="field_gates"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldCutaway.cs" id="field_cutaway"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldOverhead.cs" id="field_overhead"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldRooms.cs" id="field_rooms"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldInteractions.cs" id="field_interactions"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldCue.cs" id="field_cue"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldActors.cs" id="field_actors"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldScenes.cs" id="field_scenes"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldFraming.cs" id="field_framing"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldTalk.cs" id="field_talk"]
 
-[node name="WardField" type="Node3D"]
+[node name="WardField" type="Node3D" node_paths=PackedStringArray("Party", "Dressing", "Roamers", "People", "Water", "Gates", "Cutaway", "Overhead", "Rooms", "Interactions", "Cue", "Actors", "Scenes", "Framing", "Talk")]
 script = ExtResource("segment")
 Screens = [ExtResource("w1"), ExtResource("w4"), ExtResource("w3"), ExtResource("w2"), ExtResource("w5"), ExtResource("w6")]
 Offsets = Array[Vector2i]([Vector2i(0, 0), Vector2i(80, 0), Vector2i(100, 0), Vector2i(120, 0), Vector2i(140, 0), Vector2i(160, 0)])
-Landmarks = Dictionary[String, PackedScene]({
-"w1_ward": ExtResource("mark1"),
-"w2_tavern": ExtResource("mark2"),
-"w5_store": ExtResource("mark5"),
-"w5_neighbour": ExtResource("mark6"),
-"w4_loft": ExtResource("mark4"),
-"w3_forge": ExtResource("mark3")
-})
-RoomViews = Dictionary[String, Vector4]({
-"w2_tavern": Vector4(5.1, 0, 3.7, 18),
-"w5_store": Vector4(3.2, 0, 3, 14),
-"w5_neighbour": Vector4(1.18, 0, 0.53, 10.6),
-"w3_forge": Vector4(3.17, 0, 2.51, 14.65),
-"w4_loft": Vector4(1.82, 0, 1.17, 12)
-})
-RoadMouthScene = ExtResource("mouth")
-OverheadShader = ExtResource("overhead")
-OverheadGlowShader = ExtResource("overhead_glow")
-PartyLift = 1.1
 StartScreen = "w1_ward"
-OpenDrops = PackedStringArray("w1_ward")
 StartExit = "A"
-PartyLayers = 2
-WalkerScene = ExtResource("walker")
-FollowerScene = ExtResource("follower")
-CueScene = ExtResource("cue")
-RoamerScene = ExtResource("roamer")
-Speakers = Dictionary[String, StringName]({
-"The Friend": &"friend",
-"The Player": &"player"
-})
-ContactPushShare = 0.25
-ContactPushSeconds = 0.35
-ContactFlashAlpha = 0.07
-ContactFlashSeconds = 0.1
-RoomDarken = 0.0
-RoomDesaturate = 0.0
-LanternLit = false
-UnderOpenSky = true
+Party = NodePath("Party")
+Dressing = NodePath("Dressing")
+Roamers = NodePath("Roamers")
+People = NodePath("People")
+Water = NodePath("Water")
+Gates = NodePath("Gates")
+Cutaway = NodePath("Cutaway")
+Overhead = NodePath("Overhead")
+Rooms = NodePath("RoomViews")
+Interactions = NodePath("Interactions")
+Cue = NodePath("Cue")
+Actors = NodePath("Actors")
+Scenes = NodePath("Scenes")
+Framing = NodePath("Framing")
+Talk = NodePath("Talk")
 
 [node name="Stage" parent="." instance=ExtResource("stage")]
 unique_name_in_owner = true
@@ -82,12 +75,90 @@ unique_name_in_owner = true
 
 [node name="Party" type="Node3D" parent="."]
 unique_name_in_owner = true
+script = ExtResource("field_party")
+PartyLayers = 2
+WalkerScene = ExtResource("walker")
+FollowerScene = ExtResource("follower")
+LanternLit = false
+UnderOpenSky = true
 
 [node name="Roamers" type="Node3D" parent="."]
 unique_name_in_owner = true
+script = ExtResource("field_roamers")
+RoamerScene = ExtResource("roamer")
 
 [node name="Packs" type="Node3D" parent="."]
 unique_name_in_owner = true
+
+[node name="Dressing" type="Node" parent="."]
+script = ExtResource("field_dressing")
+Landmarks = Dictionary[String, PackedScene]({
+"w1_ward": ExtResource("mark1"),
+"w2_tavern": ExtResource("mark2"),
+"w5_store": ExtResource("mark5"),
+"w5_neighbour": ExtResource("mark6"),
+"w4_loft": ExtResource("mark4"),
+"w3_forge": ExtResource("mark3")
+})
+RoadMouthScene = ExtResource("mouth")
+OpenDrops = PackedStringArray("w1_ward")
+
+[node name="People" type="Node3D" parent="."]
+script = ExtResource("field_people")
+PartyLift = 1.1
+
+[node name="Water" type="Node" parent="."]
+script = ExtResource("field_water")
+
+[node name="Gates" type="Node" parent="."]
+script = ExtResource("field_gates")
+
+[node name="Cutaway" type="Node" parent="."]
+script = ExtResource("field_cutaway")
+
+[node name="Overhead" type="Node" parent="."]
+script = ExtResource("field_overhead")
+OverheadShader = ExtResource("overhead")
+OverheadGlowShader = ExtResource("overhead_glow")
+
+[node name="RoomViews" type="Node" parent="."]
+script = ExtResource("field_rooms")
+RoomViews = Dictionary[String, Vector4]({
+"w2_tavern": Vector4(5.1, 0, 3.7, 18),
+"w5_store": Vector4(3.2, 0, 3, 14),
+"w5_neighbour": Vector4(1.18, 0, 0.53, 10.6),
+"w3_forge": Vector4(3.17, 0, 2.51, 14.65),
+"w4_loft": Vector4(1.82, 0, 1.17, 12)
+})
+RoomDarken = 0.0
+RoomDesaturate = 0.0
+
+[node name="Interactions" type="Node" parent="."]
+script = ExtResource("field_interactions")
+
+[node name="Cue" type="Node3D" parent="."]
+script = ExtResource("field_cue")
+CueScene = ExtResource("cue")
+
+[node name="Actors" type="Node" parent="."]
+script = ExtResource("field_actors")
+Speakers = Dictionary[String, StringName]({
+"The Friend": &"friend",
+"The Player": &"player"
+})
+
+[node name="Scenes" type="Node3D" parent="."]
+script = ExtResource("field_scenes")
+
+[node name="Framing" type="Node3D" parent="."]
+script = ExtResource("field_framing")
+ContactPushShare = 0.25
+ContactPushSeconds = 0.35
+ContactFlashAlpha = 0.07
+ContactFlashSeconds = 0.1
+
+[node name="Talk" type="Node" parent="."]
+script = ExtResource("field_talk")
 
 [node name="Camera" type="Node3D" parent="."]
 unique_name_in_owner = true

@@ -19,7 +19,18 @@ public partial class FieldGate : StaticBody3D
     /// <summary>The leader's body reached the wall.</summary>
     public event Action<FieldGate>? Bumped;
 
-    public override void _Ready() => GetNode<Area3D>("%Bump").BodyEntered += OnBodyEntered;
+    /// <summary>The leader's body moved out of the wall's reach.</summary>
+    public event Action<FieldGate>? LeaderLeft;
+
+    /// <summary>True while the leader's body is in the wall's reach.</summary>
+    public bool LeaderInside { get; private set; }
+
+    public override void _Ready()
+    {
+        var reach = GetNode<Area3D>("%Bump");
+        reach.BodyEntered += OnBodyEntered;
+        reach.BodyExited += OnBodyExited;
+    }
 
     /// <summary>Let the party through after <paramref name="seconds"/>, while the leaves swing clear.</summary>
     public void Open(float seconds)
@@ -30,6 +41,15 @@ public partial class FieldGate : StaticBody3D
 
     private void OnBodyEntered(Node3D body)
     {
-        if (Leader != null && body == Leader) Bumped?.Invoke(this);
+        if (Leader == null || body != Leader) return;
+        LeaderInside = true;
+        Bumped?.Invoke(this);
+    }
+
+    private void OnBodyExited(Node3D body)
+    {
+        if (Leader == null || body != Leader) return;
+        LeaderInside = false;
+        LeaderLeft?.Invoke(this);
     }
 }

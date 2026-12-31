@@ -23,13 +23,13 @@ public partial class FieldSegmentSpike
     private async Task Climb(FieldSegment field, Node3D leader, string screen, string exit, string toScreen, string toExit)
     {
         int floor = field.World.FloorOf[toScreen];
-        var played = field.PlayedSpots.ToHashSet();
-        var oldScreens = field.ScreenNodes.Values.Cast<Node>().ToList();
+        var played = field.State.PlayedSpots.ToHashSet();
+        var oldScreens = field.Floor.Screens.Values.Cast<Node>().ToList();
         var oldViews = field.Stage.GetChildren().OfType<MapView3D>().Cast<Node>().ToList();
 
-        await MoveTo(leader, field.ExitCentre(screen, exit));
+        await MoveTo(leader, field.Floor.ExitCentre(screen, exit));
         Check($"standing on {screen}:{exit} does not climb", !field.Jumping);
-        Check($"the key cue shows over {screen}:{exit}", field.CueOver is ScreenExit { Id: var over } && over == exit);
+        Check($"the key cue shows over {screen}:{exit}", field.Cue.CueOver is ScreenExit { Id: var over } && over == exit);
         await Interact();
         Check($"interact on {screen}:{exit} starts a climb", field.Jumping);
         await WaitMove(field);
@@ -40,32 +40,32 @@ public partial class FieldSegmentSpike
             field.CurrentFloor == floor && seconds < FloorBuildLimitSeconds);
 
         var at = GridSpaceTile(leader);
-        var target = Tile(field.Arrival(toScreen, toExit).At);
+        var target = Tile(field.Party.Arrival(toScreen, toExit).At);
         Check($"the climb put the leader one tile in from {toScreen}:{toExit}, on ({target.x}, {target.y}) (got {at.x}, {at.y})",
-            at == target && at != field.Plan.ExitTile(toScreen, toExit));
-        if (field.Walker is { } walker)
+            at == target && at != field.Floor.Plan.ExitTile(toScreen, toExit));
+        if (field.Party.Walker is { } walker)
         {
-            float floorY = field.Ground.HeightAt(walker.GlobalPosition);
+            float floorY = field.Floor.Ground.HeightAt(walker.GlobalPosition);
             Check($"the walker stands on floor {floor}'s ground (y {walker.GlobalPosition.Y:0.000}, floor {floorY:0.000})",
                 Mathf.IsEqualApprox(walker.GlobalPosition.Y, floorY) && Tile(walker.GlobalPosition) == target);
         }
-        Check($"after the climb {toScreen} is lit (got {field.ActiveScreen})", field.ActiveScreen == toScreen);
-        Check("the key cue hides after the climb", field.CueOver == null);
-        Check($"played spots carry over ({string.Join(", ", played)})", played.All(field.PlayedSpots.Contains));
-        Check($"{screen}:{exit} is recorded as used", field.UsedExits.Contains((screen, exit)));
+        Check($"after the climb {toScreen} is lit (got {field.Floor.ActiveScreen})", field.Floor.ActiveScreen == toScreen);
+        Check("the key cue hides after the climb", field.Cue.CueOver == null);
+        Check($"played spots carry over ({string.Join(", ", played)})", played.All(field.State.PlayedSpots.Contains));
+        Check($"{screen}:{exit} is recorded as used", field.State.UsedExits.Contains((screen, exit)));
 
         int left = oldScreens.Count(IsInstanceValid) + oldViews.Count(IsInstanceValid);
         Check($"no screen or terrain node of the old floor is left ({left})", left == 0);
         var hosted = field.RoomLayer.GetChildren().OfType<ScreenScene>().Select(s => s.ScreenId).ToHashSet();
         Check($"%Rooms holds only floor {floor}'s screens ({string.Join(", ", hosted)})",
-            hosted.SetEquals(field.Plan.Screens.Keys));
+            hosted.SetEquals(field.Floor.Plan.Screens.Keys));
 
-        var room = field.Rooms[toScreen];
+        var room = field.Floor.RoomRects[toScreen];
         var lit = new Vector4(room.Position.X, room.Position.Y, room.End.X, room.End.Y);
-        Check($"look_board_rect is {toScreen}'s rect {lit} (got {field.LitRect})", field.LitRect.IsEqualApprox(lit));
+        Check($"look_board_rect is {toScreen}'s rect {lit} (got {field.Rooms.LitRect})", field.Rooms.LitRect.IsEqualApprox(lit));
         int margin = field.Stage.Skirt?.Margin ?? 0;
         var rect = field.Stage.Cutaway?.WorldRect ?? Vector4.Zero;
-        var origin = new Vector2(field.Plan.Origin.x - margin, field.Plan.Origin.y - margin);
+        var origin = new Vector2(field.Floor.Plan.Origin.x - margin, field.Floor.Plan.Origin.y - margin);
         Check($"cutaway_rect starts at floor {floor}'s origin {origin} (got {rect})", new Vector2(rect.X, rect.Y) == origin);
 
         await WaitPhysics();
@@ -77,28 +77,28 @@ public partial class FieldSegmentSpike
     private async Task CheckHold(FieldSegment field, Node3D leader)
     {
         field.Held = true;
-        Check("held, the walker and follower are frozen", field.Walker?.Frozen == true && field.Companion?.Frozen == true);
-        await MoveTo(leader, field.ExitCentre(S2, "C"));
+        Check("held, the walker and follower are frozen", field.Party.Walker?.Frozen == true && field.Party.Companion?.Frozen == true);
+        await MoveTo(leader, field.Floor.ExitCentre(S2, "C"));
         await Interact();
         Check($"held, E on {S2}:C does nothing", !field.Jumping && field.CurrentFloor == field.World.FloorOf[S2]);
 
-        var waiting = field.Plan.Screens
+        var waiting = field.Floor.Plan.Screens
             .SelectMany(pair => pair.Value.Spots.Select(s => (Screen: pair.Key, Spot: s)))
             .FirstOrDefault(p => p.Spot.Kind is StorySpotKind.Enter or StorySpotKind.Cross
-                && !field.PlayedSpots.Contains((p.Screen, p.Spot.Id)));
+                && !field.State.PlayedSpots.Contains((p.Screen, p.Spot.Id)));
         if (waiting.Screen != null)
         {
-            await MoveTo(leader, field.TileCentre(waiting.Screen, waiting.Spot.Tile));
-            Check($"held, {waiting.Screen} spot {waiting.Spot.Id} waits", !field.PlayedSpots.Contains((waiting.Screen, waiting.Spot.Id)));
+            await MoveTo(leader, field.Floor.TileCentre(waiting.Screen, waiting.Spot.Tile));
+            Check($"held, {waiting.Screen} spot {waiting.Spot.Id} waits", !field.State.PlayedSpots.Contains((waiting.Screen, waiting.Spot.Id)));
             field.Held = false;
-            Check($"released, {waiting.Screen} spot {waiting.Spot.Id} plays", field.PlayedSpots.Contains((waiting.Screen, waiting.Spot.Id)));
+            Check($"released, {waiting.Screen} spot {waiting.Spot.Id} plays", field.State.PlayedSpots.Contains((waiting.Screen, waiting.Spot.Id)));
         }
         else
         {
             GD.Print("  [info] every contact spot on this floor has played; the deferred spot check is skipped");
             field.Held = false;
         }
-        Check("released, the walker and follower move again", field.Walker?.Frozen == false && field.Companion?.Frozen == false);
+        Check("released, the walker and follower move again", field.Party.Walker?.Frozen == false && field.Party.Companion?.Frozen == false);
     }
 
     /// <summary>A jump to an exit on the built floor (a stand-in for a ladder inside one floor)
@@ -111,7 +111,7 @@ public partial class FieldSegmentSpike
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         Check("a same-floor jump starts", field.Jumping);
         await WaitMove(field);
-        var target = Tile(field.Arrival(S1, "B").At);
+        var target = Tile(field.Party.Arrival(S1, "B").At);
         Check($"the same-floor jump lands one tile in from {S1}:B on {target} (got {GridSpaceTile(leader)})",
             GridSpaceTile(leader) == target);
         Check("the same-floor jump keeps the floor and its terrain",

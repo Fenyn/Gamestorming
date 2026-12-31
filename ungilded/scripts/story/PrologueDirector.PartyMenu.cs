@@ -33,7 +33,7 @@ public partial class PrologueDirector
     private IPartySource? PartySource => EncounterRunnerNode as IPartySource;
 
     public bool CanOpenPartyMenu => PartyMenu is { IsOpen: false } && PartySource != null && Fade.IsClear
-        && LiveField is FieldStage { Segment: { Blocked: false, PendingFight: null } }
+        && LiveField is FieldStage { Segment: { Blocked: false, Roamers.PendingFight: null } }
         && !GetTree().Paused && ModalStack.Instance?.IsOpen != true;
 
     public override void _UnhandledInput(InputEvent e)
@@ -73,7 +73,7 @@ public partial class PrologueDirector
     {
         if (KeyItems == null || LiveField is not FieldStage { Segment: var field }) return Array.Empty<KeyItem>();
         return KeyItems.Held(PlayedBeats(field).Concat(World.LeftBeats).Concat(World.SaidGates).Concat(World.Steps ?? Array.Empty<string>()).ToHashSet())
-            .Where(item => item.TakenBy.Length > 0 || field.KeyItemsGiven).ToList();
+            .Where(item => item.TakenBy.Length > 0 || field.Party.KeyItemsGiven).ToList();
     }
 
     /// <summary>The beats of the spots that have played, on every floor of <paramref name="field"/>.</summary>

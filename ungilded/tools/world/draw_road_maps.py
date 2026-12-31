@@ -158,7 +158,7 @@ class Map:
             ca, sa, ct, st = math.cos(a), math.sin(a), math.cos(t), math.sin(t)
             rows = [ca * ct, -ca * st, sa, st, ct, 0.0, -sa * ct, sa * st, ca]
             basis = ", ".join(f"{v * scale:.4f}" for v in rows)
-            # The banner cloth fades while it hides someone of the party (FieldSegment.Overhead.cs).
+            # The banner cloth fades while it hides someone of the party (FieldOverhead.cs).
             groups = ' groups=["overhead"]' if model == "outer_banner_cloth" else ""
             out += [f'[node name="{node}" type="MeshInstance3D" parent="."{groups}]',
                     f"transform = Transform3D({basis}, {x:.3f}, {y:.3f}, {z:.3f})",

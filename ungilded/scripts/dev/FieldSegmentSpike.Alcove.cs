@@ -9,13 +9,10 @@ namespace Ungilded.Dev;
 
 /// <summary>
 /// s1's chest alcove: two tiles wide, one deep, opening north onto the corridor off the walkway. Its
-/// back wall stands while the party is on the walkway, so the chest stays out of sight from the
-/// south-west, and the bay opens while a party member stands behind that wall, in the corridor or
-/// in the alcove: whole, the way the camera would cut a room, so from the south-west the back wall
-/// drops and the east wall stands, and from the south-east both drop. From there no full-height
-/// wall may hide either member at any of the checked yaws, and the wall stands again once the
-/// party has left. Walking past the mouth, the two back wall tiles move together, down once and up
-/// once.
+/// floor stays out of view while the party is on the walkway, so nothing gives the chest away, and
+/// comes into view while the party stands in it. No full-height wall may hide either member in the
+/// corridor behind its back wall or in the alcove, at any of the checked yaws. Walking past the
+/// mouth, each tile of its floor opens and closes no more than once.
 /// </summary>
 public partial class FieldSegmentSpike
 {
@@ -45,7 +42,7 @@ public partial class FieldSegmentSpike
         Check($"every wall the camera or the party can take down has a stub cap ({cutaway.CapTiles} caps, {capped} such walls)",
             cutaway.CapTiles == capped);
 
-        var chests = field.Plan.Screens[S1].Spots.Where(s => s.Kind == StorySpotKind.Chest).ToList();
+        var chests = field.Floor.Plan.Screens[S1].Spots.Where(s => s.Kind == StorySpotKind.Chest).ToList();
         if (chests.Count != 1 || _s1Route.Count == 0)
         {
             GD.Print($"  [info] {S1} has {chests.Count} chest spots; the alcove check is skipped");
@@ -66,7 +63,7 @@ public partial class FieldSegmentSpike
 
         var (bx, by) = Skirt(skirt, field, back);
         var (wx, wy) = Skirt(skirt, field, backWest);
-        var (ex, ey) = Skirt(skirt, field, east);
+        var floor = new[] { Skirt(skirt, field, chest), Skirt(skirt, field, mate) };
         foreach (int quadrant in SouthQuadrants)
             Check($"seen from quadrant {quadrant}, the alcove's back wall at {back} and {backWest} stands in the static map",
                 !map.IsCut(bx, by, quadrant) && !map.IsCut(wx, wy, quadrant));
@@ -74,15 +71,14 @@ public partial class FieldSegmentSpike
         // The party on the walkway, level with the alcove.
         var rig = field.Camera;
         float pitch = rig.Pitch;
-        var chestGlobal = field.Plan.Global(S1, chest);
+        var chestGlobal = field.Floor.Plan.Global(S1, chest);
         var level = _s1Route.OrderBy(t => Mathf.Abs(t.y - chestGlobal.y)).First();
         var away = _s1Route[Mathf.Max(0, _s1Route.IndexOf(level) - 1)];
         await Stand(walker, follower, FieldRoute.Centre(level), FieldRoute.Centre(away));
         rig.SetOrbit(AlcoveYaw, pitch);
         await WaitSeconds(CameraSettleSeconds);
         await FollowCut();
-        Check($"with the party on the walkway at {level}, the alcove's back wall is drawn standing (yaw {AlcoveYaw:0})",
-            !cutaway.CutsNow(bx, by) && !cutaway.CutsNow(wx, wy));
+        Check($"with the party on the walkway at {level}, the alcove's floor is out of view", !floor.Any(t => cutaway.InView(t.X, t.Y)));
         SightCheck(field, walker, follower, $"party on the walkway at {level}, yaw {AlcoveYaw:0}");
         if (!Headless) await Shot(AlcoveHiddenShotFile);
 
@@ -91,13 +87,14 @@ public partial class FieldSegmentSpike
         float behind = YawToward(chest, back);
         await Stand(walker, follower, Centre(field, mouth), Centre(field, mouthWest));
         rig.SetOrbit(behind, pitch);
+        await WaitSeconds(cutaway.OpenSeconds);
         await FollowCut();
-        Check($"with the party in the corridor at {mouth}, the alcove's back wall is down at its stub (yaw {behind:0})",
-            Mathf.IsEqualApprox(cutaway.LimitNow(bx, by) ?? -1f, map.StubTop(bx, by) * field.Stage.HeightMap.HeightScale));
         SightCheck(field, walker, follower, $"party in the corridor at {mouth}, yaw {behind:0}");
         rig.SetOrbit(AlcoveYaw, pitch);
 
         await Stand(walker, follower, Centre(field, chest), Centre(field, mate));
+        await WaitSeconds(cutaway.OpenSeconds);
+        Check("with the party in the alcove, its floor is in view", floor.All(t => cutaway.InView(t.X, t.Y)));
         foreach (float yaw in AlcoveSightYaws)
         {
             rig.SetOrbit(yaw, pitch);
@@ -106,47 +103,42 @@ public partial class FieldSegmentSpike
         }
         rig.SetOrbit(AlcoveYaw, pitch);
         await FollowCut();
-        Check($"with the party in the alcove, both back wall tiles drop (yaw {AlcoveYaw:0})", cutaway.CutsNow(bx, by) && cutaway.CutsNow(wx, wy));
-        Check($"the bay opens as the camera would cut a room: its east wall {east}, facing the camera, stands (yaw {AlcoveYaw:0})",
-            !cutaway.CutsNow(ex, ey));
         if (!Headless) await Shot(AlcoveOpenShotFile);
         rig.SetOrbit(AlcoveEastYaw, pitch);
         await FollowCut();
-        Check($"from the south-east the whole bay opens: back wall and east wall {east} down (yaw {AlcoveEastYaw:0})",
-            cutaway.CutsNow(bx, by) && cutaway.CutsNow(wx, wy) && cutaway.CutsNow(ex, ey));
         if (!Headless) await Shot(AlcoveEastShotFile);
 
-        // Gone again: the wall stands once the hold has run out.
         rig.SetOrbit(AlcoveYaw, pitch);
         await Stand(walker, follower, FieldRoute.Centre(level), FieldRoute.Centre(away));
-        await WaitSeconds(cutaway.RevealHoldSeconds);
+        await WaitSeconds(cutaway.PartyHoldSeconds);
         await FollowCut();
-        Check("with the party back on the walkway, the back wall stands again after the hold",
-            !cutaway.CutsNow(bx, by) && !cutaway.CutsNow(wx, wy));
+        Check("with the party back on the walkway, the alcove's floor is out of view again", !floor.Any(t => cutaway.InView(t.X, t.Y)));
 
-        await CheckPass(field, walker, follower, cutaway, mouth, mouthWest, behind, (bx, by), (wx, wy));
+        await CheckPass(field, walker, follower, cutaway, mouth, mouthWest, behind, floor);
         rig.SetOrbit(rig.InitialYawDegrees, pitch);
     }
 
     /// <summary>Walk the party along the corridor from the alcove mouth west, away from it, with
-    /// the camera straight past the back wall, a step a frame, and count how the back wall's two
-    /// tiles move: together, down once and up once.</summary>
+    /// the camera straight past the back wall, a step a frame, and count how often each tile of the
+    /// alcove's floor comes into view and goes.</summary>
     private async Task CheckPass(FieldSegment field, PartyWalker walker, Follower follower, Terrain.TerrainCutaway cutaway,
-        PF2eVec from, PF2eVec to, float yaw, (int X, int Y) back, (int X, int Y) backWest)
+        PF2eVec from, PF2eVec to, float yaw, (int X, int Y)[] floor)
     {
         var rig = field.Camera;
         rig.SetOrbit(yaw, rig.Pitch);
         var start = Centre(field, new PF2eVec(from.x, from.y));
         var end = Centre(field, new PF2eVec(to.x - 3, to.y));
-        int split = 0, drops = 0, rises = 0;
-        bool down = false;
+        var shown = new bool[floor.Length];
+        int[] opens = new int[floor.Length], closes = new int[floor.Length];
         void Sample()
         {
-            bool a = cutaway.CutsNow(back.X, back.Y), b = cutaway.CutsNow(backWest.X, backWest.Y);
-            if (a != b) split++;
-            if (a && b && !down) drops++;
-            if (!a && !b && down) rises++;
-            down = a && b;
+            for (int i = 0; i < floor.Length; i++)
+            {
+                bool now = cutaway.InView(floor[i].X, floor[i].Y);
+                if (now && !shown[i]) opens[i]++;
+                if (!now && shown[i]) closes[i]++;
+                shown[i] = now;
+            }
         }
         for (float x = start.X; x >= end.X; x -= PassStep)
         {
@@ -155,15 +147,13 @@ public partial class FieldSegmentSpike
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
             Sample();
         }
-        double waited = 0;
-        while (waited < cutaway.RevealHoldSeconds * 2)
+        for (double waited = 0; waited < cutaway.PartyHoldSeconds * 2; waited += GetProcessDeltaTime())
         {
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-            waited += GetProcessDeltaTime();
             Sample();
         }
-        Check($"walking the corridor past the alcove at yaw {yaw:0}, the back wall's two tiles move together ({split} frames apart)", split == 0);
-        Check($"on the way past, the back wall drops once and rises once ({drops} drops, {rises} rises)", drops == 1 && rises == 1);
+        Check($"on the way past at yaw {yaw:0}, each tile of the alcove's floor opens and closes once at most and ends out of view ({string.Join(", ", opens)} opens, {string.Join(", ", closes)} closes)",
+            opens.All(n => n <= 1) && closes.All(n => n <= 1) && !shown.Any(s => s));
     }
 
     private async Task Stand(PartyWalker walker, Follower follower, Vector2 lead, Vector2 behind)
@@ -186,14 +176,14 @@ public partial class FieldSegmentSpike
 
     private static Vector2 Centre(FieldSegment field, PF2eVec screenTile)
     {
-        var world = field.TileCentre(S1, screenTile);
+        var world = field.Floor.TileCentre(S1, screenTile);
         return new Vector2(world.X, world.Z);
     }
 
     /// <summary>An s1 screen tile in the skirt layout's coordinates.</summary>
     private static (int X, int Y) Skirt(Terrain.SkirtResult skirt, FieldSegment field, PF2eVec screenTile)
     {
-        var merged = field.Plan.Merged(field.Plan.Global(S1, screenTile));
+        var merged = field.Floor.Plan.Merged(field.Floor.Plan.Global(S1, screenTile));
         return (merged.x + skirt.Margin, merged.y + skirt.Margin);
     }
 

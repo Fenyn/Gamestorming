@@ -33,8 +33,8 @@ public partial class FieldRoamSpike
 
     private async Task CaptureRimOptions(FieldSegment field, PartyWalker walker, Follower follower)
     {
-        string lit = field.ActiveScreen;
-        var rats = field.Roamers.Where(r => r.Actor != null).Take(3).ToList();
+        string lit = field.Floor.ActiveScreen;
+        var rats = field.Roamers.Standing.Where(r => r.Actor != null).Take(3).ToList();
         if (Headless || rats.Count < 3 || rats[0].Look == null)
         {
             Check($"rim light: a rendered run with three roamers on the floor ({rats.Count})", false);
@@ -55,7 +55,7 @@ public partial class FieldRoamSpike
             var rat = rats[i];
             rat.GlobalPosition = TileWorld(field, spots[i]);
             rat.Actor!.Face(new Vector2(-toward.X, -toward.Z).Rotated(Mathf.Pi / 2f));
-            rat.SetShade(i < 2 ? 1f : field.RoamerDimShade);
+            rat.SetShade(i < 2 ? 1f : field.Roamers.RoamerDimShade);
         }
         field.Camera.SnapToFollowTarget();
         GD.Print($"[FieldRoam] rim light: party {stage.Party}, lantern-behind rat {stage.Back}, front-lit rat {stage.Front} "
@@ -99,7 +99,7 @@ public partial class FieldRoamSpike
             {
                 var tile = new PF2eVec(party.x + dx, party.y + dy);
                 if (Mathf.Abs(Distance(tile, party) - RimDarkMetres) > 1f) continue;
-                if (field.Plan.IsFloor(tile) && field.Plan.RoomAt(tile) is { } room && room != lit) return tile;
+                if (field.Floor.Plan.IsFloor(tile) && field.Floor.Plan.RoomAt(tile) is { } room && room != lit) return tile;
             }
         return null;
     }
@@ -107,12 +107,12 @@ public partial class FieldRoamSpike
     /// <summary>Floor of <paramref name="room"/> the roamer may stand on.</summary>
     private static IEnumerable<PF2eVec> Tiles(FieldSegment field, FieldRoamer roamer, string room)
     {
-        var rect = field.Rooms[room];
+        var rect = field.Floor.RoomRects[room];
         for (int y = (int)rect.Position.Y; y < (int)rect.End.Y; y++)
             for (int x = (int)rect.Position.X; x < (int)rect.End.X; x++)
             {
                 var tile = new PF2eVec(x, y);
-                if (field.Plan.IsFloor(tile) && field.Plan.RoomAt(tile) == room && (roamer.ScreenId != room || roamer.IsOpen?.Invoke(tile) != false))
+                if (field.Floor.Plan.IsFloor(tile) && field.Floor.Plan.RoomAt(tile) == room && (roamer.ScreenId != room || roamer.IsOpen?.Invoke(tile) != false))
                     yield return tile;
             }
     }
@@ -126,7 +126,7 @@ public partial class FieldRoamSpike
     private static Vector3 TileWorld(FieldSegment field, PF2eVec tile)
     {
         var at = new Vector3(tile.x + 0.5f, 0f, tile.y + 0.5f);
-        at.Y = field.Ground.HeightAt(at);
+        at.Y = field.Floor.Ground.HeightAt(at);
         return at;
     }
 

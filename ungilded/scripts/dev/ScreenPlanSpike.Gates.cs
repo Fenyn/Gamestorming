@@ -62,7 +62,7 @@ public partial class ScreenPlanSpike
         foreach (var (id, def) in screens)
             foreach (var exit in def.Exits.Where(e => e.GateSpot != null && links.TryGetValue((id, e.Id), out var l) && l.Kind == SegmentLinkKind.Climb))
             {
-                var basin = FieldSegment.Basin(def.Layout, exit.Tile);
+                var basin = WaterLevels.Basin(def.Layout, exit.Tile);
                 bool channel = basin.Any(t => def.Layout.GetTile(t.x, t.y) == TileRole.Water);
                 Check($"{id}:{exit.Id} is shut by water and stands in a basin joined to a channel ({basin.Count} tiles)", channel);
                 Check($"no pack, chest or other exit of {id} stands in that basin",

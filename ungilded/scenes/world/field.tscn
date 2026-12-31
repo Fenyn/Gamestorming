@@ -39,55 +39,46 @@
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/s8_looks.tscn" id="looks_s8"]
 [ext_resource type="PackedScene" path="res://scenes/world/landmarks/s9_looks.tscn" id="looks_s9"]
 [ext_resource type="PackedScene" path="res://scenes/looks/sewer_story.tscn" id="look_story"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldParty.cs" id="field_party"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldDressing.cs" id="field_dressing"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldRoamers.cs" id="field_roamers"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldPeople.cs" id="field_people"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldWater.cs" id="field_water"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldGates.cs" id="field_gates"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldCutaway.cs" id="field_cutaway"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldOverhead.cs" id="field_overhead"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldRooms.cs" id="field_rooms"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldInteractions.cs" id="field_interactions"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldCue.cs" id="field_cue"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldActors.cs" id="field_actors"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldScenes.cs" id="field_scenes"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldFraming.cs" id="field_framing"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldTalk.cs" id="field_talk"]
 
-[node name="Field" type="Node3D" unique_id=362695314]
+[node name="Field" type="Node3D" unique_id=362695314 node_paths=PackedStringArray("Party", "Dressing", "Roamers", "People", "Water", "Gates", "Cutaway", "Overhead", "Rooms", "Interactions", "Cue", "Actors", "Scenes", "Framing", "Talk")]
 script = ExtResource("1_segment")
 Screens = [ExtResource("2_s1"), ExtResource("3_s2"), ExtResource("4_s3"), ExtResource("12_s4"), ExtResource("13_s5"), ExtResource("14_s6"), ExtResource("15_s7"), ExtResource("16_s8"), ExtResource("17_s9")]
 Offsets = Array[Vector2i]([Vector2i(30, 32), Vector2i(30, 18), Vector2i(36, 19), Vector2i(16, 18), Vector2i(19, 28), Vector2i(9, 28), Vector2i(17, 40), Vector2i(3, 44), Vector2i(-12, 42)])
-Details = Dictionary[String, PackedScene]({
-"s1_drop_tunnel": ExtResource("looks_s1"),
-"s2_ribbed_tunnel": ExtResource("looks_s2"),
-"s3_lower_walkway": ExtResource("looks_s3"),
-"s4_junction": ExtResource("looks_s4"),
-"s5_collector_walk": ExtResource("looks_s5"),
-"s7_cistern": ExtResource("looks_s7"),
-"s8_approach": ExtResource("looks_s8"),
-"s9_hall": ExtResource("looks_s9")
-})
-WordsFolder = "res://assets/story/sewer"
 StartScreen = "s1_drop_tunnel"
 StartExit = "A"
-PartyLayers = 2
-WalkerScene = ExtResource("9_walker")
-FollowerScene = ExtResource("10_follower")
-CueScene = ExtResource("11_cue")
-GateScene = ExtResource("19_gate")
-BarsScene = ExtResource("29_bars")
-FloodScene = ExtResource("23_flood")
-SluiceScene = ExtResource("24_sluice")
-SpillScene = ExtResource("25_spill")
-SpillFallScene = ExtResource("27_fall")
-TideMaterial = ExtResource("26_tide")
-RoamerScene = ExtResource("18_roamer")
-PackScene = ExtResource("20_pack")
-SavePointScene = ExtResource("28_save")
-Speakers = Dictionary[String, StringName]({
-"The Friend": &"friend",
-"The Player": &"player"
-})
-ContactPushShare = 0.25
-ContactPushSeconds = 0.35
-ContactFlashAlpha = 0.07
-ContactFlashSeconds = 0.1
-RoomDarken = 0.65
-LanternThrowsFigures = true
-LanternEnergy = 3.6
-LanternFalloff = 1.2
-LanternLift = 0.5
-CoveredClimbs = PackedStringArray("s2_ribbed_tunnel:C")
 ClimbWalls = Dictionary[String, int]({
 "s2_ribbed_tunnel:C": 2
 })
+Party = NodePath("Party")
+Dressing = NodePath("Dressing")
+Roamers = NodePath("Roamers")
+People = NodePath("People")
+Water = NodePath("Water")
+Gates = NodePath("Gates")
+Cutaway = NodePath("Cutaway")
+Overhead = NodePath("Overhead")
+Rooms = NodePath("RoomViews")
+Interactions = NodePath("Interactions")
+Cue = NodePath("Cue")
+Actors = NodePath("Actors")
+Scenes = NodePath("Scenes")
+Framing = NodePath("Framing")
+Talk = NodePath("Talk")
 
 [node name="Stage" parent="." unique_id=1627449041 instance=ExtResource("5_stage")]
 unique_name_in_owner = true
@@ -100,12 +91,92 @@ unique_name_in_owner = true
 
 [node name="Party" type="Node3D" parent="." unique_id=158425085]
 unique_name_in_owner = true
+script = ExtResource("field_party")
+PartyLayers = 2
+WalkerScene = ExtResource("9_walker")
+FollowerScene = ExtResource("10_follower")
+LanternThrowsFigures = true
+LanternEnergy = 3.6
+LanternFalloff = 1.2
+LanternLift = 0.5
 
 [node name="Roamers" type="Node3D" parent="." unique_id=1368850042]
 unique_name_in_owner = true
+script = ExtResource("field_roamers")
+RoamerScene = ExtResource("18_roamer")
+PackScene = ExtResource("20_pack")
 
 [node name="Packs" type="Node3D" parent="." unique_id=1368850043]
 unique_name_in_owner = true
+
+[node name="Dressing" type="Node" parent="."]
+script = ExtResource("field_dressing")
+Details = Dictionary[String, PackedScene]({
+"s1_drop_tunnel": ExtResource("looks_s1"),
+"s2_ribbed_tunnel": ExtResource("looks_s2"),
+"s3_lower_walkway": ExtResource("looks_s3"),
+"s4_junction": ExtResource("looks_s4"),
+"s5_collector_walk": ExtResource("looks_s5"),
+"s7_cistern": ExtResource("looks_s7"),
+"s8_approach": ExtResource("looks_s8"),
+"s9_hall": ExtResource("looks_s9")
+})
+
+[node name="People" type="Node3D" parent="."]
+script = ExtResource("field_people")
+WordsFolder = "res://assets/story/sewer"
+
+[node name="Water" type="Node" parent="."]
+script = ExtResource("field_water")
+FloodScene = ExtResource("23_flood")
+SluiceScene = ExtResource("24_sluice")
+SpillScene = ExtResource("25_spill")
+SpillFallScene = ExtResource("27_fall")
+TideMaterial = ExtResource("26_tide")
+
+[node name="Gates" type="Node" parent="."]
+script = ExtResource("field_gates")
+GateScene = ExtResource("19_gate")
+BarsScene = ExtResource("29_bars")
+
+[node name="Cutaway" type="Node" parent="."]
+script = ExtResource("field_cutaway")
+CoveredClimbs = PackedStringArray("s2_ribbed_tunnel:C")
+
+[node name="Overhead" type="Node" parent="."]
+script = ExtResource("field_overhead")
+
+[node name="RoomViews" type="Node" parent="."]
+script = ExtResource("field_rooms")
+RoomDarken = 0.65
+
+[node name="Interactions" type="Node" parent="."]
+script = ExtResource("field_interactions")
+SavePointScene = ExtResource("28_save")
+
+[node name="Cue" type="Node3D" parent="."]
+script = ExtResource("field_cue")
+CueScene = ExtResource("11_cue")
+
+[node name="Actors" type="Node" parent="."]
+script = ExtResource("field_actors")
+Speakers = Dictionary[String, StringName]({
+"The Friend": &"friend",
+"The Player": &"player"
+})
+
+[node name="Scenes" type="Node3D" parent="."]
+script = ExtResource("field_scenes")
+
+[node name="Framing" type="Node3D" parent="."]
+script = ExtResource("field_framing")
+ContactPushShare = 0.25
+ContactPushSeconds = 0.35
+ContactFlashAlpha = 0.07
+ContactFlashSeconds = 0.1
+
+[node name="Talk" type="Node" parent="."]
+script = ExtResource("field_talk")
 
 [node name="Camera" type="Node3D" parent="." unique_id=1616444]
 unique_name_in_owner = true

@@ -40,7 +40,7 @@ public partial class WardMap : MapScreen
 
     public void Open(FieldSegment field)
     {
-        if (IsOpen || field.Walker is not { } walker) return;
+        if (IsOpen || field.Party.Walker is not { } walker) return;
         HintShown = false;
         _view.Show(field, walker);
         _goal.Text = Goals?.Now(field.State.Steps) ?? "";

@@ -19,7 +19,7 @@ public static class Casting
     /// <param name="seen">False for a place the cast must not land on, or null.</param>
     public static CastSpot? Find(FieldSegment field, PartyWalker leader, FishingData data, float reach, Func<Vector3, bool>? seen = null)
     {
-        if (leader.Ground is not { } ground || !field.ScreenNodes.TryGetValue(field.ActiveScreen, out var screen)) return null;
+        if (leader.Ground is not { } ground || !field.Floor.Screens.TryGetValue(field.Floor.ActiveScreen, out var screen)) return null;
         var (from, ahead) = (leader.GlobalPosition, new Vector3(leader.Facing.X, 0f, leader.Facing.Y));
         Vector3? bank = null, square = null;
         for (float far = Step; far <= reach; far += Step)
@@ -42,15 +42,15 @@ public static class Casting
     public static FishWater WaterAt(FieldSegment field, FieldGround ground, Node3D screen, FishingData data, Vector3 at)
     {
         var local = at - screen.GlobalPosition;
-        return data.IsRiver(field.ActiveScreen, local.X, local.Z) ? FishWater.River : IsDeep(ground, at, data.DeepFrom) ? FishWater.Deep : FishWater.Shallow;
+        return data.IsRiver(field.Floor.ActiveScreen, local.X, local.Z) ? FishWater.River : IsDeep(ground, at, data.DeepFrom) ? FishWater.Deep : FishWater.Shallow;
     }
 
     /// <summary>True on water with nothing in the way.</summary>
     public static bool IsOpen(FieldSegment field, FishingData data, Vector3 at)
-        => field.Walker?.Ground is { } ground && field.ScreenNodes.TryGetValue(field.ActiveScreen, out var screen) && IsOpen(field, ground, screen, data, at);
+        => field.Party.Walker?.Ground is { } ground && field.Floor.Screens.TryGetValue(field.Floor.ActiveScreen, out var screen) && IsOpen(field, ground, screen, data, at);
 
     private static bool IsOpen(FieldSegment field, FieldGround ground, Node3D screen, FishingData data, Vector3 at)
-        => ground.RoleAt(at) == TileRole.Water && at - screen.GlobalPosition is var here && !data.IsClosed(field.ActiveScreen, here.X, here.Z);
+        => ground.RoleAt(at) == TileRole.Water && at - screen.GlobalPosition is var here && !data.IsClosed(field.Floor.ActiveScreen, here.X, here.Z);
 
     /// <summary>No land stands within <paramref name="reach"/> metres. A dock is no land.</summary>
     private static bool IsDeep(FieldGround ground, Vector3 at, int reach)

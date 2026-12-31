@@ -27,10 +27,10 @@ public partial class HomesteadMap : Node3D
     /// <summary>Stand on the map when it is the one the party is on, and be gone when it is not. True when it is.</summary>
     public bool Follow(FieldSegment field)
     {
-        bool here = field.ActiveScreen == Screen && field.ScreenNodes.ContainsKey(Screen);
+        bool here = field.Floor.ActiveScreen == Screen && field.Floor.Screens.ContainsKey(Screen);
         if (here)
         {
-            GlobalPosition = field.ScreenNodes[Screen].GlobalPosition;
+            GlobalPosition = field.Floor.Screens[Screen].GlobalPosition;
             foreach (var tree in Gathering.SelectMany(spot => spot.Trees)) field.Stage.FadeWithOthers(tree);
         }
         Visible = here;

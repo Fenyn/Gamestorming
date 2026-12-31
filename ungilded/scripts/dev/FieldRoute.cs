@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Godot;
 using PF2e.MapGen;
 using Ungilded.World;
@@ -8,8 +9,8 @@ namespace Ungilded.Dev;
 
 /// <summary>
 /// Walkable routes across a field segment, found from the painted layout so a spike follows a
-/// repainted screen without new numbers. A tile is walkable floor (ground, bridge, sludge), and two
-/// neighbours join when the floor on either side of their shared edge is within a step.
+/// repainted screen without new numbers. A tile is walkable floor (ground, bridge, sludge) with no chest or
+/// solid prop on it, and two neighbours join when the floor on either side of their shared edge is within a step.
 /// </summary>
 public static class FieldRoute
 {
@@ -22,6 +23,9 @@ public static class FieldRoute
     /// or an empty list when no route joins them.</summary>
     public static List<PF2eVec> Find(FieldSegment field, PF2eVec from, PF2eVec to, float maxStep)
     {
+        var plan = field.Floor.Plan;
+        var chests = plan.Screens.SelectMany(s => s.Value.Spots.Where(spot => spot.Kind == StorySpotKind.Chest)
+            .Select(spot => plan.Global(s.Key, spot.Tile))).Where(tile => tile != to).ToHashSet();
         var previous = new Dictionary<PF2eVec, PF2eVec> { [from] = from };
         var queue = new Queue<PF2eVec>();
         queue.Enqueue(from);
@@ -32,7 +36,7 @@ public static class FieldRoute
             foreach (var step in Steps)
             {
                 var next = new PF2eVec(tile.x + step.x, tile.y + step.y);
-                if (previous.ContainsKey(next) || !IsFloor(field, next) || !Joined(field, tile, step, maxStep)) continue;
+                if (previous.ContainsKey(next) || !IsFloor(field, next) || chests.Contains(next) || field.Dressing.IsSolid(next) || !Joined(field, tile, step, maxStep)) continue;
                 previous[next] = tile;
                 queue.Enqueue(next);
             }
@@ -63,15 +67,15 @@ public static class FieldRoute
 
     public static bool IsFloor(FieldSegment field, PF2eVec global)
     {
-        var merged = field.Plan.Merged(global);
-        return field.Plan.Layout.GetTile(merged.x, merged.y) is TileRole.Ground or TileRole.Bridge or TileRole.DifficultTerrain;
+        var merged = field.Floor.Plan.Merged(global);
+        return field.Floor.Plan.Layout.GetTile(merged.x, merged.y) is TileRole.Ground or TileRole.Bridge or TileRole.DifficultTerrain;
     }
 
     /// <summary>True when the painted layout has no tile at <paramref name="global"/>.</summary>
     public static bool IsVoid(FieldSegment field, PF2eVec global)
     {
-        var merged = field.Plan.Merged(global);
-        return field.Plan.Layout.GetTile(merged.x, merged.y) == TileRole.Empty;
+        var merged = field.Floor.Plan.Merged(global);
+        return field.Floor.Plan.Layout.GetTile(merged.x, merged.y) == TileRole.Empty;
     }
 
     /// <summary>The centre of a global tile in world XZ.</summary>
@@ -81,8 +85,8 @@ public static class FieldRoute
     {
         var edge = Centre(tile) + new Vector2(step.x, step.y) * 0.5f;
         var inset = new Vector2(step.x, step.y) * EdgeInset;
-        float here = field.Ground.HeightAt(new Vector3(edge.X - inset.X, 0f, edge.Y - inset.Y));
-        float there = field.Ground.HeightAt(new Vector3(edge.X + inset.X, 0f, edge.Y + inset.Y));
+        float here = field.Floor.Ground.HeightAt(new Vector3(edge.X - inset.X, 0f, edge.Y - inset.Y));
+        float there = field.Floor.Ground.HeightAt(new Vector3(edge.X + inset.X, 0f, edge.Y + inset.Y));
         return Mathf.Abs(here - there) <= maxStep;
     }
 }

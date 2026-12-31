@@ -6,7 +6,7 @@ namespace Ungilded.World;
 
 /// <summary>A camera flight over a field that ends on the party: the camera holds on the first of
 /// <see cref="Keys"/>, flies through the rest, then comes down onto the follow pose at the start
-/// screen's yaw (<see cref="FieldSegment.PoseFlyby"/>).</summary>
+/// screen's yaw (<see cref="FieldFraming.PoseFlyby"/>).</summary>
 [GlobalClass]
 public partial class FlybyPath : Resource
 {

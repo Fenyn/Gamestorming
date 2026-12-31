@@ -17,29 +17,43 @@
 [ext_resource type="Script" path="res://scripts/homestead/FieldWind.cs" id="wind"]
 [ext_resource type="Shader" path="res://assets/shaders/overhead_fade.gdshader" id="overhead"]
 [ext_resource type="Shader" path="res://assets/shaders/overhead_fade_glow.gdshader" id="overhead_glow"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldParty.cs" id="field_party"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldDressing.cs" id="field_dressing"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldRoamers.cs" id="field_roamers"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldPeople.cs" id="field_people"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldWater.cs" id="field_water"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldGates.cs" id="field_gates"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldCutaway.cs" id="field_cutaway"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldOverhead.cs" id="field_overhead"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldRooms.cs" id="field_rooms"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldInteractions.cs" id="field_interactions"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldCue.cs" id="field_cue"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldActors.cs" id="field_actors"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldScenes.cs" id="field_scenes"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldFraming.cs" id="field_framing"]
+[ext_resource type="Script" path="res://scripts/world/field/FieldTalk.cs" id="field_talk"]
 
-[node name="QuarryField" type="Node3D"]
+[node name="QuarryField" type="Node3D" node_paths=PackedStringArray("Party", "Dressing", "Roamers", "People", "Water", "Gates", "Cutaway", "Overhead", "Rooms", "Interactions", "Cue", "Actors", "Scenes", "Framing", "Talk")]
 script = ExtResource("segment")
 Screens = [ExtResource("q1")]
 Offsets = Array[Vector2i]([Vector2i(0, 0)])
-Details = Dictionary[String, PackedScene]({
-"q1_quarry": ExtResource("day_one")
-})
-Landmarks = Dictionary[String, PackedScene]({
-"q1_quarry": ExtResource("spots")
-})
-OverheadShader = ExtResource("overhead")
-OverheadGlowShader = ExtResource("overhead_glow")
 StartScreen = "q1_quarry"
 StartExit = "A"
-PartyLayers = 2
-WalkerScene = ExtResource("walker")
-CueScene = ExtResource("cue")
-MarksThings = true
-RoomDarken = 0.0
-RoomDesaturate = 0.0
-LanternLit = false
-UnderOpenSky = true
+Party = NodePath("Party")
+Dressing = NodePath("Dressing")
+Roamers = NodePath("Roamers")
+People = NodePath("People")
+Water = NodePath("Water")
+Gates = NodePath("Gates")
+Cutaway = NodePath("Cutaway")
+Overhead = NodePath("Overhead")
+Rooms = NodePath("RoomViews")
+Interactions = NodePath("Interactions")
+Cue = NodePath("Cue")
+Actors = NodePath("Actors")
+Scenes = NodePath("Scenes")
+Framing = NodePath("Framing")
+Talk = NodePath("Talk")
 
 [node name="Stage" parent="." instance=ExtResource("stage")]
 unique_name_in_owner = true
@@ -53,12 +67,69 @@ unique_name_in_owner = true
 
 [node name="Party" type="Node3D" parent="."]
 unique_name_in_owner = true
+script = ExtResource("field_party")
+PartyLayers = 2
+WalkerScene = ExtResource("walker")
+LanternLit = false
+UnderOpenSky = true
 
 [node name="Roamers" type="Node3D" parent="."]
 unique_name_in_owner = true
+script = ExtResource("field_roamers")
 
 [node name="Packs" type="Node3D" parent="."]
 unique_name_in_owner = true
+
+[node name="Dressing" type="Node" parent="."]
+script = ExtResource("field_dressing")
+Details = Dictionary[String, PackedScene]({
+"q1_quarry": ExtResource("day_one")
+})
+Landmarks = Dictionary[String, PackedScene]({
+"q1_quarry": ExtResource("spots")
+})
+
+[node name="People" type="Node3D" parent="."]
+script = ExtResource("field_people")
+
+[node name="Water" type="Node" parent="."]
+script = ExtResource("field_water")
+
+[node name="Gates" type="Node" parent="."]
+script = ExtResource("field_gates")
+
+[node name="Cutaway" type="Node" parent="."]
+script = ExtResource("field_cutaway")
+
+[node name="Overhead" type="Node" parent="."]
+script = ExtResource("field_overhead")
+OverheadShader = ExtResource("overhead")
+OverheadGlowShader = ExtResource("overhead_glow")
+
+[node name="RoomViews" type="Node" parent="."]
+script = ExtResource("field_rooms")
+RoomDarken = 0.0
+RoomDesaturate = 0.0
+
+[node name="Interactions" type="Node" parent="."]
+script = ExtResource("field_interactions")
+
+[node name="Cue" type="Node3D" parent="."]
+script = ExtResource("field_cue")
+CueScene = ExtResource("cue")
+MarksThings = true
+
+[node name="Actors" type="Node" parent="."]
+script = ExtResource("field_actors")
+
+[node name="Scenes" type="Node3D" parent="."]
+script = ExtResource("field_scenes")
+
+[node name="Framing" type="Node3D" parent="."]
+script = ExtResource("field_framing")
+
+[node name="Talk" type="Node" parent="."]
+script = ExtResource("field_talk")
 
 [node name="Camera" type="Node3D" parent="."]
 unique_name_in_owner = true

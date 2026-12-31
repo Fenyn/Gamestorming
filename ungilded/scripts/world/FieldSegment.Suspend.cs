@@ -1,4 +1,3 @@
-using System.Linq;
 using System.Threading.Tasks;
 using Godot;
 using Ungilded.Terrain;
@@ -30,13 +29,13 @@ public partial class FieldSegment
     {
         if (_parked != null) return;
         BeginMove();
-        var at = Walker?.GlobalPosition ?? _leader?.GlobalPosition ?? Vector3.Zero;
+        var at = Party.Walker?.GlobalPosition ?? Party.Leader?.GlobalPosition ?? Vector3.Zero;
         var tile = GridSpace.WorldToGrid(at);
-        _parked = new ParkedParty(CurrentFloor, tile, ParkedFacing(tile));
-        Walker?.SetCollisionEnabled(false);
+        _parked = new ParkedParty(CurrentFloor, tile, Party.ParkedFacing(tile));
+        Party.Walker?.SetCollisionEnabled(false);
         _keptFloor = keep;
         if (keep) ProcessMode = ProcessModeEnum.Disabled;
-        else TearDownFloor();
+        else _builder.TearDownFloor();
         Stage.SetLookActive(false);
         Camera.Camera.Current = false;
         Visible = false;
@@ -54,15 +53,15 @@ public partial class FieldSegment
         if (_keptFloor) TakeBackFloor();
         else
         {
-            if (MadeRooms != null) PlanWorld();
-            BuildFloor(parked.Floor);
+            if (MadeRooms != null) _builder.PlanWorld(StartScreen);
+            _builder.BuildFloor(parked.Floor);
         }
-        Walker?.SetCollisionEnabled(true);
+        Party.Walker?.SetCollisionEnabled(true);
 
         var at = new Vector3(parked.Tile.x + 0.5f, 0f, parked.Tile.y + 0.5f);
-        PlaceParty(at, parked.Facing);
-        StartleRoamers();
-        if (Plan.RoomAt(parked.Tile) is { } room) SetActiveRoom(room, false);
+        Party.PlaceParty(at, parked.Facing);
+        Roamers.StartleRoamers();
+        if (Floor.Plan.RoomAt(parked.Tile) is { } room) SetActiveRoom(room, false);
         Camera.Camera.Current = true;
         Camera.SnapToFollowTarget();
         EndMove();
@@ -75,25 +74,9 @@ public partial class FieldSegment
         _keptFloor = false;
         ProcessMode = ProcessModeEnum.Inherit;
         Stage.TakeBack();
-        ApplyDim();
-        ApplyLitRect(LitRect);
-        if (FloorLook() is { Length: > 0 } look) Stage.BlendLook(look, 0f);
-        foreach (var figure in _figures.Where(f => IsInstanceValid(f) && _screens.Keys.Any(id => BeatPlayed(id, f.Beat))).ToList())
-        {
-            _figures.Remove(figure);
-            figure.QueueFree();
-        }
-    }
-
-    /// <summary>The way the party faced when parked: the walker's last facing, else the inward
-    /// step of the entry exit of the room it stands in, so the follower has a side to stand on.</summary>
-    private Vector2 ParkedFacing(PF2eVec tile)
-    {
-        if (Walker is { Facing: var facing } && facing != Vector2.Zero) return facing;
-        if (Plan.RoomAt(tile) is not { } room) return Vector2.Zero;
-        var screen = Plan.Screens[room];
-        if (!screen.Exits.Any(e => e.Id == screen.StartExit)) return Vector2.Zero;
-        var (_, inward) = Plan.ArrivalTile(room, screen.StartExit);
-        return new Vector2(inward.x, inward.y);
+        Rooms.ApplyDim();
+        Rooms.ApplyLitRect(Rooms.LitRect);
+        if (People.FloorLook() is { Length: > 0 } look) Stage.BlendLook(look, 0f);
+        People.DropPlayedFigures();
     }
 }

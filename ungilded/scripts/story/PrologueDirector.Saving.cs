@@ -17,13 +17,13 @@ public partial class PrologueDirector
 
     /// <summary>The party menu offers a save here.</summary>
     private bool SavesAnywhere => SaveMenu != null && _liveBeat is { OutsideWalls: true } or { FreeSaves: true }
-        && LiveField is not FieldStage { Segment.SavesBlocked: true };
+        && LiveField is not FieldStage { Segment.People.SavesBlocked: true };
 
     private ISavesParty? PartyToSave => EncounterRunnerNode as ISavesParty;
 
     /// <summary>Write the run to a save slot. False when the party is not free or the file cannot be written.</summary>
     public bool SaveHere(int slot) =>
-        PartyToSave is { } party && LiveField is FieldStage { Segment: { Blocked: false, PendingFight: null, SavesBlocked: false } field }
+        PartyToSave is { } party && LiveField is FieldStage { Segment: { Blocked: false, Roamers.PendingFight: null, People.SavesBlocked: false } field }
         && field.PartyPlace() is { } place
         && StorySaves.Write(new StorySave
         {

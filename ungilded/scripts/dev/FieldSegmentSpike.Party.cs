@@ -40,17 +40,17 @@ public partial class FieldSegmentSpike
 
     private async Task CheckPartyWalk(FieldSegment field)
     {
-        var walker = field.Walker;
-        var follower = field.Companion;
+        var walker = field.Party.Walker;
+        var follower = field.Party.Companion;
         Check("field.tscn spawns the walker as leader and the follower",
-            walker != null && follower != null && field.Leader == walker && follower.Target == walker);
+            walker != null && follower != null && field.Party.Leader == walker && follower.Target == walker);
         if (walker == null || follower == null) return;
         Check("the rig follows the walker", field.Camera.Following);
 
-        var (start, _) = field.Arrival(S1, field.StartExit);
-        var exitTile = field.Plan.ExitTile(S1, field.StartExit);
+        var (start, _) = field.Party.Arrival(S1, field.StartExit);
+        var exitTile = field.Floor.Plan.ExitTile(S1, field.StartExit);
         var at = Tile(walker.GlobalPosition);
-        float floor = field.Ground.HeightAt(start);
+        float floor = field.Floor.Ground.HeightAt(start);
         Check($"walker spawns one tile in from {S1}:{field.StartExit} {exitTile} on {at}",
             at != exitTile && Mathf.Abs(at.x - exitTile.x) + Mathf.Abs(at.y - exitTile.y) == 1);
         Check($"walker stands on the floor there (y {walker.GlobalPosition.Y:0.000}, floor {floor:0.000})",
@@ -64,7 +64,7 @@ public partial class FieldSegmentSpike
         Check($"the way out of the field is shut at the start (LeaveOpen {field.LeaveOpen})", !field.LeaveOpen);
         Check($"walker reaches {S1}:{field.StartExit}",
             await PartyDrive.WalkTo(this, walker, FieldRoute.Centre(exitTile), WalkToSeconds));
-        Check($"no cue shows over the shut way out {S1}:{field.StartExit}", field.CueOver == null);
+        Check($"no cue shows over the shut way out {S1}:{field.StartExit}", field.Cue.CueOver == null);
         await Interact();
         Check($"E on the shut way out {S1}:{field.StartExit} does nothing", !left && !field.Jumping);
         Check("walker walks back to the spawn",
@@ -73,22 +73,22 @@ public partial class FieldSegmentSpike
         var rooms = new List<(string From, string To)>();
         field.ActiveRoomChanged += (from, to) => rooms.Add((from, to));
 
-        var seam = field.Plan.ExitTile(S1, "B");
-        var inS2 = Tile(field.Arrival(S2, "A").At);
+        var seam = field.Floor.Plan.ExitTile(S1, "B");
+        var inS2 = Tile(field.Party.Arrival(S2, "A").At);
         var route = FieldRoute.Find(field, at, inS2, walker.MaxStepHeight);
-        bool crosses = route.Zip(route.Skip(1)).Any(p => field.Plan.RoomAt(p.First) == S1 && field.Plan.RoomAt(p.Second) == S2);
+        bool crosses = route.Zip(route.Skip(1)).Any(p => field.Floor.Plan.RoomAt(p.First) == S1 && field.Floor.Plan.RoomAt(p.Second) == S2);
         Check($"a route joins the spawn {at} to {S2} {inS2} across the {S1}:B seam ({route.Count} tiles)", crosses);
         if (route.Count == 0) return;
-        _s1Route = route.Where(t => field.Plan.RoomAt(t) == S1).ToList();
+        _s1Route = route.Where(t => field.Floor.Plan.RoomAt(t) == S1).ToList();
 
         await CheckWall(field, walker, route);
 
-        float expectedDrop = floor - field.Ground.HeightAt(TileWorld(seam));
+        float expectedDrop = floor - field.Floor.Ground.HeightAt(TileWorld(seam));
         float worst = 0f;
         foreach (var corner in FieldRoute.Corners(route))
         {
             Check($"walker reaches {corner}", await PartyDrive.WalkTo(this, walker, FieldRoute.Centre(corner), WalkToSeconds));
-            worst = Mathf.Max(worst, Mathf.Abs(walker.GlobalPosition.Y - field.Ground.HeightAt(walker.GlobalPosition)));
+            worst = Mathf.Max(worst, Mathf.Abs(walker.GlobalPosition.Y - field.Floor.Ground.HeightAt(walker.GlobalPosition)));
         }
         Check($"walker stands on the floor at every corner (worst {worst:0.000} m off)", worst <= HeightTolerance);
         float drop = floor - walker.GlobalPosition.Y;
@@ -96,11 +96,11 @@ public partial class FieldSegmentSpike
             Mathf.Abs(drop - expectedDrop) <= HeightTolerance);
 
         Check($"crossing the seam fires ActiveRoomChanged {S1} -> {S2} ({string.Join(", ", rooms)})",
-            rooms.Contains((S1, S2)) && field.ActiveScreen == S2);
+            rooms.Contains((S1, S2)) && field.Floor.ActiveScreen == S2);
         await WaitSeconds(PartySettleSeconds);
         float gap = walker.GlobalPosition.DistanceTo(follower.GlobalPosition);
         Check($"follower within {FollowerReach} m ({gap:0.00})", gap <= FollowerReach);
-        float yaw = field.Plan.Screens[S2].StartYaw;
+        float yaw = field.Floor.Plan.Screens[S2].StartYaw;
         Check($"entering {S2} turns the camera to its start yaw {yaw} (got {field.Camera.Yaw:0.0})",
             Mathf.Abs(Mathf.Wrap(field.Camera.Yaw - yaw, -180f, 180f)) < 0.5f);
         CheckLanternLight(field, follower);
@@ -137,7 +137,7 @@ public partial class FieldSegmentSpike
     /// party walked into, with shadows.</summary>
     private void CheckLanternLight(FieldSegment field, Follower follower)
     {
-        Check($"no torch burns on the floor ({field.TorchRooms.Count})", field.TorchRooms.Count == 0);
+        Check($"no torch burns on the floor ({field.Rooms.TorchRooms.Count})", field.Rooms.TorchRooms.Count == 0);
         var light = follower.Actor?.Lantern.RoomLight;
         float away = light == null ? float.MaxValue : light.GlobalPosition.DistanceTo(follower.GlobalPosition);
         Check($"the Friend's lantern lights the room with shadows, {away:0.0} m from the Friend after the seam (energy {light?.LightEnergy ?? 0f:0.0}, range {light?.OmniRange ?? 0f:0.0} m)",
@@ -148,11 +148,11 @@ public partial class FieldSegmentSpike
     /// whose screen is not in the segment.</summary>
     private async Task CheckVoid(FieldSegment field, PartyWalker walker)
     {
-        var plan = field.Plan;
+        var plan = field.Floor.Plan;
         var gap = Enumerable.Range(0, plan.Layout.Width * plan.Layout.Height)
             .Select(i => new PF2eVec(plan.Origin.x + i % plan.Layout.Width, plan.Origin.y + i / plan.Layout.Width))
             .FirstOrDefault(t => FieldRoute.IsVoid(field, t));
-        bool floor = field.Ground.TryHeightAt(TileWorld(gap), out float height);
+        bool floor = field.Floor.Ground.TryHeightAt(TileWorld(gap), out float height);
         Check($"no floor at the void tile {gap} (height {height:0.00})", !floor);
 
         var pending = plan.Screens[S2].Exits.FirstOrDefault(e => !e.LeavesField && !field.World.FloorOf.ContainsKey(e.TargetScreen));

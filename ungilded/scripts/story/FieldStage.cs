@@ -11,7 +11,7 @@ namespace Ungilded.Story;
 /// way out, holds the party (<see cref="FieldSegment.Held"/>) while a triggered beat plays, and parks the segment
 /// through <see cref="FieldSegment.SuspendAsync"/> and <see cref="FieldSegment.ResumeAsync"/>. Story
 /// packs, the contact before a fight and the field's cue actors are the segment's own
-/// (FieldSegment.Packs.cs, FieldSegment.Staging.cs, FieldSegment.Cast.cs).</summary>
+/// (FieldRoamers.Packs.cs, FieldFraming.cs, FieldActors.cs).</summary>
 public sealed class FieldStage : IFieldStage
 {
     public FieldSegment Segment { get; }
@@ -33,11 +33,11 @@ public sealed class FieldStage : IFieldStage
         segment.LeaveRefused += (_, _) => LeaveRefused?.Invoke();
         segment.RoamerTouched += encounter => Fought?.Invoke(encounter);
         segment.GateRefused += (screen, exit) => GateRefused?.Invoke(screen, exit);
-        segment.OpensAfterLines = true;
-        segment.GateUnlocked += (screen, exit) => GateUnlocked?.Invoke(screen, exit);
+        segment.Gates.OpensAfterLines = true;
+        segment.Gates.GateUnlocked += (screen, exit) => GateUnlocked?.Invoke(screen, exit);
     }
 
-    public void Beaten(Ungilded.Content.FieldEncounter encounter) => Segment.ClearRoamer(encounter);
+    public void Beaten(Ungilded.Content.FieldEncounter encounter) => Segment.Roamers.ClearRoamer(encounter);
 
     /// <summary>Instance <paramref name="scene"/> under <paramref name="parent"/> with the party one
     /// tile in from <paramref name="screen"/>:<paramref name="exit"/> and the run's
@@ -65,9 +65,9 @@ public sealed class FieldStage : IFieldStage
             foreach (var spot in screen.Spots)
                 if (spot.BeatId == start || played.Contains(spot.BeatId)) Segment.MarkPlayed(screen.Layout.Name, spot.Id);
         foreach (var beat in played)
-            if (beat != start) Segment.ClearPacks(beat);
-        Segment.LeaveBeatsBehind(played.Where(beat => beat != start).ToHashSet());
-        if (!fightAhead) Segment.StoryFightOver(start);
+            if (beat != start) Segment.Roamers.ClearPacks(beat);
+        Segment.People.LeaveBeatsBehind(played.Where(beat => beat != start).ToHashSet());
+        if (!fightAhead) Segment.Scenes.StoryFightOver(start);
         Segment.StandAt(start);
         // A start at a beat that takes something from a body plays it next, and its lines take the item.
         Segment.SetLooted(keepFor: start);
@@ -86,41 +86,41 @@ public sealed class FieldStage : IFieldStage
 
     public void HandBack()
     {
-        Segment.CloseScene();
+        Segment.Scenes.CloseScene();
         Segment.Held = false;
     }
 
-    public void FrameDialogue(bool waiting = false) => Segment.FrameDialogue(waiting);
+    public void FrameDialogue(bool waiting = false) => Segment.Framing.FrameDialogue(waiting);
 
-    public bool FrameSoftly() => Segment.FrameSoftly();
+    public bool FrameSoftly() => Segment.Framing.FrameSoftly();
 
-    public Task SettleSoftlyAsync() => Segment.SettleSoftlyAsync();
+    public Task SettleSoftlyAsync() => Segment.Framing.SettleSoftlyAsync();
 
     public float? TextTop { set => Segment.Camera.TextTop = value; }
 
-    public void FrameTalk(bool close) => Segment.FrameTalk(close);
+    public void FrameTalk(bool close) => Segment.Framing.FrameTalk(close);
 
-    public void FrameQuiet(float metres) => Segment.FrameQuiet(metres);
+    public void FrameQuiet(float metres) => Segment.Framing.FrameQuiet(metres);
 
-    public void FrameClose(float metres, double seconds) => Segment.FrameClose(metres, seconds);
+    public void FrameClose(float metres, double seconds) => Segment.Framing.FrameClose(metres, seconds);
 
-    public void ReleaseDialogue() => Segment.ReleaseDialogue();
+    public void ReleaseDialogue() => Segment.Framing.ReleaseDialogue();
 
-    public Task StepOutAsync(string trigger) => Segment.StepOutPacks(trigger);
+    public Task StepOutAsync(string trigger) => Segment.Roamers.StepOutPacks(trigger);
 
-    public Task StandForAsync(string trigger) => Segment.StandForAsync(trigger);
+    public Task StandForAsync(string trigger) => Segment.Scenes.StandForAsync(trigger);
 
-    public Task PlayOutAsync() => Segment.PlayOutAsync();
+    public Task PlayOutAsync() => Segment.Scenes.PlayOutAsync();
 
-    public Task ContactAsync(Ungilded.Content.FieldEncounter fight) => Segment.ContactAsync(fight);
+    public Task ContactAsync(Ungilded.Content.FieldEncounter fight) => Segment.Framing.ContactAsync(fight);
 
-    public Task ContactAsync(string trigger) => Segment.ContactAsync(trigger);
+    public Task ContactAsync(string trigger) => Segment.Framing.ContactAsync(trigger);
 
-    public void StoryFightWon(string trigger, Ungilded.Content.WaveFightEnd? end) => Segment.StoryFightOver(trigger, end);
+    public void StoryFightWon(string trigger, Ungilded.Content.WaveFightEnd? end) => Segment.Scenes.StoryFightOver(trigger, end);
 
-    public Cutscene.IFieldCast? Cast => Segment;
+    public Cutscene.IFieldCast? Cast => Segment.Cast;
 
-    public IReadOnlyDictionary<int, (float X, float Z)> FightPlaces(string trigger) => Segment.FightPlaces(trigger);
+    public IReadOnlyDictionary<int, (float X, float Z)> FightPlaces(string trigger) => Segment.Scenes.FightPlaces(trigger);
 
     public Task SuspendAsync(bool keep = false)
     {
@@ -137,17 +137,17 @@ public sealed class FieldStage : IFieldStage
         if (show) rows.ShowFor();
     }
 
-    public bool Together => Segment.Together;
+    public bool Together => Segment.Party.Together;
 
-    public Task GatherAsync(string trigger) => Segment.GatherAsync(trigger);
+    public Task GatherAsync(string trigger) => Segment.Talk.GatherAsync(trigger);
 
-    public TalkEntry? BeginTalk(string trigger) => Segment.BeginTalk(trigger);
+    public TalkEntry? BeginTalk(string trigger) => Segment.Talk.BeginTalk(trigger);
 
-    public Task TurnBackAsync() => Segment.TurnBackAsync();
+    public Task TurnBackAsync() => Segment.Talk.TurnBackAsync();
 
     public void EndTalk()
     {
-        if (GodotObject.IsInstanceValid(Segment)) Segment.EndTalk();
+        if (GodotObject.IsInstanceValid(Segment)) Segment.Talk.EndTalk();
     }
 
     public void MarkStep(string step) => Segment.MarkStep(step);

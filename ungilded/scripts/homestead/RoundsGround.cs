@@ -28,7 +28,7 @@ public sealed class RoundsGround
     public RoundsGround(FieldSegment field)
     {
         _field = field;
-        _body = new() { Shape = new CylinderShape3D { Radius = HalfBody, Height = BodyHeight }, CollisionMask = field.Walker!.CollisionMask };
+        _body = new() { Shape = new CylinderShape3D { Radius = HalfBody, Height = BodyHeight }, CollisionMask = field.Party.Walker!.CollisionMask };
     }
 
     public void Forget() => _open.Clear();
@@ -40,7 +40,7 @@ public sealed class RoundsGround
     /// <summary>Whether a body has room at a point.</summary>
     public bool HasRoom(Vector3 at)
     {
-        if (!_field.Ground.TryHeightAt(at, out float height)) return false;
+        if (!_field.Floor.Ground.TryHeightAt(at, out float height)) return false;
         _body.Transform = new Transform3D(Basis.Identity, at with { Y = height + BodyFrom + BodyHeight / 2f });
         return _field.GetWorld3D().DirectSpaceState.IntersectShape(_body, 1).Count == 0;
     }
@@ -124,8 +124,8 @@ public sealed class RoundsGround
         {
             var at = from.Lerp(to, i / (float)Mathf.Max(1, looks));
             if (!IsOpen(SquareOf(at + side)) || !IsOpen(SquareOf(at - side))) return false;
-            float here = _field.Ground.HeightAt(at);
-            if (height is { } before && Mathf.Abs(here - before) > _field.Walker!.MaxStepHeight) return false;
+            float here = _field.Floor.Ground.HeightAt(at);
+            if (height is { } before && Mathf.Abs(here - before) > _field.Party.Walker!.MaxStepHeight) return false;
             height = here;
         }
         return true;
@@ -145,11 +145,11 @@ public sealed class RoundsGround
         // No cutting of corners.
         if (step.X != 0 && step.Y != 0 && (!IsOpen(from + new Vector2I(step.X, 0)) || !IsOpen(from + new Vector2I(0, step.Y)))) return false;
         Vector3 one = Middle(from), other = Middle(to);
-        float height = _field.Ground.HeightAt(one);
+        float height = _field.Floor.Ground.HeightAt(one);
         for (int i = 1; i <= 4; i++)
         {
-            float here = _field.Ground.HeightAt(one.Lerp(other, i / 4f));
-            if (Mathf.Abs(here - height) > _field.Walker!.MaxStepHeight) return false;
+            float here = _field.Floor.Ground.HeightAt(one.Lerp(other, i / 4f));
+            if (Mathf.Abs(here - height) > _field.Party.Walker!.MaxStepHeight) return false;
             height = here;
         }
         return true;
@@ -157,7 +157,7 @@ public sealed class RoundsGround
 
     private bool IsOpen(Vector2I square) => _open.TryGetValue(square, out bool open) ? open : _open[square] = HasRoom(Middle(square));
 
-    private float CostOf(Vector2I square) => _field.Ground.IsWay(Middle(square)) ? 1f : WildCost;
+    private float CostOf(Vector2I square) => _field.Floor.Ground.IsWay(Middle(square)) ? 1f : WildCost;
 
     private static float Left(Vector2I from, Vector2I to) => new Vector2(to.X - from.X, to.Y - from.Y).Length();
 

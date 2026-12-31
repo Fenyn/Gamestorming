@@ -41,8 +41,8 @@ public partial class WardMapView : Control
     public void Show(FieldSegment field, PartyWalker walker)
     {
         _plan = field.World.Floors[field.World.FloorOf[ScreenId]];
-        _inside = Places.FirstOrDefault(place => place.Rooms.Contains(field.ActiveScreen));
-        PlaceParty(field.ActiveScreen, walker);
+        _inside = Places.FirstOrDefault(place => place.Rooms.Contains(field.Floor.ActiveScreen));
+        PlaceParty(field.Floor.ActiveScreen, walker);
         QueueRedraw();
     }
 

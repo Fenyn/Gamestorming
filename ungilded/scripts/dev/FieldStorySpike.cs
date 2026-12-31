@@ -98,13 +98,13 @@ public partial class FieldStorySpike : SpikeBase
         _encounterRunner = _director.Runner as PrologueEncounterRunner;
         var runner = new QuickWinRunner(_director.Runner);
         _director.Runner = runner;
-        int fieldBeat = _director.Beats.ToList().FindIndex(b => b.Kind == BeatKind.Field);
+        int fieldBeat = SewerStart.FieldBeat(_director);
         Check($"the Prologue has a Field beat (beat {fieldBeat})", fieldBeat >= 0);
         if (fieldBeat < 0) return;
         var run = _director.RunAsync(fieldBeat);
 
-        await Until(() => _director.LiveField is FieldStage { Segment.Walker.Frozen: false } && _director.Fade.IsClear);
-        if (_director.LiveField is not FieldStage { Segment: var field } || field.Walker is not { } walker)
+        await Until(() => _director.LiveField is FieldStage { Segment.Party.Walker.Frozen: false } && _director.Fade.IsClear);
+        if (_director.LiveField is not FieldStage { Segment: var field } || field.Party.Walker is not { } walker)
         {
             Check("the Field beat opens the field with a walker", false);
             return;
@@ -133,11 +133,11 @@ public partial class FieldStorySpike : SpikeBase
     {
         Check("the Field beat has lines for a shut way out", shut is { Lines.Count: > 0 });
         if (shut == null) return;
-        var exitTile = field.Plan.ExitTile(LeaveScreen, LeaveExit);
+        var exitTile = field.Floor.Plan.ExitTile(LeaveScreen, LeaveExit);
         await Drive(field, walker, exitTile, () => false);
         await WaitPhysics();
         Check($"the key cue shows over the shut way out {LeaveScreen}:{LeaveExit}",
-            field.CueOver is ScreenExit { Id: var over } && over == LeaveExit);
+            field.Cue.CueOver is ScreenExit { Id: var over } && over == LeaveExit);
         Input.ActionPress(InputNames.Interact);
         await WaitPhysics();
         Input.ActionRelease(InputNames.Interact);
@@ -169,7 +169,7 @@ public partial class FieldStorySpike : SpikeBase
         await Until(() => _director.Dialogue.CurrentLine != null);
         var line = _director.Dialogue.CurrentLine;
         Check($"the dialogue box opens with {banter.Id}'s first line (\"{Quote(line)}\")", line == banter.Lines[0]);
-        Check("the party is held while the box shows", walker.Frozen && field.Companion?.Frozen != false);
+        Check("the party is held while the box shows", walker.Frozen && field.Party.Companion?.Frozen != false);
         Check("the line shows over the field, not over black", _director.Fade.IsClear && _director.LiveSet == null);
         Check("the camera frames the party for the dialogue", field.Camera.DialogueFramed);
         CheckBars($"{banter.Id}'s first line", true);
@@ -259,16 +259,16 @@ public partial class FieldStorySpike : SpikeBase
             environments.Count == 1 && look != null && environments[0] == look.Environment);
         Check("the field's look sets the sprite tint", look != null && look.Visible && LookScene.ActiveSpriteTint == look.SpriteTint);
         var tile = GridSpace.WorldToGrid(walker.GlobalPosition);
-        string? room = field.Plan.RoomAt(tile);
+        string? room = field.Floor.Plan.RoomAt(tile);
         // The shader global reads back as zero at run time, so the check reads the value the segment
         // last wrote to it.
-        var lit = field.LitRect;
-        bool litOnRoom = room != null && field.Rooms.TryGetValue(room, out var rect)
+        var lit = field.Rooms.LitRect;
+        bool litOnRoom = room != null && field.Floor.RoomRects.TryGetValue(room, out var rect)
             && lit.IsEqualApprox(new Vector4(rect.Position.X, rect.Position.Y, rect.End.X, rect.End.Y));
-        Check($"the lit rect is on the party's room ({room}, active {field.ActiveScreen}, {lit})",
-            room == field.ActiveScreen && litOnRoom);
+        Check($"the lit rect is on the party's room ({room}, active {field.Floor.ActiveScreen}, {lit})",
+            room == field.Floor.ActiveScreen && litOnRoom);
         Check("the walker's collider is on again", walker.CollisionEnabled);
-        var follower = field.Companion;
+        var follower = field.Party.Companion;
         float gap = follower == null ? float.MaxValue : follower.GlobalPosition.DistanceTo(walker.GlobalPosition);
         Check($"the follower is back beside the walker ({gap:0.00} m, visible {follower?.IsVisibleInTree()})",
             follower != null && follower.IsVisibleInTree() && gap >= FollowerMinMetres && gap <= FollowerReachMetres);
@@ -297,12 +297,12 @@ public partial class FieldStorySpike : SpikeBase
         _ = director.RunAsync(start);
         string release = $"release {Encounter}";
         for (float waited = 0; waited < WaitTimeoutSeconds
-            && !(runner.Calls.Contains(release) && director.LiveField is FieldStage { Segment.Walker.Frozen: false }); waited += (float)GetProcessDeltaTime())
+            && !(runner.Calls.Contains(release) && director.LiveField is FieldStage { Segment.Party.Walker.Frozen: false }); waited += (float)GetProcessDeltaTime())
         {
             if (director.Dialogue.IsShowing) director.Dialogue.Advance();
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         }
-        if (director.LiveField is not FieldStage { Segment: var field } || field.Walker is not { } walker)
+        if (director.LiveField is not FieldStage { Segment: var field } || field.Party.Walker is not { } walker)
         {
             Check($"a start at beat {start} opens the field with a walker", false);
             return;
@@ -350,7 +350,7 @@ public partial class FieldStorySpike : SpikeBase
     private const float TileInset = 0.25f;
 
     private static StorySpot? Spot(FieldSegment field, string screen, string id) =>
-        field.ScreenNodes.TryGetValue(screen, out var node)
+        field.Floor.Screens.TryGetValue(screen, out var node)
             ? node.Spots.GetChildren().OfType<StorySpot>().FirstOrDefault(s => s.Id == id)
             : null;
 

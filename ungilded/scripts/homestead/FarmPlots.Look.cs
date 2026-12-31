@@ -25,7 +25,7 @@ public partial class FarmPlots
 
     public override void _Process(double delta)
     {
-        if (_sheet == null || _mode.Field.Walker is not { } leader) return;
+        if (_sheet == null || _mode.Field.Party.Walker is not { } leader) return;
         var at = ToLocal(leader.GlobalPosition);
         string? held = _mode.IsFree && _mode.State.HoldsFarmTool ? _mode.State.Pack.Held : null;
         var now = (held, new Vector2I(Mathf.FloorToInt(at.X), Mathf.FloorToInt(at.Z)));
@@ -57,7 +57,7 @@ public partial class FarmPlots
     /// <summary>Draw the grounds of the map that was just built, and put its scenery in order.</summary>
     private void Tidy(FieldSegment map, IEnumerable<Node3D> parts)
     {
-        var layout = map.World.PlanOf(map.ActiveScreen).Screens[map.ActiveScreen].Layout;
+        var layout = map.World.PlanOf(map.Floor.ActiveScreen).Screens[map.Floor.ActiveScreen].Layout;
         bool Earth(int x, int y) => x >= 0 && y >= 0 && x < layout.Width && y < layout.Height && layout.GetSurface(x, y) == PF2e.MapGen.SurfaceType.Dirt;
         bool Road(int x, int y) => Earth(x, y) && _farm.IsShut(x, y);
         _sheet!.Open(new(_farm.Size.Wide, _farm.Size.Deep), Earth, _farm.IsShut);

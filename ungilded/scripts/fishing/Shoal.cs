@@ -40,8 +40,8 @@ public partial class Shoal : Node3D
         _field = field;
         _time += delta;
         _empty.RemoveAll(until => until <= _time);
-        if (field.Walker == null || field.ActiveScreen != _screen) Clear(field.ActiveScreen);
-        if (field.Walker is not { } walker) return;
+        if (field.Party.Walker == null || field.Floor.ActiveScreen != _screen) Clear(field.Floor.ActiveScreen);
+        if (field.Party.Walker is not { } walker) return;
         var at = Flat(walker.GlobalPosition);
         for (int i = _shadows.Count - 1; i >= 0; i--)
         {
@@ -80,7 +80,7 @@ public partial class Shoal : Node3D
 
     private bool Spawn(Vector2 leader, int minute)
     {
-        if (_field is not { Walker.Ground: { } ground } field || !field.ScreenNodes.TryGetValue(_screen, out var screen)) return false;
+        if (_field is not { Party.Walker.Ground: { } ground } field || !field.Floor.Screens.TryGetValue(_screen, out var screen)) return false;
         var random = Random.Shared;
         var corner = Flat(screen.GlobalPosition);
         var homes = _data.Waters.GetValueOrDefault(_screen)?.Homes?.Where(home => (corner + new Vector2(home.X, home.Y)).DistanceTo(leader) <= _data.Shoal.Near).ToArray();

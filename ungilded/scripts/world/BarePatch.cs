@@ -2,7 +2,7 @@ using Godot;
 
 namespace Ungilded.World;
 
-/// <summary>A patch of ground where no grass grows, in a map's details (<see cref="FieldSegment.Details"/>): under a floor,
+/// <summary>A patch of ground where no grass grows, in a map's details (<see cref="FieldDressing.Details"/>): under a floor,
 /// a burrow or a bed. It lies centred on the marker, and every tile it touches is bare.</summary>
 public partial class BarePatch : Marker3D
 {

@@ -45,7 +45,7 @@ public partial class FieldStorySpike
     private float _contactFlash, _contactDolly = 1f;
 
     private List<FieldPack> FightPack(FieldSegment field) =>
-        field.Packs.Where(p => p.ScreenId == FightScreen && p.Spot == FightSpot).ToList();
+        field.Roamers.Packs.Where(p => p.ScreenId == FightScreen && p.Spot == FightSpot).ToList();
 
     private void CheckBars(string what, bool shown) =>
         Check($"the letterbox is {(shown ? "in" : "out")} for {what}", _director.Letterbox.IsShown == shown);
@@ -54,9 +54,9 @@ public partial class FieldStorySpike
     /// each other.</summary>
     private void CheckBanterCues(FieldSegment field, PartyWalker walker)
     {
-        if (walker.Actor is not { } player || field.Companion?.Actor is not { } friend) return;
+        if (walker.Actor is not { } player || field.Party.Companion?.Actor is not { } friend) return;
         Check($"the speakers hopped on the field (the Player {player.Hops}, the Friend {friend.Hops})", player.Hops > 0 && friend.Hops > 0);
-        var between = field.Companion.GlobalPosition - walker.GlobalPosition;
+        var between = field.Party.Companion.GlobalPosition - walker.GlobalPosition;
         float playerFaces = player.Facing.Normalized().Dot(new Vector2(between.X, between.Z).Normalized());
         float friendFaces = friend.Facing.Normalized().Dot(new Vector2(-between.X, -between.Z).Normalized());
         Check($"the face cues turned the two to each other ({playerFaces:0.00}, {friendFaces:0.00})", playerFaces > 0f && friendFaces > 0f);
@@ -67,7 +67,7 @@ public partial class FieldStorySpike
     private async Task CheckPackWaits(FieldSegment field, PartyWalker walker)
     {
         var pack = FightPack(field);
-        int authored = field.Plan.Screens[FightScreen].Packs.Count(p => p.Spot == FightSpot && p.StandsIn(field.State.Tutorial));
+        int authored = field.Floor.Plan.Screens[FightScreen].Packs.Count(p => p.Spot == FightSpot && p.StandsIn(field.State.Tutorial));
         Check($"{FightScreen}:{FightSpot} has {authored} pack lines and {pack.Count} pack creatures stand", authored > 0 && pack.Count == authored);
         _packHomes.Clear();
         foreach (var creature in pack)
@@ -78,11 +78,11 @@ public partial class FieldStorySpike
                 && creature.Actor is { Visible: true } actor && creature.Look is { } look && Mathf.IsEqualApprox(actor.RimLight, look.RimLight));
         }
         _walkerEmotes = walker.Actor?.Emotes.Count ?? 0;
-        _followerEmotes = field.Companion?.Actor?.Emotes.Count ?? 0;
+        _followerEmotes = field.Party.Companion?.Actor?.Emotes.Count ?? 0;
 
-        var (at, inward) = field.Arrival(FightScreen, field.Plan.Screens[FightScreen].StartExit);
+        var (at, inward) = field.Party.Arrival(FightScreen, field.Floor.Plan.Screens[FightScreen].StartExit);
         walker.Teleport(at);
-        field.Companion?.PlaceBehind(at, inward);
+        field.Party.Companion?.PlaceBehind(at, inward);
         await WaitSeconds(Headless ? QuickFadeSeconds : PackWaitSeconds);
         Check("the pack still waits with the party a few tiles from its spot", pack.All(p => !p.SteppedOut && p.Standing.IsEqualApprox(_packHomes[p])));
         if (!Headless) SaveViewportCapture(ShotDirectory.PathJoin(PackWaitingShotFile));
@@ -115,7 +115,7 @@ public partial class FieldStorySpike
         var camera = field.Camera.Camera;
         var view = GetViewport().GetVisibleRect();
         var figures = new List<(string Name, Vector3 At)> { ("the Player", walker.GlobalPosition) };
-        if (field.Companion != null) figures.Add(("the Friend", field.Companion.GlobalPosition));
+        if (field.Party.Companion != null) figures.Add(("the Friend", field.Party.Companion.GlobalPosition));
         figures.AddRange(pack.Select(p => ((string)p.Name, p.Standing)));
         var off = figures.Where(f => camera.IsPositionBehind(f.At) || !view.HasPoint(camera.UnprojectPosition(f.At))).Select(f => f.Name).ToList();
         Check($"the dialogue camera frames the party and the pack (off screen: {string.Join(", ", off)})",
@@ -131,7 +131,7 @@ public partial class FieldStorySpike
         var camera = field.Camera.Camera;
         var bodies = new List<(Vector3 Feet, float Height)>();
         if (walker.Actor is { } player) bodies.Add((walker.GlobalPosition, player.Sprite.BodyHeight));
-        if (field.Companion?.Actor is { } friend) bodies.Add((field.Companion.GlobalPosition, friend.Sprite.BodyHeight));
+        if (field.Party.Companion?.Actor is { } friend) bodies.Add((field.Party.Companion.GlobalPosition, friend.Sprite.BodyHeight));
         bodies.AddRange(pack.Where(p => p.Actor != null).Select(p => (p.Standing, p.Actor!.Sprite.BodyHeight)));
         float top = float.MaxValue, bottom = float.MinValue;
         foreach (var (feet, height) in bodies)
@@ -161,18 +161,18 @@ public partial class FieldStorySpike
                 GetTree().ProcessFrame -= Sample;
                 return;
             }
-            _contactFlash = Mathf.Max(_contactFlash, field.ContactCut.Flash);
+            _contactFlash = Mathf.Max(_contactFlash, field.Framing.ContactCut.Flash);
             _contactDolly = Mathf.Min(_contactDolly, field.Camera.Dolly);
         }
         void OnContact(Vector3 point)
         {
-            field.ContactStarted -= OnContact;
+            field.Framing.ContactStarted -= OnContact;
             _contactCalls = runner.Calls.Count - callsBefore;
             _contactPoint = point;
             GetTree().ProcessFrame += Sample;
             if (!Headless) _ = ContactShot();
         }
-        field.ContactStarted += OnContact;
+        field.Framing.ContactStarted += OnContact;
     }
 
     private async Task ContactShot()
@@ -191,11 +191,11 @@ public partial class FieldStorySpike
         Check($"the contact pushed toward the pack ({off:0.00} m from where it stood)", off <= 0.1f);
         // The flash lasts 0.1 s; a rendered run's contact shot can stall a frame past it, so only a
         // headless run must see it.
-        Check($"the contact flashed white (peak {_contactFlash:0.000} of {field.ContactFlashAlpha:0.000}{(Headless ? "" : ", peak checked headless")}) and pushed the camera in (dolly {_contactDolly:0.00} for share {field.ContactPushShare:0.00})",
-            (!Headless || _contactFlash > field.ContactFlashAlpha * 0.5f) && _contactFlash <= field.ContactFlashAlpha + 0.001f
-            && _contactDolly <= 1f - field.ContactPushShare + 0.01f);
-        Check($"the battle cut is clear once the black is up (flash {field.ContactCut.Flash:0.00}, cut {field.ContactCut.Cut:0.00})",
-            field.ContactCut.Flash == 0f && field.ContactCut.Cut == 0f);
+        Check($"the contact flashed white (peak {_contactFlash:0.000} of {field.Framing.ContactFlashAlpha:0.000}{(Headless ? "" : ", peak checked headless")}) and pushed the camera in (dolly {_contactDolly:0.00} for share {field.Framing.ContactPushShare:0.00})",
+            (!Headless || _contactFlash > field.Framing.ContactFlashAlpha * 0.5f) && _contactFlash <= field.Framing.ContactFlashAlpha + 0.001f
+            && _contactDolly <= 1f - field.Framing.ContactPushShare + 0.01f);
+        Check($"the battle cut is clear once the black is up (flash {field.Framing.ContactCut.Flash:0.00}, cut {field.Framing.ContactCut.Cut:0.00})",
+            field.Framing.ContactCut.Flash == 0f && field.Framing.ContactCut.Cut == 0f);
         Check($"the camera is whole again after the fight (dolly {field.Camera.Dolly:0.00}, held {field.Camera.HoldPoint != null})",
             Mathf.IsEqualApprox(field.Camera.Dolly, 1f) && field.Camera.HoldPoint == null);
         Check($"{FightScreen}:{FightSpot}'s pack is gone after the win and beaten for the run",
@@ -205,7 +205,7 @@ public partial class FieldStorySpike
             foreach (var actor in new StringName[] { "player", "friend" })
                 new EmoteCue { Actor = actor, Emote = Emote.Question }.PlayOnField(cast);
         var player = walker.Actor?.Emotes.Skip(_walkerEmotes).Select(e => e.Emote).ToList() ?? new List<Emote>();
-        var friend = field.Companion?.Actor?.Emotes.Skip(_followerEmotes).Select(e => e.Emote).ToList() ?? new List<Emote>();
+        var friend = field.Party.Companion?.Actor?.Emotes.Skip(_followerEmotes).Select(e => e.Emote).ToList() ?? new List<Emote>();
         Check($"emote cues play on the field (the Player {string.Join(", ", player)}; the Friend {string.Join(", ", friend)})",
             player.Count > 0 && friend.Count > 0);
     }

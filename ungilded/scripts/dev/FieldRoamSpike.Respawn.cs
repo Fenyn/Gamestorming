@@ -41,7 +41,7 @@ public partial class FieldRoamSpike
 
     private async Task CheckLostRoamerFight(FieldSegment field, PartyWalker walker, Follower follower)
     {
-        var roamer = field.Roamers.FirstOrDefault(r => r.ScreenId == DefeatScreen);
+        var roamer = field.Roamers.Standing.FirstOrDefault(r => r.ScreenId == DefeatScreen);
         Check($"{DefeatScreen} has a roamer to lose to", roamer != null);
         if (roamer == null) return;
         string id = $"{roamer.ScreenId}:{roamer.Id}";
@@ -68,7 +68,7 @@ public partial class FieldRoamSpike
             }
             unbeatenOnRetry = field.State.BeatenRoamers.SetEquals(before);
             // The parked field has freed its floor; the roamer stands again on resume unless beaten.
-            pendingOnRetry = field.Suspended && field.PendingFight?.Id == id;
+            pendingOnRetry = field.Suspended && field.Roamers.PendingFight?.Id == id;
             fullOnRetry = player.Health.CurrentHP == player.Health.MaxHP && friend.Health.CurrentHP == friend.Health.MaxHP;
             kitOnRetry = _real.FriendKitText() == kitAtStart;
         };
@@ -86,7 +86,7 @@ public partial class FieldRoamSpike
         Check("during the restart the lost roamer's fight is still pending on the parked field", pendingOnRetry);
         Check($"the restart has both heroes at full HP and the Friend's kit as it was ({kitAtStart})", fullOnRetry && kitOnRetry);
         Check($"roamer {id} is beaten and gone after the win",
-            field.State.BeatenRoamers.Contains((roamer.ScreenId, roamer.Id)) && !field.Roamers.Contains(roamer));
+            field.State.BeatenRoamers.Contains((roamer.ScreenId, roamer.Id)) && !field.Roamers.Standing.Contains(roamer));
     }
 
     private async Task CheckFloorChange(FieldSegment field, PartyWalker walker, Follower follower, HashSet<(string, string)> beaten)
@@ -94,13 +94,13 @@ public partial class FieldRoamSpike
         int floor = field.CurrentFloor;
         await Climb(field, walker, follower, StairsScreen, StairsExit, UpperScreen);
         Check($"the stairs reach {UpperScreen} on floor {field.CurrentFloor} from floor {floor}",
-            field.ActiveScreen == UpperScreen && field.CurrentFloor != floor);
+            field.Floor.ActiveScreen == UpperScreen && field.CurrentFloor != floor);
         Check($"a floor change leaves the beaten roamers as they were ({beaten.Count})", field.State.BeatenRoamers.SetEquals(beaten));
 
         await Climb(field, walker, follower, UpperScreen, UpperExit, StairsScreen);
-        var back = field.Roamers.Select(r => (r.ScreenId, r.Id)).ToArray();
-        int authored = field.Plan.Screens.Values.Sum(def => def.Roamers.Count);
-        int beatenHere = field.Plan.Screens.Sum(s => s.Value.Roamers.Count(r => beaten.Contains((s.Key, r.Id))));
+        var back = field.Roamers.Standing.Select(r => (r.ScreenId, r.Id)).ToArray();
+        int authored = field.Floor.Plan.Screens.Values.Sum(def => def.Roamers.Count);
+        int beatenHere = field.Floor.Plan.Screens.Sum(s => s.Value.Roamers.Count(r => beaten.Contains((s.Key, r.Id))));
         Check($"back on floor {field.CurrentFloor} no beaten roamer stands again ({back.Length} of {authored} stand, {beatenHere} beaten)",
             field.CurrentFloor == floor && !back.Any(beaten.Contains) && back.Length == authored - beatenHere);
         Check("the climb back leaves the beaten roamers as they were", field.State.BeatenRoamers.SetEquals(beaten));
@@ -109,22 +109,24 @@ public partial class FieldRoamSpike
 
     private async Task CheckStoryFight(FieldSegment field, PartyWalker walker, Follower follower, HashSet<(string, string)> beaten, Task run)
     {
-        var spot = field.Plan.Screens[UpperScreen].Spots.FirstOrDefault(s => s.BeatId == StoryFightBeat);
+        var spot = field.Floor.Plan.Screens[UpperScreen].Spots.FirstOrDefault(s => s.BeatId == StoryFightBeat);
         Check($"{UpperScreen} has the {StoryFightBeat} spot", spot.Id != null);
         if (spot.Id == null) return;
         int callsBefore = _runner.Calls.Count;
-        var at = field.TileCentre(UpperScreen, spot.Tile);
+        bool Won() => _runner.Calls.Skip(callsBefore).Any(c => c.StartsWith("release ", StringComparison.Ordinal))
+            && !field.Suspended && !walker.Frozen && _director.Fade.IsClear && !_director.Dialogue.IsShowing;
+        var at = field.Floor.TileCentre(UpperScreen, spot.Tile);
         walker.Teleport(at);
         follower.PlaceBehind(at, Vector2.Up);
-        for (float waited = 0; !run.IsCompleted && waited < WaitTimeoutSeconds; waited += (float)GetProcessDeltaTime())
+        for (float waited = 0; !run.IsCompleted && !Won() && waited < WaitTimeoutSeconds; waited += (float)GetProcessDeltaTime())
         {
             if (_director.Narration.IsShowing) _director.Narration.Advance();
             else if (_director.Dialogue.IsShowing) _director.Dialogue.Advance();
             for (int i = 0; i < PressGapFrames; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         }
         var calls = _runner.Calls.Skip(callsBefore).ToArray();
-        Check($"the {StoryFightBeat} spot played its story fight and ended the run ({string.Join(", ", calls)})",
-            run.IsCompleted && calls.Any(c => c.StartsWith("run ", StringComparison.Ordinal) && !c.StartsWith("run field", StringComparison.Ordinal)));
+        Check($"the {StoryFightBeat} spot played its story fight and gave the party back on {field.Floor.ActiveScreen} ({string.Join(", ", calls)})",
+            !run.IsCompleted && Won() && field.Floor.ActiveScreen == UpperScreen && calls.Any(c => c.StartsWith("run ", StringComparison.Ordinal) && !c.StartsWith("run field", StringComparison.Ordinal)));
         Check($"a story fight leaves the beaten roamers as they were ({_director.World.BeatenRoamers.Count})",
             _director.World.BeatenRoamers.SetEquals(beaten));
     }
@@ -133,8 +135,8 @@ public partial class FieldRoamSpike
     /// Every roamer is startled first, so none touches the party on the way.</summary>
     private async Task Climb(FieldSegment field, PartyWalker walker, Follower follower, string screen, string exit, string target)
     {
-        foreach (var roamer in field.Roamers) roamer.Startle();
-        var at = field.ExitCentre(screen, exit);
+        foreach (var roamer in field.Roamers.Standing) roamer.Startle();
+        var at = field.Floor.ExitCentre(screen, exit);
         walker.Teleport(at);
         follower.PlaceBehind(at, Vector2.Up);
         for (int i = 0; i < 3; i++) await ToSignal(GetTree(), SceneTree.SignalName.PhysicsFrame);
@@ -142,6 +144,6 @@ public partial class FieldRoamSpike
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         Input.ActionRelease(InputNames.Interact);
-        await Until(() => field.ActiveScreen == target && !field.Jumping && !walker.Frozen);
+        await Until(() => field.Floor.ActiveScreen == target && !field.Jumping && !walker.Frozen);
     }
 }

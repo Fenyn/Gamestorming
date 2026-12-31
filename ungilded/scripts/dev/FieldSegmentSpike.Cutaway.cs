@@ -111,8 +111,8 @@ public partial class FieldSegmentSpike
     private static (int X, int Y) SurroundTile(FieldSegment field)
     {
         int margin = field.Stage.Skirt?.Margin ?? 0;
-        var room = field.Plan.Rooms[S2];
-        var wall = field.Plan.Merged(new PF2e.Vector2Int(room.X + room.Width / 2, room.Y));
+        var room = field.Floor.Plan.Rooms[S2];
+        var wall = field.Floor.Plan.Merged(new PF2e.Vector2Int(room.X + room.Width / 2, room.Y));
         return (wall.x + margin, wall.y + margin - SurroundRings);
     }
 
@@ -137,12 +137,12 @@ public partial class FieldSegmentSpike
     private void CheckBackWall(FieldSegment field)
     {
         if (field.Stage.Cutaway?.Map is not { } map || field.Stage.Skirt is not { } skirt) return;
-        var room = field.Plan.Rooms[S2];
+        var room = field.Floor.Plan.Rooms[S2];
         var cut = new List<string>();
         for (int row = 0; row < BackWallRows; row++)
             for (int col = 0; col < room.Width; col++)
             {
-                var merged = field.Plan.Merged(new PF2e.Vector2Int(room.X + col, room.Y + row));
+                var merged = field.Floor.Plan.Merged(new PF2e.Vector2Int(room.X + col, room.Y + row));
                 int x = merged.x + skirt.Margin, y = merged.y + skirt.Margin;
                 if (skirt.Layout.GetTile(x, y) != PF2e.MapGen.TileRole.Wall) continue;
                 foreach (int quadrant in SouthQuadrants)
@@ -161,7 +161,7 @@ public partial class FieldSegmentSpike
     {
         int lit = 0;
         var bare = new List<string>();
-        foreach (var (light, room) in field.TorchRooms)
+        foreach (var (light, room) in field.Rooms.TorchRooms)
         {
             if (!IsInstanceValid(light) || !light.IsVisibleInTree() || light.LightEnergy <= 0f) continue;
             lit++;

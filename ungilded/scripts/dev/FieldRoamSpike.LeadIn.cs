@@ -8,9 +8,9 @@ namespace Ungilded.Dev;
 
 /// <summary>
 /// The cut from the field into the roamer fight, timed (sewer review round 3, item 1). From the
-/// contact: the white flash peaks at <see cref="FieldSegment.ContactFlashAlpha"/> and is gone after
-/// <see cref="FieldSegment.ContactFlashSeconds"/>; the camera pushes <see cref="FieldSegment.ContactPushShare"/>
-/// of the way in over <see cref="FieldSegment.ContactPushSeconds"/>, slow at first; the battle cut's
+/// contact: the white flash peaks at <see cref="FieldFraming.ContactFlashAlpha"/> and is gone after
+/// <see cref="FieldFraming.ContactFlashSeconds"/>; the camera pushes <see cref="FieldFraming.ContactPushShare"/>
+/// of the way in over <see cref="FieldFraming.ContactPushSeconds"/>, slow at first; the battle cut's
 /// blur and vignette reach their ends with the push; the black is up
 /// <see cref="Story.PrologueDirector.LeadInBlackSeconds"/> later. The fight's run starts while the
 /// black is still up, and the black is gone <see cref="Story.PrologueDirector.FightRevealSeconds"/>
@@ -55,7 +55,7 @@ public partial class FieldRoamSpike
                 GetTree().ProcessFrame -= Sample;
                 return;
             }
-            var cut = field.ContactCut;
+            var cut = field.Framing.ContactCut;
             watch.Samples.Add((clock, cut.Flash, cut.Cut, cut.Blur, cut.VignetteRadius, field.Camera.Dolly));
             if (!Headless && watch.Frames.Count < LeadInSheetSeconds.Length && clock >= LeadInSheetSeconds[watch.Frames.Count])
                 watch.Frames.Add(($"{clock:0.00} s", Grab()));
@@ -93,11 +93,11 @@ public partial class FieldRoamSpike
         float tol = LeadInToleranceSeconds;
         float flashPeak = samples.Max(s => s.Flash);
         float flashGone = samples.FirstOrDefault(s => s.Flash <= 0f).At;
-        Check($"lead-in: the flash peaks at {flashPeak:0.000} (authored {field.ContactFlashAlpha:0.00}) and is gone {flashGone:0.00} s after the contact (authored {field.ContactFlashSeconds:0.00} s){untimed}",
-            flashPeak <= field.ContactFlashAlpha + 0.001f && samples.Any(s => s.Flash <= 0f)
-            && (!timed || flashPeak > field.ContactFlashAlpha * 0.5f && flashGone <= field.ContactFlashSeconds + tol));
+        Check($"lead-in: the flash peaks at {flashPeak:0.000} (authored {field.Framing.ContactFlashAlpha:0.00}) and is gone {flashGone:0.00} s after the contact (authored {field.Framing.ContactFlashSeconds:0.00} s){untimed}",
+            flashPeak <= field.Framing.ContactFlashAlpha + 0.001f && samples.Any(s => s.Flash <= 0f)
+            && (!timed || flashPeak > field.Framing.ContactFlashAlpha * 0.5f && flashGone <= field.Framing.ContactFlashSeconds + tol));
 
-        float push = field.ContactPushSeconds, share = field.ContactPushShare;
+        float push = field.Framing.ContactPushSeconds, share = field.Framing.ContactPushShare;
         float endDolly = samples.Min(s => s.Dolly);
         var half = samples.FirstOrDefault(s => s.At >= push / 2f);
         float halfShare = share > 0f ? (1f - half.Dolly) / share : 0f;
@@ -105,7 +105,7 @@ public partial class FieldRoamSpike
         Check($"lead-in: the camera pushes {1f - endDolly:0.00} of the way in by {pushedAt:0.00} s (authored {share:0.00} over {push:0.00} s), {halfShare:0.00} of it at half time (sine in){untimed}",
             Mathf.Abs(1f - endDolly - share) <= 0.01f && (!timed || Mathf.Abs(pushedAt - push) <= tol && halfShare <= 0.4f));
 
-        var cut = field.ContactCut;
+        var cut = field.Framing.ContactCut;
         var last = samples[^1];
         float cutAt = samples.FirstOrDefault(s => s.Cut >= 0.999f).At;
         Check($"lead-in: the blur reaches {last.Blur:0.000} and the vignette {last.Radius:0.00} at {cutAt:0.00} s (authored {cut.BlurStrength:0.00}, {cut.VignetteFrom:0.00} to {cut.VignetteTo:0.00}, feather {cut.VignetteFeather:0.00}){untimed}",

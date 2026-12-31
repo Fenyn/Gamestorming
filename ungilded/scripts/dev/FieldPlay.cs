@@ -15,7 +15,7 @@ public partial class FieldPlay : Node
 {
     [Export] public PackedScene? PrologueScene { get; set; }
 
-    /// <summary>The encounter whose next beat the run starts at; 0 for the Field beat itself.</summary>
+    /// <summary>The encounter whose next beat the run starts at; 0 for the sewer's Field beat itself.</summary>
     [Export(PropertyHint.Range, "0,4,1")] public int AfterEncounter { get; set; } = 3;
 
     public override void _Ready()
@@ -30,7 +30,7 @@ public partial class FieldPlay : Node
         AddChild(director);
         var beats = director.Beats.ToList();
         int start = AfterEncounter == 0
-            ? beats.FindIndex(b => b.Kind == BeatKind.Field)
+            ? SewerStart.FieldBeat(director)
             : beats.FindIndex(b => b.Kind == BeatKind.Encounter && b.Encounter == AfterEncounter) + 1;
         if (start <= 0 || start >= beats.Count)
         {

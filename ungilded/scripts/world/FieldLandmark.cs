@@ -3,7 +3,7 @@ using Ungilded.Props;
 
 namespace Ungilded.World;
 
-/// <summary>Root of a map's landmark scene (<see cref="FieldSegment.Landmarks"/>), for one that holds more than models:
+/// <summary>Root of a map's landmark scene (<see cref="FieldDressing.Landmarks"/>), for one that holds more than models:
 /// people who wait or arrive for a story beat, and trees that fade as the scattered ones do.</summary>
 public partial class FieldLandmark : Node3D
 {

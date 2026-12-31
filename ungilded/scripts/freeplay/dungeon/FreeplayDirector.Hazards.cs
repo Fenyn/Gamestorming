@@ -19,12 +19,12 @@ public partial class FreeplayDirector
     /// <summary>The hazards on the board of the fight, as Core changes them.</summary>
     private IReadOnlyList<HazardSite> _fightHazards = Array.Empty<HazardSite>();
 
-    private HazardSpot SpotOf(DungeonHazardState hazard) => Field!.ScreenNodes[Field.ActiveScreen].Spots.GetNode<HazardSpot>(DungeonRooms.HazardSpotId(hazard));
+    private HazardSpot SpotOf(DungeonHazardState hazard) => Field!.Floor.Screens[Field.Floor.ActiveScreen].Spots.GetNode<HazardSpot>(DungeonRooms.HazardSpotId(hazard));
 
     /// <summary>The squares the living heroes stand on, the leader first.</summary>
     private List<(PF2eCharacter Hero, PF2eVec At)> Standing()
     {
-        var nodes = Field!.Followers.Select(follower => (Id: follower.HeroId, Node: (Node3D)follower)).Prepend((Id: Field.HeroIds[0], Node: Field.Walker!));
+        var nodes = Field!.Party.Followers.Select(follower => (Id: follower.HeroId, Node: (Node3D)follower)).Prepend((Id: Field.Party.HeroIds[0], Node: Field.Party.Walker!));
         return nodes.Select(one => (Hero: Session.Heroes.FirstOrDefault(hero => hero.Id == one.Id), At: GridSpace.WorldToGrid(one.Node.GlobalPosition)))
             .Where(one => one.Hero is { Health.IsDead: false }).Select(one => (one.Hero!, one.At)).ToList();
     }
@@ -68,7 +68,7 @@ public partial class FreeplayDirector
             await ToSignal(GetTree().CreateTimer(spot.GoOff(hazard.Tiles)), SceneTreeTimer.SignalName.Timeout);
             if (Field != field) return;
             foreach (var hit in hits.Where(hit => hit.Lost > 0))
-                (hit.Creature.Id == field.HeroIds[0] ? field.Walker?.Actor : field.Followers.FirstOrDefault(follower => follower.HeroId == hit.Creature.Id)?.Actor)?.Sprite.PlayHurt();
+                (hit.Creature.Id == field.Party.HeroIds[0] ? field.Party.Walker?.Actor : field.Party.Followers.FirstOrDefault(follower => follower.HeroId == hit.Creature.Id)?.Actor)?.Sprite.PlayHurt();
             if (hits.Any(hit => hit.Lost > 0)) Ungilded.Audio.SoundBoard.Instance?.Play("hit_" + hazard.Find().DamageType.ToString().ToLowerInvariant());
             ShowFieldHealth();
             field.Say(hits.Count == 0 ? (hazard.Find().Loud ? "Noise" : "Set off") : string.Join(" · ", hits.Select(hit => hit.Lost > 0 ? $"{hit.Creature.Name} −{hit.Lost}" : $"{hit.Creature.Name}: {(hazard.Find().Strikes ? "miss" : "no damage")}")));

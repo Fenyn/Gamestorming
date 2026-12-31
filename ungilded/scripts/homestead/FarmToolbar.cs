@@ -19,7 +19,7 @@ public partial class FarmToolbar : Control
 
     private ItemSlot[] _slots = null!;
     private Control _name = null!;
-    private Label _nameText = null!;
+    private Label _nameText = null!, _gain = null!;
     private Tween? _fade;
     private string? _held;
     private bool _shown;
@@ -28,6 +28,7 @@ public partial class FarmToolbar : Control
     {
         _name = GetNode<Control>("%Name");
         _nameText = GetNode<Label>("%NameText");
+        _gain = GetNode<Label>("%Gain");
         _name.Modulate = Colors.Transparent;
         var row = GetNode<Control>("%Slots");
         _slots = Enumerable.Range(0, Backpack.RowSlots).Select(place =>
@@ -48,16 +49,17 @@ public partial class FarmToolbar : Control
             _slots[i].Show(view.Of(pack.At(i)));
             _slots[i].Lit = i == pack.Place;
         }
-        if (_shown && pack.Held != _held) ShowName(view.NameOf(pack.Held));
+        if (_shown && pack.Held != _held) ShowName(view.NameOf(pack.Held), view.GainOf(pack.Held));
         (_held, _shown) = (pack.Held, true);
     }
 
     public void Alert(int place) => _slots[place].Alert();
 
-    private void ShowName(string name)
+    private void ShowName(string name, string gain)
     {
         _fade?.Kill();
         _nameText.Text = name;
+        (_gain.Text, _gain.Visible) = (gain, gain.Length > 0);
         _name.Modulate = name.Length > 0 ? Colors.White : Colors.Transparent;
         if (name.Length == 0) return;
         _fade = CreateTween();

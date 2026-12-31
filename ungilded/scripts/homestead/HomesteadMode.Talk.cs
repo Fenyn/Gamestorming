@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 using Godot;
 using Ungilded.Story;
 using Ungilded.Story.Cutscene;
+using Ungilded.World;
 
 namespace Ungilded.Homestead;
 
@@ -12,14 +13,17 @@ public partial class HomesteadMode
 {
     [Export] public DialogueBox Speech { get; set; } = null!;
 
-    /// <summary>The sprite folder whose face a speaker shows who is no hero.</summary>
-    [Export] public Godot.Collections.Dictionary<string, string> Faces { get; set; } = new();
+    /// <summary>The portraits of those who are no heroes.</summary>
+    [Export] public Godot.Collections.Array<SpeakerPortraits> Faces { get; set; } = new();
 
     private DialogueSequence? _lines;
 
     /// <summary>Play <paramref name="lines"/> to the end, with the party held and the clock stopped. The field's
-    /// <see cref="World.FieldSegment.Speakers"/> say who speaks. True once the last line is over, false when the talk could not play.</summary>
-    public async Task<bool> Talk(DialogueSequence lines)
+    /// <see cref="World.FieldActors.Speakers"/> say who speaks. True once the last line is over, false when the talk could not play.</summary>
+    /// <param name="before">Runs before each line, which waits for it.</param>
+    /// <param name="after">Runs after the last line, while the camera is still on the talk.</param>
+    /// <param name="close">The camera closes in on those who talk.</param>
+    public async Task<bool> Talk(DialogueSequence lines, Func<DialogueLine, Task>? before = null, Func<Task>? after = null, bool close = true)
     {
         if (_lines != null) return false;
         _lines = lines;
@@ -28,13 +32,14 @@ public partial class HomesteadMode
         Hud.Visible = false;
         try
         {
-            Speech.Portraits = SpeakerPortraits.OfTalk(lines, Field.Speakers, Faces);
-            Speech.BeforeLine = Stage;
+            Speech.Portraits = SpeakerPortraits.OfTalk(lines, Field.Actors.Speakers, Faces);
+            Speech.BeforeLine = line => Stage(line, before);
             Field.Camera.TextTop = Speech.TopFor(lines);
-            Field.FrameTalk(close: true);
+            Field.Framing.FrameTalk(close);
             await Speech.Play(lines);
             if (!IsInsideTree()) return false;
             if (lines.EndCues.Count > 0) await Play(lines.EndCues);
+            if (after != null && IsInsideTree()) await after();
             return IsInsideTree();
         }
         catch (Exception e)
@@ -48,17 +53,50 @@ public partial class HomesteadMode
             if (IsInstanceValid(this) && IsInsideTree())
             {
                 Speech.BeforeLine = null;
-                Field.ReleaseDialogue();
+                Field.Framing.ReleaseDialogue();
                 Hud.Visible = hud;
                 Field.Held = held;
             }
         }
     }
 
-    private async Task Stage(DialogueLine line)
+    /// <summary>The player used the key at a hero about their day.</summary>
+    private void OnSpot(string screen, string person, StorySpotKind kind, string beat)
     {
+        if (beat == FieldTalk.TalkTrigger) _ = TalkWith(person);
+    }
+
+    private async Task TalkWith(string hero)
+    {
+        Field.Held = true;
+        try
+        {
+            await Field.Talk.GatherAsync(FieldTalk.TalkTrigger);
+            if (!IsInstanceValid(this) || !IsInsideTree()) return;
+            if (Field.Talk.BeginTalk(FieldTalk.TalkTrigger) is { Sequence: { } lines } talk && await Talk(lines, close: talk.FramesClose)) Rounds.TalkedTo(hero);
+            // The press that closed the box must not start the next talk.
+            if (IsInstanceValid(this) && IsInsideTree()) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        }
+        catch (Exception e)
+        {
+            GD.PushError($"[Homestead] the talk with {hero} failed: {e}");
+        }
+        finally
+        {
+            if (IsInstanceValid(this) && IsInsideTree())
+            {
+                Field.Talk.EndTalk();
+                Field.Held = false;
+            }
+        }
+    }
+
+    private async Task Stage(DialogueLine line, Func<DialogueLine, Task>? before)
+    {
+        if (before != null) await before(line);
+        if (!IsInsideTree()) return;
         if (line.StageCues.Count > 0) await Play(line.StageCues);
-        if (!line.IsNarration && IsInsideTree()) Field.Hop(line.Speaker);
+        if (!line.IsNarration && IsInsideTree()) Field.Actors.Hop(line.Speaker);
     }
 
     /// <summary>Start the cues on the people of the map, and wait for those marked <see cref="StageCue.Wait"/>.</summary>
@@ -70,7 +108,7 @@ public partial class HomesteadMode
             if (cue.Delay <= 0f) PlayCue(cue);
             else After(cue.Delay).Timeout += () => { if (IsInstanceValid(this) && lines == _lines) PlayCue(cue); };
         }
-        float wait = cues.Where(cue => cue.Wait).Select(cue => cue.Delay + cue.SecondsOn(Field)).DefaultIfEmpty(0f).Max();
+        float wait = cues.Where(cue => cue.Wait).Select(cue => cue.Delay + cue.SecondsOn(Field.Cast)).DefaultIfEmpty(0f).Max();
         if (wait > 0f) await ToSignal(After(wait), SceneTreeTimer.SignalName.Timeout);
     }
 
@@ -78,6 +116,6 @@ public partial class HomesteadMode
 
     private void PlayCue(StageCue cue)
     {
-        if (!cue.PlayOnField(Field)) GD.PushWarning($"[Homestead] {_lines?.Id}: {cue.GetType().Name} does nothing on this map.");
+        if (!cue.PlayOnField(Field.Cast)) GD.PushWarning($"[Homestead] {_lines?.Id}: {cue.GetType().Name} does nothing on this map.");
     }
 }

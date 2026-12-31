@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
 using Ungilded.Freeplay;
+using Ungilded.Gathering;
 
 namespace Ungilded.Homestead;
 
@@ -29,6 +30,9 @@ public sealed class HomesteadSave
     public int Minute { get; set; }
     public int Gold { get; set; }
     public int Water { get; set; }
+
+    /// <summary>The leader's energy. Null in a file from before it, which reads as full.</summary>
+    public int? Energy { get; set; }
 
     /// <summary>The item in each slot of the backpack. Null in a file from before it.</summary>
     public List<string?>? Slots { get; set; }
@@ -60,6 +64,9 @@ public sealed class HomesteadSave
     /// <summary>The day each used spot is back, by map and spot id.</summary>
     public Dictionary<string, Dictionary<string, int>> Gathered { get; set; } = new();
 
+    /// <summary>What lies on the ground of each map, by screen. A file from before it has none.</summary>
+    public Dictionary<string, List<GroundItem>> Ground { get; set; } = new();
+
     /// <summary>What the party has seen of each map, as <see cref="World.ExploredTiles.Write"/> puts it.</summary>
     public Dictionary<string, string> Explored { get; set; } = new();
 
@@ -73,4 +80,7 @@ public sealed class HomesteadSave
 
     /// <summary>The first talk of the game has not played. An older file has no such entry and counts as past it.</summary>
     public bool IntroPending { get; set; }
+
+    /// <summary>What the player called the homestead, or null when they gave it no name.</summary>
+    public string? HomeName { get; set; }
 }

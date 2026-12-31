@@ -1,4 +1,6 @@
+using System.Collections.Generic;
 using System.Linq;
+using Ungilded.Gathering;
 using Ungilded.Freeplay;
 
 namespace Ungilded.Homestead;
@@ -18,10 +20,24 @@ public sealed partial class HomesteadState
 
     public bool StorageIsFull => StoredBulk > StorageLimit;
 
-    public string StorageText => $"Bulk {StoredBulk} / {StorageLimit}";
+    public string StorageText => TextOf(StoredBulk);
+
+    private string TextOf(int bulk) => $"Bulk {bulk} / {StorageLimit}";
 
     /// <summary>What the player reads when the storage stops them, or null.</summary>
-    public string? WhyFull => StorageIsFull ? $"Storage is full · {StorageText}" : null;
+    /// <remarks>What lies on the ground of the maps counts too, so that all of it fits.</remarks>
+    public string? WhyFull => FullAt(StoredTenths + LyingTenths);
+
+    /// <summary>The same for a trip, which starts without what lies on the ground.</summary>
+    public string? WhyBarred => FullAt(StoredTenths);
+
+    private int LyingTenths => Ground.Everywhere().Sum(item => BulkOf(item.Item) * item.Count);
+
+    private string? FullAt(int tenths)
+    {
+        int bulk = tenths / Tenths;
+        return bulk > StorageLimit ? $"Storage is full · {TextOf(bulk)}" : null;
+    }
 
     /// <summary>In tenths.</summary>
     public int BulkOf(string item) => _trips.BulkOf(item);
@@ -33,7 +49,7 @@ public sealed partial class HomesteadState
 
     /// <summary>Whether everything still fits once a chest is gone and its price is back.</summary>
     private bool FitsWithout(PlaceableData chest)
-        => (StoredTenths + (chest.Cost ?? Nothing).Sum(part => BulkOf(part.Key) * part.Value)) / Tenths <= StorageLimit - chest.Storage;
+        => (StoredTenths + LyingTenths + (chest.Cost ?? Nothing).Sum(part => BulkOf(part.Key) * part.Value)) / Tenths <= StorageLimit - chest.Storage;
 
     /// <summary>Whether the player can part with the item for nothing. What someone buys or what breaks down into something has a better way out.</summary>
     public bool CanDiscard(string item) => IsStored(item) && _trips.MayLeave(item) && !GearLoot.Is(item) && !Market.Buys.ContainsKey(item);

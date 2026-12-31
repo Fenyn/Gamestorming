@@ -83,14 +83,10 @@ public partial class PartySetup
             _middle.Act();
             return true;
         }
-        if (key.Keycode == Key.Backspace) _middle.Press(NameSlot.Delete);
-        else if ((char)key.Unicode is var c && (c < LastLetter && char.IsLetter(c) || c is ' ' or '-' or '\'')) _middle.Press($"{char.ToLowerInvariant(c)}");
-        else { _typing = false; return false; }
+        if (NameLetters.KeyOf(key) is not { } letter) return _typing = false;
+        _middle.Press(letter);
         return _typing = true;
     }
-
-    /// <summary>The letters of the names end here: Latin with its accents.</summary>
-    private const char LastLetter = '\u0180';
 
     public override void _UnhandledInput(InputEvent e)
     {

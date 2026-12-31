@@ -57,7 +57,7 @@ public sealed record ToolData(string Id, string Name, ToolWork[] Works, bool Mad
 /// <param name="Wild">The kind of spot each letter of a wild thing stands for.</param>
 public sealed record FarmData(ClockData Clock, int CanSquares, int StartGold, int PackRows, IReadOnlyList<ToolData> Tools, IReadOnlyDictionary<string, int> StartItems,
     IReadOnlyList<CropData> Crops, IReadOnlyList<string> PackGoods, string GroundFile, IReadOnlyDictionary<string, string> Wild, IReadOnlyList<RegrowthData> GrowsBack,
-    IReadOnlyList<PlaceableData> Placeables)
+    IReadOnlyList<PlaceableData> Placeables, EnergyData Energy)
 {
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, Converters = { new JsonStringEnumConverter() } };
 

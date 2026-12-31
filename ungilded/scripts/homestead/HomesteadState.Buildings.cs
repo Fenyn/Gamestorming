@@ -25,7 +25,7 @@ public sealed partial class HomesteadState
 
     public bool HasShop => Buildings[Buildings.Data.Shop.Project].Stage > 0;
 
-    public bool CartIsHere => !HasShop && Buildings.Data.Cart.IsHere(Clock.Day, Clock.Minute);
+    public bool CartIsHere => !HasShop && Buildings.Data.Cart.IsHere(Clock.Weekday, Clock.Minute);
 
     /// <summary>The prices of whoever trades here now.</summary>
     public IPrices Market => HasShop ? Buildings.Data.Shop : Buildings.Data.Cart;

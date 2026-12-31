@@ -64,8 +64,10 @@ public sealed class HomesteadOffers
         var packed = Data.Meals.FirstOrDefault(m => m.Id == _state.Meal);
         string fact = packed != null ? $"Packed: {packed.Name}" : _state.CookedToday ? "Cooked today" : "";
         return new("Kitchen", fact, _state.Gold, Data.Meals.Where(m => m.Stage <= _state.Buildings[Data.Kitchen].Stage).Select(meal => new OfferView(meal.Name,
-            new TripMeal(meal.Name, meal.TempHp, meal.Heal).Does, _icons.For(meal.Id), Needs(meal.Needs),
-            [new("Cook", _state.CanCook(meal), () => _state.Cook(meal))])).ToList());
+            $"{new TripMeal(meal.Name, meal.TempHp, meal.Heal).Does}\n{HomesteadState.GainText(meal.Energy)}", _icons.For(meal.Id), Needs(meal.Needs),
+            meal == packed ? [cook(meal), new("Eat", _state.CanEatMeal, _state.EatMeal)] : [cook(meal)])).ToList());
+
+        OfferAct cook(MealData meal) => new("Cook", _state.CanCook(meal), () => _state.Cook(meal));
     }
 
     public OfferBook Forge() => new("Smithy", "", _state.Gold, Data.Crafts.Where(c => c.Stage <= _state.Buildings[Data.Forge].Stage).Select(craft =>

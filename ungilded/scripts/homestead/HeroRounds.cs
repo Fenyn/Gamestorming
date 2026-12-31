@@ -51,15 +51,16 @@ public partial class HeroRounds : Node
             return;
         }
         foreach (string id in state.Roster.Heroes) EnemySpriteMap.Request(FolderOf(id));
+        ReadTalks(state.Roster.Heroes);
     }
 
     /// <summary>The party is on another map, or the same one was built again. Those who were on it are gone with it.</summary>
     public void Arrive()
     {
-        foreach (var round in _here.Values.Where(round => IsInstanceValid(round.Person))) Field.SendOff(round.Person);
+        foreach (var round in _here.Values.Where(round => IsInstanceValid(round.Person))) Field.People.SendOff(round.Person);
         _here.Clear();
-        _map = _schedules?.Maps.FirstOrDefault(map => map.Value == Field.ActiveScreen).Key;
-        _ground = Field.Walker == null ? null : new RoundsGround(Field);
+        _map = _schedules?.Maps.FirstOrDefault(map => map.Value == Field.Floor.ActiveScreen).Key;
+        _ground = Field.Party.Walker == null ? null : new RoundsGround(Field);
         (_day, _wait) = (0, FramesToSettle);
     }
 
@@ -83,14 +84,14 @@ public partial class HeroRounds : Node
         double now = _state.Clock.Exact;
         bool runs = now != _shown;
         _shown = now;
-        if (_walking != Field.HeroIds) _party = (_walking = Field.HeroIds).Select(id => id.ToString()).ToHashSet();
-        var origin = Field.ScreenNodes[Field.ActiveScreen].GlobalPosition;
+        if (_walking != Field.Party.HeroIds) _party = (_walking = Field.Party.HeroIds).Select(id => id.ToString()).ToHashSet();
+        var origin = Field.Floor.Screens[Field.Floor.ActiveScreen].GlobalPosition;
         foreach (var (hero, day) in _days)
         {
             var stretch = _party.Contains(hero) ? null : day.At(now);
             if (stretch == null || stretch.Start.Map != _map || stretch.Spot is { Inside: true })
             {
-                if (_here.Remove(hero, out var gone) && IsInstanceValid(gone.Person)) Field.SendOff(gone.Person);
+                if (_here.Remove(hero, out var gone) && IsInstanceValid(gone.Person)) Field.People.SendOff(gone.Person);
                 continue;
             }
             if (!_here.TryGetValue(hero, out var round))
@@ -125,9 +126,10 @@ public partial class HeroRounds : Node
         var person = PersonScene.Instantiate<WardPerson>();
         person.Name = hero;
         person.PersonId = hero;
+        person.Talks = TalksOf(hero);
         person.Definition = EnemySpriteMap.Definition(FolderOf(hero));
         person.Position = new Vector3((float)stretch.Start.X, 0f, (float)stretch.Start.Y);
-        Field.TakeIn(Field.ActiveScreen, person);
+        Field.People.TakeIn(Field.Floor.ActiveScreen, person);
         return person;
     }
 

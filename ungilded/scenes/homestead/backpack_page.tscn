@@ -21,6 +21,7 @@ visible = false
 script = ExtResource("page")
 SlotScene = ExtResource("slot")
 MoveCaption = "Move"
+EatCaption = "Eat"
 CloseCaption = "Close"
 
 [node name="Root" type="Control" parent="."]
@@ -119,11 +120,21 @@ theme_override_constants/h_separation = 8
 theme_override_constants/v_separation = 8
 columns = 12
 
-[node name="ItemName" type="Label" parent="Root/Middle/Page/Panel/Margin/Rows"]
-unique_name_in_owner = true
+[node name="Item" type="HBoxContainer" parent="Root/Middle/Page/Panel/Margin/Rows"]
 custom_minimum_size = Vector2(0, 36)
 layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ItemName" type="Label" parent="Root/Middle/Page/Panel/Margin/Rows/Item"]
+unique_name_in_owner = true
+layout_mode = 2
 theme_type_variation = &"SetupText"
+
+[node name="Gain" type="Label" parent="Root/Middle/Page/Panel/Margin/Rows/Item"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"SetupText"
+theme_override_colors/font_color = Color(0.639216, 0.690196, 0.713725, 1)
 
 [node name="Foot" type="HBoxContainer" parent="Root/Middle/Page"]
 layout_mode = 2

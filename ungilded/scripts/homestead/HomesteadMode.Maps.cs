@@ -12,7 +12,9 @@ public partial class HomesteadMode
     /// <summary>The party came to another map, or the same one was built again.</summary>
     private void Arrive()
     {
-        _screen = Field.ActiveScreen;
+        Hands.Finish();
+        _screen = Field.Floor.ActiveScreen;
+        ShowDrops();
         _map = null;
         foreach (var map in Maps)
             if (map.Follow(Field)) _map = map;
@@ -23,7 +25,7 @@ public partial class HomesteadMode
         if (_map == FarmMap) Plots.TakeOver(Field, Sites.Parts);
         else Plots.LetGo();
         if (_map == CampMap) Woods.Clear(State.Felled);
-        foreach (string hero in Rounds.Scheduled) Field.Leave(SettlerPrefix + hero, 0f);
+        foreach (string hero in Rounds.Scheduled) Field.People.Leave(SettlerPrefix + hero, 0f);
         Rounds.Arrive();
         Raise();
     }
@@ -66,7 +68,7 @@ public partial class HomesteadMode
     /// <summary>A new day: they get up on the farm, and every map is as the night left it. Those who came back from a trip go their own ways again.</summary>
     private void Wake()
     {
-        if (Field.Followers.Count > 0) Field.PartWays();
+        if (Field.Party.Followers.Count > 0) Field.People.PartWays();
         GoToFarm();
         if (!_bridged && BridgeStands)
         {
@@ -86,8 +88,7 @@ public partial class HomesteadMode
     private void GoTo(HomesteadMap map, string exit)
     {
         if (_map == map) return;
-        Field.TearDownFloor();
-        Field.BuildFloor(Field.World.FloorOf[map.Screen]);
+        Field.SwapFloor(map.Screen);
         Field.LandAt(map.Screen, exit, turn: true);
         Arrive();
         Light.Show(State.Clock.Exact);

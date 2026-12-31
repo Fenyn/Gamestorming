@@ -1,0 +1,75 @@
+[gd_scene format=3]
+
+; The leader's energy in the lower right corner. The numbers behind it are in assets/homestead/farm.json.
+
+[ext_resource type="Script" path="res://scripts/homestead/EnergyMeter.cs" id="meter"]
+[ext_resource type="Script" path="res://scripts/ui/PixelMark.cs" id="mark"]
+[ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.117647, 0.141176, 0.180392, 1)
+
+[sub_resource type="StyleBoxFlat" id="plenty"]
+bg_color = Color(0.407843, 0.698039, 0.360784, 1)
+
+[sub_resource type="StyleBoxFlat" id="low"]
+bg_color = Color(0.870588, 0.290196, 0.243137, 1)
+
+[node name="EnergyMeter" type="Control"]
+custom_minimum_size = Vector2(30, 162)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 30.0
+offset_bottom = 162.0
+theme = ExtResource("theme")
+script = ExtResource("meter")
+PlentyFill = SubResource("plenty")
+LowFill = SubResource("low")
+MarkTint = Color(1, 0.980392, 0.921569, 1)
+EmptyTint = Color(0.870588, 0.290196, 0.243137, 1)
+EaseSeconds = 0.25
+ShakePixels = 4.0
+Shakes = 3
+ShakeSeconds = 0.08
+
+[node name="Body" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 162.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="Body"]
+layout_mode = 0
+offset_right = 30.0
+offset_bottom = 162.0
+mouse_filter = 2
+theme_type_variation = &"PartyPanel"
+
+[node name="Mark" type="Control" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 23.0
+offset_bottom = 26.0
+mouse_filter = 2
+script = ExtResource("mark")
+Rows = PackedStringArray("..##.", ".##..", "####.", "..##.", ".##..", ".#...")
+BlockPixels = 3
+Tint = Color(1, 0.980392, 0.921569, 1)
+
+[node name="Bar" type="ProgressBar" parent="Body"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = 22.0
+offset_bottom = 154.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("plenty")
+step = 0.0
+value = 100.0
+fill_mode = 3
+show_percentage = false

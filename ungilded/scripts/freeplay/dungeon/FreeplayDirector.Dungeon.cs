@@ -39,7 +39,7 @@ public partial class FreeplayDirector
     /// <summary>Whether the party knows of a secret door on this floor.</summary>
     public bool Noticed(int link) => Session.Run.Dungeon is { } dungeon && (!dungeon.IsHidden(dungeon.Floor, link) || dungeon.IsNoticed(dungeon.Floor, link));
 
-    private bool FieldIsFree => Field is { Blocked: false, Suspended: false, PendingFight: null } && !_ui.Visible && LoadingScreen.Current == null;
+    private bool FieldIsFree => Field is { Blocked: false, Suspended: false, Roamers.PendingFight: null } && !_ui.Visible && LoadingScreen.Current == null;
 
     /// <summary>The living heroes who walk, the leader first.</summary>
     private List<StringName> Walkers() => Session.Heroes.Where(hero => !hero.Health.IsDead).Select(hero => new StringName(hero.Id)).ToList();
@@ -73,7 +73,7 @@ public partial class FreeplayDirector
             if (field.Suspended)
             {
                 field.Fade.SetOpaque(true);
-                if (_met is { } met) field.ClearRoamer(met);
+                if (_met is { } met) field.Roamers.ClearRoamer(met);
                 _met = null;
                 await field.ResumeAsync();
                 _ = field.Fade.FadeOut(Dungeon!.RevealSeconds);
@@ -105,7 +105,7 @@ public partial class FreeplayDirector
         _rooms.Entered += OnRoomEntering;
         var field = Dungeon!.FieldScene.Instantiate<FieldSegment>();
         field.MadeRooms = _rooms;
-        field.HeroIds = walkers;
+        field.Party.HeroIds = walkers;
         field.StartScreen = DungeonRun.RoomId(dungeon.Floor, dungeon.Room);
         field.StartExit = dungeon.Door;
         field.LeaveOpen = true;
@@ -120,6 +120,7 @@ public partial class FreeplayDirector
         field.RoomEntered += _ => Guard(AfterRoomEntered);
         AddChild(field);
         Field = field;
+        Pickup?.Follow(field);
         Ungilded.Audio.SoundBoard.Instance?.EnterScene("dungeon");
         field.Held = true;
         if (LoadingScreen.Current != null) field.Building.Finish();
@@ -138,6 +139,7 @@ public partial class FreeplayDirector
         CloseFind();
         if (Field is not { } field) return;
         Field = null;
+        Pickup?.Follow(null);
         _rooms = null;
         Ungilded.Audio.SoundBoard.Instance?.EnterScene("freeplay");
         RemoveChild(field);
@@ -164,12 +166,12 @@ public partial class FreeplayDirector
     private void UseThing(string spot)
     {
         if (Field is not { } field || _rooms is not { } rooms) return;
-        if (rooms.FindHere(field.ActiveScreen, spot) is { } find)
+        if (rooms.FindHere(field.Floor.ActiveScreen, spot) is { } find)
         {
             UseFind(find);
             return;
         }
-        if (rooms.HazardHere(field.ActiveScreen, spot) is { } hazard)
+        if (rooms.HazardHere(field.Floor.ActiveScreen, spot) is { } hazard)
         {
             OfferHazard(hazard);
             return;
@@ -211,7 +213,7 @@ public partial class FreeplayDirector
                 Ungilded.Audio.SoundBoard.Instance?.Play("lever");
                 break;
         }
-        field.ScreenNodes[field.ActiveScreen].Spots.GetNode<DungeonSpot>(spot).MarkUsed();
+        field.Floor.Screens[field.Floor.ActiveScreen].Spots.GetNode<DungeonSpot>(spot).MarkUsed();
         Save();
     }
 
@@ -257,19 +259,19 @@ public partial class FreeplayDirector
 
     private async Task MeetFoes(FieldEncounter fight)
     {
-        if (Field is not { Walker: { } walker } field) return;
+        if (Field is not { Party.Walker: { } walker } field) return;
         try
         {
             field.Held = true;
             _met = fight;
             var at = GridSpace.WorldToGrid(walker.GlobalPosition);
-            var foes = field.Roamers.FirstOrDefault(roamer => roamer.Fight?.Id == fight.Id);
+            var foes = field.Roamers.Standing.FirstOrDefault(roamer => roamer.Fight?.Id == fight.Id);
             Session.Meet(at, foes == null ? at : GridSpace.WorldToGrid(foes.GlobalPosition));
             Save();
             Ungilded.Audio.SoundBoard.Instance?.MeetFight(FightMusic);
-            await field.ContactAsync(fight);
+            await field.Framing.ContactAsync(fight);
             await field.Fade.FadeIn(Dungeon!.ContactBlackSeconds);
-            field.ReleaseDialogue();
+            field.Framing.ReleaseDialogue();
             field.PartyHp?.HideNow();
             await field.SuspendAsync();
             var setup = PrepareFight();
@@ -353,7 +355,7 @@ public partial class FreeplayDirector
         TrackFloorMap(delta);
         ShowSaveNotice();
         OfferFinds();
-        if (!FieldIsFree || Field is not { Walker: { } walker } field || Session.Progress.Run?.Dungeon is not { } dungeon) return;
+        if (!FieldIsFree || Field is not { Party.Walker: { } walker } field || Session.Progress.Run?.Dungeon is not { } dungeon) return;
         var at = GridSpace.WorldToGrid(walker.GlobalPosition);
         TendGathering(field);
         LookForFinds(new Vector2(walker.GlobalPosition.X, walker.GlobalPosition.Z));
@@ -378,7 +380,7 @@ public partial class FreeplayDirector
     private void MarkSecrets(FieldSegment field)
     {
         var dungeon = Session.Run.Dungeon!;
-        foreach (var spot in field.ScreenNodes[field.ActiveScreen].Spots.GetChildren().OfType<DungeonSpot>())
+        foreach (var spot in field.Floor.Screens[field.Floor.ActiveScreen].Spots.GetChildren().OfType<DungeonSpot>())
             if (DungeonRooms.SecretLink(spot.Id) is { } link) spot.LookOnly = !dungeon.IsNoticed(dungeon.Floor, link);
     }
 
@@ -389,7 +391,7 @@ public partial class FreeplayDirector
             var dungeon = Session.Run.Dungeon!;
             string exit = DungeonRun.DoorId(Array.FindIndex(dungeon.CurrentRoom.Doors, door => door.Link == link));
             field.Held = true;
-            await field.OpenSecret(exit, () => Session.OpenSecret(link));
+            await field.Cutaway.OpenSecret(exit, () => Session.OpenSecret(link));
             if (Field != field) return;
             field.Held = false;
             await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);

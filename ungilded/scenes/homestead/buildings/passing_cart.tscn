@@ -4,6 +4,7 @@
 
 [ext_resource type="Script" path="res://scripts/homestead/BuildingStage.cs" id="stage"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/market_cart.res" id="homestead_market_cart"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/market_wheel.res" id="homestead_market_wheel"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_a.res" id="ward_sack_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_a.res" id="ward_crate_a"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_b.res" id="ward_sack_b"]
@@ -26,6 +27,14 @@ Places = [NodePath("Counter")]
 [node name="MarketCart1" type="MeshInstance3D" parent="."]
 transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.00, 0.000, 0.00)
 mesh = ExtResource("homestead_market_cart")
+
+[node name="MarketWheel1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.10, 0.550, -0.74)
+mesh = ExtResource("homestead_market_wheel")
+
+[node name="MarketWheel2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, -0.10, 0.550, 0.74)
+mesh = ExtResource("homestead_market_wheel")
 
 [node name="BlockCart1" type="StaticBody3D" parent="."]
 transform = Transform3D(1.0000, 0, 0.0000, 0, 1, 0, -0.0000, 0, 1.0000, 0.00, 0.500, 0.00)

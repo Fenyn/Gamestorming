@@ -15,6 +15,11 @@ public sealed class PackView
 
     public string NameOf(string? item) => item == null ? "" : _state.Data.Tool(item)?.Name ?? _name(item);
 
+    /// <summary>What eating one gives, as shown beside the name. Empty for what is no food.</summary>
+    public string GainOf(string? item) => HomesteadState.GainText(_state.FoodIn(item));
+
+    public bool CanEat(string? item) => _state.CanEat(item);
+
     public SlotView Of(string? item)
     {
         if (item == null) return SlotView.Empty;

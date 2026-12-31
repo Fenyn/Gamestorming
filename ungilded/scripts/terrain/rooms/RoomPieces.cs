@@ -21,6 +21,28 @@ public partial class RoomPieces : Resource
         };
     }
 
+    /// <summary>A scene of its own with some of the pieces, whose origin is at a point.</summary>
+    public static PackedScene Scene(IReadOnlyList<(RoomPieces Pieces, Transform3D At)> pieces, Vector3 foot)
+    {
+        var root = new Node3D();
+        foreach (var (piece, at) in pieces)
+        {
+            var part = new MeshInstance3D
+            {
+                Mesh = piece.Mesh,
+                MaterialOverride = piece.Paint,
+                Transform = at with { Origin = at.Origin - foot },
+                CastShadow = piece.Shadow ? GeometryInstance3D.ShadowCastingSetting.On : GeometryInstance3D.ShadowCastingSetting.Off,
+            };
+            root.AddChild(part);
+            part.Owner = root;
+        }
+        var scene = new PackedScene();
+        scene.Pack(root);
+        root.Free();
+        return scene;
+    }
+
     [Export] public Mesh Mesh { get; set; } = null!;
 
     /// <summary>Null keeps the mesh's own.</summary>

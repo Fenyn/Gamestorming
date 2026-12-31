@@ -26,6 +26,7 @@ public sealed partial class HomesteadState : IGearStore
         Farm = new Farm(data);
         Gold = data.StartGold;
         Water = data.CanSquares;
+        Energy = data.Energy.Max;
         Pack = new Backpack(data.PackRows);
         foreach (var (item, count) in data.StartItems) _items[item] = count;
         foreach (var tool in data.Tools.Where(tool => !tool.Made)) _items[tool.Id] = 1;
@@ -38,6 +39,9 @@ public sealed partial class HomesteadState : IGearStore
     /// <summary>The spots of the maps that are used up.</summary>
     public GatherLedger Gathered { get; } = new();
     public Farm Farm { get; }
+
+    /// <summary>What was struck loose and nobody took, by screen. It lies there until a day ends or a trip starts or ends.</summary>
+    public Dictionary<string, List<GroundItem>> Ground { get; private set; } = new();
 
     /// <summary>What the field remembers. The save keeps the explored ground of it.</summary>
     public WorldState World { get; } = new();
@@ -52,6 +56,9 @@ public sealed partial class HomesteadState : IGearStore
     public bool IntroPending { get; private set; } = true;
 
     public void EndIntro() => IntroPending = false;
+
+    /// <summary>What the player called the homestead, or null when they gave it no name.</summary>
+    public string? HomeName { get; set; }
 
     /// <summary>Minutes on the clock of the trip under way that have passed here too. Null at home.</summary>
     private int? _tripMinutes;
@@ -74,6 +81,7 @@ public sealed partial class HomesteadState : IGearStore
     /// <summary>Let the time that passed on the trip since the last call pass here. The first call of a trip marks its start.</summary>
     public void FollowTrip(int? minutes)
     {
+        if (minutes == null != (_tripMinutes == null)) Ground.Lose();
         if (minutes is { } now && _tripMinutes is { } before) Advance(now - before);
         _tripMinutes = minutes;
     }
@@ -94,41 +102,50 @@ public sealed partial class HomesteadState : IGearStore
         }
     }
 
-    public void EndDay()
+    /// <param name="upLate">The leader stayed up at home until the day was over.</param>
+    public void EndDay(bool upLate = false)
     {
+        Energy = upLate ? Data.Energy.UpLate : Data.Energy.Max;
         Farm.EndDay(Clock.Day);
         FinishBuildings();
         FinishResearch();
         Clock.StartNextDay();
         EndIntro();
         Gathered.Sweep(Clock.Day);
+        Ground.Lose();
+        Roster.Run?.Haul?.Ground.Lose();
         DayEnded?.Invoke();
     }
 
     public void FillCan() => Water = Data.CanSquares;
 
     /// <summary>What the held item does at a square of the farm. A ripe crop comes off with anything in hand.</summary>
-    public FarmAction ActionAt(int x, int y)
+    public FarmAction ActionAt(int x, int y) => ActionAt(x, y, Pack.Held);
+
+    private FarmAction ActionAt(int x, int y, string? held)
     {
         var square = Farm.At(x, y);
         if (square != null && Farm.IsRipe(square)) return FarmAction.Harvest;
-        if (Data.Tool(Pack.Held) is { } tool) return Farm.ActionOf(tool, x, y) is var action && action == FarmAction.Fill && Water == Data.CanSquares ? FarmAction.None : action;
-        return HeldSeed != null && square is { Crop: null } ? FarmAction.Sow : FarmAction.None;
+        if (Data.Tool(held) is { } tool) return Farm.ActionOf(tool, x, y) is var action && action == FarmAction.Fill && Water == Data.CanSquares ? FarmAction.None : action;
+        return SeedOf(held) != null && square is { Crop: null } ? FarmAction.Sow : FarmAction.None;
     }
 
     /// <summary>What is in hand works the ground: a hoe, a can or seeds.</summary>
     public bool HoldsFarmTool => HeldSeed != null || Data.Tool(Pack.Held) is { Works.Length: > 0 };
 
-    private CropData? HeldSeed => Data.Crops.FirstOrDefault(crop => crop.Seed == Pack.Held);
+    private CropData? HeldSeed => SeedOf(Pack.Held);
+
+    private CropData? SeedOf(string? item) => Data.Crops.FirstOrDefault(crop => crop.Seed == item);
 
     /// <summary>True when <see cref="Work"/> would do something at the square.</summary>
     public bool CanWork(int x, int y) => ActionAt(x, y) is not FarmAction.None and var action && (action != FarmAction.Water || Water > 0);
 
-    /// <summary>Use the held item on the square. False when it does nothing there or the can is empty.</summary>
-    public bool Work(int x, int y)
+    /// <summary>Use an item on the square. False when it does nothing there or the can is empty.</summary>
+    /// <param name="held">What the swing began with, which can differ from the slot in hand by now.</param>
+    public bool Work(int x, int y, string? held)
     {
         var square = Farm.At(x, y);
-        switch (ActionAt(x, y))
+        switch (ActionAt(x, y, held))
         {
             case FarmAction.Till:
                 Farm.Till(x, y);
@@ -136,7 +153,7 @@ public sealed partial class HomesteadState : IGearStore
             case FarmAction.Fill:
                 FillCan();
                 return true;
-            case FarmAction.Sow when HeldSeed is { } crop:
+            case FarmAction.Sow when SeedOf(held) is { } crop:
                 Farm.Sow(square!, crop);
                 Add(crop.Seed, -1);
                 return true;
@@ -161,6 +178,7 @@ public sealed partial class HomesteadState : IGearStore
         Minute = Clock.Minute,
         Gold = Gold,
         Water = Water,
+        Energy = Energy,
         Slots = Pack.Slots.ToList(),
         PackRow = Pack.Row,
         HeldSlot = Pack.Place,
@@ -177,10 +195,12 @@ public sealed partial class HomesteadState : IGearStore
         Longest = new(_longest),
         Explored = World.Explored.ToDictionary(map => map.Key, map => map.Value.Write()),
         Gathered = Gathered.Gone.ToDictionary(map => map.Key, map => new Dictionary<string, int>(map.Value)),
+        Ground = Ground.Where(map => map.Value.Count > 0).ToDictionary(map => map.Key, map => map.Value.ToList()),
         Roster = Roster,
         TripMinutes = _tripMinutes,
         Arrival = Arrival,
         IntroPending = IntroPending,
+        HomeName = HomeName,
     };
 
     /// <summary>What the player paid for the parts of the first farm that are gone, and what grew on its fields.</summary>
@@ -217,6 +237,7 @@ public sealed partial class HomesteadState : IGearStore
         Clock.Restore(save.Day, save.Minute);
         Gold = Math.Max(0, save.Gold);
         Water = Math.Clamp(save.Water, 0, Data.CanSquares);
+        Energy = Math.Clamp(save.Energy ?? Data.Energy.Max, 0, Data.Energy.Max);
         _items.Clear();
         foreach (var (item, count) in save.Items) _items[item] = Math.Max(0, count);
         LogUnknown(_items, "the homestead", log);
@@ -243,6 +264,7 @@ public sealed partial class HomesteadState : IGearStore
         _felled.Clear();
         _felled.UnionWith(save.Felled);
         Gathered.Restore(save.Gathered);
+        Ground = GroundItems.Mended(save.Ground, log);
         _longest = new(save.Longest);
         World.Explored.Clear();
         foreach (var (map, text) in save.Explored)
@@ -285,9 +307,9 @@ public sealed partial class HomesteadState : IGearStore
         _news.Clear();
         _news.AddRange(save.News);
         RestoreResearch(save.Research, log);
-        (_tripMinutes, Arrival, IntroPending) = (save.TripMinutes, save.Arrival, save.IntroPending);
+        (_tripMinutes, Arrival, IntroPending, HomeName) = (save.TripMinutes, save.Arrival, save.IntroPending, OwnHeroes.CleanName(save.HomeName ?? ""));
         // The game closed while the day was ending.
-        if (Clock.DayOver) EndDay();
+        if (Clock.DayOver) EndDay(upLate: _tripMinutes == null);
         return resets;
     }
 }

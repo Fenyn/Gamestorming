@@ -13,13 +13,17 @@ public partial class BackpackPage : CanvasLayer
 {
     [Export] public PackedScene SlotScene { get; set; } = null!;
     [Export] public string MoveCaption { get; set; } = "";
+    [Export] public string EatCaption { get; set; } = "";
     [Export] public string CloseCaption { get; set; } = "";
 
     /// <summary>Where the moving item stands from the lit slot when the mouse is not used, in pixels.</summary>
     [Export] public Vector2 LiftedBy { get; set; } = new(10, -18);
 
-    /// <summary>An item changed its slot.</summary>
+    /// <summary>An item changed its slot or was eaten.</summary>
     public event Action? Changed;
+
+    /// <summary>Eats one of an item. False when nobody can now.</summary>
+    public Func<string, bool> Eat { get; set; } = _ => false;
 
     /// <summary>Whether the menu key may open the page now.</summary>
     public Func<bool> CanOpen { get; set; } = () => true;
@@ -29,7 +33,7 @@ public partial class BackpackPage : CanvasLayer
     private string?[]? _chest;
     private PackView _view = null!;
     private TextureRect _lifted = null!;
-    private Label _name = null!;
+    private Label _name = null!, _gain = null!;
     private Button _gameMenu = null!;
     private KeyHintBar _hints = null!;
     private int? _from;
@@ -40,8 +44,14 @@ public partial class BackpackPage : CanvasLayer
     {
         _lifted = GetNode<TextureRect>("%Lifted");
         _name = GetNode<Label>("%ItemName");
+        _gain = GetNode<Label>("%Gain");
         _hints = GetNode<KeyHintBar>("%Hints");
-        _hints.Clicked += key => { if (key == InputNames.UiCancel) Close(); else { _slots[_lit].GrabFocus(); Press(_lit); } };
+        _hints.Clicked += key =>
+        {
+            if (key == InputNames.UiCancel) Close();
+            else if (key == InputNames.FarmTurn) EatLit();
+            else { _slots[_lit].GrabFocus(); Press(_lit); }
+        };
         _gameMenu = GetNode<Button>("%GameMenu");
         UiFocus.FollowMouse(_gameMenu);
         _gameMenu.FocusEntered += Refresh;
@@ -97,7 +107,6 @@ public partial class BackpackPage : CanvasLayer
         ModalStack.Instance?.Push(this);
         GetTree().Paused = true;
         Show();
-        _hints.Show(new (StringName, string)[] { (InputNames.Interact, MoveCaption), (InputNames.UiCancel, CloseCaption) });
         Refresh();
         UiFocus.Grab(_slots[_pack.Row * Backpack.RowSlots + _pack.Place]);
     }
@@ -129,6 +138,7 @@ public partial class BackpackPage : CanvasLayer
             else { _from = null; Refresh(); }
         }
         else if (!_gameMenu.HasFocus() && (e.IsActionPressed(InputNames.UiAccept) || e.IsActionPressed(InputNames.FarmPackMove) || e.IsActionPressed(InputNames.Interact))) Press(_lit);
+        else if (e.IsActionPressed(InputNames.FarmTurn)) EatLit();
         else return;
         GetViewport().SetInputAsHandled();
     }
@@ -166,6 +176,16 @@ public partial class BackpackPage : CanvasLayer
         Refresh();
     }
 
+    /// <summary>The lit item can be eaten now. An item that moves has to be put down first.</summary>
+    private bool LitIsFood => _from == null && !_gameMenu.HasFocus() && _view.CanEat(ItemAt(_lit));
+
+    private void EatLit()
+    {
+        if (!LitIsFood || !Eat(ItemAt(_lit)!)) return;
+        Changed?.Invoke();
+        Refresh();
+    }
+
     private void Light(int index)
     {
         _lit = index;
@@ -184,7 +204,10 @@ public partial class BackpackPage : CanvasLayer
             _slots[i].Lifted = i == _from || _from != null && i == _lit;
         }
         string? shown = onMenu && _from == null ? null : ItemAt(_from ?? _lit);
-        _name.Text = _view.NameOf(shown);
+        (_name.Text, _gain.Text) = (_view.NameOf(shown), _view.GainOf(shown));
+        var hints = new List<(StringName, string)> { (InputNames.Interact, MoveCaption), (InputNames.UiCancel, CloseCaption) };
+        if (LitIsFood) hints.Insert(1, (InputNames.FarmTurn, EatCaption));
+        _hints.Show(hints);
         _lifted.Visible = _from != null;
         _lifted.Texture = _view.Of(shown).Icon;
     }

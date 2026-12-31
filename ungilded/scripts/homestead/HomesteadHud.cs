@@ -12,6 +12,7 @@ public partial class HomesteadHud : Control
     [Export] public ItemIconCatalog GearIcons { get; set; } = null!;
 
     public FarmToolbar Toolbar { get; private set; } = null!;
+    public EnergyMeter Energy { get; private set; } = null!;
     public BackpackPage Page { get; private set; } = null!;
 
     public OfferPage Offers { get; private set; } = null!;
@@ -30,6 +31,7 @@ public partial class HomesteadHud : Control
     {
         _clock = GetNode<ClockPanel>("%Clock");
         Toolbar = GetNode<FarmToolbar>("%Toolbar");
+        Energy = GetNode<EnergyMeter>("%Energy");
         Page = GetNode<BackpackPage>("%Backpack");
         Offers = GetNode<OfferPage>("%Offers");
         Storage = GetNode<StoragePage>("%Storage");
@@ -56,7 +58,7 @@ public partial class HomesteadHud : Control
     /// <summary>The bar with the price stands where the toolbar was while the player puts things on the farm.</summary>
     public void SetPlacing(bool placing)
     {
-        (Placing.Visible, Toolbar.Visible) = (placing, !placing);
+        (Placing.Visible, Toolbar.Visible, Energy.Visible) = (placing, !placing, !placing);
         GetNode<Control>("%Keys").Visible = !placing;
     }
 
@@ -68,6 +70,7 @@ public partial class HomesteadHud : Control
         Books = new(state, Icons, GearIcons, itemName);
         Storage.Changed += () => Show(state);
         Page.Changed += () => Show(state);
+        Page.Eat = state.Eat;
         Offers.Changed += () => Show(state);
     }
 
@@ -75,5 +78,6 @@ public partial class HomesteadHud : Control
     {
         _clock.Show(state.Clock, state.Gold);
         Toolbar.Show(state.Pack, _view);
+        Energy.Show(state);
     }
 }

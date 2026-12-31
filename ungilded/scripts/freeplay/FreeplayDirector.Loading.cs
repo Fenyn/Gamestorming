@@ -63,8 +63,7 @@ public partial class FreeplayDirector : ILoadsInSteps
         {
             _openShare = 0.6f;
             yield return () => progress.Party.All(id => EnemySpriteMap.IsReady(HeroSpriteMap.FolderFor(id)));
-            if (Home != null) Home.OpenSetup(ShowCamp);
-            else ShowCamp();
+            ShowCamp();
         }
         else if (Session.Run.Current is { Kind: FreeplayNodeKind.Battle or FreeplayNodeKind.Boss } && !Session.Run.CurrentResolved) StartFight();
         else ShowRun();

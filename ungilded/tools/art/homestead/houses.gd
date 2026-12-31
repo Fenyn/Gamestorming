@@ -417,7 +417,7 @@ func cut_stones() -> void:
 		k.block(Vector3(q[0], q[1], q[2]), Vector3(q[0] + 0.5, q[1] + 0.31, q[2] + 0.42), ["stone_" + "abc"[k.rnd.randi() % 3]], "neswu")
 
 
-## A trader's cart with a striped awning, the shafts to the east. The origin is the middle of the bed, at the ground.
+## A trader's cart with a striped awning, the shafts to the east. Its wheels are models of their own (cart_wheel), so that they turn. The origin is the middle of the bed, at the ground.
 func market_cart() -> void:
 	k.block(Vector3(-1.2, 0.62, -0.6), Vector3(1.2, 0.72, 0.6), ["boards_a"], "neswud")
 	for s in [-1, 1]:
@@ -426,7 +426,6 @@ func market_cart() -> void:
 		k.beam(Vector3(1.1, 0.6, s * 0.42), Vector3(2.5, 0.42, s * 0.42), 0.09, 0.09, "beam", UP)
 		k.beam(Vector3(2.1, 0.0, s * 0.42), Vector3(2.1, 0.48, s * 0.42), 0.07, 0.07, "beam_dark", OUT)
 		for x in [-1.14, 1.14]: k.beam(Vector3(x, 0.6, s * 0.56), Vector3(x, 2.1, s * 0.56), 0.08, 0.08, "beam_dark", OUT)
-		wheel(Vector3(-0.1, 0.55, s * 0.74), 0.55)
 	k.beam(Vector3(-0.1, 0.55, -0.8), Vector3(-0.1, 0.55, 0.8), 0.1, 0.1, "beam_dark", UP)
 	var step := 2.8 / 8
 	for i in 8:
@@ -439,6 +438,10 @@ func market_cart() -> void:
 			for side in [-1, 1]:
 				k.patch(top[0], top[1], low[1], low[0], (top[0] + low[1]) / 2 + Vector3(0, -side * 0.5, 0), [cloth])
 				k.patch(low[0], low[1], hem[1], hem[0], (low[0] + hem[1]) / 2 + Vector3(0, 0, -side * s * 0.5), [cloth])
+
+
+## One wheel of the market cart round its hub.
+func cart_wheel() -> void: wheel(Vector3.ZERO, 0.55)
 
 
 func wheel(at: Vector3, r: float) -> void:

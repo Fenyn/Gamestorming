@@ -102,7 +102,7 @@ public sealed partial class FreeplaySession
 
     /// <summary>Hand out the new finds when that encumbers nobody. Otherwise they wait for the player.</summary>
     /// <param name="drinker">Who used up a potion, if one is gone.</param>
-    private void ShareFinds(string? drinker = null)
+    internal void ShareFinds(string? drinker = null)
     {
         if (Haul == null || Run.Defeated) return;
         CountPotions(drinker);

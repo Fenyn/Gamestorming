@@ -78,7 +78,7 @@ public partial class HomesteadMode : Node
     public HomesteadState State => _store.State;
 
     /// <summary>The party can walk, and nothing is open over the field.</summary>
-    public bool IsFree => !_asleep && !_leaving && !Placing.Active && !Field.Blocked && !Field.Talking && Fade.IsClear && !GetTree().Paused && ModalStack.Instance?.IsOpen != true;
+    public bool IsFree => !_asleep && !_leaving && !Placing.Active && !Field.Blocked && !Field.Talk.Talking && Fade.IsClear && !GetTree().Paused && ModalStack.Instance?.IsOpen != true;
 
     private (int Day, int Minute) _shown;
     private string _screen = "";
@@ -103,20 +103,20 @@ public partial class HomesteadMode : Node
         string player = OwnHeroes.PlayerId(State.Roster);
         HeroSpriteMap.BeginFarmOutfit(this, player);
         if (again) return;
-        Field.HeroIds = [new StringName(player)];
+        Field.Party.HeroIds = [new StringName(player)];
         (_arrival, State.Arrival) = (State.Arrival, YardArrival.Camp);
         _introducing = IntroIsDue;
         Field.State = State.World;
-        (Field.StartScreen, Field.StartExit) = _arrival == YardArrival.Camp ? (FarmMap.Screen, FarmExit) : (CampMap.Screen, CampExit);
+        (Field.StartScreen, Field.StartExit) = _arrival == YardArrival.Camp && !_introducing ? (FarmMap.Screen, FarmExit) : (CampMap.Screen, CampExit);
         if (_bridged = BridgeStands) Field.Screens = Field.Screens.Select(scene => scene == BrokenCamp ? WholeCamp : scene).ToArray();
         if (_arrival != YardArrival.Party && !_introducing) return;
-        Field.FollowerScene = FollowerScene;
+        Field.Party.FollowerScene = FollowerScene;
         if (_introducing)
         {
-            Field.HeroIds = IntroHeroes.Prepend(player).Select(id => new StringName(id)).ToArray();
+            Field.Party.HeroIds = IntroHeroes.Prepend(player).Select(id => new StringName(id)).ToArray();
             return;
         }
-        Field.HeroIds = State.Roster.Party.Where(id => id != player).Prepend(player).Take(FreeplayProgress.PartySize).Select(id => new StringName(id)).ToArray();
+        Field.Party.HeroIds = State.Roster.Party.Where(id => id != player).Prepend(player).Take(FreeplayProgress.PartySize).Select(id => new StringName(id)).ToArray();
     }
 
     public override void _Ready()
@@ -129,11 +129,13 @@ public partial class HomesteadMode : Node
         Wild.Draw(State.Farm);
         Wild.Taken += Gather;
         Hands.State = State;
+        WireDrops();
         Hud.Open(State, _store.Rules.ItemName);
-        Hud.Page.CanOpen = () => !Field.Blocked && !Field.Talking;
+        Hud.Page.CanOpen = () => !Field.Blocked && !Field.Talk.Talking;
         Hud.Toolbar.Picked += Hands.Pick;
         Hands.Worked += () => Hud.Show(State);
         Hands.CanDry += () => Hud.Toolbar.Alert(State.Pack.Place);
+        WireEnergy();
         Hands.Asked += Use;
         Hands.Caught += fish => Take(fish, 1);
         Hud.Offers.Changed += Raise;
@@ -141,9 +143,10 @@ public partial class HomesteadMode : Node
             if (map.Spots is { } spots) spots.Taken += Gather;
         WirePlacing();
         Rounds.Open(State);
+        Field.SpotTriggered += OnSpot;
         Arrive();
         if (_arrival == YardArrival.Party) Stand(CampSpots);
-        else if (_arrival == YardArrival.Camp) Stand(BedSpots);
+        else if (_arrival == YardArrival.Camp && !_introducing) Stand(BedSpots);
         Refresh();
         if (State.Roster.Run != null || OwnHeroes.Creating(State.Roster)) GoOut();
         else if (_introducing) OpenIntro();
@@ -151,17 +154,14 @@ public partial class HomesteadMode : Node
 
     public override void _Process(double delta)
     {
-        if (Field.ActiveScreen != _screen) Arrive();
+        if (Field.Floor.ActiveScreen != _screen) Arrive();
         if (_asleep || _away || _leaving || Field.Blocked) return;
         State.Clock.Tick(delta);
         Refresh();
         if (LoadingScreen.Current == null && (HomesteadStore.TakeNotice() ?? State.TakeNews()) is { } news) Field.Say(news);
-        if (State.Clock.DayOver) _ = Sleep();
-        else if (Field.Walker is { } leader && WestRoad.HasPoint(new(leader.GlobalPosition.X, leader.GlobalPosition.Z))) GoOut();
+        if (State.Clock.DayOver) _ = Sleep(upLate: true);
+        else if (Field.Party.Walker is { } leader && WestRoad.HasPoint(new(leader.GlobalPosition.X, leader.GlobalPosition.Z))) GoOut();
     }
-
-    /// <summary>A spot gave what it holds, which goes to the stash.</summary>
-    private void Gather(GatherSpot spot, string item, int count) => Take(item, count);
 
     private void Take(string item, int count)
     {
@@ -182,7 +182,7 @@ public partial class HomesteadMode : Node
             case FarmPlaceUse.Chest: OpenChest(place); break;
             case FarmPlaceUse.Store: OpenStorage(); break;
             case FarmPlaceUse.Fell when State.WhyFull is { } full: Field.Say(full); break;
-            case FarmPlaceUse.Fell: _ = Fell(place); break;
+            case FarmPlaceUse.Fell when HasEnergy(State.Data.Energy.Fell): _ = Fell(place); break;
             case FarmPlaceUse.Collect when State.Collect(place.Project):
                 if (CollectSound.Length > 0) SoundBoard.Instance?.Play(CollectSound);
                 Sites.ShowWaiting(State.Buildings);
@@ -202,6 +202,7 @@ public partial class HomesteadMode : Node
             await Fade.FadeIn(FellFadeSeconds);
             if (!IsInsideTree()) return;
             bool last = State.Fell(tree.Project);
+            Charge(State.Data.Energy.Fell);
             Woods.Clear(State.Felled);
             _store.Save();
             Hud.Show(State);
@@ -223,10 +224,10 @@ public partial class HomesteadMode : Node
     /// <summary>Put the leader and those with them on the spots, in order.</summary>
     private void Stand(Node3D[] spots)
     {
-        if (Field.Walker is not { } leader) return;
+        if (Field.Party.Walker is not { } leader) return;
         leader.Teleport(spots[0].GlobalPosition);
         leader.Face(Vector2.Down);
-        foreach (var (follower, spot) in Field.Followers.Zip(spots.Skip(1)))
+        foreach (var (follower, spot) in Field.Party.Followers.Zip(spots.Skip(1)))
         {
             follower.Teleport(spot.GlobalPosition);
             follower.Face(Vector2.Down);
@@ -257,7 +258,7 @@ public partial class HomesteadMode : Node
         _store?.Save();
     }
 
-    private async Task Sleep()
+    private async Task Sleep(bool upLate = false)
     {
         if (_asleep) return;
         _asleep = true;
@@ -266,7 +267,7 @@ public partial class HomesteadMode : Node
         {
             await Fade.FadeIn(FadeSeconds);
             if (!IsInsideTree()) return;
-            State.EndDay();
+            State.EndDay(upLate);
             Wake();
             Refresh();
             await ToSignal(GetTree().CreateTimer(NightSeconds, processAlways: false), SceneTreeTimer.SignalName.Timeout);

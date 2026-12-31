@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" path="res://scenes/homestead/storage_page.tscn" id="storage"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/placing_bar.tscn" id="placing"]
 [ext_resource type="PackedScene" path="res://scenes/ui/party/key_hint.tscn" id="key"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/energy_meter.tscn" id="energy"]
 [ext_resource type="Theme" path="res://assets/ui/party_menu_theme.tres" id="theme"]
 
 [node name="HomesteadHud" type="Control"]
@@ -74,6 +75,21 @@ anchor_bottom = 1.0
 offset_top = -20.0
 offset_bottom = -20.0
 grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Energy" parent="." instance=ExtResource("energy")]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -54.0
+offset_top = -186.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
 grow_vertical = 0
 
 [node name="Placing" parent="." instance=ExtResource("placing")]

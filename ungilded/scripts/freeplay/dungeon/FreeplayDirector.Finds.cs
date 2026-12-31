@@ -7,6 +7,7 @@ using PF2e.Core;
 using PF2e.Data;
 using Ungilded.Story;
 using Ungilded.Terrain;
+using Ungilded.World;
 
 namespace Ungilded.Freeplay;
 
@@ -36,7 +37,7 @@ public partial class FreeplayDirector
 
     private async Task LookAt(RoomFind find)
     {
-        if (Field is not { Walker: { } walker } field) return;
+        if (Field is not { Party.Walker: { } walker } field) return;
         try
         {
             field.Held = true;
@@ -45,8 +46,8 @@ public partial class FreeplayDirector
                 _findSpeech = Dungeon!.SpeechScene.Instantiate<DialogueBox>();
                 AddChild(_findSpeech);
             }
-            string speaker = Session.Heroes.FirstOrDefault(hero => hero.Id == field.HeroIds[0])?.Name ?? "";
-            _findSpeech.Portraits = new() { SpeakerPortraits.OfHero(speaker, field.HeroIds[0]) };
+            string speaker = Session.Heroes.FirstOrDefault(hero => hero.Id == field.Party.HeroIds[0])?.Name ?? "";
+            _findSpeech.Portraits = new() { SpeakerPortraits.OfHero(speaker, field.Party.HeroIds[0]) };
             await _findSpeech.Say(new Ungilded.Story.DialogueLine { Speaker = speaker, Text = Session.Place != null && find.TripLine.Length > 0 ? find.TripLine : find.Line, TextPlace = Dungeon!.SpeechPlace });
         }
         catch (Exception e) { ShowFault(e); }
@@ -55,7 +56,7 @@ public partial class FreeplayDirector
 
     private void OfferFind(RoomFind find, DungeonFindState state)
     {
-        var panel = OpenPanel(Field!.ScreenNodes[Field.ActiveScreen].Spots.GetNode<DungeonSpot>(find.Id));
+        var panel = OpenPanel(Field!.Floor.Screens[Field.Floor.ActiveScreen].Spots.GetNode<DungeonSpot>(find.Id));
         panel.Chosen += (hero, skill) => _ = TryFind(find, state, hero, skill);
         panel.Offer(find, Session.FindDc, Session.Heroes.Where(hero => !hero.Health.IsDead).ToList(), state.Failed);
     }
@@ -110,11 +111,16 @@ public partial class FreeplayDirector
     {
         if (Field is not { } field) return;
         Ungilded.Audio.SoundBoard.Instance?.Play(find.Sound);
-        field.ScreenNodes[field.ActiveScreen].Spots.GetNode<DungeonSpot>(find.Id).ShowGlint(false);
+        ShowUsed(field, find);
+        field.Say(got);
+    }
+
+    private void ShowUsed(FieldSegment field, RoomFind find)
+    {
+        field.Floor.Screens[field.Floor.ActiveScreen].Spots.GetNode<DungeonSpot>(find.Id).ShowGlint(false);
         field.UseRoomThing(find.Id);
         // It can tell of a secret door in this very room.
         MarkSecrets(field);
-        field.Say(got);
     }
 
     private void LeaveFind()
@@ -141,7 +147,7 @@ public partial class FreeplayDirector
             bool seen = Session.Spot(state);
             Save();
             if (!seen) continue;
-            Field!.ScreenNodes[Field.ActiveScreen].Spots.GetNode<DungeonSpot>(find.Id).ShowGlint(true);
+            Field!.Floor.Screens[Field.Floor.ActiveScreen].Spots.GetNode<DungeonSpot>(find.Id).ShowGlint(true);
             Ungilded.Audio.SoundBoard.Instance?.Play("ui_focus");
         }
     }

@@ -34,6 +34,9 @@ public partial class Angler : Node3D
     /// <summary>How far the stick is pushed, from 0 to 1, before the leader walks off. A press of the stick tilts it a little.</summary>
     [Export] public float WalkOff { get; set; } = 0.75f;
 
+    /// <summary>The lure is on its way.</summary>
+    public event Action? Thrown;
+
     /// <summary>A fish is landed, with its length in centimetres.</summary>
     public event Action<FishData, int>? Caught;
 
@@ -84,7 +87,7 @@ public partial class Angler : Node3D
 
     /// <summary>Where a full cast from here lands, or null when no rod is in hand or no water is in reach.</summary>
     public CastSpot? Aim(FieldSegment field, string? held)
-        => _data.Rod(held) is { } rod && field.Walker is { } leader ? Casting.Find(field, leader, _data, rod.Reach, IsSeen) : null;
+        => _data.Rod(held) is { } rod && field.Party.Walker is { } leader ? Casting.Find(field, leader, _data, rod.Reach, IsSeen) : null;
 
     /// <summary>Draw the rod back and start the power bar.</summary>
     public void Begin(FieldSegment field, PartyWalker leader, CastSpot spot, string rod)
@@ -116,6 +119,7 @@ public partial class Angler : Node3D
         _spot = _spot with { Square = from + ahead * Mathf.Lerp(near, far, Power) };
         (_part, _left) = (Part.Throw, _tackle.Throw());
         Play(RodSound.Cast);
+        Thrown?.Invoke();
     }
 
     /// <summary>Take the line in with nothing on it.</summary>

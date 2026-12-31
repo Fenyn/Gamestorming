@@ -101,7 +101,7 @@ public static class InputNames
     public const string FarmPack = "farm_pack";
     public const string FarmPackMove = "farm_pack_move";
 
-    /// <summary>Homestead: open the list of things to put on the farm, and turn or pick up one of them.</summary>
+    /// <summary>Homestead: open the list of things to put on the farm, and turn or pick up one of them. In the backpack the second eats.</summary>
     public const string FarmBuild = "farm_build";
     public const string FarmTurn = "farm_turn";
 

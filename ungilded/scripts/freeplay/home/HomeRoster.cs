@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Ungilded.Gathering;
 
 namespace Ungilded.Freeplay;
 
@@ -60,6 +61,8 @@ public sealed class TripHaul
     public Dictionary<string, int> Items { get; set; } = new();
     /// <summary>What each hero carries of the finds and the potions, by hero id.</summary>
     public Dictionary<string, Dictionary<string, int>> Packs { get; set; } = new();
+    /// <summary>What was struck loose and nobody took, by room. It counts as no find and stays behind when the trip ends.</summary>
+    public Dictionary<string, List<GroundItem>> Ground { get; set; } = new();
     /// <summary>Story ids that open when the party gets home.</summary>
     public HashSet<string> Stories { get; set; } = new();
     /// <summary>Blueprints of weapons and shields.</summary>
@@ -84,7 +87,7 @@ public sealed class TripHaul
     /// <param name="log">Takes a line for each repair.</param>
     public void Mend(IReadOnlyCollection<string> party, System.Action<string>? log = null)
     {
-        (Items, Packs) = (Items ?? new(), Packs ?? new());
+        (Items, Packs, Ground) = (Items ?? new(), Packs ?? new(), GroundItems.Mended(Ground, log));
         foreach (string hero in Packs.Keys.Where(hero => Packs[hero] == null || !party.Contains(hero)).ToList())
         {
             foreach (var (item, count) in Packs[hero] ?? new()) if (count > 0) Items.Change(item, count);

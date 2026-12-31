@@ -29,7 +29,8 @@ public partial class HomesteadMapScreen : MapScreen
 
     public void Open(FieldSegment field, HomesteadState state)
     {
-        if (IsOpen || field.Walker is not { } walker) return;
+        if (IsOpen || field.Party.Walker is not { } walker) return;
+        if (state.HomeName is { } name) GetNode<Label>("%Title").Text = name;
         _view.Middle = Seen(field, state).GetCenter();
         var sheet = new HomesteadSheet(_view.Area, field, state, Maps, Sites, Landmarks, Woods.Places, WoodsMap, FarmMap, _marks);
         _view.Show(sheet, _marks, field, walker);

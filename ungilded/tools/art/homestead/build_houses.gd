@@ -1,13 +1,14 @@
 extends SceneTree
 ## Builds the homestead's buildings into assets/models/scenery/homestead/.
 ##   python tools/art/homestead/draw_house_atlas.py
-##   Godot --headless --path . -s tools/art/homestead/build_houses.gd
+##   Godot --headless --path . -s tools/art/homestead/build_houses.gd [-- <model> ...]   (only those models)
 
 const HERE := "res://tools/art/homestead/"
 const OUT := "res://assets/models/scenery/homestead/"
 const Kit := preload("res://tools/art/lower_ward/timber/ward_kit.gd")
 const Houses := preload("houses.gd")
 
+var only := OS.get_cmdline_user_args()
 var table := {}
 var lit: Material
 var shining: Material
@@ -16,7 +17,10 @@ var shining: Material
 func _initialize() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(OUT))
 	table = JSON.parse_string(FileAccess.get_file_as_string(HERE + "house_regions.json"))
-	materials()
+	if only.is_empty(): materials()
+	else:
+		lit = load(OUT + "houses_solid.tres")
+		shining = load(OUT + "houses_glow.tres")
 	var h := Houses.new()
 	model("farmhouse_1", h, h.farmhouse.bind(false), true)
 	model("farmhouse_2", h, h.farmhouse.bind(true), true)
@@ -35,6 +39,7 @@ func _initialize() -> void:
 	model("lumber", h, h.lumber)
 	model("cut_stones", h, h.cut_stones)
 	model("market_cart", h, h.market_cart)
+	model("market_wheel", h, h.cart_wheel)
 	model("hen_fence", h, h.hen_fence)
 	model("hen_post", h, h.hen_post)
 	model("hen_gate", h, h.hen_gate)
@@ -66,6 +71,7 @@ func materials() -> void:
 
 
 func model(name: String, maker: RefCounted, body: Callable, night := false) -> void:
+	if not only.is_empty() and name not in only: return
 	maker.panes = []
 	keep(name, maker, body)
 	if night: keep(name + "_lit", maker, maker.glow)

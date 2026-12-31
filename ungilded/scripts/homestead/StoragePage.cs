@@ -174,6 +174,7 @@ public partial class StoragePage : CanvasLayer
         GetNode<Label>("%ItemName").Text = shown.Name;
         GetNode<Label>("%ItemBulk").Text = shown.Bulk;
         GetNode<Label>("%ItemCount").Text = $"{shown.Slot.Count}";
+        GetNode<Label>("%ItemGain").Text = shown.Gain;
         foreach (var act in _book.ActsFor(shown.Item))
         {
             var row = RowScene.Instantiate<OfferRow>();

@@ -40,6 +40,7 @@ public partial class GatherSpot : Node3D
     public event Action<GatherSpot, string, int>? Taken;
 
     private readonly List<(CollisionObject3D Body, uint Layer)> _bodies = new();
+    private CollisionShape3D[] _solids = Array.Empty<CollisionShape3D>();
     private GeometryInstance3D[]? _things;
     private Node3D? _model;
     private Transform3D _stood;
@@ -54,6 +55,28 @@ public partial class GatherSpot : Node3D
     public GatherKind Data { get; private set; } = null!;
     public string Item => GivesItem.Length > 0 ? GivesItem : Data.Item;
     public int Count => GivesCount > 0 ? GivesCount : Data.Yield(Size).Count;
+
+    /// <summary>Seconds from the last blow until the thing lies on the ground.</summary>
+    public float SecondsToGround => _look?.Falls == true ? FallSeconds : 0f;
+
+    /// <summary>Whether the thing stands on a part of the area, seen from above.</summary>
+    public bool Touches(Rect2 area)
+    {
+        if (area.HasPoint(Foot)) return true;
+        const int tries = 5;
+        foreach (var solid in _solids)
+        {
+            var into = solid.GlobalTransform.AffineInverse();
+            for (int i = 0; i < tries * tries; i++)
+            {
+                var at = area.Position + area.Size * new Vector2(i % tries, i / tries) / (tries - 1);
+                var here = into * new Vector3(at.X, solid.GlobalPosition.Y, at.Y);
+                if (solid.Shape is BoxShape3D box ? Mathf.Abs(here.X) <= box.Size.X / 2f && Mathf.Abs(here.Z) <= box.Size.Z / 2f
+                    : solid.Shape is CylinderShape3D round && new Vector2(here.X, here.Z).Length() <= round.Radius) return true;
+            }
+        }
+        return false;
+    }
 
     /// <summary>True while the thing stands there.</summary>
     public bool IsUp { get; private set; } = true;
@@ -83,6 +106,7 @@ public partial class GatherSpot : Node3D
         if (!_look.Still) _model.RotateY(chance.NextSingle() * Mathf.Tau);
         _stood = _model.Transform;
         _bodies.AddRange(Parts<CollisionObject3D>().Select(body => (body, body.CollisionLayer)));
+        _solids = Parts<CollisionShape3D>().ToArray();
         if (!IsUp) SetUp(false);
     }
 

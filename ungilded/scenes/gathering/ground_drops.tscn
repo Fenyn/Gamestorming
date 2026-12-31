@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+; Items that lie on the ground of the homestead or of a trip's room until the leader comes near.
+
+[ext_resource type="Script" path="res://scripts/gathering/GroundDrops.cs" id="drops"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/ground_drop.tscn" id="drop"]
+[ext_resource type="Resource" path="res://assets/ui/farm_icons.tres" id="icons"]
+
+[node name="GroundDrops" type="Node3D"]
+script = ExtResource("drops")
+DropScene = ExtResource("drop")
+Icons = ExtResource("icons")
+TakeSound = "pickup"

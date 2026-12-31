@@ -20,6 +20,7 @@ public enum BindPlace
     Setup = 64,
     Roster = 128,
     Placing = 256,
+    Pack = 512,
 }
 
 /// <summary>The actions the player can bind on each device, and where each is read. An action that is
@@ -54,8 +55,8 @@ public static class BindContexts
         [InputNames.RotateLeft] = BindPlace.Field, [InputNames.RotateRight] = BindPlace.Field,
         [InputNames.ZoomIn] = Outside | Battle, [InputNames.ZoomOut] = Outside | Battle,
         [InputNames.FarmUse] = BindPlace.Farm, [InputNames.FarmSlotPrev] = BindPlace.Farm, [InputNames.FarmSlotNext] = BindPlace.Farm,
-        [InputNames.FarmRow] = BindPlace.Farm, [InputNames.FarmPack] = BindPlace.Farm,
-        [InputNames.FarmBuild] = BindPlace.Farm, [InputNames.FarmTurn] = BindPlace.Placing,
+        [InputNames.FarmRow] = BindPlace.Farm, [InputNames.FarmPack] = BindPlace.Farm | BindPlace.Pack,
+        [InputNames.FarmBuild] = BindPlace.Farm, [InputNames.FarmTurn] = BindPlace.Placing | BindPlace.Pack,
         [InputNames.Look] = BindPlace.Fight, [InputNames.LogToggle] = BindPlace.Fight,
         [InputNames.NextTarget] = BindPlace.Fight | BindPlace.Aim, [InputNames.ForecastDetails] = BindPlace.Fight | BindPlace.Aim,
         [InputNames.ConfirmSet] = BindPlace.Aim, [InputNames.SwitchCreature] = BindPlace.Aim | BindPlace.Move,

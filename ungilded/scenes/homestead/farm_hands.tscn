@@ -1,8 +1,9 @@
 [gd_scene format=3]
 
-; The square in front of the leader, bright where the held item works.
+; The square or the spot the leader aims at, bright where the held item works.
 
 [ext_resource type="Script" path="res://scripts/homestead/FarmHands.cs" id="hands"]
+[ext_resource type="Script" path="res://scripts/homestead/FarmAim.cs" id="aim"]
 [ext_resource type="PackedScene" path="res://scenes/world/interact_cue.tscn" id="cue"]
 [ext_resource type="Shader" path="res://assets/shaders/board_tile_glow.gdshader" id="glow"]
 [ext_resource type="PackedScene" path="res://scenes/fishing/angler.tscn" id="angler"]
@@ -59,8 +60,26 @@ ToolKeyPictures = Dictionary[String, int]({
 "pickaxe": 3,
 "scythe": 2
 })
-BlowSeconds = 0.52
+ToolWorks = Dictionary[String, int]({
+"axe": 4,
+"hoe": 0,
+"iron_axe": 4,
+"pickaxe": 3,
+"scythe": 2
+})
+SquareWorks = Dictionary[int, int]({
+2: 0,
+3: 5,
+4: 1,
+5: 6,
+6: 7
+})
+BlowSeconds = 0.5
+BareSeconds = 0.25
+BufferSeconds = 0.2
+PlantSeconds = 0.1
 FillSound = "pump_stroke"
+EatSound = "rustle"
 FullText = "Can is full"
 
 [node name="Spot" type="Node3D" parent="."]
@@ -73,6 +92,13 @@ visible = false
 cast_shadow = 0
 mesh = SubResource("square")
 surface_material_override/0 = SubResource("line")
+
+[node name="Aim" type="Node" parent="."]
+unique_name_in_owner = true
+script = ExtResource("aim")
+TurnDegrees = 10.0
+EdgeMetres = 0.12
+PointerSeconds = 1.5
 
 [node name="Cue" parent="." instance=ExtResource("cue")]
 unique_name_in_owner = true

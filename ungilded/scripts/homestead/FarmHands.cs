@@ -10,13 +10,13 @@ using Ungilded.World;
 
 namespace Ungilded.Homestead;
 
-/// <summary>The leader's work on the farm: takes a slot of the toolbar in hand, outlines the square in front, and uses
+/// <summary>The leader's work on the farm: takes a slot of the toolbar in hand, outlines the square aimed at, and uses
 /// the held item there. The interact key also works the nearest place, whatever is in hand.</summary>
 public partial class FarmHands : Node3D
 {
     [Export] public FieldSegment Field { get; set; } = null!;
 
-    /// <summary>Metres in front of the leader at which the square is picked.</summary>
+    /// <summary>Metres in front of the leader at which a spot is looked for on a map without squares to work.</summary>
     [Export] public float Reach { get; set; } = 0.7f;
 
     /// <summary>Metres between that point and a spot that gives a material, at the most.</summary>
@@ -29,6 +29,7 @@ public partial class FarmHands : Node3D
     [Export] public Color IdleTint { get; set; } = Colors.Gray;
     [Export] public Godot.Collections.Dictionary<FarmAction, string> Sounds { get; set; } = new();
     [Export] public string FillSound { get; set; } = "";
+    [Export] public string EatSound { get; set; } = "";
     [Export] public string FullText { get; set; } = "";
 
     /// <summary>The state changed under the leader's hands.</summary>
@@ -42,6 +43,12 @@ public partial class FarmHands : Node3D
 
     /// <summary>A fish came in on the rod, by its item id.</summary>
     public event Action<string>? Caught;
+
+    /// <summary>Asked before the rod is drawn back. False leaves it as it is.</summary>
+    public Func<bool> MayCast { get; set; } = () => true;
+
+    /// <summary>The lure was thrown.</summary>
+    public event Action? Cast;
 
     /// <summary>Where the key works on the map the party is on.</summary>
     public IReadOnlyList<FarmPlace> Places { get; private set; } = Array.Empty<FarmPlace>();
@@ -64,6 +71,9 @@ public partial class FarmHands : Node3D
     private GatherSpot? _thing;
     private Angler _angler = null!;
     private CastSpot? _water;
+
+    /// <summary>The key talks to someone now, in place of any work.</summary>
+    private bool _person;
     private static readonly StringName Tint = "tint";
 
     /// <summary>Seconds between two looks at what the key works on across the map.</summary>
@@ -71,7 +81,10 @@ public partial class FarmHands : Node3D
 
     private double _markWait;
 
-    private bool Free => Field.Walker is { Frozen: false } && !Field.Blocked && !Field.Talking;
+    /// <summary>What the player reads when the storage takes no more, or null.</summary>
+    public Func<string?> WhyFull { get; set; } = () => null;
+
+    private bool Free => Field.Party.Walker is { Frozen: false } && !Field.Blocked && !Field.Talk.Talking;
 
     public override void _Ready()
     {
@@ -79,32 +92,38 @@ public partial class FarmHands : Node3D
         _outline = GetNode<MeshInstance3D>("%Outline");
         _line = (ShaderMaterial)_outline.GetSurfaceOverrideMaterial(0);
         _spot = GetNode<Node3D>("%Spot");
+        _aim = GetNode<FarmAim>("%Aim");
         _angler = GetNode<Angler>("%Angler");
         _angler.Caught += Land;
         _angler.Lost += LoseLure;
+        _angler.Thrown += () => Cast?.Invoke();
         _angler.Count = item => State.Count(item);
+        Field.Interactions.HostGoesFirst = GoesFirst;
         _cue.Placing += () =>
         {
-            if (Aimed is ({ } over, var height) && IsInstanceValid(over) && GetViewport().GetCamera3D() is { } camera) _cue.PlaceAt(camera.UnprojectPosition(over.GlobalPosition + Vector3.Up * height));
+            if (Named is ({ } over, var height) && IsInstanceValid(over) && GetViewport().GetCamera3D() is { } camera) _cue.PlaceAt(camera.UnprojectPosition(over.GlobalPosition + Vector3.Up * height));
         };
     }
 
     public override void _Process(double delta)
     {
         bool free = Free;
+        _aim.Tick((float)delta, Field.Party.Walker?.IsMoving == true);
         Swing((float)delta, free);
         _angler.Step((float)delta, free, Field, State.Clock.Minute);
         KeepOverSoil();
         _cue.Quiet = !free || _angler.Out;
         Mark(delta, free && !_angler.Out);
-        if (free && !_angler.Out) Look(Field.Walker!);
-        _outline.Visible = free && !_angler.Out && _place == null && (_thing is { Data.WorkedWith.Count: > 0 } || _thing == null && (_water != null || _square != null));
-        // A person or an object in reach of the key comes before the square.
-        if (free) Repeat();
-        if (!free || !Devices.InputDevice.InteractPressed) return;
-        if (_place != null) UsePlace(_place);
-        else if (Field.CueOver == null) UseHeld();
+        if (free && !_angler.Out) Look(Field.Party.Walker!);
+        _outline.Visible = free && !_angler.Out && IsMarked;
+        if (!free) return;
+        if (Devices.InputDevice.InteractPressed) Take(FarmPress.Key);
+        GoOn();
     }
+
+    /// <summary>The mark shows what a press works on. What the cue already lights and names needs none.</summary>
+    private bool IsMarked => (_person || _place != null) && !HeldWorks ? false
+        : _thing != null ? _thing.Data.WorkedWith.Count > 0 || _over != _thing : _water != null || _square != null;
 
     public override void _UnhandledInput(InputEvent e)
     {
@@ -116,7 +135,7 @@ public partial class FarmHands : Node3D
         else if (e.IsActionPressed(InputNames.FarmSlotNext)) Turn(1);
         else if (e.IsActionPressed(InputNames.FarmRow) && _angler.Out) Turn(1);
         else if (e.IsActionPressed(InputNames.FarmRow)) Change(pack => pack.NextRow());
-        else if (e.IsActionPressed(InputNames.FarmUse)) UseHeld();
+        else if (e.IsActionPressed(InputNames.FarmUse)) Click(e is InputEventMouseButton);
         else return;
         GetViewport().SetInputAsHandled();
     }
@@ -136,6 +155,7 @@ public partial class FarmHands : Node3D
         _angler.PullIn();
         (Spots, Ground) = (spots, ground);
         (_thing, _square, _water, _over) = (null, null, null, null);
+        _aim.Forget();
         _cue.Dismiss();
     }
 
@@ -149,9 +169,9 @@ public partial class FarmHands : Node3D
         else if (!_angler.Out) Change(pack => pack.Step(by));
     }
 
+    /// <summary>The bar changes at once. A swing under way keeps the tool it began with.</summary>
     private void Change(Action<Backpack> how)
     {
-        Finish();
         _angler.PullIn();
         how(State.Pack);
         Worked?.Invoke();
@@ -162,18 +182,17 @@ public partial class FarmHands : Node3D
     {
         var at = leader.GlobalPosition;
         var place = Places.Where(p => !p.Shut && p.IsVisibleInTree() && Flat(p.GlobalPosition).DistanceTo(Flat(at)) <= p.Reach).MinBy(p => Flat(p.GlobalPosition).DistanceTo(Flat(at)));
-        var ahead = Flat(at) + leader.Facing * Reach;
-        _thing = place == null ? NearestSpot(ahead) : null;
-        _water = place == null && _thing == null ? _angler.Aim(Field, State.Pack.Held) : null;
-        _square = _thing == null && _water == null ? SquareAt(ahead) : null;
+        Target(leader);
+        _place = place;
+        _person = Field.Interactions.KeyTarget() is StorySpot { Kind: StorySpotKind.Talk };
         if (_thing != null) Outline(_thing.GlobalPosition with { Y = at.Y }, _thing.Data.Works(State.Pack.Held));
         else if (_water is { } water) Outline(water.Square, works: true);
         else if (_square is (int x, int y)) Outline(Ground!.ToGlobal(new Vector3(x + 0.5f, 0f, y + 0.5f)) with { Y = at.Y }, State.ActionAt(x, y) != FarmAction.None);
-        Node3D? over = place != null ? place : _thing is { Data.WorkedWith.Count: 0 } ? _thing : null;
+        Node3D? over = _person ? null : place != null ? place : _thing is { Data.WorkedWith.Count: 0 } ? _thing : null;
         if (_cue.Flashing && (over ?? _thing) == _over) return;
         if (over == null) _cue.Dismiss();
         else if (!_cue.Showing || over != _over) _cue.ShowKey(over, place?.Things ?? _thing!.Things, place?.Verb ?? _thing!.Data.Verb);
-        (_place, _over) = (place, over ?? _thing);
+        _over = over ?? _thing;
     }
 
     /// <summary>Mark from afar what the bare key works on: the places, and what is picked by hand. Trees and rocks take a tool, so they get none.</summary>
@@ -192,30 +211,12 @@ public partial class FarmHands : Node3D
         things.Count > 0 ? CueMark.Corners(things) : new[] { over.GlobalPosition + Vector3.Up * height };
 
     /// <summary>What the words stand over, and how many metres over it.</summary>
-    private (Node3D? Over, float Height) Aimed => _place != null ? (_place, _place.WordHeight) : (_thing, _thing?.WordHeight ?? 0f);
+    private (Node3D? Over, float Height) Named => _place != null ? (_place, _place.WordHeight) : (_thing, _thing?.WordHeight ?? 0f);
 
     private void Outline(Vector3 at, bool works)
     {
         _spot.GlobalPosition = at;
         _line.SetShaderParameter(Tint, works ? WorksTint : IdleTint);
-    }
-
-    /// <summary>The square of the farm there, when it is one that can be worked: open ground, a tilled square or water.</summary>
-    private (int X, int Y)? SquareAt(Vector2 at)
-    {
-        if (Ground == null) return null;
-        var here = Ground.ToLocal(new Vector3(at.X, 0f, at.Y));
-        var (x, y) = (Mathf.FloorToInt(here.X), Mathf.FloorToInt(here.Z));
-        return State.Farm.At(x, y) != null || State.ActionAt(x, y) != FarmAction.None ? (x, y) : null;
-    }
-
-    private GatherSpot? NearestSpot(Vector2 ahead)
-    {
-        GatherSpot? nearest = null;
-        float best = SpotReach;
-        foreach (var spot in Spots)
-            if (spot.IsOpen && spot.Foot.DistanceTo(ahead) is var far && far <= best) (nearest, best) = (spot, far);
-        return nearest;
     }
 
     private void UsePlace(FarmPlace place)
@@ -225,57 +226,78 @@ public partial class FarmHands : Node3D
         else Asked?.Invoke(place);
     }
 
-    /// <summary>Use the held item on the spot or the square in front.</summary>
-    private void UseHeld()
+    /// <summary>A press of the use button or the mouse. It aims first, so the swing goes where the click was.</summary>
+    private void Click(bool mouse)
     {
-        if (_angler.Out)
-        {
-            _angler.Press();
-            return;
-        }
-        if (_place != null) return;
-        if (IsTooFull())
-        {
-            Finish();
-            _repeats = FarmAction.None;
-            Field.Say(State.WhyFull!);
-            return;
-        }
-        if (_thing != null) Strike(_thing);
-        if (_water is { } water)
-        {
-            Finish();
-            (_clip, _repeats) = ("", FarmAction.None);
-            _angler.Begin(Field, Field.Walker!, water, State.Pack.Held!);
-            return;
-        }
-        if (_square is not (int x, int y)) return;
-        Finish();
-        var action = State.ActionAt(x, y);
-        _repeats = action;
-        if (!State.CanWork(x, y) || !Begin(action, State.Farm.At(x, y)?.Crop, () => Do(x, y))) Do(x, y);
+        if (mouse) _aim.UsePointer();
+        if (!_angler.Out) Look(Field.Party.Walker!);
+        Take(FarmPress.Use);
     }
 
-    /// <summary>The held item would bring something home, and the storage can't take it.</summary>
-    private bool IsTooFull() => State.StorageIsFull && (_thing != null ? _thing.Data.Works(State.Pack.Held) : _water != null || _square is (int x, int y) && State.ActionAt(x, y) == FarmAction.Harvest);
-
-    private void Strike(GatherSpot spot)
+    /// <summary>A person or an object in reach comes before the work for the key, and only before idle hands for the use button.</summary>
+    private void Act(FarmPress press)
     {
-        Finish();
-        string? tool = State.Pack.Held;
+        if (_angler.Out) _angler.Press();
+        else if (press == FarmPress.Use)
+        {
+            if (HeldWorks) UseHeld();
+            else if (!_person && _place == null && !Eat()) UseHeld();
+        }
+        else if (_person) return;
+        else if (_place != null) UsePlace(_place);
+        else if (Field.Interactions.KeyTarget() == null) UseHeld();
+    }
+
+    /// <summary>Eat one of what is in hand. False when it is no food or the leader is not hungry.</summary>
+    private bool Eat()
+    {
+        if (State.Pack.Held is not { } held || !State.Eat(held)) return false;
+        _toEnd = BareSeconds;
+        Play(EatSound);
+        Worked?.Invoke();
+        return true;
+    }
+
+    /// <summary>Use the held item on what is marked.</summary>
+    private void UseHeld()
+    {
+        _repeats = FarmAction.None;
+        string? held = State.Pack.Held;
+        if (GivesGoods && WhyFull() is { } full) Field.Say(full);
+        else if (_thing != null) Strike(_thing, held);
+        else if (_water is { } water)
+        {
+            if (MayCast()) _angler.Begin(Field, Field.Party.Walker!, water, held!);
+        }
+        else if (_square is (int x, int y)) WorkSquare(x, y, held);
+    }
+
+    /// <summary>The held item would bring something home.</summary>
+    private bool GivesGoods => _thing != null ? _thing.Data.Works(State.Pack.Held) : _water != null || _square is (int x, int y) && State.ActionAt(x, y) == FarmAction.Harvest;
+
+    private void Strike(GatherSpot spot, string? tool)
+    {
         if (!spot.Data.Works(tool))
         {
-            _repeats = FarmAction.None;
             if (spot.Data.Needs.Length > 0) _cue.Flash(spot.Data.Needs, FlashSeconds);
             return;
         }
-        (_repeats, _struck, _rest) = (FarmAction.Clear, spot, BlowSeconds);
-        if (!Begin(FarmAction.Clear, spot.Data.Id, () => Blow(spot, tool), spot.Data.WorkedWith.Count > 0 ? tool : null)) Blow(spot, tool);
+        bool bare = spot.Data.WorkedWith.Count == 0;
+        Begin(bare ? FarmWork.Pick : ToolWorks[tool!], FarmAction.Clear, spot.Data.Id, bare ? null : tool, () => Blow(spot, tool));
     }
 
-    private void Blow(GatherSpot spot, string? tool)
+    private bool Blow(GatherSpot spot, string? tool)
     {
-        if (IsInstanceValid(spot) && spot.Strike(tool) == GatherBlow.Taken) Worked?.Invoke();
+        var blow = IsInstanceValid(spot) ? spot.Strike(tool) : GatherBlow.None;
+        if (blow == GatherBlow.Taken) Worked?.Invoke();
+        return blow is GatherBlow.Hit or GatherBlow.Taken;
+    }
+
+    private void WorkSquare(int x, int y, string? held)
+    {
+        var action = State.ActionAt(x, y);
+        if (State.CanWork(x, y)) Begin(SquareWorks[action], action, State.Farm.At(x, y)?.Crop, null, () => Do(x, y, held, action));
+        else if (action == FarmAction.Water) CanDry?.Invoke();
     }
 
     private void Land(FishData fish, int length)
@@ -293,15 +315,12 @@ public partial class FarmHands : Node3D
         Worked?.Invoke();
     }
 
-    private void Do(int x, int y)
+    private bool Do(int x, int y, string? held, FarmAction action)
     {
-        var action = State.ActionAt(x, y);
-        if (State.Work(x, y))
-        {
-            Play(Sounds.GetValueOrDefault(action, ""));
-            Worked?.Invoke();
-        }
-        else if (action == FarmAction.Water) CanDry?.Invoke();
+        if (!State.Work(x, y, held)) return false;
+        Play(Sounds.GetValueOrDefault(action, ""));
+        Worked?.Invoke();
+        return true;
     }
 
     private void Fill()

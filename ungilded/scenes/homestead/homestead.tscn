@@ -2,11 +2,18 @@
 
 ; The homestead mode, opened from the F9 menu. The numbers are in assets/homestead/farm.json.
 
+[ext_resource type="Script" path="res://scripts/story/SpeakerPortraits.cs" id="speaker_portraits"]
+[ext_resource type="Resource" path="res://assets/portraits/mags_portraits.tres" id="mags_portraits"]
+[ext_resource type="Resource" path="res://assets/portraits/aldric_portraits.tres" id="aldric_portraits"]
+[ext_resource type="Resource" path="res://assets/portraits/elara_portraits.tres" id="elara_portraits"]
+[ext_resource type="Resource" path="res://assets/portraits/fenwick_portraits.tres" id="fenwick_portraits"]
+[ext_resource type="Resource" path="res://assets/portraits/tharr_portraits.tres" id="tharr_portraits"]
 [ext_resource type="Script" path="res://scripts/homestead/HomesteadMode.cs" id="mode"]
 [ext_resource type="Script" path="res://scripts/homestead/FarmPlace.cs" id="place"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/homestead_field.tscn" id="field"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/farm_plots.tscn" id="plots"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/farm_hands.tscn" id="hands"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/ground_drops.tscn" id="drops"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/day_light.tscn" id="light"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/homestead_hud.tscn" id="hud"]
 [ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_well.res" id="well"]
@@ -33,8 +40,25 @@
 [ext_resource type="Resource" path="res://assets/story/freeplay/farm_talk.tres" id="farm_talk"]
 [ext_resource type="Script" path="res://scripts/homestead/HeroRounds.cs" id="rounds"]
 [ext_resource type="PackedScene" path="res://scenes/world/ward_person.tscn" id="person"]
+[ext_resource type="Resource" path="res://assets/story/freeplay/road_talk.tres" id="road_talk"]
+[ext_resource type="Script" path="res://scripts/homestead/Caravan.cs" id="caravan"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/rolling_cart.tscn" id="rolling_cart"]
+[ext_resource type="PackedScene" path="res://scenes/homestead/home_name_panel.tscn" id="home_name"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_field_gate_a.res" id="field_gate_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_field_gate_b.res" id="field_gate_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_fence_a.res" id="fence_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/life_fence_b.res" id="fence_b"]
 
-[node name="Homestead" type="Node" node_paths=PackedStringArray("Field", "Fade", "Plots", "Wild", "Maps", "FarmMap", "CampMap", "Rounds", "Hands", "Pieces", "Placing", "PlacingStart", "Light", "Hud", "Sites", "Woods", "Bedroll", "CampBed", "CartSpot", "Beds", "CampSpots", "Speech", "IntroSpots", "IntroCart", "IntroEnd")]
+[sub_resource type="BoxShape3D" id="gate_box"]
+size = Vector3(2.2, 1.1, 0.3)
+
+[sub_resource type="BoxShape3D" id="gate_post_box"]
+size = Vector3(0.3, 1.1, 0.3)
+
+[sub_resource type="BoxShape3D" id="gate_fence_box"]
+size = Vector3(2.1, 1.1, 0.25)
+
+[node name="Homestead" type="Node" node_paths=PackedStringArray("Field", "Fade", "Plots", "Wild", "Maps", "FarmMap", "CampMap", "Rounds", "Hands", "Drops", "Pieces", "Placing", "PlacingStart", "Light", "Hud", "Sites", "Woods", "Bedroll", "CampBed", "CartSpot", "Beds", "CampSpots", "Speech", "IntroSpots", "IntroCart", "RoadSpots", "RoadCart", "Caravan", "Naming")]
 script = ExtResource("mode")
 DataFile = "res://assets/homestead/farm.json"
 TripFile = "res://assets/homestead/trips.json"
@@ -43,14 +67,16 @@ SaveFile = "user://homestead.json"
 Field = NodePath("Field")
 Fade = NodePath("Field/Fade")
 Speech = NodePath("Speech")
-Faces = Dictionary[String, String]({
-"Mags": "res://assets/sprites/npcs/dungeon_merchant"
-})
+Faces = Array[ExtResource("speaker_portraits")]([ExtResource("mags_portraits"), ExtResource("aldric_portraits"), ExtResource("elara_portraits"), ExtResource("fenwick_portraits"), ExtResource("tharr_portraits")])
 IntroTalk = ExtResource("farm_talk")
 IntroHeroes = PackedStringArray("player", "elara", "fenwick", "tharr")
 IntroSpots = [NodePath("FarmMap/Intro/Own"), NodePath("FarmMap/Intro/Aldric"), NodePath("FarmMap/Intro/Elara"), NodePath("FarmMap/Intro/Fenwick"), NodePath("FarmMap/Intro/Tharr")]
 IntroCart = NodePath("FarmMap/Intro/Cart")
-IntroEnd = NodePath("FarmMap/Intro/End")
+RoadTalk = ExtResource("road_talk")
+RoadSpots = [NodePath("CampMap/Road/Own"), NodePath("CampMap/Road/Aldric"), NodePath("CampMap/Road/Elara"), NodePath("CampMap/Road/Fenwick"), NodePath("CampMap/Road/Tharr")]
+RoadCart = NodePath("CampMap/Road/Cart")
+Caravan = NodePath("Caravan")
+Naming = NodePath("HomeName")
 Plots = NodePath("FarmMap/Plots")
 Wild = NodePath("FarmMap/Wild")
 Maps = [NodePath("FarmMap"), NodePath("CampMap"), NodePath("Riverside"), NodePath("Quarry"), NodePath("Lake")]
@@ -62,6 +88,7 @@ BrokenCamp = ExtResource("broken_camp")
 WholeCamp = ExtResource("whole_camp")
 BridgeProject = "bridge"
 Hands = NodePath("Hands")
+Drops = NodePath("Drops")
 Pieces = NodePath("FarmMap/Pieces")
 Placing = NodePath("FarmMap/Placing")
 PlacingStart = NodePath("FarmMap/PlacingStart")
@@ -86,6 +113,7 @@ LoadingScene = ExtResource("loading")
 FollowerScene = ExtResource("follower")
 SettlerPrefix = "homestead_"
 PathOpenText = "Forest path open"
+TiredText = "Too tired"
 
 [node name="Field" parent="." instance=ExtResource("field")]
 unique_name_in_owner = true
@@ -151,22 +179,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.2, 0, 16.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45.5, 0, 17.2)
 
 [node name="Own" type="Marker3D" parent="FarmMap/Intro"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.5, 0, 18.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.9, 0, 18.9)
 
 [node name="Aldric" type="Marker3D" parent="FarmMap/Intro"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.2, 0, 19.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.4, 0, 19.1)
 
 [node name="Elara" type="Marker3D" parent="FarmMap/Intro"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.2, 0, 17.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.6, 0, 17.3)
 
 [node name="Fenwick" type="Marker3D" parent="FarmMap/Intro"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.9, 0, 18.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.1, 0, 18.9)
 
 [node name="Tharr" type="Marker3D" parent="FarmMap/Intro"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51.0, 0, 17.5)
-
-[node name="End" type="Marker3D" parent="FarmMap/Intro"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.0, 0, 12.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.6, 0, 15.6)
 
 [node name="CampMap" type="Node3D" parent="." node_paths=PackedStringArray("Places")]
 script = ExtResource("map")
@@ -213,6 +238,79 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 0.8)
 
 [node name="Woods" parent="CampMap" instance=ExtResource("woods")]
 
+[node name="WestGate" type="Node3D" parent="CampMap"]
+
+[node name="Gate" type="MeshInstance3D" parent="CampMap/WestGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 24.2)
+mesh = ExtResource("field_gate_a")
+
+[node name="BlockGate" type="StaticBody3D" parent="CampMap/WestGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.0, 0.55, 24.3)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CampMap/WestGate/BlockGate"]
+shape = SubResource("gate_box")
+
+[node name="Post" type="MeshInstance3D" parent="CampMap/WestGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0, 28.8)
+mesh = ExtResource("field_gate_b")
+
+[node name="BlockPost" type="StaticBody3D" parent="CampMap/WestGate"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 0.55, 28.8)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CampMap/WestGate/BlockPost"]
+shape = SubResource("gate_post_box")
+
+[node name="FenceNorth" type="MeshInstance3D" parent="CampMap/WestGate"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.95, 0, 23.1)
+mesh = ExtResource("fence_a")
+
+[node name="BlockFenceNorth" type="StaticBody3D" parent="CampMap/WestGate"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 16.95, 0.55, 23.1)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CampMap/WestGate/BlockFenceNorth"]
+shape = SubResource("gate_fence_box")
+
+[node name="FenceSouth" type="MeshInstance3D" parent="CampMap/WestGate"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.0, 0, 30.0)
+mesh = ExtResource("fence_b")
+
+[node name="BlockFenceSouth" type="StaticBody3D" parent="CampMap/WestGate"]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 17.0, 0.55, 30.0)
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CampMap/WestGate/BlockFenceSouth"]
+shape = SubResource("gate_fence_box")
+
+[node name="Road" type="Node3D" parent="CampMap"]
+
+[node name="Cart" type="Marker3D" parent="CampMap/Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 0, 26.5)
+
+[node name="Own" type="Marker3D" parent="CampMap/Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.8, 0, 27.5)
+
+[node name="Aldric" type="Marker3D" parent="CampMap/Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.5, 0, 25.9)
+
+[node name="Elara" type="Marker3D" parent="CampMap/Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, 0, 27.1)
+
+[node name="Fenwick" type="Marker3D" parent="CampMap/Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0, 25.1)
+
+[node name="Tharr" type="Marker3D" parent="CampMap/Road"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, 26.0)
+
+[node name="Caravan" type="Node" parent="." node_paths=PackedStringArray("Field")]
+script = ExtResource("caravan")
+Field = NodePath("../Field")
+CartScene = ExtResource("rolling_cart")
+
+[node name="HomeName" parent="." instance=ExtResource("home_name")]
+
 [node name="Riverside" parent="." instance=ExtResource("wood_map")]
 
 [node name="Quarry" parent="." instance=ExtResource("quarry_map")]
@@ -220,6 +318,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0, 0.8)
 [node name="Lake" parent="." instance=ExtResource("lake_map")]
 
 [node name="Hands" parent="." node_paths=PackedStringArray("Field") instance=ExtResource("hands")]
+Field = NodePath("../Field")
+
+[node name="Drops" parent="." node_paths=PackedStringArray("Field") instance=ExtResource("drops")]
 Field = NodePath("../Field")
 
 [node name="Light" parent="." node_paths=PackedStringArray("Field") instance=ExtResource("light")]
@@ -232,6 +333,7 @@ Field = NodePath("../Field")
 script = ExtResource("rounds")
 Field = NodePath("../Field")
 ScheduleFile = "res://assets/homestead/schedules.json"
+TalkFile = "res://assets/homestead/talks.json"
 PersonScene = ExtResource("person")
 Outfits = Dictionary[String, String]({
 "player": "res://assets/sprites/heroes/player_farm"
@@ -262,6 +364,7 @@ Title = "Dock"
 [node name="Speech" parent="." instance=ExtResource("speech")]
 
 [node name="Minimap" parent="." instance=ExtResource("minimap")]
+offset = Vector2(-40, 0)
 
 [node name="Map" parent="." node_paths=PackedStringArray("Maps", "FarmMap", "Landmarks", "Sites", "Woods", "WoodsMap") instance=ExtResource("big_map")]
 Maps = [NodePath("../FarmMap"), NodePath("../CampMap"), NodePath("../Riverside"), NodePath("../Quarry"), NodePath("../Lake")]

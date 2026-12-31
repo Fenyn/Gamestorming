@@ -59,7 +59,7 @@ atlas boulder_[ab] bush bush_low conifer_[ab] den_crag den_mouth fireweed flower
 grass_tall_[ab] life_apple_[abc] life_atlas_low life_beams life_bee_tree life_bench life_birch_[ab] life_bough_shelter
 life_bramble_[ab] life_bridge_foot life_cairn life_cart life_deer_bones life_den_apron life_den_bed life_den_bramble
 life_den_drag life_den_roots life_den_snag life_driftwood life_eel_trap life_farm_low_[123] life_farm_north_[ab]
-life_farm_west life_fence_[ab] life_fern_[abc] life_field_wall_[abc] life_foam life_foam_ring life_gate_leaf
+life_farm_west life_fence_[ab] life_field_gate_[ab] life_fern_[abc] life_field_wall_[abc] life_foam life_foam_ring life_gate_leaf
 life_gate_pier_[ab] life_hearth life_iris_[ab] life_ivy_[ab] life_leaf_drift life_lily_[abc] life_log_old
 life_log_pile life_meadow_[abcd] life_nettle_[ab] life_oak_dead life_oak_fallen life_puddle_[ab] life_reed_[abc] life_ring_post
 life_road_grass_[ab] life_rush_[abc] life_ruts_[ab] life_ruts_stone life_sapling_[ab] life_shells life_shrine
@@ -97,7 +97,7 @@ life_duck_eggs life_duck_nest life_lake_boat life_lake_dock life_lake_sand life_
     "homestead/": """
 apple atlas_houses barn barn_lit bread_oven coop coop_lit cut_stones egg farmhouse_1 farmhouse_1_lit farmhouse_2
 farmhouse_2_lit frame_barn frame_farmhouse frame_kitchen frame_smithy frame_trading_post hen_fence hen_gate hen_post
-houses_glow houses_solid kitchen kitchen_lit lumber market_cart scaffold smithy smithy_lit trading_post
+houses_glow houses_solid kitchen kitchen_lit lumber market_cart market_wheel scaffold smithy smithy_lit trading_post
 trading_post_lit yard_gate yard_rail
 """,
     # tools/art/room_life
@@ -214,7 +214,7 @@ OURS = (
     *(rf"models/scenery/{folder}({'|'.join(names.split())})\.(res|tres|tscn|json|png)" for folder, names in SCENERY.items()),
     r"models/scenery/(palette_\w+\.res|scenery_\w+\.tres|NOTES\.md)",  # colours and materials of the same scripts
     r"models/scenery/ward/(house_[a-z]|outer_wall_[abc])(_far|_foot|_high|_low|_roof|_floor_\d)?\.(res|tscn)",
-    r"homestead/(farm|buildings|trips|schedules)\.json",  # the homestead's own rules data, no art
+    r"homestead/(farm|buildings|trips|schedules|talks)\.json",  # the homestead's own rules data, no art
     r"homestead/farm_ground\.txt",                  # tools/world/homestead/draw_farm.py, text only
     r"homestead/map_marks\.json",                   # the small pictures of the homestead map, drawn as rows of letters
     r"fishing/fishing\.json",                # the numbers of the rod and the fish, text only

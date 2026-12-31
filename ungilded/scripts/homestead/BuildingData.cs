@@ -24,7 +24,8 @@ public sealed record ProjectData(string Id, string Name, IReadOnlyList<StageData
 /// <param name="Stage">The step of the kitchen it needs.</param>
 /// <param name="TempHp">Temporary Hit Points of each hero at the start of every fight.</param>
 /// <param name="Heal">Hit Points each hero gets back after every fight won.</param>
-public sealed record MealData(string Id, string Name, int Stage, IReadOnlyDictionary<string, int> Needs, int TempHp = 0, int Heal = 0);
+/// <param name="Energy">What the leader gets who eats it at home.</param>
+public sealed record MealData(string Id, string Name, int Stage, IReadOnlyDictionary<string, int> Needs, int TempHp = 0, int Heal = 0, int Energy = 0);
 
 /// <summary>What a trader pays for an item, and what one of theirs costs.</summary>
 public interface IPrices
@@ -47,10 +48,11 @@ public sealed record CraftData(string Id, string Does, int Stage, IReadOnlyDicti
 /// <param name="Story">The story id that opens once all are down.</param>
 public sealed record HardwoodData(IReadOnlyList<string> Trees, string Item, int Gives, string Story);
 
-/// <summary>The cart that stops on the road, its days, hours and prices.</summary>
-public sealed record CartData(int FirstDay, int EveryDays, int From, int To, IReadOnlyDictionary<string, int> Buys, IReadOnlyDictionary<string, int> Sells) : IPrices
+/// <summary>The cart that stops on the road, its hours and prices.</summary>
+/// <param name="Days">The days of the week it comes, as <see cref="DayClock.Weekdays"/> has them.</param>
+public sealed record CartData(IReadOnlyList<string> Days, int From, int To, IReadOnlyDictionary<string, int> Buys, IReadOnlyDictionary<string, int> Sells) : IPrices
 {
-    public bool IsHere(int day, int minute) => day >= FirstDay && (day - FirstDay) % EveryDays == 0 && minute >= From && minute < To;
+    public bool IsHere(int weekday, int minute) => Days.Contains(DayClock.Weekdays[weekday]) && minute >= From && minute < To;
 }
 
 public sealed record PriceData(IReadOnlyDictionary<string, int> Cost, int Gold = 0);

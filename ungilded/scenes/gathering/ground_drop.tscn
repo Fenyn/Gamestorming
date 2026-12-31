@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/gathering/GroundDrop.cs" id="drop"]
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.45, 1)
+colors = PackedColorArray(0.03, 0.03, 0.05, 0.75, 0.03, 0.03, 0.05, 0.6, 0.03, 0.03, 0.05, 0)
+
+[sub_resource type="GradientTexture2D" id="round"]
+gradient = SubResource("fade")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+transparency = 1
+shading_mode = 0
+albedo_texture = SubResource("round")
+
+[sub_resource type="PlaneMesh" id="disc"]
+material = SubResource("dark")
+size = Vector2(0.5, 0.36)
+
+[node name="GroundDrop" type="Node3D"]
+script = ExtResource("drop")
+
+[node name="Icon" type="Sprite3D" parent="."]
+unique_name_in_owner = true
+cast_shadow = 0
+modulate = Color(1, 0.84, 0.74, 1)
+pixel_size = 0.0085
+billboard = 1
+
+[node name="Shadow" type="MeshInstance3D" parent="."]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
+cast_shadow = 0
+mesh = SubResource("disc")

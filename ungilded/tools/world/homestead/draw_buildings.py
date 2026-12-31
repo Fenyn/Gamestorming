@@ -396,6 +396,8 @@ def cart():
     """The cart is not on the map's origin: its spot is in homestead.tscn."""
     s = Stage()
     s.put(HOUSE + "market_cart", 0, 0, 0.0)
+    for z in (-0.74, 0.74):
+        s.put(HOUSE + "market_wheel", -0.1, z, 0.0, y=0.55)
     s.solid("cart", 0, 0, 2.6, 1.7, 1.2)
     s.solid("shafts", 1.85, 0, 1.4, 1.0, 0.7)
     for k, x, z, a in [("sack_a", -0.85, 0.15, 0.3), ("crate_a", -0.1, 0.1, 0.1), ("sack_b", 0.8, -0.1, 1.2)]:

@@ -1,0 +1,79 @@
+[gd_scene format=3]
+
+; The merchant's cart on the move, for the first morning of a new game. The goods are those of buildings/passing_cart.tscn.
+
+[ext_resource type="Script" path="res://scripts/homestead/RollingCart.cs" id="cart"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/market_cart.res" id="homestead_market_cart"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/market_wheel.res" id="homestead_market_wheel"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_a.res" id="ward_sack_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/crate_a.res" id="ward_crate_a"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/ward/sack_b.res" id="ward_sack_b"]
+[ext_resource type="ArrayMesh" path="res://assets/models/scenery/homestead/apple.res" id="homestead_apple"]
+[ext_resource type="Resource" path="res://assets/sprites/npcs/dungeon_merchant/sprite.tres" id="trader_art"]
+[ext_resource type="PackedScene" path="res://scenes/world/ward_person.tscn" id="ward_person"]
+
+[node name="RollingCart" type="Node3D" node_paths=PackedStringArray("Body", "Wheels", "Puller", "Outside")]
+script = ExtResource("cart")
+Body = NodePath("Body")
+Wheels = [NodePath("WheelFar"), NodePath("WheelNear")]
+Puller = NodePath("Trader")
+PullClip = &"pull"
+PullClipSpeed = 0.91
+StopPicture = 3
+Outside = NodePath("Outside")
+
+[node name="Body" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.55, 0)
+
+[node name="MarketCart1" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.10, -0.550, 0.00)
+mesh = ExtResource("homestead_market_cart")
+
+[node name="SackA1" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.7643, 0.0000, 0.2364, 0.0000, 0.8000, 0.0000, -0.2364, 0.0000, 0.7643, -0.75, 0.170, 0.15)
+mesh = ExtResource("ward_sack_a")
+
+[node name="CrateA1" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.7960, 0.0000, 0.0799, 0.0000, 0.8000, 0.0000, -0.0799, 0.0000, 0.7960, 0.00, 0.170, 0.10)
+mesh = ExtResource("ward_crate_a")
+
+[node name="SackB1" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.2899, 0.0000, 0.7456, 0.0000, 0.8000, 0.0000, -0.7456, 0.0000, 0.2899, 0.90, 0.170, -0.10)
+mesh = ExtResource("ward_sack_b")
+
+[node name="Apple1" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.0000, 0.0000, 0.0000, 1.0000, 0.55, 0.170, 0.42)
+mesh = ExtResource("homestead_apple")
+
+[node name="Apple2" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.7648, 0.0000, 0.6442, 0.0000, 1.0000, 0.0000, -0.6442, 0.0000, 0.7648, 0.69, 0.170, 0.42)
+mesh = ExtResource("homestead_apple")
+
+[node name="Apple3" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(0.1700, 0.0000, 0.9854, 0.0000, 1.0000, 0.0000, -0.9854, 0.0000, 0.1700, 0.83, 0.170, 0.42)
+mesh = ExtResource("homestead_apple")
+
+[node name="Apple4" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(-0.5048, 0.0000, 0.8632, 0.0000, 1.0000, 0.0000, -0.8632, 0.0000, -0.5048, 0.55, 0.170, 0.27)
+mesh = ExtResource("homestead_apple")
+
+[node name="Apple5" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(-0.9422, 0.0000, 0.3350, 0.0000, 1.0000, 0.0000, -0.3350, 0.0000, -0.9422, 0.69, 0.170, 0.27)
+mesh = ExtResource("homestead_apple")
+
+[node name="WheelFar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.55, -0.74)
+mesh = ExtResource("homestead_market_wheel")
+
+[node name="WheelNear" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.55, 0.74)
+mesh = ExtResource("homestead_market_wheel")
+
+[node name="Trader" parent="." instance=ExtResource("ward_person")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.45, 0, 0.2)
+PersonId = &"homestead_trader"
+Definition = ExtResource("trader_art")
+Facing = Vector2(1, 0)
+
+[node name="Outside" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 0, 0.8)

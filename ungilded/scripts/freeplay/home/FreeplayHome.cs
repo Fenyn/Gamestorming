@@ -11,9 +11,6 @@ public abstract partial class FreeplayHome : Node
     /// <summary>Read the save.</summary>
     public abstract FreeplayProgress Open();
 
-    /// <summary>The setup screens are ready to open. A home that has something to play first calls <paramref name="show"/> after it.</summary>
-    public virtual void OpenSetup(System.Action show) => show();
-
     /// <summary>Write the save, and let the time the run took pass at home.</summary>
     public abstract void Save(FreeplayProgress progress);
 

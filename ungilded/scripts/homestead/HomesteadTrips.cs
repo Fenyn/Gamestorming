@@ -1,8 +1,6 @@
 using System;
-using System.Threading.Tasks;
 using Godot;
 using Ungilded.Freeplay;
-using Ungilded.Story;
 using Ungilded.UI;
 
 namespace Ungilded.Homestead;
@@ -19,18 +17,6 @@ public partial class HomesteadTrips : FreeplayHome
     /// <summary>Where the player goes when the homestead does not open.</summary>
     [Export(PropertyHint.File, "*.tscn")] public string TitlePath { get; set; } = "";
     [Export] public PackedScene LoadingScene { get; set; } = null!;
-
-    /// <summary>What a new game plays on black before the hero is made: the pages, then the talk.</summary>
-    [Export] public DialogueSequence OpeningWords { get; set; } = null!;
-    [Export] public DialogueSequence OpeningTalk { get; set; } = null!;
-    [Export] public FadeOverlay Black { get; set; } = null!;
-    [Export] public NarrationScreen Narration { get; set; } = null!;
-    [Export] public DialogueBox Speech { get; set; } = null!;
-    [Export] public float FadeSeconds { get; set; } = 0.8f;
-
-    /// <summary>The hero id of each speaker, and the sprite folder of one who is no hero.</summary>
-    [Export] public Godot.Collections.Dictionary<string, StringName> Speakers { get; set; } = new();
-    [Export] public Godot.Collections.Dictionary<string, string> Faces { get; set; } = new();
 
     [Export] public StoragePage Storage { get; set; } = null!;
 
@@ -52,39 +38,6 @@ public partial class HomesteadTrips : FreeplayHome
         return State.Roster;
     }
 
-    public override void OpenSetup(Action show)
-    {
-        if (_creating && State.IntroPending) _ = PlayOpening(show);
-        else show();
-    }
-
-    private async Task PlayOpening(Action show)
-    {
-        Black.SetOpaque(true);
-        try
-        {
-            if (!await LoadingScreen.Gone(this)) return;
-            await Narration.Play(OpeningWords);
-            if (!IsInstanceValid(this) || !IsInsideTree()) return;
-            Speech.Portraits = SpeakerPortraits.OfTalk(OpeningTalk, Speakers, Faces);
-            await Speech.Play(OpeningTalk);
-        }
-        catch (Exception e)
-        {
-            GD.PushError($"[Homestead] the opening failed: {e}");
-        }
-        if (!IsInstanceValid(this) || !IsInsideTree()) return;
-        try
-        {
-            show();
-        }
-        catch (Exception e)
-        {
-            GD.PushError($"[Homestead] the setup did not open: {e}");
-        }
-        await Black.FadeOut(FadeSeconds);
-    }
-
     public override void Save(FreeplayProgress progress)
     {
         State.FollowTrip(progress.Run is { } run ? run.Hours * 60 + run.PreparationMinutes : null);
@@ -101,7 +54,7 @@ public partial class HomesteadTrips : FreeplayHome
         return State.Clock.Day < back ? $"Until {State.Clock.DayText(back)}" : null;
     }
 
-    public override string? Barred => State.WhyFull;
+    public override string? Barred => State.WhyBarred;
 
     public override void ShowStorage(Action closed) => Storage.Open(State, Rules.ItemName, () =>
     {

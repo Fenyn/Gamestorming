@@ -5,19 +5,17 @@
 [ext_resource type="PackedScene" path="res://scenes/freeplay/freeplay.tscn" id="freeplay"]
 [ext_resource type="Script" path="res://scripts/homestead/HomesteadTrips.cs" id="trips"]
 [ext_resource type="PackedScene" path="res://scenes/ui/loading_screen.tscn" id="loading"]
-[ext_resource type="Resource" path="res://assets/story/freeplay/opening_words.tres" id="words"]
-[ext_resource type="Resource" path="res://assets/story/freeplay/opening_talk.tres" id="talk"]
-[ext_resource type="PackedScene" path="res://scenes/story/fade_overlay.tscn" id="fade"]
-[ext_resource type="PackedScene" path="res://scenes/story/narration.tscn" id="narration"]
-[ext_resource type="PackedScene" path="res://scenes/story/dialogue_box.tscn" id="speech"]
 [ext_resource type="PackedScene" path="res://scenes/freeplay/home/packs_page.tscn" id="packs"]
 [ext_resource type="PackedScene" path="res://scenes/homestead/storage_page.tscn" id="storage"]
+[ext_resource type="PackedScene" path="res://scenes/gathering/ground_drops.tscn" id="drops"]
+[ext_resource type="Script" path="res://scripts/freeplay/dungeon/TripPickup.cs" id="pickup"]
 
-[node name="Expedition" node_paths=PackedStringArray("Home", "Packs") instance=ExtResource("freeplay")]
+[node name="Expedition" node_paths=PackedStringArray("Home", "Packs", "Pickup") instance=ExtResource("freeplay")]
 Home = NodePath("Trips")
 Packs = NodePath("Packs")
+Pickup = NodePath("Pickup")
 
-[node name="Trips" type="Node" parent="." node_paths=PackedStringArray("Storage", "Black", "Narration", "Speech")]
+[node name="Trips" type="Node" parent="." node_paths=PackedStringArray("Storage")]
 script = ExtResource("trips")
 DataFile = "res://assets/homestead/farm.json"
 TripFile = "res://assets/homestead/trips.json"
@@ -27,28 +25,13 @@ HomesteadPath = "res://scenes/homestead/homestead.tscn"
 TitlePath = "res://scenes/story/title.tscn"
 LoadingScene = ExtResource("loading")
 Storage = NodePath("../Storage")
-OpeningWords = ExtResource("words")
-OpeningTalk = ExtResource("talk")
-Black = NodePath("Black")
-Narration = NodePath("Narration")
-Speech = NodePath("Speech")
-Speakers = Dictionary[String, StringName]({
-"Aldric": &"player",
-"Elara": &"elara",
-"Fenwick": &"fenwick",
-"Tharr": &"tharr"
-})
-Faces = Dictionary[String, String]({
-"Mags": "res://assets/sprites/npcs/dungeon_merchant"
-})
 
 [node name="Packs" parent="." instance=ExtResource("packs")]
 
+[node name="Pickup" type="Node" parent="." node_paths=PackedStringArray("Drops")]
+script = ExtResource("pickup")
+Drops = NodePath("../Drops")
+
+[node name="Drops" parent="." instance=ExtResource("drops")]
+
 [node name="Storage" parent="." instance=ExtResource("storage")]
-
-[node name="Black" parent="Trips" instance=ExtResource("fade")]
-StartOpaque = false
-
-[node name="Narration" parent="Trips" instance=ExtResource("narration")]
-
-[node name="Speech" parent="Trips" instance=ExtResource("speech")]

@@ -125,7 +125,7 @@ public sealed partial class FreeplaySession
         return $"{got} · {find.Gold} gold";
     }
 
-    private void Bring(string item, int count) => Run.Haul!.Items[item] = Run.Haul.Items.GetValueOrDefault(item) + count;
+    internal void Bring(string item, int count) => Run.Haul!.Items[item] = Run.Haul.Items.GetValueOrDefault(item) + count;
 
     private string OpenTunnel()
     {

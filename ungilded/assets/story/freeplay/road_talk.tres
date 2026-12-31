@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="DialogueSequence" format=3]
+
+; A new Freeplay game: the way up the valley road, until Mags asks for the name of the homestead. "homestead_trader" is Mags, "self" the player's own hero.
+
+[ext_resource type="Script" path="res://scripts/story/DialogueSequence.cs" id="1_seq"]
+[ext_resource type="Script" path="res://scripts/story/DialogueLine.cs" id="2_line"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/StageCue.cs" id="3_cue"]
+[ext_resource type="Script" path="res://scripts/story/cutscene/FaceCue.cs" id="4_face"]
+
+[sub_resource type="Resource" id="mags_self"]
+script = ExtResource("4_face")
+Actor = &"homestead_trader"
+Toward = &"self"
+
+[sub_resource type="Resource" id="self_mags"]
+script = ExtResource("4_face")
+Actor = &"self"
+Toward = &"homestead_trader"
+
+[sub_resource type="Resource" id="aldric_mags_late"]
+script = ExtResource("4_face")
+Delay = 0.3
+Actor = &"player"
+Toward = &"homestead_trader"
+
+[sub_resource type="Resource" id="elara_mags_late"]
+script = ExtResource("4_face")
+Delay = 0.4
+Actor = &"elara"
+Toward = &"homestead_trader"
+
+[sub_resource type="Resource" id="fenwick_mags_late"]
+script = ExtResource("4_face")
+Delay = 0.5
+Actor = &"fenwick"
+Toward = &"homestead_trader"
+
+[sub_resource type="Resource" id="tharr_mags_late"]
+script = ExtResource("4_face")
+Delay = 0.3
+Actor = &"tharr"
+Toward = &"homestead_trader"
+
+[sub_resource type="Resource" id="l01"]
+script = ExtResource("2_line")
+Speaker = "Mags"
+Text = "Finally made it down the valley road, and the cart is still in one piece. Thank you, all of you."
+
+[sub_resource type="Resource" id="l02"]
+script = ExtResource("2_line")
+Speaker = "Aldric"
+Text = "You are welcome, though it was hard work getting the wheels through all this brush. Does anyone still live out here?"
+
+[sub_resource type="Resource" id="l03"]
+script = ExtResource("2_line")
+Speaker = "Mags"
+Text = "Not for some 50 odd years now. The woods have crept over the old fields, so there will be plenty of clearing ahead of us."
+
+[sub_resource type="Resource" id="l04"]
+script = ExtResource("2_line")
+Speaker = "Mags"
+Text = "I suppose the place needs a new name. What do you want to call this new homestead?"
+StageCues = Array[ExtResource("3_cue")]([SubResource("mags_self"), SubResource("self_mags"), SubResource("aldric_mags_late"), SubResource("elara_mags_late"), SubResource("fenwick_mags_late"), SubResource("tharr_mags_late")])
+
+[resource]
+script = ExtResource("1_seq")
+Id = "freeplay_road_talk"
+Backdrop = 3
+Lines = Array[ExtResource("2_line")]([SubResource("l01"), SubResource("l02"), SubResource("l03"), SubResource("l04")])

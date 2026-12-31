@@ -19,6 +19,7 @@ public partial class FreeplayDirector
     {
         if (Home == null) return;
         WirePacks();
+        Pickup?.Wire(() => Session, () => FieldIsFree, Save, Guard);
         (_setup.LibraryWord, _setup.LeaveWord, _setup.AsksToLeave) = (StashWord, HomeWord, false);
         GetNode<Button>("%AbandonYes").TooltipText = "The party loses the trip's gold and finds, and rests for "
             + $"{Home.Rules.RestDays} days. XP and worn gear stay.";

@@ -22,7 +22,8 @@ public partial class FreeplayDirector
     {
         if (Packs is not { Visible: false } page || !_loaded || _opening || Session.Progress.Run is not { Defeated: false } || Session.Finds.Count == 0) return;
         bool onScreen = _ui.Visible && _runScreen.Visible && LoadingScreen.Current == null && (Session.Run.Current == null || Session.Run.CurrentResolved);
-        if (FieldIsFree || onScreen) page.Open(Session);
+        // All of a burst comes in before the page asks who carries it.
+        if (FieldIsFree ? Pickup is not { Busy: true } : onScreen) page.Open(Session);
     }
 
     private void AddPacksButton()

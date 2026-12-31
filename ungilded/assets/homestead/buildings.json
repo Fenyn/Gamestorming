@@ -60,13 +60,13 @@
   },
   "kitchen": "kitchen",
   "meals": [
-    { "id": "turnip_soup", "name": "Turnip soup", "stage": 1, "needs": { "turnip": 3 }, "tempHp": 3 },
-    { "id": "carrot_stew", "name": "Carrot stew", "stage": 1, "needs": { "carrot": 3, "herbs": 1 }, "heal": 3 },
-    { "id": "farm_breakfast", "name": "Farm breakfast", "stage": 2, "needs": { "egg": 2, "potato": 3 }, "tempHp": 6 },
-    { "id": "apple_pie", "name": "Apple pie", "stage": 2, "needs": { "apple": 4, "egg": 1 }, "heal": 6 }
+    { "id": "turnip_soup", "name": "Turnip soup", "stage": 1, "needs": { "turnip": 3 }, "tempHp": 3, "energy": 40 },
+    { "id": "carrot_stew", "name": "Carrot stew", "stage": 1, "needs": { "carrot": 3, "herbs": 1 }, "heal": 3, "energy": 50 },
+    { "id": "farm_breakfast", "name": "Farm breakfast", "stage": 2, "needs": { "egg": 2, "potato": 3 }, "tempHp": 6, "energy": 75 },
+    { "id": "apple_pie", "name": "Apple pie", "stage": 2, "needs": { "apple": 4, "egg": 1 }, "heal": 6, "energy": 100 }
   ],
   "cart": {
-    "firstDay": 2, "everyDays": 2, "from": 480, "to": 1080,
+    "days": ["Wed", "Sat"], "from": 480, "to": 1080,
     "buys": { "turnip": 4, "carrot": 5, "potato": 3, "apple": 3, "egg": 4, "wild_berries": 1, "field_mushroom": 2, "wild_leek": 2, "duck_egg": 3, "grave_goods": 12,
       "iron": 2, "ironwork": 3, "leather": 2, "hardwood": 8, "resin": 3, "rare_herbs": 3, "grave_moss": 2, "pale_mushroom": 3,
       "fish_roach": 1, "fish_perch": 2, "fish_trout": 2, "fish_carp": 3, "fish_eel": 6, "fish_pike": 8 },

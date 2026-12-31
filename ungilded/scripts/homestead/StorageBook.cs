@@ -6,7 +6,7 @@ using Ungilded.Freeplay;
 namespace Ungilded.Homestead;
 
 /// <summary>One kind of item in the storage.</summary>
-public sealed record StoredView(string Item, string Name, StorageTab Tab, SlotView Slot, string Bulk);
+public sealed record StoredView(string Item, string Name, StorageTab Tab, SlotView Slot, string Bulk, string Gain);
 
 /// <summary>What the storage holds, and what can be done with it.</summary>
 public sealed class StorageBook(HomesteadState state, HomesteadOffers offers, Func<string, string> name, Func<string, StorageTab> tab)
@@ -18,7 +18,7 @@ public sealed class StorageBook(HomesteadState state, HomesteadOffers offers, Fu
     public float Share => state.StorageLimit == 0 ? 1f : (float)state.StoredBulk / state.StorageLimit;
 
     public IReadOnlyList<StoredView> Read() => state.Items.Where(item => item.Value > 0 && state.IsStored(item.Key))
-        .Select(item => new StoredView(item.Key, name(item.Key), tab(item.Key), new(offers.IconOf(item.Key), item.Value), LootCounts.BulkText(state.BulkOf(item.Key))))
+        .Select(item => new StoredView(item.Key, name(item.Key), tab(item.Key), new(offers.IconOf(item.Key), item.Value), LootCounts.BulkText(state.BulkOf(item.Key)), HomesteadState.GainText(state.FoodIn(item.Key))))
         .OrderBy(item => item.Tab).ThenBy(item => item.Name).ToList();
 
     public IReadOnlyList<OfferView> ActsFor(string item)

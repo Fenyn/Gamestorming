@@ -2,6 +2,11 @@
   "clock": { "dayStart": 360, "dayEnd": 1440, "minutesPerSecond": 1, "season": "Spring" },
   "canSquares": 20,
   "startGold": 20,
+  "energy": {
+    "max": 100, "low": 25, "upLate": 75, "cast": 3, "fell": 4,
+    "swings": { "Hoe": 1, "WateringCan": 1, "Axe": 1, "Pickaxe": 1 },
+    "food": { "wild_berries": 5, "field_mushroom": 8, "wild_leek": 8, "potato": 8, "turnip": 10, "apple": 10, "carrot": 12 }
+  },
   "packRows": 2,
   "tools": [
     { "id": "hoe", "name": "Hoe", "works": ["till"] },

@@ -214,44 +214,13 @@ vertical_alignment = 1
 clip_text = true
 text_overrun_behavior = 3
 
-[node name="Armor" type="Control" parent="."]
+[node name="OffHand" type="Control" parent="."]
 unique_name_in_owner = true
 layout_mode = 0
 offset_left = 16.0
 offset_top = 652.0
 offset_right = 267.0
 offset_bottom = 696.0
-mouse_filter = 2
-
-[node name="Icon" type="TextureRect" parent="Armor"]
-layout_mode = 0
-offset_left = 0.0
-offset_top = 6.0
-offset_right = 32.0
-offset_bottom = 38.0
-mouse_filter = 2
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Name" type="Label" parent="Armor"]
-layout_mode = 0
-offset_left = 40.0
-offset_top = 0.0
-offset_right = 259.0
-offset_bottom = 44.0
-mouse_filter = 2
-theme_type_variation = &"SetupBody"
-vertical_alignment = 1
-clip_text = true
-text_overrun_behavior = 3
-
-[node name="OffHand" type="Control" parent="."]
-unique_name_in_owner = true
-layout_mode = 0
-offset_left = 16.0
-offset_top = 700.0
-offset_right = 267.0
-offset_bottom = 744.0
 mouse_filter = 2
 
 [node name="Icon" type="TextureRect" parent="OffHand"]
@@ -265,6 +234,37 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Name" type="Label" parent="OffHand"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 0.0
+offset_right = 259.0
+offset_bottom = 44.0
+mouse_filter = 2
+theme_type_variation = &"SetupBody"
+vertical_alignment = 1
+clip_text = true
+text_overrun_behavior = 3
+
+[node name="Armor" type="Control" parent="."]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 16.0
+offset_top = 700.0
+offset_right = 267.0
+offset_bottom = 744.0
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="Armor"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 6.0
+offset_right = 32.0
+offset_bottom = 38.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Name" type="Label" parent="Armor"]
 layout_mode = 0
 offset_left = 40.0
 offset_top = 0.0

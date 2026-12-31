@@ -24,7 +24,8 @@ public static class FieldGear
 {
     private const string Unarmed = "unarmed";
 
-    public static readonly IReadOnlyList<GearSlot> Slots = Enum.GetValues<GearSlot>();
+    /// <summary>The order of the rows on the Equipment page: what the hands hold, then armor.</summary>
+    public static readonly IReadOnlyList<GearSlot> Slots = [GearSlot.Weapon, GearSlot.Shield, GearSlot.Armor];
 
     public static ItemInstance? Worn(ICharacter hero, GearSlot slot) => slot switch
     {
